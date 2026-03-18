@@ -1,0 +1,176 @@
+[
+  {
+    "question": "What model is used to encode the images?",
+    "answer": "A Convolutional Neural Network (CNN).",
+    "ground_truth": "a Convolutional Neural Network (CNN)",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Our model extends the image description model by BIBREF0 , which consists of an encoder-decoder architecture. The encoder is a Convolutional Neural Network (CNN) and the decoder is a Long Short-Term Memory (LSTM) network, as presented in Figure 2 . The image is passed through the encoder generating the image representation that is used by the decoder to know the content of the image and generate the description word by word. In the following, we describe how we extended this model for the visual storytelling task."
+    ],
+    "nav_thinking": "The Model section explicitly states that the encoder is a Convolutional Neural Network (CNN), while the Encoder section provides further details on how the image sequence is processed by an LSTM.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 1,
+      "matched_spans": 1,
+      "matched_list": [
+        "Convolutional Neural Network (CNN)"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "image description model",
+        "BIBREF0",
+        "encoder-decoder architecture",
+        "Convolutional Neural Network (CNN)",
+        "Long Short-Term Memory (LSTM) network",
+        "image representation"
+      ],
+      "explanation": "The context explicitly states that the encoder is a Convolutional Neural Network (CNN), which directly supports the generated answer.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 1.0,
+      "most_influential_idx": 0,
+      "baseline_f1": 1.0,
+      "baseline_em": 1.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 1.0,
+          "similarity": 0.0,
+          "answer_without": "",
+          "chunk_preview": "Our model extends the image description model by BIBREF0 , which consists of an encoder-decoder arch...",
+          "note": "single chunk \u2014 sensitivity trivially 1.0"
+        }
+      ]
+    },
+    "f1": 1.0,
+    "exact_match": 1.0,
+    "gemini_calls": 3,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Our model extends the image description model by BIBREF0 , which consists of an encoder-decoder architecture. The encoder is a Convolutional Neural Network (CNN) and the decoder is a Long Short-Term Memory (LSTM) network, as presented in Figure 2 . The image is passed through the encoder generating the image representation that is used by the decoder to know the content of the image and generate the description word by word. In the following, we describe how we extended this model for the visual storytelling task."
+        ],
+        "answer": "A Convolutional Neural Network (CNN).",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 1,
+          "matched_spans": 1,
+          "matched_list": [
+            "Convolutional Neural Network (CNN)"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "image description model",
+            "BIBREF0",
+            "encoder-decoder architecture",
+            "Convolutional Neural Network (CNN)",
+            "Long Short-Term Memory (LSTM) network",
+            "image representation"
+          ],
+          "explanation": "The context explicitly states that the encoder is a Convolutional Neural Network (CNN), which directly supports the generated answer.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "How is the sequential nature of the story captured?",
+    "answer": "The sequential nature is captured by an encoder LSTM that summarizes the image sequence into a context vector (the last hidden state) at the final timestep, which is then used as the initial state for multiple independent decoder LSTMs that generate the corresponding portions of the story.",
+    "ground_truth": "we provide the decoder with the context of the whole sequence and the content of the current image (i.e. global and local information) to generate the corresponding text that will contribute to the overall story",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "We present a neural model for generating short stories from image sequences, which extends the image description model by Vinyals et al. (Vinyals et al., 2015). This extension relies on an encoder LSTM to compute a context vector of each story from the image sequence. This context vector is used as the first state of multiple independent decoder LSTMs, each of which generates the portion of the story corresponding to each image in the sequence by taking the image embedding as the first input. Our model showed competitive results with the METEOR metric and human ratings in the internal track of the Visual Storytelling Challenge 2018.",
+      "The model's first component is a Recurrent Neural Network (RNN), more precisely an LSTM that summarizes the sequence of images. At every timestep $t$ the network takes as input an image $I_i$ where $i\\in \\lbrace 1,2,3,4,5\\rbrace $ from the sequence. At time $t=5$ , the LSTM has encoded the 5 images and provides the sequence's context through its last hidden state denoted by $h_e^{(t)}$ . The representation of the images was obtained through Inception V3."
+    ],
+    "nav_thinking": "The abstract and the encoder section describe how the model processes the sequence of images to create a context vector, which is the core mechanism for capturing the sequential nature of the story.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 4,
+      "matched_spans": 4,
+      "matched_list": [
+        "encoder LSTM that summarizes the image sequence into a context vector",
+        "context vector (the last hidden state) at the final timestep",
+        "used as the initial state for multiple independent decoder LSTMs",
+        "generate the corresponding portions of the story"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "encoder LSTM",
+        "context vector",
+        "image sequence",
+        "last hidden state",
+        "multiple independent decoder LSTMs",
+        "first state",
+        "generates the portion of the story"
+      ],
+      "explanation": "All claims in the generated answer are directly supported by the provided context passages regarding the model architecture and the function of the encoder and decoder LSTMs.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.0922,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.3077,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.1465,
+          "similarity": 0.8535,
+          "answer_without": "The sequential nature is captured by an LSTM that processes a sequence of five images, one at each timestep $t$, and encodes them into a context representation via its final hidden state.",
+          "chunk_preview": "We present a neural model for generating short stories from image sequences, which extends the image..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.038,
+          "similarity": 0.962,
+          "answer_without": "The sequential nature is captured by using an encoder LSTM to compute a context vector from the image sequence, which then serves as the first state for multiple independent decoder LSTMs that generate the story portion corresponding to each image.",
+          "chunk_preview": "The model's first component is a Recurrent Neural Network (RNN), more precisely an LSTM that summari..."
+        }
+      ]
+    },
+    "f1": 0.3077,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "We present a neural model for generating short stories from image sequences, which extends the image description model by Vinyals et al. (Vinyals et al., 2015). This extension relies on an encoder LSTM to compute a context vector of each story from the image sequence. This context vector is used as the first state of multiple independent decoder LSTMs, each of which generates the portion of the story corresponding to each image in the sequence by taking the image embedding as the first input. Our model showed competitive results with the METEOR metric and human ratings in the internal track of the Visual Storytelling Challenge 2018.",
+          "The model's first component is a Recurrent Neural Network (RNN), more precisely an LSTM that summarizes the sequence of images. At every timestep $t$ the network takes as input an image $I_i$ where $i\\in \\lbrace 1,2,3,4,5\\rbrace $ from the sequence. At time $t=5$ , the LSTM has encoded the 5 images and provides the sequence's context through its last hidden state denoted by $h_e^{(t)}$ . The representation of the images was obtained through Inception V3."
+        ],
+        "answer": "The sequential nature is captured by an encoder LSTM that summarizes the image sequence into a context vector (the last hidden state) at the final timestep, which is then used as the initial state for multiple independent decoder LSTMs that generate the corresponding portions of the story.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 4,
+          "matched_spans": 4,
+          "matched_list": [
+            "encoder LSTM that summarizes the image sequence into a context vector",
+            "context vector (the last hidden state) at the final timestep",
+            "used as the initial state for multiple independent decoder LSTMs",
+            "generate the corresponding portions of the story"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "encoder LSTM",
+            "context vector",
+            "image sequence",
+            "last hidden state",
+            "multiple independent decoder LSTMs",
+            "first state",
+            "generates the portion of the story"
+          ],
+          "explanation": "All claims in the generated answer are directly supported by the provided context passages regarding the model architecture and the function of the encoder and decoder LSTMs.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,242 @@
+[
+  {
+    "question": "which datasets did they experiment with?",
+    "answer": "They experimented with the Universal Dependencies v1.2 (UD1.2) treebanks for the following 16 languages: Bulgarian, Croatian, Czech, Danish, English, French, German, Indonesian, Italian, Norwegian, Persian, Polish, Portuguese, Slovenian, Spanish, and Swedish.",
+    "ground_truth": "Universal Dependencies v1.2 treebanks for the following 16 languages: Bulgarian, Croatian, Czech, Danish, English, French, German,\nIndonesian, Italian, Norwegian, Persian, Polish, Portuguese, Slovenian, Spanish, and Swedish",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "We carried out our experiments on the Universal Dependencies v1.2 treebanks BIBREF21 , hereafter UD1.2, from which morphosyntactically annotated corpora can be trivially extracted. All UD1.2 corpora use a common tag set, the 17 universal PoS tags, which is an extension of the tagset proposed by BIBREF43 . As our goal is to study the impact of lexical information for PoS tagging, we have restricted our experiments to UD1.2 corpora that cover languages for which we have morphosyntactic lexicons at our disposal, and for which BIBREF20 provide results. We considered UD1.2 corpora for the following 16 languages: Bulgarian, Croatian, Czech, Danish, English, French, German, Indonesian, Italian, Norwegian, Persian, Polish, Portuguese, Slovenian, Spanish and Swedish. Although this language list contains only one non-Indo-European (Indonesian), four major Indo-European sub-families are represented (Germanic, Romance, Slavic, Indo-Iranian). Overall, the 16 languages considered in our experiments are typologically, morphologically and syntactically fairly diverse."
+    ],
+    "nav_thinking": "Section 3 is explicitly titled 'Corpora' and contains the list of datasets and languages used in the experiments. The abstract also provides a high-level summary of the scope, making it a suitable fallback.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 2,
+      "matched_spans": 2,
+      "matched_list": [
+        "Universal Dependencies v1.2 (UD1.2) treebanks",
+        "16 languages: Bulgarian, Croatian, Czech, Danish, English, French, German, Indonesian, Italian, Norwegian, Persian, Polish, Portuguese, Slovenian, Spanish, and Swedish"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "Universal Dependencies v1.2 treebanks",
+        "UD1.2",
+        "16 languages",
+        "Bulgarian",
+        "Croatian",
+        "Czech",
+        "Danish",
+        "English",
+        "French",
+        "German",
+        "Indonesian",
+        "Italian",
+        "Norwegian",
+        "Persian",
+        "Polish",
+        "Portuguese",
+        "Slovenian",
+        "Spanish",
+        "Swedish"
+      ],
+      "explanation": "The generated answer accurately reflects the dataset name and the complete list of 16 languages provided in the context.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 1.0,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.931,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 1.0,
+          "similarity": 0.0,
+          "answer_without": "",
+          "chunk_preview": "We carried out our experiments on the Universal Dependencies v1.2 treebanks BIBREF21 , hereafter UD1...",
+          "note": "single chunk \u2014 sensitivity trivially 1.0"
+        }
+      ]
+    },
+    "f1": 0.931,
+    "exact_match": 0.0,
+    "gemini_calls": 3,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "We carried out our experiments on the Universal Dependencies v1.2 treebanks BIBREF21 , hereafter UD1.2, from which morphosyntactically annotated corpora can be trivially extracted. All UD1.2 corpora use a common tag set, the 17 universal PoS tags, which is an extension of the tagset proposed by BIBREF43 . As our goal is to study the impact of lexical information for PoS tagging, we have restricted our experiments to UD1.2 corpora that cover languages for which we have morphosyntactic lexicons at our disposal, and for which BIBREF20 provide results. We considered UD1.2 corpora for the following 16 languages: Bulgarian, Croatian, Czech, Danish, English, French, German, Indonesian, Italian, Norwegian, Persian, Polish, Portuguese, Slovenian, Spanish and Swedish. Although this language list contains only one non-Indo-European (Indonesian), four major Indo-European sub-families are represented (Germanic, Romance, Slavic, Indo-Iranian). Overall, the 16 languages considered in our experiments are typologically, morphologically and syntactically fairly diverse."
+        ],
+        "answer": "They experimented with the Universal Dependencies v1.2 (UD1.2) treebanks for the following 16 languages: Bulgarian, Croatian, Czech, Danish, English, French, German, Indonesian, Italian, Norwegian, Persian, Polish, Portuguese, Slovenian, Spanish, and Swedish.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 2,
+          "matched_spans": 2,
+          "matched_list": [
+            "Universal Dependencies v1.2 (UD1.2) treebanks",
+            "16 languages: Bulgarian, Croatian, Czech, Danish, English, French, German, Indonesian, Italian, Norwegian, Persian, Polish, Portuguese, Slovenian, Spanish, and Swedish"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "Universal Dependencies v1.2 treebanks",
+            "UD1.2",
+            "16 languages",
+            "Bulgarian",
+            "Croatian",
+            "Czech",
+            "Danish",
+            "English",
+            "French",
+            "German",
+            "Indonesian",
+            "Italian",
+            "Norwegian",
+            "Persian",
+            "Polish",
+            "Portuguese",
+            "Slovenian",
+            "Spanish",
+            "Swedish"
+          ],
+          "explanation": "The generated answer accurately reflects the dataset name and the complete list of 16 languages provided in the context.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "which languages are explored?",
+    "answer": "The 16 languages explored are Bulgarian, Croatian, Czech, Danish, English, French, German, Indonesian, Italian, Norwegian, Persian, Polish, Portuguese, Slovenian, Spanish, and Swedish.",
+    "ground_truth": "Bulgarian, Croatian, Czech, Danish, English, French, German, Indonesian, Italian, Norwegian, Persian, Polish, Portuguese, Slovenian, Spanish and Swedish",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "We carried out our experiments on the Universal Dependencies v1.2 treebanks BIBREF21 , hereafter UD1.2, from which morphosyntactically annotated corpora can be trivially extracted. All UD1.2 corpora use a common tag set, the 17 universal PoS tags, which is an extension of the tagset proposed by BIBREF43 . As our goal is to study the impact of lexical information for PoS tagging, we have restricted our experiments to UD1.2 corpora that cover languages for which we have morphosyntactic lexicons at our disposal, and for which BIBREF20 provide results. We considered UD1.2 corpora for the following 16 languages: Bulgarian, Croatian, Czech, Danish, English, French, German, Indonesian, Italian, Norwegian, Persian, Polish, Portuguese, Slovenian, Spanish and Swedish. Although this language list contains only one non-Indo-European (Indonesian), four major Indo-European sub-families are represented (Germanic, Romance, Slavic, Indo-Iranian). Overall, the 16 languages considered in our experiments are typologically, morphologically and syntactically fairly diverse."
+    ],
+    "nav_thinking": "The 'Corpora' section explicitly lists the 16 languages explored in the study, while the 'Abstract' provides a high-level summary mentioning the same count.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 17,
+      "matched_spans": 17,
+      "matched_list": [
+        "16 languages",
+        "Bulgarian",
+        "Croatian",
+        "Czech",
+        "Danish",
+        "English",
+        "French",
+        "German",
+        "Indonesian",
+        "Italian",
+        "Norwegian",
+        "Persian",
+        "Polish",
+        "Portuguese",
+        "Slovenian",
+        "Spanish",
+        "Swedish"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "16 languages",
+        "Bulgarian",
+        "Croatian",
+        "Czech",
+        "Danish",
+        "English",
+        "French",
+        "German",
+        "Indonesian",
+        "Italian",
+        "Norwegian",
+        "Persian",
+        "Polish",
+        "Portuguese",
+        "Slovenian",
+        "Spanish",
+        "Swedish"
+      ],
+      "explanation": "The generated answer accurately lists all 16 languages explicitly mentioned in the context passage.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 1.0,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.8718,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 1.0,
+          "similarity": 0.0,
+          "answer_without": "",
+          "chunk_preview": "We carried out our experiments on the Universal Dependencies v1.2 treebanks BIBREF21 , hereafter UD1...",
+          "note": "single chunk \u2014 sensitivity trivially 1.0"
+        }
+      ]
+    },
+    "f1": 0.8718,
+    "exact_match": 0.0,
+    "gemini_calls": 3,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "We carried out our experiments on the Universal Dependencies v1.2 treebanks BIBREF21 , hereafter UD1.2, from which morphosyntactically annotated corpora can be trivially extracted. All UD1.2 corpora use a common tag set, the 17 universal PoS tags, which is an extension of the tagset proposed by BIBREF43 . As our goal is to study the impact of lexical information for PoS tagging, we have restricted our experiments to UD1.2 corpora that cover languages for which we have morphosyntactic lexicons at our disposal, and for which BIBREF20 provide results. We considered UD1.2 corpora for the following 16 languages: Bulgarian, Croatian, Czech, Danish, English, French, German, Indonesian, Italian, Norwegian, Persian, Polish, Portuguese, Slovenian, Spanish and Swedish. Although this language list contains only one non-Indo-European (Indonesian), four major Indo-European sub-families are represented (Germanic, Romance, Slavic, Indo-Iranian). Overall, the 16 languages considered in our experiments are typologically, morphologically and syntactically fairly diverse."
+        ],
+        "answer": "The 16 languages explored are Bulgarian, Croatian, Czech, Danish, English, French, German, Indonesian, Italian, Norwegian, Persian, Polish, Portuguese, Slovenian, Spanish, and Swedish.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 17,
+          "matched_spans": 17,
+          "matched_list": [
+            "16 languages",
+            "Bulgarian",
+            "Croatian",
+            "Czech",
+            "Danish",
+            "English",
+            "French",
+            "German",
+            "Indonesian",
+            "Italian",
+            "Norwegian",
+            "Persian",
+            "Polish",
+            "Portuguese",
+            "Slovenian",
+            "Spanish",
+            "Swedish"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "16 languages",
+            "Bulgarian",
+            "Croatian",
+            "Czech",
+            "Danish",
+            "English",
+            "French",
+            "German",
+            "Indonesian",
+            "Italian",
+            "Norwegian",
+            "Persian",
+            "Polish",
+            "Portuguese",
+            "Slovenian",
+            "Spanish",
+            "Swedish"
+          ],
+          "explanation": "The generated answer accurately lists all 16 languages explicitly mentioned in the context passage.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

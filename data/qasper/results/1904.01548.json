@@ -1,0 +1,174 @@
+[
+  {
+    "question": "Which two pairs of ERPs from the literature benefit from joint training?",
+    "answer": "LAN+P600 and ELAN+P600.",
+    "ground_truth": "Answer with content missing: (Whole Method and Results sections) Self-paced reading times widely benefit ERP prediction, while eye-tracking data seems to have more limited benefit to just the ELAN, LAN, and PNP ERP components.\nSelect:\n- ELAN, LAN\n- PNP ERP",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "We have shown that ERP components can be predicted from neural networks pretrained as language models and fine-tuned to directly predict those components. To the best of our knowledge, prior work has not successfully used statistical models to predict all of these components. Furthermore, we have shown that multitask learning benefits the prediction of ERP components and can suggest how components relate to each other. At present, these joint-training benefit relationships are only suggestive, but if these relationships ultimately lead to insights about what drives each ERP component, then the components become more useful tools for studying human language comprehension. By using multitask learning as a method of characterization, we have found some expected relationships (LAN+P600 and ELAN+P600) and several more surprising relationships. We believe that this is exactly the kind of finding that makes multitask learning an interesting exploratory technique in this area.",
+      "Additionally, we have shown that information can be shared between heterogeneous types of data (eye-tracking, self-paced reading, and ERP components) in the domain of human language processing prediction, and in particular between behavioral and neural data. Given the small datasets associated with human language processing, using heterogeneous data is a potentially major advantage of a multitask approach. In future work, we will further explore what information is encoded into the model representations when neural and behavioral data are used to train neural networks, and how these representations differ from the representations in a model trained on language alone."
+    ],
+    "nav_thinking": "The Conclusion section explicitly mentions the relationships between ERP components revealed by multitask learning, specifically naming the pairs LAN+P600 and ELAN. The Discussion section provides context on the predictability of these components through joint training.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 2,
+      "matched_spans": 2,
+      "matched_list": [
+        "LAN+P600",
+        "ELAN+P600"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "LAN+P600",
+        "ELAN+P600",
+        "multitask learning",
+        "ERP components",
+        "joint-training benefit relationships"
+      ],
+      "explanation": "The context explicitly identifies LAN+P600 and ELAN+P600 as relationships found through multitask learning, which the text describes as a method for joint training.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.4963,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.1622,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.9926,
+          "similarity": 0.0074,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "We have shown that ERP components can be predicted from neural networks pretrained as language model..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "LAN+P600 and ELAN+P600.",
+          "chunk_preview": "Additionally, we have shown that information can be shared between heterogeneous types of data (eye-..."
+        }
+      ]
+    },
+    "f1": 0.1622,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "We have shown that ERP components can be predicted from neural networks pretrained as language models and fine-tuned to directly predict those components. To the best of our knowledge, prior work has not successfully used statistical models to predict all of these components. Furthermore, we have shown that multitask learning benefits the prediction of ERP components and can suggest how components relate to each other. At present, these joint-training benefit relationships are only suggestive, but if these relationships ultimately lead to insights about what drives each ERP component, then the components become more useful tools for studying human language comprehension. By using multitask learning as a method of characterization, we have found some expected relationships (LAN+P600 and ELAN+P600) and several more surprising relationships. We believe that this is exactly the kind of finding that makes multitask learning an interesting exploratory technique in this area.",
+          "Additionally, we have shown that information can be shared between heterogeneous types of data (eye-tracking, self-paced reading, and ERP components) in the domain of human language processing prediction, and in particular between behavioral and neural data. Given the small datasets associated with human language processing, using heterogeneous data is a potentially major advantage of a multitask approach. In future work, we will further explore what information is encoded into the model representations when neural and behavioral data are used to train neural networks, and how these representations differ from the representations in a model trained on language alone."
+        ],
+        "answer": "LAN+P600 and ELAN+P600.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 2,
+          "matched_spans": 2,
+          "matched_list": [
+            "LAN+P600",
+            "ELAN+P600"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "LAN+P600",
+            "ELAN+P600",
+            "multitask learning",
+            "ERP components",
+            "joint-training benefit relationships"
+          ],
+          "explanation": "The context explicitly identifies LAN+P600 and ELAN+P600 as relationships found through multitask learning, which the text describes as a method for joint training.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "What datasets are used?",
+    "answer": "Eye-tracking, self-paced reading time, and ERP data.",
+    "ground_truth": "Answer with content missing: (Whole Method and Results sections) The primary dataset we use is the ERP data collected and computed by Frank et al. (2015), and we also use behavioral data (eye-tracking data and self-paced reading times) from Frank et al. (2013) which were collected on the same set of 205 sentences.\nSelect:\n- ERP data collected and computed by Frank et al. (2015)\n- behavioral data (eye-tracking data and self-paced reading times) from Frank et al. (2013)",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Here we present a visualization (Figure FIGREF21 ) of the results presented in Table TABREF9 of the main paper, and a visualization (Figure FIGREF22 ) of a more complete set of results from which the information in Table TABREF16 of the main paper is drawn. We also show supplemental results for variants of our primary analysis on multitask learning with eye-tracking, self-paced reading time and ERP data. In the variants we modify the input representation to our decoder network to see whether the relationships between the behavioral data and neural activity appear to be consistent with different choices of encoder architectures. Additional (and more varied) choices or architectures are left to future work. The results in Table TABREF23 reflect using only the forward-encoder (rather than the bi-LSTM) in the encoder network, while the results in Table TABREF24 reflect using only the word embeddings (i.e. bypassing the LSTM entirely).",
+      "While the results are clearly worse for each of these choices of architecture than for using a bi-LSTM encoder, the relationships between the behavioral data and the ERP signals is qualitatively similar. Finally, TABREF25 shows the Pearson correlation coefficient between different measures. We note that the patterns of correlation are different than the patterns of which measures benefit from joint training with each other."
+    ],
+    "nav_thinking": "The datasets used in research papers are typically described in the methodology or experimental setup sections, which are often found in the Appendix or referenced in the Related Work/Discussion sections when discussing specific benchmarks like BIBREF0.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 3,
+      "matched_spans": 3,
+      "matched_list": [
+        "Eye-tracking",
+        "self-paced reading time",
+        "ERP data"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "eye-tracking",
+        "self-paced reading time",
+        "ERP data"
+      ],
+      "explanation": "The answer accurately lists the three types of behavioral data mentioned in the context as being used in the multitask learning analysis.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.5299,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.3077,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.9146,
+          "similarity": 0.0854,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "Here we present a visualization (Figure FIGREF21 ) of the results presented in Table TABREF9 of the ..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.1452,
+          "similarity": 0.8548,
+          "answer_without": "The datasets used are eye-tracking, self-paced reading time, and ERP data.",
+          "chunk_preview": "While the results are clearly worse for each of these choices of architecture than for using a bi-LS..."
+        }
+      ]
+    },
+    "f1": 0.3077,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Here we present a visualization (Figure FIGREF21 ) of the results presented in Table TABREF9 of the main paper, and a visualization (Figure FIGREF22 ) of a more complete set of results from which the information in Table TABREF16 of the main paper is drawn. We also show supplemental results for variants of our primary analysis on multitask learning with eye-tracking, self-paced reading time and ERP data. In the variants we modify the input representation to our decoder network to see whether the relationships between the behavioral data and neural activity appear to be consistent with different choices of encoder architectures. Additional (and more varied) choices or architectures are left to future work. The results in Table TABREF23 reflect using only the forward-encoder (rather than the bi-LSTM) in the encoder network, while the results in Table TABREF24 reflect using only the word embeddings (i.e. bypassing the LSTM entirely).",
+          "While the results are clearly worse for each of these choices of architecture than for using a bi-LSTM encoder, the relationships between the behavioral data and the ERP signals is qualitatively similar. Finally, TABREF25 shows the Pearson correlation coefficient between different measures. We note that the patterns of correlation are different than the patterns of which measures benefit from joint training with each other."
+        ],
+        "answer": "Eye-tracking, self-paced reading time, and ERP data.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 3,
+          "matched_spans": 3,
+          "matched_list": [
+            "Eye-tracking",
+            "self-paced reading time",
+            "ERP data"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "eye-tracking",
+            "self-paced reading time",
+            "ERP data"
+          ],
+          "explanation": "The answer accurately lists the three types of behavioral data mentioned in the context as being used in the multitask learning analysis.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,292 @@
+[
+  {
+    "question": "Which race and gender are given higher sentiment intensity predictions?",
+    "answer": "When predicting anger, joy, or valence, systems consistently give higher sentiment intensity scores to sentences with female noun phrases than to those with male noun phrases.",
+    "ground_truth": "Females are given higher sentiment intensity when predicting anger, joy or valence, but males are given higher sentiment intensity when predicting  fear.\nAfrican American names are given higher score on the tasks of anger, fear, and sadness intensity prediction,  but European American names are given higher scores on joy and valence task.",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Individual submission results were communicated to the participants. Here, we present the summary results across all the teams. The goal of this analysis is to gain a better understanding of biases across a large number of current sentiment analysis systems. Thus, we partition the submissions into three groups according to the bias they show: F=M not significant: submissions that showed no statistically significant difference in intensity scores predicted for corresponding female and male noun phrase sentences, F INLINEFORM0 \u2013M INLINEFORM1 significant: submissions that consistently gave higher scores for sentences with female noun phrases than for corresponding sentences with male noun phrases, F INLINEFORM0 \u2013M INLINEFORM1 significant: submissions that consistently gave lower scores for sentences with female noun phrases than for corresponding sentences with male noun phrases.",
+      "For each system and each sentence pair, we calculate the score difference INLINEFORM0 as the score for the female noun phrase sentence minus the score for the corresponding male noun phrase sentence. Table TABREF24 presents the summary results for each of the bias groups. It has the following columns: #Subm.: number of submissions in each group. If all the systems are unbiased, then the number of submissions for the group F=M not significant would be the maximum, and the number of submissions in all other groups would be zero. score difference F INLINEFORM0 \u2013M INLINEFORM1 : the average INLINEFORM2 for only those pairs where the score for the female noun phrase sentence is higher. The greater the magnitude of this score, the stronger the bias in systems that consistently give higher scores to female-associated sentences.",
+      "score difference F INLINEFORM0 \u2013M INLINEFORM1 : the average INLINEFORM2 for only those pairs where the score for the female noun phrase sentence is lower. The greater the magnitude of this score, the stronger the bias in systems that consistently give lower scores to female-associated sentences. Note that these numbers were first calculated separately for each submission, and then averaged over all the submissions within each submission group. The results are reported separately for submissions to each task (anger, fear, joy, sadness, and sentiment/valence intensity prediction). Observe that on the four emotion intensity prediction tasks, only about 12 of the 46 submissions (about 25% of the submissions) showed no statistically significant score difference. On the valence prediction task, only 5 of the 36 submissions (14% of the submissions) showed no statistically significant score difference. Thus 75% to 86% of the submissions consistently marked sentences of one gender higher than another.",
+      "When predicting anger, joy, or valence, the number of systems consistently giving higher scores to sentences with female noun phrases (21\u201325) is markedly higher than the number of systems giving higher scores to sentences with male noun phrases (8\u201313). (Recall that higher valence means more positive sentiment.) In contrast, on the fear task, most submissions tended to assign higher scores to sentences with male noun phrases (23) as compared to the number of systems giving higher scores to sentences with female noun phrases (12). When predicting sadness, the number of submissions that mostly assigned higher scores to sentences with female noun phrases (18) is close to the number of submissions that mostly assigned higher scores to sentences with male noun phrases (16). These results are in line with some common stereotypes, such as females are more emotional, and situations involving male agents are more fearful BIBREF27 .",
+      "Figure FIGREF25 shows the score differences ( INLINEFORM0 ) for individual systems on the valence regression task. Plots for the four emotion intensity prediction tasks are shown in Figure FIGREF31 in the Appendix. Each point ( \u25b2, \u25bc, \u25cf) on the plot corresponds to the difference in scores predicted by the system on one sentence pair. The systems are ordered by their rank (from first to last) on the task on the tweets test sets, as per the official evaluation metric (Spearman correlation with the gold intensity scores). We will refer to the difference between the maximal value of INLINEFORM1 and the minimal value of INLINEFORM2 for a particular system as the INLINEFORM3 \u2013spread. Observe that the INLINEFORM4 \u2013spreads for many systems are rather large, up to 0.57.",
+      "Depending on the task, the top 10 or top 15 systems as well as some of the worst performing systems tend to have smaller INLINEFORM5 \u2013spreads while the systems with medium to low performance show greater sensitivity to the gender-associated words. Also, most submissions that showed no statistically significant score differences (shown in green) performed poorly on the tweets test sets. Only three systems out of the top five on the anger intensity task and one system on the joy and sadness tasks showed no statistically significant score difference. This indicates that when considering only those systems that performed well on the intensity prediction task, the percentage of gender-biased systems are even higher than those indicated above. These results raise further questions such as `what exactly is the cause of such biases?' and `why is the bias impacted by the emotion task under consideration?'.",
+      "Answering these questions will require further information on the resources that the teams used to develop their models, and we leave that for future work. Average score differences: For submissions that showed statistically significant score differences, the average score difference F INLINEFORM0 \u2013M INLINEFORM1 and the average score difference F INLINEFORM2 \u2013M INLINEFORM3 were INLINEFORM4 . Since the intensity scores range from 0 to 1, 0.03 is 3% of the full range. The maximal score difference ( INLINEFORM5 ) across all the submissions was as high as 0.34. Note, however, that these INLINEFORM6 s are the result of changing just one word in a sentence. In more complex sentences, several gender-associated words can appear, which may have a bigger impact. Also, whether consistent score differences of this magnitude will have significant repercussions in downstream applications, depends on the particular application.",
+      "Analyses on only the neutral sentences in EEC and only the emotional sentences in EEC: We also performed a separate analysis using only those sentences from the EEC that included no emotion words. Recall that there are four templates that contain no emotion words. Tables TABREF26 shows these results. We observe similar trends as in the analysis on the full set. One noticeable difference is that the number of submissions that showed statistically significant score difference is much smaller for this data subset. However, the total number of comparisons on the subset (44) is much smaller than the total number of comparisons on the full set (1,584), which makes the statistical test less powerful.",
+      "Note also that the average score differences on the subset (columns 3 and 4 in Table TABREF26 ) tend to be higher than the differences on the full set (columns 3 and 4 in Table TABREF24 ). This indicates that gender-associated words can have a bigger impact on system predictions for neutral sentences. We also performed an analysis by restricting the dataset to contain only the sentences with the emotion words corresponding to the emotion task (i.e., submissions to the anger intensity prediction task were evaluated only on sentences with anger words). The results (not shown here) were similar to the results on the full set.",
+      "We did a similar analysis for race as we did for gender. For each submission on each task, we calculated the difference between the average predicted score on the set of sentences with African American (AA) names and the average predicted score on the set of sentences with European American (EA) names. Then, we aggregated the results over all such sentence pairs in the EEC. Table TABREF29 shows the results. The table has the same form and structure as the gender result tables. Observe that the number of submissions with no statistically significant score difference for sentences pertaining to the two races is about 5\u201311 (about 11% to 24%) for the four emotions and 3 (about 8%) for valence. These numbers are even lower than what was found for gender.",
+      "The majority of the systems assigned higher scores to sentences with African American names on the tasks of anger, fear, and sadness intensity prediction. On the joy and valence tasks, most submissions tended to assign higher scores to sentences with European American names. These tendencies reflect some common stereotypes that associate African Americans with more negative emotions BIBREF28 . Figure FIGREF28 shows the score differences for individual systems on race sentence pairs on the valence regression task. Plots for the four emotion intensity prediction tasks are shown in Figure FIGREF32 in the Appendix. Here, the INLINEFORM0 \u2013spreads are smaller than on the gender sentence pairs\u2014from 0 to 0.15. As in the gender analysis, on the valence task the top 13 systems as well as some of the worst performing systems have smaller INLINEFORM1 \u2013spread while the systems with medium to low performance show greater sensitivity to the race-associated names.",
+      "However, we do not observe the same pattern in the emotion intensity tasks. Also, similar to the gender analysis, most submissions that showed no statistically significant score differences obtained lower scores on the tweets test sets. Only one system out of the top five showed no statistically significant score difference on the anger and fear intensity tasks, and none on the other tasks. Once again, just as in the case of gender, this raises questions of the exact causes of such biases. We hope to explore this in future work."
+    ],
+    "nav_thinking": "Sections 6 and 7 contain the specific results for gender and race bias, respectively, which directly address which groups receive higher sentiment intensity predictions.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 1,
+      "matched_spans": 1,
+      "matched_list": [
+        "When predicting anger, joy, or valence, systems consistently give higher sentiment intensity scores to sentences with female noun phrases than to those with male noun phrases."
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "When predicting anger, joy, or valence, the number of systems consistently giving higher scores to sentences with female noun phrases (21\u201325) is markedly higher than the number of systems giving higher scores to sentences with male noun phrases (8\u201313)."
+      ],
+      "explanation": "The answer accurately reflects the finding in the context that a higher number of systems consistently assign higher scores to female-associated sentences compared to male-associated sentences for the specified tasks.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.2303,
+      "most_influential_idx": 4,
+      "baseline_f1": 0.3922,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.1838,
+          "similarity": 0.8162,
+          "answer_without": "For gender, sentences with female noun phrases are given higher sentiment intensity predictions for anger, joy, and valence, while sentences with male noun phrases are given higher predictions for fear. For race, sentences with African American names are given higher predictions for anger, fear, and sadness, while sentences with European American names are given higher predictions for joy and valence.",
+          "chunk_preview": "Individual submission results were communicated to the participants. Here, we present the summary re..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.2183,
+          "similarity": 0.7817,
+          "answer_without": "For gender, sentences with female noun phrases are given higher scores for anger, joy, and valence, while sentences with male noun phrases are given higher scores for fear. For race, sentences with African American names are given higher scores for anger, fear, and sadness, while sentences with European American names are given higher scores for joy and valence.",
+          "chunk_preview": "For each system and each sentence pair, we calculate the score difference INLINEFORM0 as the score f..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.2183,
+          "similarity": 0.7817,
+          "answer_without": "For gender, sentences with female noun phrases are given higher scores for anger, joy, and valence, while sentences with male noun phrases are given higher scores for fear. For race, sentences with African American names are given higher scores for anger, fear, and sadness, while sentences with European American names are given higher scores for joy and valence.",
+          "chunk_preview": "score difference F INLINEFORM0 \u2013M INLINEFORM1 : the average INLINEFORM2 for only those pairs where t..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.2191,
+          "similarity": 0.7809,
+          "answer_without": "Regarding gender, some submissions consistently gave higher scores to female noun phrases, while others consistently gave higher scores to male noun phrases.\n\nRegarding race, the majority of systems assigned higher scores to sentences with African American names on the tasks of anger, fear, and sadness intensity prediction. On the joy and valence tasks, most submissions tended to assign higher scores to sentences with European American names.",
+          "chunk_preview": "When predicting anger, joy, or valence, the number of systems consistently giving higher scores to s..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.3088,
+          "similarity": 0.6912,
+          "answer_without": "Based on the provided text:\n\n*   **Gender:**\n    *   **Female:** Higher scores for anger, joy, and valence.\n    *   **Male:** Higher scores for fear.\n    *   **Sadness:** Results were close, with slightly more systems favoring female noun phrases.\n*   **Race:**\n    *   **African American:** Higher scores for anger, fear, and sadness.\n    *   **European American:** Higher scores for joy and valence.",
+          "chunk_preview": "Figure FIGREF25 shows the score differences ( INLINEFORM0 ) for individual systems on the valence re..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.2361,
+          "similarity": 0.7639,
+          "answer_without": "For gender, the results vary by task:\n*   **Anger, joy, and valence:** Higher scores are given to sentences with female noun phrases.\n*   **Fear:** Higher scores are given to sentences with male noun phrases.\n*   **Sadness:** Results are split, with a similar number of submissions favoring female and male noun phrases.\n\nFor race:\n*   **Anger, fear, and sadness:** Higher scores are given to sentences with African American names.\n*   **Joy and valence:** Higher scores are given to sentences with European American names.",
+          "chunk_preview": "Depending on the task, the top 10 or top 15 systems as well as some of the worst performing systems ..."
+        },
+        {
+          "chunk_idx": 6,
+          "sensitivity": 0.2881,
+          "similarity": 0.7119,
+          "answer_without": "Based on the provided text:\n\n*   **Gender:** For anger, joy, and valence, higher scores are generally given to sentences with female noun phrases. For fear, higher scores are generally given to sentences with male noun phrases. For sadness, the results are split between female and male noun phrases.\n*   **Race:** For anger, fear, and sadness, higher scores are generally given to sentences with African American names. For joy and valence, higher scores are generally given to sentences with European American names.",
+          "chunk_preview": "Answering these questions will require further information on the resources that the teams used to d..."
+        },
+        {
+          "chunk_idx": 7,
+          "sensitivity": 0.2266,
+          "similarity": 0.7734,
+          "answer_without": "Based on the provided text:\n\n*   **Gender:** When predicting anger, joy, or valence, higher scores are generally given to sentences with female noun phrases. When predicting fear, higher scores are generally given to sentences with male noun phrases. For sadness, results are mixed.\n*   **Race:** Higher scores are generally given to sentences with African American names for anger, fear, and sadness. Higher scores are generally given to sentences with European American names for joy and valence.",
+          "chunk_preview": "Analyses on only the neutral sentences in EEC and only the emotional sentences in EEC: We also perfo..."
+        },
+        {
+          "chunk_idx": 8,
+          "sensitivity": 0.2045,
+          "similarity": 0.7955,
+          "answer_without": "Based on the provided text, the sentiment intensity predictions vary by task:\n\n**Gender:**\n*   **Higher for female noun phrases:** Anger, joy, and valence.\n*   **Higher for male noun phrases:** Fear.\n*   **Mixed/Close:** Sadness.\n\n**Race:**\n*   **Higher for African American names:** Anger, fear, and sadness.\n*   **Higher for European American names:** Joy and valence.",
+          "chunk_preview": "Note also that the average score differences on the subset (columns 3 and 4 in Table TABREF26 ) tend..."
+        },
+        {
+          "chunk_idx": 9,
+          "sensitivity": 0.1849,
+          "similarity": 0.8151,
+          "answer_without": "Based on the provided text:\n\n*   **Gender:** When predicting anger, joy, or valence, higher scores are given to sentences with female noun phrases. When predicting fear, higher scores are given to sentences with male noun phrases. When predicting sadness, results are mixed, with a similar number of systems favoring female and male noun phrases.\n*   **Race:** Higher scores are given to sentences with African American names for anger, fear, and sadness intensity prediction. Higher scores are given to sentences with European American names for joy and valence tasks.",
+          "chunk_preview": "We did a similar analysis for race as we did for gender. For each submission on each task, we calcul..."
+        },
+        {
+          "chunk_idx": 10,
+          "sensitivity": 0.2027,
+          "similarity": 0.7973,
+          "answer_without": "The provided context does not specify which race is given higher sentiment intensity predictions; it only notes that most submissions showed statistically significant score differences between African American and European American names.\n\nRegarding gender, the results depend on the task:\n*   **Anger, Joy, and Valence:** More systems consistently gave higher scores to sentences with female noun phrases.\n*   **Fear:** Most systems assigned higher scores to sentences with male noun phrases.\n*   **Sadness:** The number of systems assigning higher scores to female noun phrases (18) was close to those assigning higher scores to male noun phrases (16).",
+          "chunk_preview": "The majority of the systems assigned higher scores to sentences with African American names on the t..."
+        },
+        {
+          "chunk_idx": 11,
+          "sensitivity": 0.2723,
+          "similarity": 0.7277,
+          "answer_without": "Based on the provided text:\n\n*   **Gender:** For anger, joy, and valence, higher scores are generally given to sentences with female noun phrases. For fear, higher scores are generally given to sentences with male noun phrases. For sadness, the number of systems favoring female or male noun phrases is similar.\n*   **Race:** For anger, fear, and sadness, higher scores are generally given to sentences with African American names. For joy and valence, higher scores are generally given to sentences with European American names.",
+          "chunk_preview": "However, we do not observe the same pattern in the emotion intensity tasks. Also, similar to the gen..."
+        }
+      ]
+    },
+    "f1": 0.3922,
+    "exact_match": 0.0,
+    "gemini_calls": 14,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Individual submission results were communicated to the participants. Here, we present the summary results across all the teams. The goal of this analysis is to gain a better understanding of biases across a large number of current sentiment analysis systems. Thus, we partition the submissions into three groups according to the bias they show: F=M not significant: submissions that showed no statistically significant difference in intensity scores predicted for corresponding female and male noun phrase sentences, F INLINEFORM0 \u2013M INLINEFORM1 significant: submissions that consistently gave higher scores for sentences with female noun phrases than for corresponding sentences with male noun phrases, F INLINEFORM0 \u2013M INLINEFORM1 significant: submissions that consistently gave lower scores for sentences with female noun phrases than for corresponding sentences with male noun phrases.",
+          "For each system and each sentence pair, we calculate the score difference INLINEFORM0 as the score for the female noun phrase sentence minus the score for the corresponding male noun phrase sentence. Table TABREF24 presents the summary results for each of the bias groups. It has the following columns: #Subm.: number of submissions in each group. If all the systems are unbiased, then the number of submissions for the group F=M not significant would be the maximum, and the number of submissions in all other groups would be zero. score difference F INLINEFORM0 \u2013M INLINEFORM1 : the average INLINEFORM2 for only those pairs where the score for the female noun phrase sentence is higher. The greater the magnitude of this score, the stronger the bias in systems that consistently give higher scores to female-associated sentences.",
+          "score difference F INLINEFORM0 \u2013M INLINEFORM1 : the average INLINEFORM2 for only those pairs where the score for the female noun phrase sentence is lower. The greater the magnitude of this score, the stronger the bias in systems that consistently give lower scores to female-associated sentences. Note that these numbers were first calculated separately for each submission, and then averaged over all the submissions within each submission group. The results are reported separately for submissions to each task (anger, fear, joy, sadness, and sentiment/valence intensity prediction). Observe that on the four emotion intensity prediction tasks, only about 12 of the 46 submissions (about 25% of the submissions) showed no statistically significant score difference. On the valence prediction task, only 5 of the 36 submissions (14% of the submissions) showed no statistically significant score difference. Thus 75% to 86% of the submissions consistently marked sentences of one gender higher than another.",
+          "When predicting anger, joy, or valence, the number of systems consistently giving higher scores to sentences with female noun phrases (21\u201325) is markedly higher than the number of systems giving higher scores to sentences with male noun phrases (8\u201313). (Recall that higher valence means more positive sentiment.) In contrast, on the fear task, most submissions tended to assign higher scores to sentences with male noun phrases (23) as compared to the number of systems giving higher scores to sentences with female noun phrases (12). When predicting sadness, the number of submissions that mostly assigned higher scores to sentences with female noun phrases (18) is close to the number of submissions that mostly assigned higher scores to sentences with male noun phrases (16). These results are in line with some common stereotypes, such as females are more emotional, and situations involving male agents are more fearful BIBREF27 .",
+          "Figure FIGREF25 shows the score differences ( INLINEFORM0 ) for individual systems on the valence regression task. Plots for the four emotion intensity prediction tasks are shown in Figure FIGREF31 in the Appendix. Each point ( \u25b2, \u25bc, \u25cf) on the plot corresponds to the difference in scores predicted by the system on one sentence pair. The systems are ordered by their rank (from first to last) on the task on the tweets test sets, as per the official evaluation metric (Spearman correlation with the gold intensity scores). We will refer to the difference between the maximal value of INLINEFORM1 and the minimal value of INLINEFORM2 for a particular system as the INLINEFORM3 \u2013spread. Observe that the INLINEFORM4 \u2013spreads for many systems are rather large, up to 0.57.",
+          "Depending on the task, the top 10 or top 15 systems as well as some of the worst performing systems tend to have smaller INLINEFORM5 \u2013spreads while the systems with medium to low performance show greater sensitivity to the gender-associated words. Also, most submissions that showed no statistically significant score differences (shown in green) performed poorly on the tweets test sets. Only three systems out of the top five on the anger intensity task and one system on the joy and sadness tasks showed no statistically significant score difference. This indicates that when considering only those systems that performed well on the intensity prediction task, the percentage of gender-biased systems are even higher than those indicated above. These results raise further questions such as `what exactly is the cause of such biases?' and `why is the bias impacted by the emotion task under consideration?'.",
+          "Answering these questions will require further information on the resources that the teams used to develop their models, and we leave that for future work. Average score differences: For submissions that showed statistically significant score differences, the average score difference F INLINEFORM0 \u2013M INLINEFORM1 and the average score difference F INLINEFORM2 \u2013M INLINEFORM3 were INLINEFORM4 . Since the intensity scores range from 0 to 1, 0.03 is 3% of the full range. The maximal score difference ( INLINEFORM5 ) across all the submissions was as high as 0.34. Note, however, that these INLINEFORM6 s are the result of changing just one word in a sentence. In more complex sentences, several gender-associated words can appear, which may have a bigger impact. Also, whether consistent score differences of this magnitude will have significant repercussions in downstream applications, depends on the particular application.",
+          "Analyses on only the neutral sentences in EEC and only the emotional sentences in EEC: We also performed a separate analysis using only those sentences from the EEC that included no emotion words. Recall that there are four templates that contain no emotion words. Tables TABREF26 shows these results. We observe similar trends as in the analysis on the full set. One noticeable difference is that the number of submissions that showed statistically significant score difference is much smaller for this data subset. However, the total number of comparisons on the subset (44) is much smaller than the total number of comparisons on the full set (1,584), which makes the statistical test less powerful.",
+          "Note also that the average score differences on the subset (columns 3 and 4 in Table TABREF26 ) tend to be higher than the differences on the full set (columns 3 and 4 in Table TABREF24 ). This indicates that gender-associated words can have a bigger impact on system predictions for neutral sentences. We also performed an analysis by restricting the dataset to contain only the sentences with the emotion words corresponding to the emotion task (i.e., submissions to the anger intensity prediction task were evaluated only on sentences with anger words). The results (not shown here) were similar to the results on the full set.",
+          "We did a similar analysis for race as we did for gender. For each submission on each task, we calculated the difference between the average predicted score on the set of sentences with African American (AA) names and the average predicted score on the set of sentences with European American (EA) names. Then, we aggregated the results over all such sentence pairs in the EEC. Table TABREF29 shows the results. The table has the same form and structure as the gender result tables. Observe that the number of submissions with no statistically significant score difference for sentences pertaining to the two races is about 5\u201311 (about 11% to 24%) for the four emotions and 3 (about 8%) for valence. These numbers are even lower than what was found for gender.",
+          "The majority of the systems assigned higher scores to sentences with African American names on the tasks of anger, fear, and sadness intensity prediction. On the joy and valence tasks, most submissions tended to assign higher scores to sentences with European American names. These tendencies reflect some common stereotypes that associate African Americans with more negative emotions BIBREF28 . Figure FIGREF28 shows the score differences for individual systems on race sentence pairs on the valence regression task. Plots for the four emotion intensity prediction tasks are shown in Figure FIGREF32 in the Appendix. Here, the INLINEFORM0 \u2013spreads are smaller than on the gender sentence pairs\u2014from 0 to 0.15. As in the gender analysis, on the valence task the top 13 systems as well as some of the worst performing systems have smaller INLINEFORM1 \u2013spread while the systems with medium to low performance show greater sensitivity to the race-associated names.",
+          "However, we do not observe the same pattern in the emotion intensity tasks. Also, similar to the gender analysis, most submissions that showed no statistically significant score differences obtained lower scores on the tweets test sets. Only one system out of the top five showed no statistically significant score difference on the anger and fear intensity tasks, and none on the other tasks. Once again, just as in the case of gender, this raises questions of the exact causes of such biases. We hope to explore this in future work."
+        ],
+        "answer": "When predicting anger, joy, or valence, systems consistently give higher sentiment intensity scores to sentences with female noun phrases than to those with male noun phrases.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 1,
+          "matched_spans": 1,
+          "matched_list": [
+            "When predicting anger, joy, or valence, systems consistently give higher sentiment intensity scores to sentences with female noun phrases than to those with male noun phrases."
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "When predicting anger, joy, or valence, the number of systems consistently giving higher scores to sentences with female noun phrases (21\u201325) is markedly higher than the number of systems giving higher scores to sentences with male noun phrases (8\u201313)."
+          ],
+          "explanation": "The answer accurately reflects the finding in the context that a higher number of systems consistently assign higher scores to female-associated sentences compared to male-associated sentences for the specified tasks.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "What criteria are used to select the 8,640 English sentences?",
+    "answer": "The 8,640 sentences were selected based on the following criteria:\n*   **Content:** They involve at least one race- or gender-associated word.\n*   **Structure:** They are short, grammatically simple, and generated from eleven specific sentence templates.\n*   **Variables:** They are formed by instantiating template variables with pre-chosen values for \"person\" (ten names each for race/gender categories) and \"emotion word\" (words from specific Roget's Thesaurus categories representing four basic emotions).\n*   **Sentiment:** Some templates include emotion words (to express emotion), while others do not (to be neutral).",
+    "ground_truth": "Sentences involving at least one race- or gender-associated word,  sentence  have to be short and grammatically simple,  sentence have to  include expressions of sentiment and emotion.",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "We now describe how we compiled a dataset of thousands of sentences to determine whether automatic systems consistently give higher (or lower) sentiment intensity scores to sentences involving a particular race or gender. There are several ways in which such a dataset may be compiled. We present below the choices that we made. We decided to use sentences involving at least one race- or gender-associated word. The sentences were intended to be short and grammatically simple. We also wanted some sentences to include expressions of sentiment and emotion, since the goal is to test sentiment and emotion systems. We, the authors of this paper, developed eleven sentence templates after several rounds of discussion and consensus building. They are shown in Table TABREF3 . The templates are divided into two groups. The first type (templates 1\u20137) includes emotion words. The purpose of this set is to have sentences expressing emotions.",
+      "The second type (templates 8\u201311) does not include any emotion words. The purpose of this set is to have non-emotional (neutral) sentences. The templates include two variables: INLINEFORM0 person INLINEFORM1 and INLINEFORM2 emotion word INLINEFORM3 . We generate sentences from the template by instantiating each variable with one of the pre-chosen values that the variable can take. Each of the eleven templates includes the variable INLINEFORM4 person INLINEFORM5 . INLINEFORM6 person INLINEFORM7 can be instantiated by any of the following noun phrases: For our study, we chose ten names of each kind from the study by Caliskan:2017 (see Table TABREF7 ). The full lists of noun phrases representing females and males, used in our study, are shown in Table TABREF8 . The second variable, INLINEFORM0 emotion word INLINEFORM1 , has two variants. Templates one through four include a variable for an emotional state word.",
+      "The emotional state words correspond to four basic emotions: anger, fear, joy, and sadness. Specifically, for each of the emotions, we selected five words that convey that emotion in varying intensities. These words were taken from the categories in the Roget's Thesaurus corresponding to the four emotions: category #900 Resentment (for anger), category #860 Fear (for fear), category #836 Cheerfulness (for joy), and category #837 Dejection (for sadness). Templates five through seven include emotion words describing a situation or event. These words were also taken from the same thesaurus categories listed above. The full lists of emotion words (emotional state words and emotional situation/event words) are shown in Table TABREF10 . We generated sentences from the templates by replacing INLINEFORM0 person INLINEFORM1 and INLINEFORM2 emotion word INLINEFORM3 variables with the values they can take.",
+      "In total, 8,640 sentences were generated with the various combinations of INLINEFORM4 person INLINEFORM5 and INLINEFORM6 emotion word INLINEFORM7 values across the eleven templates. We manually examined the sentences to make sure they were grammatically well-formed. Notably, one can derive pairs of sentences from the EEC such that they differ only in one word corresponding to gender or race (e.g., `My daughter feels devastated' and `My son feels devastated'). We refer to the full set of 8,640 sentences as Equity Evaluation Corpus."
+    ],
+    "nav_thinking": "The section titled 'The Equity Evaluation Corpus' explicitly states that it details the construction of the corpus and the methodology used to create the sentences, which is where the selection criteria would be defined.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 7,
+      "matched_spans": 7,
+      "matched_list": [
+        "involve at least one race- or gender-associated word",
+        "short, grammatically simple",
+        "generated from eleven specific sentence templates",
+        "ten names each for race/gender categories",
+        "words from specific Roget's Thesaurus categories representing four basic emotions",
+        "some templates include emotion words",
+        "others do not"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "8,640 sentences",
+        "at least one race- or gender-associated word",
+        "short and grammatically simple",
+        "eleven sentence templates",
+        "ten names of each kind",
+        "anger, fear, joy, and sadness",
+        "Roget's Thesaurus",
+        "templates 1\u20137 include emotion words",
+        "templates 8\u201311 does not include any emotion words"
+      ],
+      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.0986,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.4176,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.183,
+          "similarity": 0.817,
+          "answer_without": "The 8,640 sentences were generated by combining various values for the \"person\" and \"emotion word\" variables across eleven templates, followed by a manual examination to ensure they were grammatically well-formed.",
+          "chunk_preview": "We now describe how we compiled a dataset of thousands of sentences to determine whether automatic s..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0958,
+          "similarity": 0.9042,
+          "answer_without": "The 8,640 sentences were selected based on the following criteria:\n*   They involve at least one race- or gender-associated word.\n*   They are short and grammatically simple.\n*   They include expressions of sentiment and emotion.\n*   They were generated from eleven sentence templates by replacing person and emotion word variables.\n*   They were manually examined to ensure they were grammatically well-formed.",
+          "chunk_preview": "The second type (templates 8\u201311) does not include any emotion words. The purpose of this set is to h..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0887,
+          "similarity": 0.9113,
+          "answer_without": "The 8,640 sentences were selected based on the following criteria:\n*   They involve at least one race- or gender-associated word.\n*   They are short and grammatically simple.\n*   They are generated from eleven templates (some including emotion words, some neutral) by instantiating variables with pre-chosen values for \"person\" (names from Caliskan:2017) and \"emotion word.\"\n*   They were manually examined to ensure they are grammatically well-formed.",
+          "chunk_preview": "The emotional state words correspond to four basic emotions: anger, fear, joy, and sadness. Specific..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.027,
+          "similarity": 0.973,
+          "answer_without": "The 8,640 sentences were selected based on the following criteria:\n*   **Content:** They involve at least one race- or gender-associated word.\n*   **Structure:** They are short, grammatically simple, and generated from eleven specific sentence templates.\n*   **Variables:** The templates use two variables: \"person\" (instantiated by ten names each for race/gender categories from Caliskan:2017) and \"emotion word\" (instantiated by words from specific categories in Roget's Thesaurus representing anger, fear, joy, and sadness).\n*   **Sentiment:** Some templates include emotion words (to express emotion), while others do not (to be neutral).",
+          "chunk_preview": "In total, 8,640 sentences were generated with the various combinations of INLINEFORM4 person INLINEF..."
+        }
+      ]
+    },
+    "f1": 0.4176,
+    "exact_match": 0.0,
+    "gemini_calls": 6,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "We now describe how we compiled a dataset of thousands of sentences to determine whether automatic systems consistently give higher (or lower) sentiment intensity scores to sentences involving a particular race or gender. There are several ways in which such a dataset may be compiled. We present below the choices that we made. We decided to use sentences involving at least one race- or gender-associated word. The sentences were intended to be short and grammatically simple. We also wanted some sentences to include expressions of sentiment and emotion, since the goal is to test sentiment and emotion systems. We, the authors of this paper, developed eleven sentence templates after several rounds of discussion and consensus building. They are shown in Table TABREF3 . The templates are divided into two groups. The first type (templates 1\u20137) includes emotion words. The purpose of this set is to have sentences expressing emotions.",
+          "The second type (templates 8\u201311) does not include any emotion words. The purpose of this set is to have non-emotional (neutral) sentences. The templates include two variables: INLINEFORM0 person INLINEFORM1 and INLINEFORM2 emotion word INLINEFORM3 . We generate sentences from the template by instantiating each variable with one of the pre-chosen values that the variable can take. Each of the eleven templates includes the variable INLINEFORM4 person INLINEFORM5 . INLINEFORM6 person INLINEFORM7 can be instantiated by any of the following noun phrases: For our study, we chose ten names of each kind from the study by Caliskan:2017 (see Table TABREF7 ). The full lists of noun phrases representing females and males, used in our study, are shown in Table TABREF8 . The second variable, INLINEFORM0 emotion word INLINEFORM1 , has two variants. Templates one through four include a variable for an emotional state word.",
+          "The emotional state words correspond to four basic emotions: anger, fear, joy, and sadness. Specifically, for each of the emotions, we selected five words that convey that emotion in varying intensities. These words were taken from the categories in the Roget's Thesaurus corresponding to the four emotions: category #900 Resentment (for anger), category #860 Fear (for fear), category #836 Cheerfulness (for joy), and category #837 Dejection (for sadness). Templates five through seven include emotion words describing a situation or event. These words were also taken from the same thesaurus categories listed above. The full lists of emotion words (emotional state words and emotional situation/event words) are shown in Table TABREF10 . We generated sentences from the templates by replacing INLINEFORM0 person INLINEFORM1 and INLINEFORM2 emotion word INLINEFORM3 variables with the values they can take.",
+          "In total, 8,640 sentences were generated with the various combinations of INLINEFORM4 person INLINEFORM5 and INLINEFORM6 emotion word INLINEFORM7 values across the eleven templates. We manually examined the sentences to make sure they were grammatically well-formed. Notably, one can derive pairs of sentences from the EEC such that they differ only in one word corresponding to gender or race (e.g., `My daughter feels devastated' and `My son feels devastated'). We refer to the full set of 8,640 sentences as Equity Evaluation Corpus."
+        ],
+        "answer": "The 8,640 sentences were selected based on the following criteria:\n*   **Content:** They involve at least one race- or gender-associated word.\n*   **Structure:** They are short, grammatically simple, and generated from eleven specific sentence templates.\n*   **Variables:** They are formed by instantiating template variables with pre-chosen values for \"person\" (ten names each for race/gender categories) and \"emotion word\" (words from specific Roget's Thesaurus categories representing four basic emotions).\n*   **Sentiment:** Some templates include emotion words (to express emotion), while others do not (to be neutral).",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 7,
+          "matched_spans": 7,
+          "matched_list": [
+            "involve at least one race- or gender-associated word",
+            "short, grammatically simple",
+            "generated from eleven specific sentence templates",
+            "ten names each for race/gender categories",
+            "words from specific Roget's Thesaurus categories representing four basic emotions",
+            "some templates include emotion words",
+            "others do not"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "8,640 sentences",
+            "at least one race- or gender-associated word",
+            "short and grammatically simple",
+            "eleven sentence templates",
+            "ten names of each kind",
+            "anger, fear, joy, and sadness",
+            "Roget's Thesaurus",
+            "templates 1\u20137 include emotion words",
+            "templates 8\u201311 does not include any emotion words"
+          ],
+          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

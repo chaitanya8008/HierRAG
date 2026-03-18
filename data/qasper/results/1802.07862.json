@@ -1,0 +1,182 @@
+[
+  {
+    "question": "Which types of named entities do they recognize?",
+    "answer": "PER, LOC, ORG, and MISC.",
+    "ground_truth": "PER, LOC, ORG, MISC",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "The SnapCaptions dataset is composed of 10K user-generated image (snap) and textual caption pairs where named entities in captions are manually labeled by expert human annotators (entity types: PER, LOC, ORG, MISC). These captions are collected exclusively from snaps submitted to public and crowd-sourced stories (aka Snapchat Live Stories or Our Stories). Examples of such public crowd-sourced stories are \u201cNew York Story\u201d or \u201cThanksgiving Story\u201d, which comprise snaps that are aggregated for various public events, venues, etc. All snaps were posted between year 2016 and 2017, and do not contain raw images or other associated information (only textual captions and obfuscated visual descriptor features extracted from the pre-trained InceptionNet are available). We split the dataset into train (70%), validation (15%), and test sets (15%).",
+      "The captions data have average length of 30.7 characters (5.81 words) with vocabulary size 15,733, where 6,612 are considered unknown tokens from Stanford GloVE embeddings BIBREF22 . Named entities annotated in the SnapCaptions dataset include many of new and emerging entities, and they are found in various surface forms (various nicknames, typos, etc.) To the best of our knowledge, SnapCaptions is the only dataset that contains natural image-caption pairs with expert-annotated named entities."
+    ],
+    "nav_thinking": "The SnapCaptions dataset section explicitly lists the entity types used for annotation, which directly answers the question about which named entities are recognized.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 4,
+      "matched_spans": 4,
+      "matched_list": [
+        "PER",
+        "LOC",
+        "ORG",
+        "MISC"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "PER",
+        "LOC",
+        "ORG",
+        "MISC",
+        "SnapCaptions dataset",
+        "10K user-generated image",
+        "textual caption pairs",
+        "manually labeled",
+        "expert human annotators"
+      ],
+      "explanation": "The context explicitly lists PER, LOC, ORG, and MISC as the entity types annotated in the SnapCaptions dataset.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.416,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.8889,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.832,
+          "similarity": 0.168,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "The SnapCaptions dataset is composed of 10K user-generated image (snap) and textual caption pairs wh..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "PER, LOC, ORG, and MISC.",
+          "chunk_preview": "The captions data have average length of 30.7 characters (5.81 words) with vocabulary size 15,733, w..."
+        }
+      ]
+    },
+    "f1": 0.8889,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "The SnapCaptions dataset is composed of 10K user-generated image (snap) and textual caption pairs where named entities in captions are manually labeled by expert human annotators (entity types: PER, LOC, ORG, MISC). These captions are collected exclusively from snaps submitted to public and crowd-sourced stories (aka Snapchat Live Stories or Our Stories). Examples of such public crowd-sourced stories are \u201cNew York Story\u201d or \u201cThanksgiving Story\u201d, which comprise snaps that are aggregated for various public events, venues, etc. All snaps were posted between year 2016 and 2017, and do not contain raw images or other associated information (only textual captions and obfuscated visual descriptor features extracted from the pre-trained InceptionNet are available). We split the dataset into train (70%), validation (15%), and test sets (15%).",
+          "The captions data have average length of 30.7 characters (5.81 words) with vocabulary size 15,733, where 6,612 are considered unknown tokens from Stanford GloVE embeddings BIBREF22 . Named entities annotated in the SnapCaptions dataset include many of new and emerging entities, and they are found in various surface forms (various nicknames, typos, etc.) To the best of our knowledge, SnapCaptions is the only dataset that contains natural image-caption pairs with expert-annotated named entities."
+        ],
+        "answer": "PER, LOC, ORG, and MISC.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 4,
+          "matched_spans": 4,
+          "matched_list": [
+            "PER",
+            "LOC",
+            "ORG",
+            "MISC"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "PER",
+            "LOC",
+            "ORG",
+            "MISC",
+            "SnapCaptions dataset",
+            "10K user-generated image",
+            "textual caption pairs",
+            "manually labeled",
+            "expert human annotators"
+          ],
+          "explanation": "The context explicitly lists PER, LOC, ORG, and MISC as the entity types annotated in the SnapCaptions dataset.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "How large is their MNER SnapCaptions dataset?",
+    "answer": "The SnapCaptions dataset is composed of 10K image and textual caption pairs.",
+    "ground_truth": "10K user-generated image (snap) and textual caption pairs",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "The SnapCaptions dataset is composed of 10K user-generated image (snap) and textual caption pairs where named entities in captions are manually labeled by expert human annotators (entity types: PER, LOC, ORG, MISC). These captions are collected exclusively from snaps submitted to public and crowd-sourced stories (aka Snapchat Live Stories or Our Stories). Examples of such public crowd-sourced stories are \u201cNew York Story\u201d or \u201cThanksgiving Story\u201d, which comprise snaps that are aggregated for various public events, venues, etc. All snaps were posted between year 2016 and 2017, and do not contain raw images or other associated information (only textual captions and obfuscated visual descriptor features extracted from the pre-trained InceptionNet are available). We split the dataset into train (70%), validation (15%), and test sets (15%).",
+      "The captions data have average length of 30.7 characters (5.81 words) with vocabulary size 15,733, where 6,612 are considered unknown tokens from Stanford GloVE embeddings BIBREF22 . Named entities annotated in the SnapCaptions dataset include many of new and emerging entities, and they are found in various surface forms (various nicknames, typos, etc.) To the best of our knowledge, SnapCaptions is the only dataset that contains natural image-caption pairs with expert-annotated named entities."
+    ],
+    "nav_thinking": "The section titled 'SnapCaptions Dataset' explicitly describes the dataset and is the most likely place to contain information regarding its size.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 2,
+      "matched_spans": 2,
+      "matched_list": [
+        "SnapCaptions dataset",
+        "10K image and textual caption pairs"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "SnapCaptions dataset",
+        "10K user-generated image (snap) and textual caption pairs"
+      ],
+      "explanation": "The generated answer accurately reflects the dataset size and composition as stated in the provided context.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.4219,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.5714,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.8438,
+          "similarity": 0.1562,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "The SnapCaptions dataset is composed of 10K user-generated image (snap) and textual caption pairs wh..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The SnapCaptions dataset is composed of 10K image and textual caption pairs.",
+          "chunk_preview": "The captions data have average length of 30.7 characters (5.81 words) with vocabulary size 15,733, w..."
+        }
+      ]
+    },
+    "f1": 0.5714,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "The SnapCaptions dataset is composed of 10K user-generated image (snap) and textual caption pairs where named entities in captions are manually labeled by expert human annotators (entity types: PER, LOC, ORG, MISC). These captions are collected exclusively from snaps submitted to public and crowd-sourced stories (aka Snapchat Live Stories or Our Stories). Examples of such public crowd-sourced stories are \u201cNew York Story\u201d or \u201cThanksgiving Story\u201d, which comprise snaps that are aggregated for various public events, venues, etc. All snaps were posted between year 2016 and 2017, and do not contain raw images or other associated information (only textual captions and obfuscated visual descriptor features extracted from the pre-trained InceptionNet are available). We split the dataset into train (70%), validation (15%), and test sets (15%).",
+          "The captions data have average length of 30.7 characters (5.81 words) with vocabulary size 15,733, where 6,612 are considered unknown tokens from Stanford GloVE embeddings BIBREF22 . Named entities annotated in the SnapCaptions dataset include many of new and emerging entities, and they are found in various surface forms (various nicknames, typos, etc.) To the best of our knowledge, SnapCaptions is the only dataset that contains natural image-caption pairs with expert-annotated named entities."
+        ],
+        "answer": "The SnapCaptions dataset is composed of 10K image and textual caption pairs.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 2,
+          "matched_spans": 2,
+          "matched_list": [
+            "SnapCaptions dataset",
+            "10K image and textual caption pairs"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "SnapCaptions dataset",
+            "10K user-generated image (snap) and textual caption pairs"
+          ],
+          "explanation": "The generated answer accurately reflects the dataset size and composition as stated in the provided context.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

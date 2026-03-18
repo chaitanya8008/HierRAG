@@ -1,0 +1,182 @@
+[
+  {
+    "question": "Which demographic dimensions of people do they obtain?",
+    "answer": "The demographic dimensions obtained include name, email, occupation, and industry.",
+    "ground_truth": "occupation industry profile information language use gender",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Our premise is that we can generate informative maps using geolocated information available on social media; therefore, we guide the blog collection process with the constraint that we only accept blogs that have specific location information. Moreover, we aim to find blogs belonging to writers from all 50 U.S. states, which will allow us to build U.S. maps for various dimensions of interest. We first started by collecting a set of profiles of bloggers that met our location specifications by searching individual states on the profile finder on http://www.blogger.com. Starting with this list, we can locate the profile page for a user, and subsequently extract additional information, which includes fields such as name, email, occupation, industry, and so forth.",
+      "It is important to note that the profile finder only identifies users that have an exact match to the location specified in the query; we thus built and ran queries that used both state abbreviations (e.g., TX, AL), as well as the states' full names (e.g., Texas, Alabama). After completing all the processing steps, we identified 197,527 bloggers with state location information. For each of these bloggers, we found their blogs (note that a blogger can have multiple blogs), for a total of 335,698 blogs. For each of these blogs, we downloaded the 21 most recent blog postings, which were cleaned of HTML tags and tokenized, resulting in a collection of 4,600,465 blog posts."
+    ],
+    "nav_thinking": "Section 2 explicitly details the extraction of user metadata, which is where demographic information would be defined. Section 3 provides further context on how this metadata is linked to the population maps.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 4,
+      "matched_spans": 4,
+      "matched_list": [
+        "name",
+        "email",
+        "occupation",
+        "industry"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "name",
+        "email",
+        "occupation",
+        "industry"
+      ],
+      "explanation": "The generated answer accurately lists the demographic dimensions explicitly mentioned in the context passage.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.5531,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.2353,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.7449,
+          "similarity": 0.2551,
+          "answer_without": "Location (specifically state).",
+          "chunk_preview": "Our premise is that we can generate informative maps using geolocated information available on socia..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.3613,
+          "similarity": 0.6387,
+          "answer_without": "Name, email, occupation, and industry.",
+          "chunk_preview": "It is important to note that the profile finder only identifies users that have an exact match to th..."
+        }
+      ]
+    },
+    "f1": 0.2353,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Our premise is that we can generate informative maps using geolocated information available on social media; therefore, we guide the blog collection process with the constraint that we only accept blogs that have specific location information. Moreover, we aim to find blogs belonging to writers from all 50 U.S. states, which will allow us to build U.S. maps for various dimensions of interest. We first started by collecting a set of profiles of bloggers that met our location specifications by searching individual states on the profile finder on http://www.blogger.com. Starting with this list, we can locate the profile page for a user, and subsequently extract additional information, which includes fields such as name, email, occupation, industry, and so forth.",
+          "It is important to note that the profile finder only identifies users that have an exact match to the location specified in the query; we thus built and ran queries that used both state abbreviations (e.g., TX, AL), as well as the states' full names (e.g., Texas, Alabama). After completing all the processing steps, we identified 197,527 bloggers with state location information. For each of these bloggers, we found their blogs (note that a blogger can have multiple blogs), for a total of 335,698 blogs. For each of these blogs, we downloaded the 21 most recent blog postings, which were cleaned of HTML tags and tokenized, resulting in a collection of 4,600,465 blog posts."
+        ],
+        "answer": "The demographic dimensions obtained include name, email, occupation, and industry.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 4,
+          "matched_spans": 4,
+          "matched_list": [
+            "name",
+            "email",
+            "occupation",
+            "industry"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "name",
+            "email",
+            "occupation",
+            "industry"
+          ],
+          "explanation": "The generated answer accurately lists the demographic dimensions explicitly mentioned in the context passage.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "How do they obtain psychological dimensions of people?",
+    "answer": "They obtain psychological dimensions by measuring the usage of words related to people's core values as reported by Boyd et al. and by using the Meaning Extraction Method (MEM), a topic modeling approach applied to a corpus of texts written by survey respondents about their personal values.",
+    "ground_truth": "using the Meaning Extraction Method",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "In addition to individual words, we can also create maps for word categories that reflect a certain psycholinguistic or semantic property. Several lexical resources, such as Roget or Linguistic Inquiry and Word Count BIBREF9 , group words into categories. Examples of such categories are Money, which includes words such as remuneration, dollar, and payment; or Positive feelings with words such as happy, cheerful, and celebration. Using the distribution of the individual words in a category, we can compile distributions for the entire category, and therefore generate maps for these word categories. For instance, figure FIGREF8 shows the maps created for two categories: Positive Feelings and Money. The maps are not surprising, and interestingly they also reflect an inverse correlation between Money and Positive Feelings . We also measure the usage of words related to people's core values as reported by Boyd et al.",
+      "The sets of words, or themes, were excavated using the Meaning Extraction Method (MEM) BIBREF10 . MEM is a topic modeling approach applied to a corpus of texts created by hundreds of survey respondents from the U.S. who were asked to freely write about their personal values. To illustrate, Figure FIGREF9 shows the geographical distributions of two of these value themes: Religion and Hard Work. Southeastern states often considered as the nation's \u201cBible Belt\u201d BIBREF11 were found to have generally higher usage of Religion words such as God, bible, and church. Another broad trend was that western-central states (e.g., Wyoming, Nebraska, Iowa) commonly blogged about Hard Work, using words such as hard, work, and job more often than bloggers in other regions."
+    ],
+    "nav_thinking": "The paper uses lexical resources like LIWC to derive psycholinguistic dimensions from word usage, which is explicitly detailed in the section on psycholinguistic and semantic maps.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 3,
+      "matched_spans": 3,
+      "matched_list": [
+        "obtain psychological dimensions by measuring the usage of words related to people's core values as reported by Boyd et al.",
+        "using the Meaning Extraction Method (MEM)",
+        "topic modeling approach applied to a corpus of texts written by survey respondents about their personal values"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "measure the usage of words related to people's core values",
+        "Boyd et al.",
+        "Meaning Extraction Method (MEM)",
+        "topic modeling approach",
+        "corpus of texts created by hundreds of survey respondents",
+        "freely write about their personal values"
+      ],
+      "explanation": "The generated answer accurately reflects the methods described in the context for obtaining psychological dimensions through word usage analysis and the Meaning Extraction Method.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.1928,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.2222,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.0576,
+          "similarity": 0.9424,
+          "answer_without": "They obtain psychological dimensions using the Meaning Extraction Method (MEM), a topic modeling approach applied to a corpus of texts written by survey respondents about their personal values.",
+          "chunk_preview": "In addition to individual words, we can also create maps for word categories that reflect a certain ..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.3279,
+          "similarity": 0.6721,
+          "answer_without": "They measure the usage of words related to people's core values as reported by Boyd et al.",
+          "chunk_preview": "The sets of words, or themes, were excavated using the Meaning Extraction Method (MEM) BIBREF10 . ME..."
+        }
+      ]
+    },
+    "f1": 0.2222,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "In addition to individual words, we can also create maps for word categories that reflect a certain psycholinguistic or semantic property. Several lexical resources, such as Roget or Linguistic Inquiry and Word Count BIBREF9 , group words into categories. Examples of such categories are Money, which includes words such as remuneration, dollar, and payment; or Positive feelings with words such as happy, cheerful, and celebration. Using the distribution of the individual words in a category, we can compile distributions for the entire category, and therefore generate maps for these word categories. For instance, figure FIGREF8 shows the maps created for two categories: Positive Feelings and Money. The maps are not surprising, and interestingly they also reflect an inverse correlation between Money and Positive Feelings . We also measure the usage of words related to people's core values as reported by Boyd et al.",
+          "The sets of words, or themes, were excavated using the Meaning Extraction Method (MEM) BIBREF10 . MEM is a topic modeling approach applied to a corpus of texts created by hundreds of survey respondents from the U.S. who were asked to freely write about their personal values. To illustrate, Figure FIGREF9 shows the geographical distributions of two of these value themes: Religion and Hard Work. Southeastern states often considered as the nation's \u201cBible Belt\u201d BIBREF11 were found to have generally higher usage of Religion words such as God, bible, and church. Another broad trend was that western-central states (e.g., Wyoming, Nebraska, Iowa) commonly blogged about Hard Work, using words such as hard, work, and job more often than bloggers in other regions."
+        ],
+        "answer": "They obtain psychological dimensions by measuring the usage of words related to people's core values as reported by Boyd et al. and by using the Meaning Extraction Method (MEM), a topic modeling approach applied to a corpus of texts written by survey respondents about their personal values.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 3,
+          "matched_spans": 3,
+          "matched_list": [
+            "obtain psychological dimensions by measuring the usage of words related to people's core values as reported by Boyd et al.",
+            "using the Meaning Extraction Method (MEM)",
+            "topic modeling approach applied to a corpus of texts written by survey respondents about their personal values"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "measure the usage of words related to people's core values",
+            "Boyd et al.",
+            "Meaning Extraction Method (MEM)",
+            "topic modeling approach",
+            "corpus of texts created by hundreds of survey respondents",
+            "freely write about their personal values"
+          ],
+          "explanation": "The generated answer accurately reflects the methods described in the context for obtaining psychological dimensions through word usage analysis and the Meaning Extraction Method.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

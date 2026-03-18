@@ -1,0 +1,87 @@
+[
+  {
+    "question": "By how much is performance improved with multimodality?",
+    "answer": "The F1-score for intent recognition increased from 0.89 to 0.91 (for text+speech) and reached 0.92 (for audio-visual additions). For slot filling, the F1-score increased from 0.96 to 0.97.",
+    "ground_truth": "by 2.3-6.8 points in f1 score for intent recognition and 0.8-3.5 for slot filling",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "For incorporating speech embeddings experiments, performance results of NLU models on in-cabin data with various feature concatenations can be found in Table TABREF3, using our previous hierarchical joint model (H-Joint-2). When used in isolation, Word2Vec and Speech2Vec achieves comparable performances, which cannot reach GloVe performance. This was expected as the pre-trained Speech2Vec vectors have lower vocabulary coverage than GloVe. Yet, we observed that concatenating GloVe + Speech2Vec, and further GloVe + Word2Vec + Speech2Vec yields better NLU results: F1-score increased from 0.89 to 0.91 for intent recognition, from 0.96 to 0.97 for slot filling. For multimodal (audio & video) features exploration, performance results of the compared models with varying modality/feature concatenations can be found in Table TABREF4. Since these audio/video features are extracted per utterance (on segmented audio & video clips), we experimented with the utterance-level intent recognition task only, using hierarchical joint learning (H-Joint-2).",
+      "We investigated the audio-visual feature additions on top of text-only and text+speech embedding models. Adding openSMILE/IS10 features from audio, as well as incorporating intermediate CNN/Inception-ResNet-v2 features from video brought slight improvements to our intent models, reaching 0.92 F1-score. These initial results using feature concatenations may need further explorations, especially for certain intent-types such as stop (audio intensity) or relevant slots such as passenger gestures/gaze (from cabin video) and outside objects (from road video)."
+    ],
+    "nav_thinking": "Section 3 explicitly compares performance metrics (F1-scores) between unimodal and multimodal feature concatenations, directly answering the question about performance improvement. Section 4 provides a summary of the final performance metrics which serves as a useful secondary reference.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 3,
+      "matched_spans": 3,
+      "matched_list": [
+        "F1-score for intent recognition increased from 0.89 to 0.91",
+        "reached 0.92 (for audio-visual additions)",
+        "For slot filling, the F1-score increased from 0.96 to 0.97"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "F1-score increased from 0.89 to 0.91 for intent recognition",
+        "from 0.96 to 0.97 for slot filling",
+        "reaching 0.92 F1-score"
+      ],
+      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.9537,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.439,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.9537,
+          "similarity": 0.0463,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "For incorporating speech embeddings experiments, performance results of NLU models on in-cabin data ..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.9537,
+          "similarity": 0.0463,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "We investigated the audio-visual feature additions on top of text-only and text+speech embedding mod..."
+        }
+      ]
+    },
+    "f1": 0.439,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "For incorporating speech embeddings experiments, performance results of NLU models on in-cabin data with various feature concatenations can be found in Table TABREF3, using our previous hierarchical joint model (H-Joint-2). When used in isolation, Word2Vec and Speech2Vec achieves comparable performances, which cannot reach GloVe performance. This was expected as the pre-trained Speech2Vec vectors have lower vocabulary coverage than GloVe. Yet, we observed that concatenating GloVe + Speech2Vec, and further GloVe + Word2Vec + Speech2Vec yields better NLU results: F1-score increased from 0.89 to 0.91 for intent recognition, from 0.96 to 0.97 for slot filling. For multimodal (audio & video) features exploration, performance results of the compared models with varying modality/feature concatenations can be found in Table TABREF4. Since these audio/video features are extracted per utterance (on segmented audio & video clips), we experimented with the utterance-level intent recognition task only, using hierarchical joint learning (H-Joint-2).",
+          "We investigated the audio-visual feature additions on top of text-only and text+speech embedding models. Adding openSMILE/IS10 features from audio, as well as incorporating intermediate CNN/Inception-ResNet-v2 features from video brought slight improvements to our intent models, reaching 0.92 F1-score. These initial results using feature concatenations may need further explorations, especially for certain intent-types such as stop (audio intensity) or relevant slots such as passenger gestures/gaze (from cabin video) and outside objects (from road video)."
+        ],
+        "answer": "The F1-score for intent recognition increased from 0.89 to 0.91 (for text+speech) and reached 0.92 (for audio-visual additions). For slot filling, the F1-score increased from 0.96 to 0.97.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 3,
+          "matched_spans": 3,
+          "matched_list": [
+            "F1-score for intent recognition increased from 0.89 to 0.91",
+            "reached 0.92 (for audio-visual additions)",
+            "For slot filling, the F1-score increased from 0.96 to 0.97"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "F1-score increased from 0.89 to 0.91 for intent recognition",
+            "from 0.96 to 0.97 for slot filling",
+            "reaching 0.92 F1-score"
+          ],
+          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

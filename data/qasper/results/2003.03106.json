@@ -1,0 +1,357 @@
+[
+  {
+    "question": "What is the performance of BERT on the task?",
+    "answer": "BERT outperforms its competitors in the detection scenario, achieving a recall of 0.979 and a precision lower than the other systems. In the relaxed metric, it gains 2.1 points of F1-score over the CRF-based approach. In strict classification, BERT's F1-score is 1.9 points higher than the next most competitive result, and its recall is about 5 points higher.",
+    "ground_truth": "F1 scores are:\nHUBES-PHI: Detection(0.965), Classification relaxed (0.95), Classification strict (0.937)\nMedoccan: Detection(0.972), Classification (0.967)",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Table shows the results of the conducted experiments in NUBes-PHI for all the compared systems. The included baseline serves to give a quick insight about how challenging the data is. With simple regular expressions and gazetteers a precision of 0.853 is obtained. On the other hand, the recall, which directly depends on the coverage provided by the rules and resources, drops to 0.469. Hence, this task is unlikely to be solved without the generalisation capabilities provided by machine-learning and deep-learning models. Regarding the detection scenario \u2013that is, the scenario concerned with a binary classification to determine whether each individual token conveys sensitive information or not\u2013, it can be observed that BERT outperforms its competitors. A fact worth highlighting is that, according to these results, BERT achieves a precision lower than the rest of the systems (i.e., it makes more false positive predictions); in exchange, it obtains a remarkably higher recall.",
+      "Noticeably, it reaches a recall of 0.979, improving by more than 4 points the second-best system, spaCy. The table also shows the results for the relaxed metric that only takes into account the entity type detected, regardless of the BIO label (i.e., ignoring whether the token is at the beginning or in the middle of a sensitive sequence of tokens). The conclusions are very similar to those extracted previously, with BERT gaining 2.1 points of F1-score over the CRF based approach. The confusion matrices of the predictions made by CRF, spaCy, and BERT in this scenario are shown in Table . As can bee seen, BERT has less difficulty in predicting correctly less frequent categories, such as `Location', `Job', and `Patient'.",
+      "One of the most common mistakes according to the confusion matrices is classifying hospital names as `Location' instead of the more accurate `Hospital'; this is hardly a harmful error, given that a hospital is actually a location. Last, the category `Other' is completely leaked by all the compared systems, most likely due to its almost total lack of support in both training and evaluation datasets. To finish with this experiment set, Table also shows the strict classification precision, recall and F1-score for the compared systems. Despite the fact that, in general, the systems obtain high values, BERT outperforms them again. BERT's F1-score is 1.9 points higher than the next most competitive result in the comparison. More remarkably, the recall obtained by BERT is about 5 points above.",
+      "Upon manual inspection of the errors committed by the BERT-based model, we discovered that it has a slight tendency towards producing ill-formed BIO sequences (e.g, starting a sensitive span with `Inside' instead of `Begin'; see Table ). We could expect that complementing the BERT-based model with a CRF layer on top would help enforce the emission of valid sequences, alleviating this kind of errors and further improving its results. Finally, Figure shows the impact of decreasing the amount of training data in the detection scenario. It shows the difference in precision, recall, and F1-score with respect to that obtained using 100% of the training data. A general downward trend can be observed, as one would expect: less training data leads to less accurate predictions. However, the BERT-based model is the most robust to training-data reduction, showing an steadily low performance loss.",
+      "With 1% of the dataset (230 training instances), the BERT-based model only suffers a striking 7-point F1-score loss, in contrast to the 32 and 39 points lost by the CRF and spaCy models, respectively. This steep performance drop stems to a larger extent from recall decline, which is not that marked in the case of BERT. Overall, these results indicate that the transfer-learning achieved through the BERT multilingual pre-trained model not only helps obtain better results, but also lowers the need of manually labelled data for this application domain.",
+      "The results of the two MEDDOCAN scenarios \u2013detection and classification\u2013 are shown in Table . These results follow the same pattern as in the previous experiments, with the CRF classifier being the most precise of all, and BERT outperforming both the CRF and spaCy classifiers thanks to its greater recall. We also show the results of mao2019hadoken who, despite of having used a BERT-based system, achieve lower scores than our models. The reason why it should be so remain unclear. With regard to the winner of the MEDDOCAN shared task, the BERT-based model has not improved the scores obtained by neither the domain-dependent (S3) nor the domain-independent (S2) NLNDE model. However, attending to the obtained results, BERT remains only 0.3 F1-score points behind, and would have achieved the second position among all the MEDDOCAN shared task competitors.",
+      "Taking into account that only 3% of the gold labels remain incorrectly annotated, the task can be considered almost solved, and it is not clear if the differences among the systems are actually significant, or whether they stem from minor variations in initialisation or a long-tail of minor labelling inconsistencies."
+    ],
+    "nav_thinking": "The Results sections (16 and 17) directly report the performance metrics and comparisons for BERT on the two datasets used in the study. Section 18 provides a summary of these findings in the conclusion.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 6,
+      "matched_spans": 6,
+      "matched_list": [
+        "BERT outperforms its competitors in the detection scenario",
+        "achieving a recall of 0.979",
+        "precision lower than the other systems",
+        "In the relaxed metric, it gains 2.1 points of F1-score over the CRF-based approach",
+        "In strict classification, BERT's F1-score is 1.9 points higher than the next most competitive result",
+        "its recall is about 5 points higher"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "BERT outperforms its competitors",
+        "recall of 0.979",
+        "BERT achieves a precision lower than the rest of the systems",
+        "BERT gaining 2.1 points of F1-score over the CRF based approach",
+        "BERT's F1-score is 1.9 points higher than the next most competitive result",
+        "recall obtained by BERT is about 5 points above"
+      ],
+      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.0959,
+      "most_influential_idx": 4,
+      "baseline_f1": 0.1967,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.1008,
+          "similarity": 0.8992,
+          "answer_without": "BERT outperforms the compared systems (CRF and spaCy) in both detection and classification tasks, achieving higher recall and F1-scores. Specifically:\n\n*   **Detection:** It reaches a recall of 0.979 (improving by over 4 points) and gains 2.1 points of F1-score over the CRF approach in the relaxed metric.\n*   **Classification:** BERT's F1-score is 1.9 points higher than the next most competitive result, with recall approximately 5 points higher.\n*   **Robustness:** BERT is the most robust to training-data reduction, losing only 7 points of F1-score with 1% of the data, compared to 32 and 39 points for CRF and spaCy.\n*   **MEDDOCAN Task:** BERT would have achieved second place, finishing 0.3 F1-score points behind the winner.",
+          "chunk_preview": "Table shows the results of the conducted experiments in NUBes-PHI for all the compared systems. The ..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.1379,
+          "similarity": 0.8621,
+          "answer_without": "BERT outperforms its competitors in both the detection and classification scenarios, primarily due to its higher recall. Its F1-score is 1.9 points higher than the next most competitive result in the NUBes-PHI experiments, and its recall is about 5 points higher. In the MEDDOCAN shared task, BERT achieved the second position, finishing 0.3 F1-score points behind the top models. Additionally, BERT is the most robust model to training-data reduction.",
+          "chunk_preview": "Noticeably, it reaches a recall of 0.979, improving by more than 4 points the second-best system, sp..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.1291,
+          "similarity": 0.8709,
+          "answer_without": "BERT outperforms its competitors in the detection scenario, achieving a recall of 0.979. While it has lower precision than other systems, it shows a remarkably higher recall. In the relaxed metric, it gains 2.1 points of F1-score over the CRF-based approach. Additionally, BERT is the most robust model to training-data reduction and outperforms both CRF and spaCy classifiers in the MEDDOCAN scenarios due to its greater recall.",
+          "chunk_preview": "One of the most common mistakes according to the confusion matrices is classifying hospital names as..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0832,
+          "similarity": 0.9168,
+          "answer_without": "BERT outperforms its competitors in the detection scenario, achieving a recall of 0.979. In the strict classification task, BERT outperforms other systems with an F1-score 1.9 points higher than the next most competitive result and a recall about 5 points higher. In the MEDDOCAN task, BERT outperforms CRF and spaCy due to higher recall, finishing 0.3 F1-score points behind the top-performing models.",
+          "chunk_preview": "Upon manual inspection of the errors committed by the BERT-based model, we discovered that it has a ..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.1432,
+          "similarity": 0.8568,
+          "answer_without": "BERT outperforms its competitors in the detection scenario, achieving a recall of 0.979. While it has lower precision than other systems, it provides a remarkably higher recall. In the relaxed metric, BERT gains 2.1 points of F1-score over the CRF-based approach. In strict classification, BERT outperforms other systems with an F1-score 1.9 points higher than the next most competitive result and a recall about 5 points higher. Additionally, BERT is the most robust model to training-data reduction. In the MEDDOCAN scenarios, BERT outperforms CRF and spaCy due to its greater recall, though it remains 0.3 F1-score points behind the top models in the MEDDOCAN shared task.",
+          "chunk_preview": "With 1% of the dataset (230 training instances), the BERT-based model only suffers a striking 7-poin..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.0277,
+          "similarity": 0.9723,
+          "answer_without": "BERT outperforms its competitors in the detection scenario, achieving a recall of 0.979. While it has a lower precision than other systems, it achieves a remarkably higher recall. In the relaxed metric, BERT gains 2.1 points of F1-score over the CRF-based approach. In strict classification, BERT's F1-score is 1.9 points higher than the next most competitive result, and its recall is about 5 points higher. Additionally, BERT is the most robust model to training-data reduction.",
+          "chunk_preview": "The results of the two MEDDOCAN scenarios \u2013detection and classification\u2013 are shown in Table . These ..."
+        },
+        {
+          "chunk_idx": 6,
+          "sensitivity": 0.0497,
+          "similarity": 0.9503,
+          "answer_without": "BERT outperforms its competitors in the detection scenario, achieving a recall of 0.979. While it has a lower precision than other systems, it achieves a remarkably higher recall. In the relaxed metric, BERT gains 2.1 points of F1-score over the CRF-based approach. In strict classification, BERT's F1-score is 1.9 points higher than the next most competitive result, and its recall is about 5 points higher. Additionally, BERT is the most robust model to training-data reduction and would have achieved second place in the MEDDOCAN shared task, finishing 0.3 F1-score points behind the winner.",
+          "chunk_preview": "Taking into account that only 3% of the gold labels remain incorrectly annotated, the task can be co..."
+        }
+      ]
+    },
+    "f1": 0.1967,
+    "exact_match": 0.0,
+    "gemini_calls": 9,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Table shows the results of the conducted experiments in NUBes-PHI for all the compared systems. The included baseline serves to give a quick insight about how challenging the data is. With simple regular expressions and gazetteers a precision of 0.853 is obtained. On the other hand, the recall, which directly depends on the coverage provided by the rules and resources, drops to 0.469. Hence, this task is unlikely to be solved without the generalisation capabilities provided by machine-learning and deep-learning models. Regarding the detection scenario \u2013that is, the scenario concerned with a binary classification to determine whether each individual token conveys sensitive information or not\u2013, it can be observed that BERT outperforms its competitors. A fact worth highlighting is that, according to these results, BERT achieves a precision lower than the rest of the systems (i.e., it makes more false positive predictions); in exchange, it obtains a remarkably higher recall.",
+          "Noticeably, it reaches a recall of 0.979, improving by more than 4 points the second-best system, spaCy. The table also shows the results for the relaxed metric that only takes into account the entity type detected, regardless of the BIO label (i.e., ignoring whether the token is at the beginning or in the middle of a sensitive sequence of tokens). The conclusions are very similar to those extracted previously, with BERT gaining 2.1 points of F1-score over the CRF based approach. The confusion matrices of the predictions made by CRF, spaCy, and BERT in this scenario are shown in Table . As can bee seen, BERT has less difficulty in predicting correctly less frequent categories, such as `Location', `Job', and `Patient'.",
+          "One of the most common mistakes according to the confusion matrices is classifying hospital names as `Location' instead of the more accurate `Hospital'; this is hardly a harmful error, given that a hospital is actually a location. Last, the category `Other' is completely leaked by all the compared systems, most likely due to its almost total lack of support in both training and evaluation datasets. To finish with this experiment set, Table also shows the strict classification precision, recall and F1-score for the compared systems. Despite the fact that, in general, the systems obtain high values, BERT outperforms them again. BERT's F1-score is 1.9 points higher than the next most competitive result in the comparison. More remarkably, the recall obtained by BERT is about 5 points above.",
+          "Upon manual inspection of the errors committed by the BERT-based model, we discovered that it has a slight tendency towards producing ill-formed BIO sequences (e.g, starting a sensitive span with `Inside' instead of `Begin'; see Table ). We could expect that complementing the BERT-based model with a CRF layer on top would help enforce the emission of valid sequences, alleviating this kind of errors and further improving its results. Finally, Figure shows the impact of decreasing the amount of training data in the detection scenario. It shows the difference in precision, recall, and F1-score with respect to that obtained using 100% of the training data. A general downward trend can be observed, as one would expect: less training data leads to less accurate predictions. However, the BERT-based model is the most robust to training-data reduction, showing an steadily low performance loss.",
+          "With 1% of the dataset (230 training instances), the BERT-based model only suffers a striking 7-point F1-score loss, in contrast to the 32 and 39 points lost by the CRF and spaCy models, respectively. This steep performance drop stems to a larger extent from recall decline, which is not that marked in the case of BERT. Overall, these results indicate that the transfer-learning achieved through the BERT multilingual pre-trained model not only helps obtain better results, but also lowers the need of manually labelled data for this application domain.",
+          "The results of the two MEDDOCAN scenarios \u2013detection and classification\u2013 are shown in Table . These results follow the same pattern as in the previous experiments, with the CRF classifier being the most precise of all, and BERT outperforming both the CRF and spaCy classifiers thanks to its greater recall. We also show the results of mao2019hadoken who, despite of having used a BERT-based system, achieve lower scores than our models. The reason why it should be so remain unclear. With regard to the winner of the MEDDOCAN shared task, the BERT-based model has not improved the scores obtained by neither the domain-dependent (S3) nor the domain-independent (S2) NLNDE model. However, attending to the obtained results, BERT remains only 0.3 F1-score points behind, and would have achieved the second position among all the MEDDOCAN shared task competitors.",
+          "Taking into account that only 3% of the gold labels remain incorrectly annotated, the task can be considered almost solved, and it is not clear if the differences among the systems are actually significant, or whether they stem from minor variations in initialisation or a long-tail of minor labelling inconsistencies."
+        ],
+        "answer": "BERT outperforms its competitors in the detection scenario, achieving a recall of 0.979 and a precision lower than the other systems. In the relaxed metric, it gains 2.1 points of F1-score over the CRF-based approach. In strict classification, BERT's F1-score is 1.9 points higher than the next most competitive result, and its recall is about 5 points higher.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 6,
+          "matched_spans": 6,
+          "matched_list": [
+            "BERT outperforms its competitors in the detection scenario",
+            "achieving a recall of 0.979",
+            "precision lower than the other systems",
+            "In the relaxed metric, it gains 2.1 points of F1-score over the CRF-based approach",
+            "In strict classification, BERT's F1-score is 1.9 points higher than the next most competitive result",
+            "its recall is about 5 points higher"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "BERT outperforms its competitors",
+            "recall of 0.979",
+            "BERT achieves a precision lower than the rest of the systems",
+            "BERT gaining 2.1 points of F1-score over the CRF based approach",
+            "BERT's F1-score is 1.9 points higher than the next most competitive result",
+            "recall obtained by BERT is about 5 points above"
+          ],
+          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "What are the other algorithms tested?",
+    "answer": "The other algorithms tested are:\n*   A CRF classifier (BIBREF18)\n*   A spaCy entity recogniser (BIBREF18)\n*   NLNDE (BIBREF12), specifically a domain-independent model (S2) and a model enriched with domain-specific embeddings (S3)\n*   mao2019hadoken with a CRF output layer on top of BERT embeddings",
+    "ground_truth": "NER model CRF classifier trained with sklearn-crfsuite classifier has been developed that consists of regular-expressions and dictionary look-up",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Apart from experimenting with a pre-trained BERT model, we have run experiments with other systems and baselines, to compare them and obtain a better perspective about BERT's performance in these datasets.",
+      "In this experiment set, our BERT implementation is compared to several systems that participated in the MEDDOCAN challenge: a CRF classifier BIBREF18, a spaCy entity recogniser BIBREF18, and NLNDE BIBREF12, the winner of the shared task and current state of the art for sensitive information detection and classification in Spanish clinical text. Specifically, we include the results of a domain-independent NLNDE model (S2), and the results of a model enriched with domain-specific embeddings (S3). Finally, we include the results obtained by mao2019hadoken with a CRF output layer on top of BERT embeddings. MEDDOCAN consists of two scenarios: - This evaluation measures how good a system is at detecting sensitive text spans, regardless of the category assigned to them. - In this scenario, systems are required to match exactly not only the boundaries of each sensitive span, but also the category assigned.",
+      "The systems are evaluated in terms of micro-averaged precision, recall and F-1 score. Note that, in contrast to the evaluation in Experiment A, MEDDOCAN measurements are entity-based instead of tokenwise. An exhaustive explanation of the MEDDOCAN evaluation procedure is available online, as well as the official evaluation script, which we used to obtain the reported results."
+    ],
+    "nav_thinking": "The sections under 'Materials and Methods ::: Systems' explicitly detail the algorithms tested, including the baseline, CRF, spaCy, and BERT. Section 14 also provides a comparative list of systems used in the MEDDOCAN experiment.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 4,
+      "matched_spans": 4,
+      "matched_list": [
+        "A CRF classifier (BIBREF18)",
+        "A spaCy entity recogniser (BIBREF18)",
+        "NLNDE (BIBREF12), specifically a domain-independent model (S2) and a model enriched with domain-specific embeddings (S3)",
+        "mao2019hadoken with a CRF output layer on top of BERT embeddings"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "CRF classifier BIBREF18",
+        "spaCy entity recogniser BIBREF18",
+        "NLNDE BIBREF12",
+        "domain-independent NLNDE model (S2)",
+        "model enriched with domain-specific embeddings (S3)",
+        "mao2019hadoken with a CRF output layer on top of BERT embeddings"
+      ],
+      "explanation": "All algorithms listed in the generated answer are explicitly mentioned in the provided context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.2941,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.24,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.0007,
+          "similarity": 0.9993,
+          "answer_without": "The other algorithms tested are:\n*   A CRF classifier (BIBREF18)\n*   A spaCy entity recogniser (BIBREF18)\n*   NLNDE (BIBREF12), including a domain-independent model (S2) and a model enriched with domain-specific embeddings (S3)\n*   mao2019hadoken with a CRF output layer on top of BERT embeddings",
+          "chunk_preview": "Apart from experimenting with a pre-trained BERT model, we have run experiments with other systems a..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.8809,
+          "similarity": 0.1191,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "In this experiment set, our BERT implementation is compared to several systems that participated in ..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0007,
+          "similarity": 0.9993,
+          "answer_without": "The other algorithms tested are:\n*   A CRF classifier (BIBREF18)\n*   A spaCy entity recogniser (BIBREF18)\n*   NLNDE (BIBREF12), including a domain-independent model (S2) and a model enriched with domain-specific embeddings (S3)\n*   mao2019hadoken with a CRF output layer on top of BERT embeddings",
+          "chunk_preview": "The systems are evaluated in terms of micro-averaged precision, recall and F-1 score. Note that, in ..."
+        }
+      ]
+    },
+    "f1": 0.24,
+    "exact_match": 0.0,
+    "gemini_calls": 5,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Apart from experimenting with a pre-trained BERT model, we have run experiments with other systems and baselines, to compare them and obtain a better perspective about BERT's performance in these datasets.",
+          "In this experiment set, our BERT implementation is compared to several systems that participated in the MEDDOCAN challenge: a CRF classifier BIBREF18, a spaCy entity recogniser BIBREF18, and NLNDE BIBREF12, the winner of the shared task and current state of the art for sensitive information detection and classification in Spanish clinical text. Specifically, we include the results of a domain-independent NLNDE model (S2), and the results of a model enriched with domain-specific embeddings (S3). Finally, we include the results obtained by mao2019hadoken with a CRF output layer on top of BERT embeddings. MEDDOCAN consists of two scenarios: - This evaluation measures how good a system is at detecting sensitive text spans, regardless of the category assigned to them. - In this scenario, systems are required to match exactly not only the boundaries of each sensitive span, but also the category assigned.",
+          "The systems are evaluated in terms of micro-averaged precision, recall and F-1 score. Note that, in contrast to the evaluation in Experiment A, MEDDOCAN measurements are entity-based instead of tokenwise. An exhaustive explanation of the MEDDOCAN evaluation procedure is available online, as well as the official evaluation script, which we used to obtain the reported results."
+        ],
+        "answer": "The other algorithms tested are:\n*   A CRF classifier (BIBREF18)\n*   A spaCy entity recogniser (BIBREF18)\n*   NLNDE (BIBREF12), specifically a domain-independent model (S2) and a model enriched with domain-specific embeddings (S3)\n*   mao2019hadoken with a CRF output layer on top of BERT embeddings",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 4,
+          "matched_spans": 4,
+          "matched_list": [
+            "A CRF classifier (BIBREF18)",
+            "A spaCy entity recogniser (BIBREF18)",
+            "NLNDE (BIBREF12), specifically a domain-independent model (S2) and a model enriched with domain-specific embeddings (S3)",
+            "mao2019hadoken with a CRF output layer on top of BERT embeddings"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "CRF classifier BIBREF18",
+            "spaCy entity recogniser BIBREF18",
+            "NLNDE BIBREF12",
+            "domain-independent NLNDE model (S2)",
+            "model enriched with domain-specific embeddings (S3)",
+            "mao2019hadoken with a CRF output layer on top of BERT embeddings"
+          ],
+          "explanation": "All algorithms listed in the generated answer are explicitly mentioned in the provided context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "What are the clinical datasets used in the paper?",
+    "answer": "The clinical datasets used are the MEDDOCAN corpus and NUBes-PHI.",
+    "ground_truth": "MEDDOCAN NUBes-PHI",
+    "tier_used": "fallback",
+    "retrieved_chunks": [
+      "The organisers of the MEDDOCAN shared task BIBREF3 curated a synthetic corpus of clinical cases enriched with sensitive information by health documentalists. In this regard, the MEDDOCAN evaluation scenario could be said to be somewhat far from the real use case the technology developed for the shared task is supposed to be applied in. However, at the moment it also provides the only public means for a rigorous comparison between systems for sensitive health information detection in Spanish texts. The size of the MEDDOCAN corpus is shown in Table . Compared to NUBes-PHI (Table ), this corpus contains more sensitive information annotations, both in absolute and relative terms. The sensitive annotation categories considered in MEDDOCAN differ in part from those in NUBes-PHI.",
+      "Most notably, it contains finer-grained labels for location-related mentions \u2013namely, `Address', `Territory', and `Country'\u2013, and other sensitive information categories that we did not encounter in NUBes-PHI (e.g., identifiers, phone numbers, e-mail addresses, etc.). In total, the MEDDOCAN corpus has 21 sensitive information categories. We refer the reader to the organisers' article BIBREF3 for more detailed information about this corpus."
+    ],
+    "nav_thinking": "Section 4 provides an overview of the datasets used, while sections 5 and 6 provide specific details for each of the two datasets mentioned in the paper.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 2,
+      "matched_spans": 2,
+      "matched_list": [
+        "MEDDOCAN corpus",
+        "NUBes-PHI"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "MEDDOCAN shared task",
+        "synthetic corpus of clinical cases",
+        "NUBes-PHI",
+        "MEDDOCAN corpus"
+      ],
+      "explanation": "The context explicitly mentions both the MEDDOCAN corpus and NUBes-PHI as datasets used or referenced in the study.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.0338,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.4615,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.0676,
+          "similarity": 0.9324,
+          "answer_without": "The clinical datasets mentioned are MEDDOCAN and NUBes-PHI.",
+          "chunk_preview": "The organisers of the MEDDOCAN shared task BIBREF3 curated a synthetic corpus of clinical cases enri..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The clinical datasets used are the MEDDOCAN corpus and NUBes-PHI.",
+          "chunk_preview": "Most notably, it contains finer-grained labels for location-related mentions \u2013namely, `Address', `Te..."
+        }
+      ]
+    },
+    "f1": 0.4615,
+    "exact_match": 0.0,
+    "gemini_calls": 5,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Two datasets are exploited in this article. Both datasets consist of plain text containing clinical narrative written in Spanish, and their respective manual annotations of sensitive information in BRAT BIBREF13 standoff format. In order to feed the data to the different algorithms presented in Section SECREF7, these datasets were transformed to comply with the commonly used BIO sequence representation scheme BIBREF14.",
+          "NUBes BIBREF4 is a corpus of around 7,000 real medical reports written in Spanish and annotated with negation and uncertainty information. Before being published, sensitive information had to be manually annotated and replaced for the corpus to be safely shared. In this article, we work with the NUBes version prior to its anonymisation, that is, with the manual annotations of sensitive information. It follows that the version we work with is not publicly available and, due to contractual restrictions, we cannot reveal the provenance of the data. In order to avoid confusion between the two corpus versions, we henceforth refer to the version relevant in this paper as NUBes-PHI (from `NUBes with Personal Health Information'). NUBes-PHI consists of 32,055 sentences annotated for 11 different sensitive information categories. Overall, it contains 7,818 annotations.",
+          "The corpus has been randomly split into train (72%), development (8%) and test (20%) sets to conduct the experiments described in this paper. The size of each split and the distribution of the annotations can be consulted in Tables and , respectively. The majority of sensitive information in NUBes-PHI are temporal expressions (`Date' and `Time'), followed by healthcare facility mentions (`Hospital'), and the age of the patient. Mentions of people are not that frequent, with physician names (`Doctor') occurring much more often than patient names (`Patient'). The least frequent sensitive information types, which account for $\\sim $10% of the remaining annotations, consist of the patient's sex, job, and kinship, and locations other than healthcare facilities (`Location'). Finally, the tag `Other' includes, for instance, mentions to institutions unrelated to healthcare and whether the patient is right- or left-handed. It occurs just 36 times."
+        ],
+        "answer": "The clinical dataset used in the paper is NUBes-PHI.",
+        "groundedness": {
+          "score": 0.0,
+          "total_spans": 1,
+          "matched_spans": 0,
+          "matched_list": [],
+          "unmatched_list": [
+            "The clinical dataset used in the paper is NUBes-PHI"
+          ],
+          "context_spans": [
+            "Two datasets are exploited in this article",
+            "NUBes-PHI"
+          ],
+          "explanation": "The answer is unsupported because the context explicitly states that two datasets are exploited in the article, whereas the answer incorrectly claims only one (NUBes-PHI) is used.",
+          "passes": false,
+          "uncertain": false
+        },
+        "passed": false
+      },
+      {
+        "tier": "fallback",
+        "chunks": [
+          "The organisers of the MEDDOCAN shared task BIBREF3 curated a synthetic corpus of clinical cases enriched with sensitive information by health documentalists. In this regard, the MEDDOCAN evaluation scenario could be said to be somewhat far from the real use case the technology developed for the shared task is supposed to be applied in. However, at the moment it also provides the only public means for a rigorous comparison between systems for sensitive health information detection in Spanish texts. The size of the MEDDOCAN corpus is shown in Table . Compared to NUBes-PHI (Table ), this corpus contains more sensitive information annotations, both in absolute and relative terms. The sensitive annotation categories considered in MEDDOCAN differ in part from those in NUBes-PHI.",
+          "Most notably, it contains finer-grained labels for location-related mentions \u2013namely, `Address', `Territory', and `Country'\u2013, and other sensitive information categories that we did not encounter in NUBes-PHI (e.g., identifiers, phone numbers, e-mail addresses, etc.). In total, the MEDDOCAN corpus has 21 sensitive information categories. We refer the reader to the organisers' article BIBREF3 for more detailed information about this corpus."
+        ],
+        "answer": "The clinical datasets used are the MEDDOCAN corpus and NUBes-PHI.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 2,
+          "matched_spans": 2,
+          "matched_list": [
+            "MEDDOCAN corpus",
+            "NUBes-PHI"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "MEDDOCAN shared task",
+            "synthetic corpus of clinical cases",
+            "NUBes-PHI",
+            "MEDDOCAN corpus"
+          ],
+          "explanation": "The context explicitly mentions both the MEDDOCAN corpus and NUBes-PHI as datasets used or referenced in the study.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

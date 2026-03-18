@@ -1,0 +1,235 @@
+[
+  {
+    "question": "what are the topics pulled from Reddit?",
+    "answer": "The topics pulled from Reddit are politics, business, science, AskReddit, and the Reddit frontpage.",
+    "ground_truth": "politics, business, science, and AskReddit, and 1000 additional posts from the Reddit frontpage.",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Posts on Reddit capture debate and discussion across a diverse set of topics, making them a natural starting point for untangling domain-independent linguistic features of dogmatism. Subreddits are sub-communities on Reddit oriented around specific interests or topics, such as technology or politics. Sampling from Reddit as a whole would bias the model towards the most commonly discussed content. But by sampling posts from individual subreddits, we can control the kinds of posts we use to train our model. To collect a diverse training dataset, we have randomly sampled 1000 posts each from the subreddits politics, business, science, and AskReddit, and 1000 additional posts from the Reddit frontpage. All posts in our sample appeared between January 2007 and March 2015, and to control for length effects, contain between 300 and 400 characters. This results in a total training dataset of 5000 posts. Building a useful computational model requires labeled training data.",
+      "We labeled the Reddit dataset using crowdworkers on Amazon Mechanical Turk (AMT), creating the first public corpus annotated with levels of dogmatism. We asked crowdworkers to rate levels of dogmatism on a 5-point Likert scale, as supported by similar annotation tasks in prior work BIBREF2 . Concretely, we gave crowdworkers the following task: Given a comment, imagine you hold a well-informed, different opinion from the commenter in question. We'd like you to tell us how likely that commenter would be to engage you in a constructive conversation about your disagreement, where you each are able to explore the other's beliefs. The options are: (5): It's unlikely you'll be able to engage in any substantive conversation. When you respectfully express your disagreement, they are likely to ignore you or insult you or otherwise lower the level of discourse.",
+      "(4): They are deeply rooted in their opinion, but you are able to exchange your views without the conversation degenerating too much. (3): It's not likely you'll be able to change their mind, but you're easily able to talk and understand each other's point of view. (2): They may have a clear opinion about the subject, but would likely be open to discussing alternative viewpoints. (1): They are not set in their opinion, and it's possible you might change their mind. If the comment does not convey an opinion of any kind, you may also select this option. To ensure quality work, we restricted the task to Masters workers and provided examples corresponding to each point on the scale. Including examples in a task has been shown to significantly increase the agreement and quality of crowdwork BIBREF3 .",
+      "For instance, here is an example of a highly dogmatic (5) comment: I won't be happy until I see the executive suite of BofA, Wells, and all the others, frog-marched into waiting squad cars. It's ALREADY BEEN ESTABLISHED that... And a minimally dogmatic (1) comment: I agree. I would like to compile a playlist for us trance yogi's, even if you just would like to experiment with it. Is there any preference on which platform to use? Each comment has been annotated by three independent workers on AMT, which is enough to produce reliable results in most labeling tasks BIBREF4 . To compute an aggregate measure of dogmatism for each comment, we summed the scores of all three workers. We show the resulting distribution of annotations in Figure 1 .",
+      "To evaluate the reliability of annotations we compute Krippendorff's $\\alpha $ , a measure of agreement designed for variable levels of measurement such as a Likert scale BIBREF5 . An $\\alpha $ of 0 indicates agreement indistinguishable from chance, while an $\\alpha $ of 1 indicates perfect agreement. Across all annotations we find $\\alpha =0.44$ . While workers agree much more than chance, clearly dogmatism is also subjective. In fact, when we examine only the middle two quartiles of the dogmatism annotations, we find agreement is no better than chance. Alternatively, when we measure agreement only among the top and bottom quartiles of annotations, we find agreement of $\\alpha =0.69$ . This suggests comments with scores that are only slightly dogmatic are unreliable and often subject to human disagreement. For this reason, we use only the top and bottom quartiles of comments when training our model."
+    ],
+    "nav_thinking": "Section 2 explicitly lists the specific subreddits (politics, business, science, AskReddit) from which the data was sampled to ensure topical variety.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 5,
+      "matched_spans": 5,
+      "matched_list": [
+        "politics",
+        "business",
+        "science",
+        "AskReddit",
+        "Reddit frontpage"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "politics",
+        "business",
+        "science",
+        "AskReddit",
+        "Reddit frontpage"
+      ],
+      "explanation": "The answer accurately lists the specific subreddits and the frontpage source mentioned in the context as the origin of the sampled posts.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.1778,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.75,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.863,
+          "similarity": 0.137,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "Posts on Reddit capture debate and discussion across a diverse set of topics, making them a natural ..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The topics pulled from Reddit are politics, business, science, AskReddit, and the Reddit frontpage.",
+          "chunk_preview": "We labeled the Reddit dataset using crowdworkers on Amazon Mechanical Turk (AMT), creating the first..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.026,
+          "similarity": 0.974,
+          "answer_without": "The topics pulled from Reddit are politics, business, science, and AskReddit, as well as content from the Reddit frontpage.",
+          "chunk_preview": "(4): They are deeply rooted in their opinion, but you are able to exchange your views without the co..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The topics pulled from Reddit are politics, business, science, AskReddit, and the Reddit frontpage.",
+          "chunk_preview": "For instance, here is an example of a highly dogmatic (5) comment: I won't be happy until I see the ..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The topics pulled from Reddit are politics, business, science, AskReddit, and the Reddit frontpage.",
+          "chunk_preview": "To evaluate the reliability of annotations we compute Krippendorff's $\\alpha $ , a measure of agreem..."
+        }
+      ]
+    },
+    "f1": 0.75,
+    "exact_match": 0.0,
+    "gemini_calls": 7,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Posts on Reddit capture debate and discussion across a diverse set of topics, making them a natural starting point for untangling domain-independent linguistic features of dogmatism. Subreddits are sub-communities on Reddit oriented around specific interests or topics, such as technology or politics. Sampling from Reddit as a whole would bias the model towards the most commonly discussed content. But by sampling posts from individual subreddits, we can control the kinds of posts we use to train our model. To collect a diverse training dataset, we have randomly sampled 1000 posts each from the subreddits politics, business, science, and AskReddit, and 1000 additional posts from the Reddit frontpage. All posts in our sample appeared between January 2007 and March 2015, and to control for length effects, contain between 300 and 400 characters. This results in a total training dataset of 5000 posts. Building a useful computational model requires labeled training data.",
+          "We labeled the Reddit dataset using crowdworkers on Amazon Mechanical Turk (AMT), creating the first public corpus annotated with levels of dogmatism. We asked crowdworkers to rate levels of dogmatism on a 5-point Likert scale, as supported by similar annotation tasks in prior work BIBREF2 . Concretely, we gave crowdworkers the following task: Given a comment, imagine you hold a well-informed, different opinion from the commenter in question. We'd like you to tell us how likely that commenter would be to engage you in a constructive conversation about your disagreement, where you each are able to explore the other's beliefs. The options are: (5): It's unlikely you'll be able to engage in any substantive conversation. When you respectfully express your disagreement, they are likely to ignore you or insult you or otherwise lower the level of discourse.",
+          "(4): They are deeply rooted in their opinion, but you are able to exchange your views without the conversation degenerating too much. (3): It's not likely you'll be able to change their mind, but you're easily able to talk and understand each other's point of view. (2): They may have a clear opinion about the subject, but would likely be open to discussing alternative viewpoints. (1): They are not set in their opinion, and it's possible you might change their mind. If the comment does not convey an opinion of any kind, you may also select this option. To ensure quality work, we restricted the task to Masters workers and provided examples corresponding to each point on the scale. Including examples in a task has been shown to significantly increase the agreement and quality of crowdwork BIBREF3 .",
+          "For instance, here is an example of a highly dogmatic (5) comment: I won't be happy until I see the executive suite of BofA, Wells, and all the others, frog-marched into waiting squad cars. It's ALREADY BEEN ESTABLISHED that... And a minimally dogmatic (1) comment: I agree. I would like to compile a playlist for us trance yogi's, even if you just would like to experiment with it. Is there any preference on which platform to use? Each comment has been annotated by three independent workers on AMT, which is enough to produce reliable results in most labeling tasks BIBREF4 . To compute an aggregate measure of dogmatism for each comment, we summed the scores of all three workers. We show the resulting distribution of annotations in Figure 1 .",
+          "To evaluate the reliability of annotations we compute Krippendorff's $\\alpha $ , a measure of agreement designed for variable levels of measurement such as a Likert scale BIBREF5 . An $\\alpha $ of 0 indicates agreement indistinguishable from chance, while an $\\alpha $ of 1 indicates perfect agreement. Across all annotations we find $\\alpha =0.44$ . While workers agree much more than chance, clearly dogmatism is also subjective. In fact, when we examine only the middle two quartiles of the dogmatism annotations, we find agreement is no better than chance. Alternatively, when we measure agreement only among the top and bottom quartiles of annotations, we find agreement of $\\alpha =0.69$ . This suggests comments with scores that are only slightly dogmatic are unreliable and often subject to human disagreement. For this reason, we use only the top and bottom quartiles of comments when training our model."
+        ],
+        "answer": "The topics pulled from Reddit are politics, business, science, AskReddit, and the Reddit frontpage.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 5,
+          "matched_spans": 5,
+          "matched_list": [
+            "politics",
+            "business",
+            "science",
+            "AskReddit",
+            "Reddit frontpage"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "politics",
+            "business",
+            "science",
+            "AskReddit",
+            "Reddit frontpage"
+          ],
+          "explanation": "The answer accurately lists the specific subreddits and the frontpage source mentioned in the context as the origin of the sampled posts.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "What predictive model do they build?",
+    "answer": "They build a classifier that predicts dogmatism in comments, specifically utilizing logistic regression models based on unigram bag-of-words features (BOW), sentiment signals (SENT), linguistic features (LING), and combinations thereof. The final model applied to larger datasets is the BOW+LING model.",
+    "ground_truth": "logistic regression models",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "We now show how we can use the linguistic feature sets we have described to build a classifier that predicts dogmatism in comments. A predictive model further validates our feature sets, and also allows us to analyze dogmatism in millions of other Reddit comments in a scalable way, with multiple uses in ongoing, downstream analyses. Our goal is (1) to understand how well we can use the strategies in Section 3 to predict dogmatism, and (2) to test the domain-independence of these strategies. First, we test the performance of our model under cross-validation within the Reddit comment dataset. We then evaluate the Reddit-based model on a held out corpus of New York Times comments annotated using the technique in Section 2. We did not refer to this second dataset during feature construction. For classification, we consider two classes of comments: dogmatic and non-dogmatic.",
+      "As in the prior analysis, we draw these comments from the top and bottom quartiles of the dogmatism distribution. This means the classes are balanced, with 2,500 total comments in the Reddit training data and 500 total comments in the New York Times testing data. We compare the predictions of logistic regression models based on unigram bag-of-words features (BOW), sentiment signals (SENT), the linguistic features from our earlier analyses (LING), and combinations of these features. BOW and SENT provide baselines for the task. We compute BOW features using term frequency-inverse document frequency (TF-IDF) and category-based features by normalizing counts for each category by the number of words in each document. The BOW classifiers are trained with regularization (L2 penalties of 1.5). We present classification accuracy in Table 2 . BOW shows an AUC of 0.853 within Reddit and 0.776 on the held out New York Times comments.",
+      "The linguistic features boost classification results within Reddit (0.881) and on the held out New York Times comments (0.791). While linguistic signals by themselves provide strong predictive power (0.801 AUC within domain), sentiment signals are much less predictive. These results suggest that linguistic features inspired by prior efforts in psychology are useful for predicting dogmatism in practice and generalize across new domains.",
+      "We now apply our dogmatism classifier to a larger dataset of posts, examining how dogmatic language shapes the Reddit community. Concretely, we apply the BOW+LING model trained on the full Reddit dataset to millions of new unannotated posts, labeling these posts with a probability of dogmatism according to the classifier (0=non-dogmatic, 1=dogmatic). We then use these dogmatism annotations to address four research questions."
+    ],
+    "nav_thinking": "Section 4 explicitly discusses the development of a classifier to predict dogmatism, while Section 5 mentions the specific 'BOW+LING' model used for large-scale analysis.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 3,
+      "matched_spans": 3,
+      "matched_list": [
+        "classifier that predicts dogmatism in comments",
+        "logistic regression models based on unigram bag-of-words features (BOW), sentiment signals (SENT), linguistic features (LING), and combinations thereof",
+        "final model applied to larger datasets is the BOW+LING model"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "classifier that predicts dogmatism in comments",
+        "logistic regression models",
+        "unigram bag-of-words features (BOW)",
+        "sentiment signals (SENT)",
+        "linguistic features (LING)",
+        "combinations of these features",
+        "BOW+LING model",
+        "applied the BOW+LING model trained on the full Reddit dataset to millions of new unannotated posts"
+      ],
+      "explanation": "The generated answer accurately reflects the model types, feature sets, and the specific model configuration used for large-scale application as described in the context.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.1658,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.1463,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.2223,
+          "similarity": 0.7777,
+          "answer_without": "They build logistic regression models based on unigram bag-of-words features (BOW), sentiment signals (SENT), linguistic features (LING), and combinations of these features (specifically mentioning a BOW+LING model).",
+          "chunk_preview": "We now show how we can use the linguistic feature sets we have described to build a classifier that ..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.1084,
+          "similarity": 0.8916,
+          "answer_without": "They build a classifier (specifically the BOW+LING model) that predicts dogmatism in comments.",
+          "chunk_preview": "As in the prior analysis, we draw these comments from the top and bottom quartiles of the dogmatism ..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.1662,
+          "similarity": 0.8338,
+          "answer_without": "They build a classifier that predicts dogmatism in comments.",
+          "chunk_preview": "The linguistic features boost classification results within Reddit (0.881) and on the held out New Y..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.1662,
+          "similarity": 0.8338,
+          "answer_without": "They build a classifier that predicts dogmatism in comments.",
+          "chunk_preview": "We now apply our dogmatism classifier to a larger dataset of posts, examining how dogmatic language ..."
+        }
+      ]
+    },
+    "f1": 0.1463,
+    "exact_match": 0.0,
+    "gemini_calls": 6,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "We now show how we can use the linguistic feature sets we have described to build a classifier that predicts dogmatism in comments. A predictive model further validates our feature sets, and also allows us to analyze dogmatism in millions of other Reddit comments in a scalable way, with multiple uses in ongoing, downstream analyses. Our goal is (1) to understand how well we can use the strategies in Section 3 to predict dogmatism, and (2) to test the domain-independence of these strategies. First, we test the performance of our model under cross-validation within the Reddit comment dataset. We then evaluate the Reddit-based model on a held out corpus of New York Times comments annotated using the technique in Section 2. We did not refer to this second dataset during feature construction. For classification, we consider two classes of comments: dogmatic and non-dogmatic.",
+          "As in the prior analysis, we draw these comments from the top and bottom quartiles of the dogmatism distribution. This means the classes are balanced, with 2,500 total comments in the Reddit training data and 500 total comments in the New York Times testing data. We compare the predictions of logistic regression models based on unigram bag-of-words features (BOW), sentiment signals (SENT), the linguistic features from our earlier analyses (LING), and combinations of these features. BOW and SENT provide baselines for the task. We compute BOW features using term frequency-inverse document frequency (TF-IDF) and category-based features by normalizing counts for each category by the number of words in each document. The BOW classifiers are trained with regularization (L2 penalties of 1.5). We present classification accuracy in Table 2 . BOW shows an AUC of 0.853 within Reddit and 0.776 on the held out New York Times comments.",
+          "The linguistic features boost classification results within Reddit (0.881) and on the held out New York Times comments (0.791). While linguistic signals by themselves provide strong predictive power (0.801 AUC within domain), sentiment signals are much less predictive. These results suggest that linguistic features inspired by prior efforts in psychology are useful for predicting dogmatism in practice and generalize across new domains.",
+          "We now apply our dogmatism classifier to a larger dataset of posts, examining how dogmatic language shapes the Reddit community. Concretely, we apply the BOW+LING model trained on the full Reddit dataset to millions of new unannotated posts, labeling these posts with a probability of dogmatism according to the classifier (0=non-dogmatic, 1=dogmatic). We then use these dogmatism annotations to address four research questions."
+        ],
+        "answer": "They build a classifier that predicts dogmatism in comments, specifically utilizing logistic regression models based on unigram bag-of-words features (BOW), sentiment signals (SENT), linguistic features (LING), and combinations thereof. The final model applied to larger datasets is the BOW+LING model.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 3,
+          "matched_spans": 3,
+          "matched_list": [
+            "classifier that predicts dogmatism in comments",
+            "logistic regression models based on unigram bag-of-words features (BOW), sentiment signals (SENT), linguistic features (LING), and combinations thereof",
+            "final model applied to larger datasets is the BOW+LING model"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "classifier that predicts dogmatism in comments",
+            "logistic regression models",
+            "unigram bag-of-words features (BOW)",
+            "sentiment signals (SENT)",
+            "linguistic features (LING)",
+            "combinations of these features",
+            "BOW+LING model",
+            "applied the BOW+LING model trained on the full Reddit dataset to millions of new unannotated posts"
+          ],
+          "explanation": "The generated answer accurately reflects the model types, feature sets, and the specific model configuration used for large-scale application as described in the context.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,305 @@
+[
+  {
+    "question": "What is the size of the dataset?",
+    "answer": "Over 30,000 images.",
+    "ground_truth": "30,000",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "The Flickr30K dataset BIBREF0 is a collection of over 30,000 images with 5 crowdsourced descriptions each. It is commonly used to train and evaluate neural network models that generate image descriptions (e.g. An untested assumption behind the dataset is that the descriptions are based on the images, and nothing else. Here are the authors (about the Flickr8K dataset, a subset of Flickr30K): \u201cBy asking people to describe the people, objects, scenes and activities that are shown in a picture without giving them any further information about the context in which the picture was taken, we were able to obtain conceptual descriptions that focus only on the information that can be obtained from the image alone.\u201d BIBREF1 What this assumption overlooks is the amount of interpretation or recontextualization carried out by the annotators. Let us take a concrete example. Figure FIGREF1 shows an image from the Flickr30K dataset.",
+      "This image comes with the five descriptions below. All but the first one contain information that cannot come from the image alone. Relevant parts are highlighted in bold: We need to understand that the descriptions in the Flickr30K dataset are subjective descriptions of events. This can be a good thing: the descriptions tell us what are the salient parts of each image to the average human annotator. So the two humans in Figure FIGREF1 are relevant, but the two soap dispensers are not. But subjectivity can also result in stereotypical descriptions, in this case suggesting that the male is more likely to be the manager, and the female is more likely to be the subordinate. rashtchian2010collecting do note that some descriptions are speculative in nature, which they say hurts the accuracy and the consistency of the descriptions. But the problem is not with the lack of consistency here.",
+      "Quite the contrary: the problem is that stereotypes may be pervasive enough for the data to be consistently biased. And so language models trained on this data may propagate harmful stereotypes, such as the idea that women are less suited for leadership positions. This paper aims to give an overview of linguistic bias and unwarranted inferences resulting from stereotypes and prejudices. I will build on earlier work on linguistic bias in general BIBREF3 , providing examples from the Flickr30K data, and present a taxonomy of unwarranted inferences. Finally, I will discuss several methods to analyze the data in order to detect biases."
+    ],
+    "nav_thinking": "The introduction explicitly mentions the size of the dataset, stating it consists of over 30,000 images with five descriptions each. The abstract provides a high-level overview and is the most logical secondary source for such foundational information.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 1,
+      "matched_spans": 1,
+      "matched_list": [
+        "Over 30,000 images"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "Flickr30K dataset",
+        "over 30,000 images"
+      ],
+      "explanation": "The answer accurately reflects the information provided in the first sentence of the context.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.4242,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.6667,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.8877,
+          "similarity": 0.1123,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "The Flickr30K dataset BIBREF0 is a collection of over 30,000 images with 5 crowdsourced descriptions..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.1924,
+          "similarity": 0.8076,
+          "answer_without": "The dataset consists of over 30,000 images.",
+          "chunk_preview": "This image comes with the five descriptions below. All but the first one contain information that ca..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.1924,
+          "similarity": 0.8076,
+          "answer_without": "The dataset consists of over 30,000 images.",
+          "chunk_preview": "Quite the contrary: the problem is that stereotypes may be pervasive enough for the data to be consi..."
+        }
+      ]
+    },
+    "f1": 0.6667,
+    "exact_match": 0.0,
+    "gemini_calls": 5,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "The Flickr30K dataset BIBREF0 is a collection of over 30,000 images with 5 crowdsourced descriptions each. It is commonly used to train and evaluate neural network models that generate image descriptions (e.g. An untested assumption behind the dataset is that the descriptions are based on the images, and nothing else. Here are the authors (about the Flickr8K dataset, a subset of Flickr30K): \u201cBy asking people to describe the people, objects, scenes and activities that are shown in a picture without giving them any further information about the context in which the picture was taken, we were able to obtain conceptual descriptions that focus only on the information that can be obtained from the image alone.\u201d BIBREF1 What this assumption overlooks is the amount of interpretation or recontextualization carried out by the annotators. Let us take a concrete example. Figure FIGREF1 shows an image from the Flickr30K dataset.",
+          "This image comes with the five descriptions below. All but the first one contain information that cannot come from the image alone. Relevant parts are highlighted in bold: We need to understand that the descriptions in the Flickr30K dataset are subjective descriptions of events. This can be a good thing: the descriptions tell us what are the salient parts of each image to the average human annotator. So the two humans in Figure FIGREF1 are relevant, but the two soap dispensers are not. But subjectivity can also result in stereotypical descriptions, in this case suggesting that the male is more likely to be the manager, and the female is more likely to be the subordinate. rashtchian2010collecting do note that some descriptions are speculative in nature, which they say hurts the accuracy and the consistency of the descriptions. But the problem is not with the lack of consistency here.",
+          "Quite the contrary: the problem is that stereotypes may be pervasive enough for the data to be consistently biased. And so language models trained on this data may propagate harmful stereotypes, such as the idea that women are less suited for leadership positions. This paper aims to give an overview of linguistic bias and unwarranted inferences resulting from stereotypes and prejudices. I will build on earlier work on linguistic bias in general BIBREF3 , providing examples from the Flickr30K data, and present a taxonomy of unwarranted inferences. Finally, I will discuss several methods to analyze the data in order to detect biases."
+        ],
+        "answer": "Over 30,000 images.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 1,
+          "matched_spans": 1,
+          "matched_list": [
+            "Over 30,000 images"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "Flickr30K dataset",
+            "over 30,000 images"
+          ],
+          "explanation": "The answer accurately reflects the information provided in the first sentence of the context.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "Which methods are considered to find examples of biases and unwarranted inferences??",
+    "answer": "The methods mentioned are:\n*   Using a browser-based annotation tool to leaf through images and descriptions.\n*   Tagging all descriptions with part-of-speech information.\n*   Leveraging the structure of Flickr30K Entities to create a coreference graph and applying Louvain clustering to that graph.",
+    "ground_truth": "spot patterns by just looking at a collection of images tag all descriptions with part-of-speech information I applied Louvain clustering",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "In order to get an idea of the kinds of stereotype-driven descriptions that are in the Flickr30K dataset, I made a browser-based annotation tool that shows both the images and their associated descriptions. You can simply leaf through the images by clicking `Next' or `Random' until you find an interesting pattern.",
+      "It may be difficult to spot patterns by just looking at a collection of images. Another method is to tag all descriptions with part-of-speech information, so that it becomes possible to see e.g. which adjectives are most commonly used for particular nouns. One method readers may find particularly useful is to leverage the structure of Flickr30K Entities BIBREF8 . This dataset enriches Flickr30K by adding coreference annotations, i.e. which phrase in each description refers to the same entity in the corresponding image. I have used this data to create a coreference graph by linking all phrases that refer to the same entity. Following this, I applied Louvain clustering BIBREF9 to the coreference graph, resulting in clusters of expressions that refer to similar entities. Looking at those clusters helps to get a sense of the enormous variation in referring expressions.",
+      "To get an idea of the richness of this data, here is a small sample of the phrases used to describe beards (cluster 268): a scruffy beard; a thick beard; large white beard; a bubble beard; red facial hair; a braided beard; a flaming red beard. In this case, `red facial hair' really stands out as a description; why not choose the simpler `beard' instead?"
+    ],
+    "nav_thinking": "The paper explicitly discusses methods for identifying biases in sections 5, 6, and 7, which cover manual annotation tools, quantitative ethnic marker analysis, and computational techniques like coreference graphs and clustering.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 3,
+      "matched_spans": 3,
+      "matched_list": [
+        "Using a browser-based annotation tool to leaf through images and descriptions",
+        "Tagging all descriptions with part-of-speech information",
+        "Leveraging the structure of Flickr30K Entities to create a coreference graph and applying Louvain clustering to that graph"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "browser-based annotation tool",
+        "leaf through the images",
+        "tag all descriptions with part-of-speech information",
+        "Flickr30K Entities",
+        "coreference graph",
+        "Louvain clustering"
+      ],
+      "explanation": "All methods listed in the generated answer are explicitly described in the provided context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.1609,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.4,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.0944,
+          "similarity": 0.9056,
+          "answer_without": "The methods mentioned are:\n*   Tagging descriptions with part-of-speech information.\n*   Leveraging the structure of Flickr30K Entities to create a coreference graph.\n*   Applying Louvain clustering to the coreference graph to create clusters of expressions.",
+          "chunk_preview": "In order to get an idea of the kinds of stereotype-driven descriptions that are in the Flickr30K dat..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.355,
+          "similarity": 0.645,
+          "answer_without": "Using a browser-based annotation tool to leaf through images and their associated descriptions by clicking \"Next\" or \"Random\" to identify patterns.",
+          "chunk_preview": "It may be difficult to spot patterns by just looking at a collection of images. Another method is to..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0332,
+          "similarity": 0.9668,
+          "answer_without": "The methods mentioned are:\n*   Using a browser-based annotation tool to leaf through images and descriptions.\n*   Tagging all descriptions with part-of-speech information.\n*   Leveraging the structure of Flickr30K Entities to create a coreference graph and applying Louvain clustering to identify clusters of expressions.",
+          "chunk_preview": "To get an idea of the richness of this data, here is a small sample of the phrases used to describe ..."
+        }
+      ]
+    },
+    "f1": 0.4,
+    "exact_match": 0.0,
+    "gemini_calls": 5,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "In order to get an idea of the kinds of stereotype-driven descriptions that are in the Flickr30K dataset, I made a browser-based annotation tool that shows both the images and their associated descriptions. You can simply leaf through the images by clicking `Next' or `Random' until you find an interesting pattern.",
+          "It may be difficult to spot patterns by just looking at a collection of images. Another method is to tag all descriptions with part-of-speech information, so that it becomes possible to see e.g. which adjectives are most commonly used for particular nouns. One method readers may find particularly useful is to leverage the structure of Flickr30K Entities BIBREF8 . This dataset enriches Flickr30K by adding coreference annotations, i.e. which phrase in each description refers to the same entity in the corresponding image. I have used this data to create a coreference graph by linking all phrases that refer to the same entity. Following this, I applied Louvain clustering BIBREF9 to the coreference graph, resulting in clusters of expressions that refer to similar entities. Looking at those clusters helps to get a sense of the enormous variation in referring expressions.",
+          "To get an idea of the richness of this data, here is a small sample of the phrases used to describe beards (cluster 268): a scruffy beard; a thick beard; large white beard; a bubble beard; red facial hair; a braided beard; a flaming red beard. In this case, `red facial hair' really stands out as a description; why not choose the simpler `beard' instead?"
+        ],
+        "answer": "The methods mentioned are:\n*   Using a browser-based annotation tool to leaf through images and descriptions.\n*   Tagging all descriptions with part-of-speech information.\n*   Leveraging the structure of Flickr30K Entities to create a coreference graph and applying Louvain clustering to that graph.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 3,
+          "matched_spans": 3,
+          "matched_list": [
+            "Using a browser-based annotation tool to leaf through images and descriptions",
+            "Tagging all descriptions with part-of-speech information",
+            "Leveraging the structure of Flickr30K Entities to create a coreference graph and applying Louvain clustering to that graph"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "browser-based annotation tool",
+            "leaf through the images",
+            "tag all descriptions with part-of-speech information",
+            "Flickr30K Entities",
+            "coreference graph",
+            "Louvain clustering"
+          ],
+          "explanation": "All methods listed in the generated answer are explicitly described in the provided context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "What biases are found in the dataset?",
+    "answer": "The biases found in the dataset include linguistic bias (a systematic asymmetry in word choice based on social category) and unwarranted inferences (speculation that goes beyond the image based on the annotator's expectations). Specific examples mentioned include sexist language (mentioning sex when roles are inconsistent with traditional gender roles) and the use of adjectives or negations to mark individuals who deviate from social norms or the annotator's prior beliefs.",
+    "ground_truth": "Ethnic bias",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Stereotypes are ideas about how other (groups of) people commonly behave and what they are likely to do. These ideas guide the way we talk about the world. I distinguish two kinds of verbal behavior that result from stereotypes: (i) linguistic bias, and (ii) unwarranted inferences. The former is discussed in more detail by beukeboom2014mechanisms, who defines linguistic bias as \u201ca systematic asymmetry in word choice as a function of the social category to which the target belongs.\u201d So this bias becomes visible through the distribution of terms used to describe entities in a particular category. Unwarranted inferences are the result of speculation about the image; here, the annotator goes beyond what can be glanced from the image and makes use of their knowledge and expectations about the world to provide an overly specific description.",
+      "Such descriptions are directly identifiable as such, and in fact we have already seen four of them (descriptions 2\u20135) discussed earlier.",
+      "Generally speaking, people tend to use more concrete or specific language when they have to describe a person that does not meet their expectations. beukeboom2014mechanisms lists several linguistic `tools' that people use to mark individuals who deviate from the norm. I will mention two of them. One well-studied example BIBREF4 , BIBREF5 is sexist language, where the sex of a person tends to be mentioned more frequently if their role or occupation is inconsistent with `traditional' gender roles (e.g. female surgeon, male nurse). Beukeboom also notes that adjectives are used to create \u201cmore narrow labels [or subtypes] for individuals who do not fit with general social category expectations\u201d (p. tough woman makes an exception to the `rule' that women aren't considered to be tough. can be used when prior beliefs about a particular social category are violated, e.g. The garbage man was not stupid. See also BIBREF6 .",
+      "These examples are similar in that the speaker has to put in additional effort to mark the subject for being unusual. But they differ in what we can conclude about the speaker, especially in the context of the Flickr30K data. Negations are much more overtly displaying the annotator's prior beliefs. When one annotator writes that A little boy is eating pie without utensils (image 2659046789), this immediately reveals the annotator's normative beliefs about the world: pie should be eaten with utensils. But when another annotator talks about a girls basketball game (image 8245366095), this cannot be taken as an indication that the annotator is biased about the gender of basketball players; they might just be helpful by providing a detailed description. In section 3 I will discuss how to establish whether or not there is any bias in the data regarding the use of adjectives."
+    ],
+    "nav_thinking": "The paper explicitly categorizes the biases found in the dataset into two main types: linguistic bias and unwarranted inferences, which are detailed in sections 2, 3, 4, and 6.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 4,
+      "matched_spans": 4,
+      "matched_list": [
+        "The biases found in the dataset include linguistic bias (a systematic asymmetry in word choice based on social category)",
+        "unwarranted inferences (speculation that goes beyond the image based on the annotator's expectations)",
+        "sexist language (mentioning sex when roles are inconsistent with traditional gender roles)",
+        "use of adjectives or negations to mark individuals who deviate from social norms or the annotator's prior beliefs"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "linguistic bias",
+        "systematic asymmetry in word choice as a function of the social category",
+        "unwarranted inferences",
+        "speculation about the image",
+        "sexist language",
+        "sex of a person tends to be mentioned more frequently if their role or occupation is inconsistent with traditional gender roles",
+        "adjectives are used to create more narrow labels",
+        "negations are much more overtly displaying the annotator's prior beliefs"
+      ],
+      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.2357,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.0345,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.2807,
+          "similarity": 0.7193,
+          "answer_without": "The provided context mentions sexist language (specifically regarding gender roles) and normative beliefs (such as expectations regarding how food should be eaten). It also notes that the text will discuss how to establish whether there is bias regarding the use of adjectives, but does not explicitly list all biases found in the dataset.",
+          "chunk_preview": "Stereotypes are ideas about how other (groups of) people commonly behave and what they are likely to..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.2193,
+          "similarity": 0.7807,
+          "answer_without": "The provided context identifies two kinds of verbal behavior resulting from stereotypes: linguistic bias (a systematic asymmetry in word choice based on social category) and unwarranted inferences (speculation that goes beyond the image based on expectations). Specific examples mentioned include sexist language (mentioning sex when roles are inconsistent with traditional gender roles) and the use of adjectives to create narrow labels for individuals who deviate from social expectations.",
+          "chunk_preview": "Such descriptions are directly identifiable as such, and in fact we have already seen four of them (..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.2265,
+          "similarity": 0.7735,
+          "answer_without": "The provided context identifies two kinds of verbal behavior resulting from stereotypes: linguistic bias (a systematic asymmetry in word choice based on a target's social category) and unwarranted inferences (speculation that goes beyond the image based on the annotator's knowledge and expectations). Additionally, the text notes that negations can reveal an annotator's normative beliefs.",
+          "chunk_preview": "Generally speaking, people tend to use more concrete or specific language when they have to describe..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.2162,
+          "similarity": 0.7838,
+          "answer_without": "The provided context does not identify specific biases found in a particular dataset; it defines and discusses the concepts of \"linguistic bias\" and \"unwarranted inferences\" in general terms.",
+          "chunk_preview": "These examples are similar in that the speaker has to put in additional effort to mark the subject f..."
+        }
+      ]
+    },
+    "f1": 0.0345,
+    "exact_match": 0.0,
+    "gemini_calls": 6,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Stereotypes are ideas about how other (groups of) people commonly behave and what they are likely to do. These ideas guide the way we talk about the world. I distinguish two kinds of verbal behavior that result from stereotypes: (i) linguistic bias, and (ii) unwarranted inferences. The former is discussed in more detail by beukeboom2014mechanisms, who defines linguistic bias as \u201ca systematic asymmetry in word choice as a function of the social category to which the target belongs.\u201d So this bias becomes visible through the distribution of terms used to describe entities in a particular category. Unwarranted inferences are the result of speculation about the image; here, the annotator goes beyond what can be glanced from the image and makes use of their knowledge and expectations about the world to provide an overly specific description.",
+          "Such descriptions are directly identifiable as such, and in fact we have already seen four of them (descriptions 2\u20135) discussed earlier.",
+          "Generally speaking, people tend to use more concrete or specific language when they have to describe a person that does not meet their expectations. beukeboom2014mechanisms lists several linguistic `tools' that people use to mark individuals who deviate from the norm. I will mention two of them. One well-studied example BIBREF4 , BIBREF5 is sexist language, where the sex of a person tends to be mentioned more frequently if their role or occupation is inconsistent with `traditional' gender roles (e.g. female surgeon, male nurse). Beukeboom also notes that adjectives are used to create \u201cmore narrow labels [or subtypes] for individuals who do not fit with general social category expectations\u201d (p. tough woman makes an exception to the `rule' that women aren't considered to be tough. can be used when prior beliefs about a particular social category are violated, e.g. The garbage man was not stupid. See also BIBREF6 .",
+          "These examples are similar in that the speaker has to put in additional effort to mark the subject for being unusual. But they differ in what we can conclude about the speaker, especially in the context of the Flickr30K data. Negations are much more overtly displaying the annotator's prior beliefs. When one annotator writes that A little boy is eating pie without utensils (image 2659046789), this immediately reveals the annotator's normative beliefs about the world: pie should be eaten with utensils. But when another annotator talks about a girls basketball game (image 8245366095), this cannot be taken as an indication that the annotator is biased about the gender of basketball players; they might just be helpful by providing a detailed description. In section 3 I will discuss how to establish whether or not there is any bias in the data regarding the use of adjectives."
+        ],
+        "answer": "The biases found in the dataset include linguistic bias (a systematic asymmetry in word choice based on social category) and unwarranted inferences (speculation that goes beyond the image based on the annotator's expectations). Specific examples mentioned include sexist language (mentioning sex when roles are inconsistent with traditional gender roles) and the use of adjectives or negations to mark individuals who deviate from social norms or the annotator's prior beliefs.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 4,
+          "matched_spans": 4,
+          "matched_list": [
+            "The biases found in the dataset include linguistic bias (a systematic asymmetry in word choice based on social category)",
+            "unwarranted inferences (speculation that goes beyond the image based on the annotator's expectations)",
+            "sexist language (mentioning sex when roles are inconsistent with traditional gender roles)",
+            "use of adjectives or negations to mark individuals who deviate from social norms or the annotator's prior beliefs"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "linguistic bias",
+            "systematic asymmetry in word choice as a function of the social category",
+            "unwarranted inferences",
+            "speculation about the image",
+            "sexist language",
+            "sex of a person tends to be mentioned more frequently if their role or occupation is inconsistent with traditional gender roles",
+            "adjectives are used to create more narrow labels",
+            "negations are much more overtly displaying the annotator's prior beliefs"
+          ],
+          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

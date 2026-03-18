@@ -1,0 +1,105 @@
+[
+  {
+    "question": "Which stock market sector achieved the best performance?",
+    "answer": "The Energy sector achieved the best performance, with an accuracy of 0.44.",
+    "ground_truth": "Energy with accuracy of 0.538",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Company sectors are expected to have different risk levels, in the sense that each sector is driven by different types of news and economic cycles. Moreover, by performing a sector-level analysis we were initially interested in understanding if the outperformance of our model with respect to GARCH(1,1) was the result of a learning bias to a given sector or if, as turned out to be the case, the superior performance of our model spreads across a diversified portfolio of sectors. In order to evaluate the performance per sector, we first separate the constituents stocks for each sector in tbl:stockuniverse. Then, we calculate the same metrics discussed in the previous section for each sector individually. tbl:garcheachsector reports our experimental results segregated by sector. We observe that the GRACH model accuracy, measured using the $R^2$ score, has a high degree of variability among sectors.",
+      "For example, the accuracy ranges from 0.15 to 0.44 for the HealthCare and Energy sector, respectively. This high degree of variability is in agreement with previous results reported in BIBREF16 , but in the context of long-term (quarterly) volatility predictions. Although the GARCH(1,1) accuracy is sector-dependent, without any exception, our model using price and news as input clearly outperforms GRACH sector-wise. This fact allow us to draw the following conclusions: Our model outperformance is persistent across sectors, i.e. the characteristics of the results reported in tbl:garchallsectors permeates all sectors, rather than being composed of a mix of outperforming and underperforming sector contributions. This fact provides a strong evidence that our model is more accurate than GARCH(1,1). The proposed Global model approach discussed in sub:globalmodel is able to generalize well, i.e. the patterns learnt are not biased to a given sector or stock.",
+      "One of the limitations of our work is to rely on proxies for the volatility estimation. Although these proxies are handy if only open, high, low and close daily price data is available, having high frequency price data we could estimate the daily volatility using the sum of squared intraday returns to measure the true daily latent volatility. For example, in evaluating the performance for the one-day-ahead GARCH(1,1) Yen/Dollar exchange rate BIBREF35 reports $R^2$ values of 0.237 and 0.392 using hourly and five minutes sampled intraday returns, respectively. However, we believe that utilizing intraday data would further improve our model performance. Since our experimental results demonstrate the key aspect of the news relevance attention to model architecture we observe that intraday data would arguably ameliorate the learning process. Having intraday data would allow us to pair each individual news release with the instantaneous market price reaction.",
+      "Using daily data we are losing part of this information by only measuring the aggregate effect of all news to the one-day-ahead prediction."
+    ],
+    "nav_thinking": "The question asks for the best-performing sector, and section 20 is explicitly dedicated to presenting sector-level results. The abstract provides a high-level overview of the sectors tested and might contain the specific performance findings.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 2,
+      "matched_spans": 2,
+      "matched_list": [
+        "The Energy sector achieved the best performance",
+        "with an accuracy of 0.44"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "accuracy ranges from 0.15 to 0.44",
+        "HealthCare and Energy sector",
+        "Energy sector",
+        "0.44"
+      ],
+      "explanation": "The context explicitly states the accuracy range is 0.15 to 0.44 for the HealthCare and Energy sectors respectively, which supports the claim that Energy achieved the 0.44 accuracy.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.584,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.5556,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.9355,
+          "similarity": 0.0645,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "Company sectors are expected to have different risk levels, in the sense that each sector is driven ..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.9355,
+          "similarity": 0.0645,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "For example, the accuracy ranges from 0.15 to 0.44 for the HealthCare and Energy sector, respectivel..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The Energy sector achieved the best performance, with an accuracy of 0.44.",
+          "chunk_preview": "One of the limitations of our work is to rely on proxies for the volatility estimation. Although the..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.4649,
+          "similarity": 0.5351,
+          "answer_without": "The Energy sector.",
+          "chunk_preview": "Using daily data we are losing part of this information by only measuring the aggregate effect of al..."
+        }
+      ]
+    },
+    "f1": 0.5556,
+    "exact_match": 0.0,
+    "gemini_calls": 6,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Company sectors are expected to have different risk levels, in the sense that each sector is driven by different types of news and economic cycles. Moreover, by performing a sector-level analysis we were initially interested in understanding if the outperformance of our model with respect to GARCH(1,1) was the result of a learning bias to a given sector or if, as turned out to be the case, the superior performance of our model spreads across a diversified portfolio of sectors. In order to evaluate the performance per sector, we first separate the constituents stocks for each sector in tbl:stockuniverse. Then, we calculate the same metrics discussed in the previous section for each sector individually. tbl:garcheachsector reports our experimental results segregated by sector. We observe that the GRACH model accuracy, measured using the $R^2$ score, has a high degree of variability among sectors.",
+          "For example, the accuracy ranges from 0.15 to 0.44 for the HealthCare and Energy sector, respectively. This high degree of variability is in agreement with previous results reported in BIBREF16 , but in the context of long-term (quarterly) volatility predictions. Although the GARCH(1,1) accuracy is sector-dependent, without any exception, our model using price and news as input clearly outperforms GRACH sector-wise. This fact allow us to draw the following conclusions: Our model outperformance is persistent across sectors, i.e. the characteristics of the results reported in tbl:garchallsectors permeates all sectors, rather than being composed of a mix of outperforming and underperforming sector contributions. This fact provides a strong evidence that our model is more accurate than GARCH(1,1). The proposed Global model approach discussed in sub:globalmodel is able to generalize well, i.e. the patterns learnt are not biased to a given sector or stock.",
+          "One of the limitations of our work is to rely on proxies for the volatility estimation. Although these proxies are handy if only open, high, low and close daily price data is available, having high frequency price data we could estimate the daily volatility using the sum of squared intraday returns to measure the true daily latent volatility. For example, in evaluating the performance for the one-day-ahead GARCH(1,1) Yen/Dollar exchange rate BIBREF35 reports $R^2$ values of 0.237 and 0.392 using hourly and five minutes sampled intraday returns, respectively. However, we believe that utilizing intraday data would further improve our model performance. Since our experimental results demonstrate the key aspect of the news relevance attention to model architecture we observe that intraday data would arguably ameliorate the learning process. Having intraday data would allow us to pair each individual news release with the instantaneous market price reaction.",
+          "Using daily data we are losing part of this information by only measuring the aggregate effect of all news to the one-day-ahead prediction."
+        ],
+        "answer": "The Energy sector achieved the best performance, with an accuracy of 0.44.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 2,
+          "matched_spans": 2,
+          "matched_list": [
+            "The Energy sector achieved the best performance",
+            "with an accuracy of 0.44"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "accuracy ranges from 0.15 to 0.44",
+            "HealthCare and Energy sector",
+            "Energy sector",
+            "0.44"
+          ],
+          "explanation": "The context explicitly states the accuracy range is 0.15 to 0.44 for the HealthCare and Energy sectors respectively, which supports the claim that Energy achieved the 0.44 accuracy.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

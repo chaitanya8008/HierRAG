@@ -1,0 +1,235 @@
+[
+  {
+    "question": "what datasets did they use?",
+    "answer": "They used a collected corpus of 3500 questions from the Internet and other sources such as books of general knowledge and history.",
+    "ground_truth": "Dataset of total 3500 questions from the Internet and other sources such as books of general knowledge questions, history, etc.",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Though Bengali is the seventh most spoken language in terms of number of native speakers BIBREF23, there is no standard corpus of questions available BIBREF0. We have collected total 3500 questions from the Internet and other sources such as books of general knowledge questions, history etc. The corpus contains the questions and the classes each question belongs to. The set of question categories is known as question taxonomy BIBREF0. We have used two layer taxonomy which was proposed by Xin Li, Dan Roth BIBREF24. This two layer taxonomy is made up of two classes which are Coarse Class and Finer Class. There are six coarse classes such as Numeric, Location, Entity, Description, Human and Abbreviation and fifty finer classes such as city, state, mountain, distance, count, definition, group, expression, substance, creative, vehicle etc as shown in the Table I BIBREF0.",
+      "A coarse-grained description of a system denotes large components while a fine-grained description denotes smaller sub-components of which the larger ones are composed of."
+    ],
+    "nav_thinking": "Section 7 explicitly discusses the collection of the 3500 questions used as the dataset, while Section 6 provides a brief overview of the dataset size and cross-validation methodology.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 3,
+      "matched_spans": 3,
+      "matched_list": [
+        "collected corpus of 3500 questions",
+        "from the Internet",
+        "other sources such as books of general knowledge and history"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "3500 questions",
+        "Internet",
+        "books of general knowledge questions",
+        "history"
+      ],
+      "explanation": "The generated answer accurately reflects the information provided in the context regarding the size and sources of the collected question corpus.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.4597,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.7895,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.9153,
+          "similarity": 0.0847,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "Though Bengali is the seventh most spoken language in terms of number of native speakers BIBREF23, t..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0041,
+          "similarity": 0.9959,
+          "answer_without": "They used a corpus of 3500 questions collected from the Internet and other sources such as books of general knowledge and history.",
+          "chunk_preview": "A coarse-grained description of a system denotes large components while a fine-grained description d..."
+        }
+      ]
+    },
+    "f1": 0.7895,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Though Bengali is the seventh most spoken language in terms of number of native speakers BIBREF23, there is no standard corpus of questions available BIBREF0. We have collected total 3500 questions from the Internet and other sources such as books of general knowledge questions, history etc. The corpus contains the questions and the classes each question belongs to. The set of question categories is known as question taxonomy BIBREF0. We have used two layer taxonomy which was proposed by Xin Li, Dan Roth BIBREF24. This two layer taxonomy is made up of two classes which are Coarse Class and Finer Class. There are six coarse classes such as Numeric, Location, Entity, Description, Human and Abbreviation and fifty finer classes such as city, state, mountain, distance, count, definition, group, expression, substance, creative, vehicle etc as shown in the Table I BIBREF0.",
+          "A coarse-grained description of a system denotes large components while a fine-grained description denotes smaller sub-components of which the larger ones are composed of."
+        ],
+        "answer": "They used a collected corpus of 3500 questions from the Internet and other sources such as books of general knowledge and history.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 3,
+          "matched_spans": 3,
+          "matched_list": [
+            "collected corpus of 3500 questions",
+            "from the Internet",
+            "other sources such as books of general knowledge and history"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "3500 questions",
+            "Internet",
+            "books of general knowledge questions",
+            "history"
+          ],
+          "explanation": "The generated answer accurately reflects the information provided in the context regarding the size and sources of the collected question corpus.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "what ml based approaches were compared?",
+    "answer": "The ML-based approaches compared are: MLP (Multilayer Perceptron), SVM (Support Vector Machine), NBC (Naive Bayes Classifier), Stochastic gradient descent, Gradient Boosting Classifier, K-NN (K-Nearest Neighbors), and RF (Random Forest).",
+    "ground_truth": "Multi-Layer Perceptron (MLP), Naive Bayes Classifier (NBC), Support Vector Machine (SVM), Gradient Boosting Classifier (GBC), Stochastic Gradient Descent (SGD), K Nearest Neighbour (K-NN) and Random Forest (RF)",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "MLP contains three layers - an input layer, an output layer and some hidden layers. Input layer receives the signal, the output layer gives a decision or prediction about the input and the computation of the MLP is conducted in the hidden layers. In our system, we use 100 layers. For weight optimization, we use Limited-memory Broyden\u2013Fletcher\u2013Goldfarb\u2013Shanno (LBFGS) optimization algorithm.",
+      "SVM gives an optimal hyper-plane and it maximizes the margin between classes. We use Radial Basis Function (RBF) kernel in our system to make decision boundary curve-shaped. For decision function shape, we use the original one-vs-one (ovo) decision function.",
+      "NBC is based on Bayes' Theorem which gives probability of an event occurrence based on some conditions related to that event. We use Multinomial Naive Bayes Classifier with smoothing parameter equals to 0.1. A zero probability cancels the effects of all the other probabilities.",
+      "Stochastic gradient descent optimizes an objective function with suitable smoothness properties BIBREF27. It selects few examples randomly instead of whole data for each iteration. We use 'L2' regularization for reduction of overfitting.",
+      "Gradient Boosting Classifier produces a prediction model consisting of weak prediction models. Gradient boosting uses decision trees. We use 100 boosting stages in this work.",
+      "K-NN is a supervised classification and regression algorithm. It uses the neighbours of the given sample to identify its class. K determines the number of neighbours needed to be considered. We set the value of K equals to 13 in this work.",
+      "RF is an ensemble learning technique. It constructs large number of decision trees during training and then predicts the majority class. We use 500 decision trees in the forest and \"entropy\" function to measure the quality of a split."
+    ],
+    "nav_thinking": "The paper explicitly lists the machine learning algorithms implemented and compared in sections 12 through 18. Section 3 provides additional context on classifiers commonly used in literature.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 7,
+      "matched_spans": 7,
+      "matched_list": [
+        "MLP (Multilayer Perceptron)",
+        "SVM (Support Vector Machine)",
+        "NBC (Naive Bayes Classifier)",
+        "Stochastic gradient descent",
+        "Gradient Boosting Classifier",
+        "K-NN (K-Nearest Neighbors)",
+        "RF (Random Forest)"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "MLP",
+        "SVM",
+        "NBC",
+        "Stochastic gradient descent",
+        "Gradient Boosting Classifier",
+        "K-NN",
+        "RF"
+      ],
+      "explanation": "All ML-based approaches listed in the answer are explicitly mentioned in the provided context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.0397,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.7636,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.0592,
+          "similarity": 0.9408,
+          "answer_without": "The ML-based approaches compared are SVM, NBC (Multinomial Naive Bayes Classifier), Stochastic gradient descent, Gradient Boosting Classifier, K-NN, and RF (Random Forest).",
+          "chunk_preview": "MLP contains three layers - an input layer, an output layer and some hidden layers. Input layer rece..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0828,
+          "similarity": 0.9172,
+          "answer_without": "The ML-based approaches compared are:\n*   MLP (Multilayer Perceptron)\n*   NBC (Multinomial Naive Bayes Classifier)\n*   Stochastic gradient descent\n*   Gradient Boosting Classifier\n*   K-NN (K-Nearest Neighbours)\n*   RF (Random Forest)",
+          "chunk_preview": "SVM gives an optimal hyper-plane and it maximizes the margin between classes. We use Radial Basis Fu..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0814,
+          "similarity": 0.9186,
+          "answer_without": "The ML-based approaches compared are MLP, SVM, Stochastic gradient descent, Gradient Boosting Classifier, K-NN, and RF.",
+          "chunk_preview": "NBC is based on Bayes' Theorem which gives probability of an event occurrence based on some conditio..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0153,
+          "similarity": 0.9847,
+          "answer_without": "The ML-based approaches compared are MLP (Multi-Layer Perceptron), SVM (Support Vector Machine), NBC (Naive Bayes Classifier), Gradient Boosting Classifier, K-NN (K-Nearest Neighbors), and RF (Random Forest).",
+          "chunk_preview": "Stochastic gradient descent optimizes an objective function with suitable smoothness properties BIBR..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.0172,
+          "similarity": 0.9828,
+          "answer_without": "The ML-based approaches compared are MLP (Multilayer Perceptron), SVM (Support Vector Machine), NBC (Naive Bayes Classifier), Stochastic gradient descent, K-NN (K-Nearest Neighbors), and RF (Random Forest).",
+          "chunk_preview": "Gradient Boosting Classifier produces a prediction model consisting of weak prediction models. Gradi..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.0071,
+          "similarity": 0.9929,
+          "answer_without": "The ML-based approaches compared are: MLP (Multilayer Perceptron), SVM (Support Vector Machine), NBC (Naive Bayes Classifier), Stochastic gradient descent, Gradient Boosting Classifier, and RF (Random Forest).",
+          "chunk_preview": "K-NN is a supervised classification and regression algorithm. It uses the neighbours of the given sa..."
+        },
+        {
+          "chunk_idx": 6,
+          "sensitivity": 0.0146,
+          "similarity": 0.9854,
+          "answer_without": "The ML-based approaches compared are: MLP (Multilayer Perceptron), SVM (Support Vector Machine), NBC (Naive Bayes Classifier), Stochastic gradient descent, Gradient Boosting Classifier, and K-NN (K-Nearest Neighbors).",
+          "chunk_preview": "RF is an ensemble learning technique. It constructs large number of decision trees during training a..."
+        }
+      ]
+    },
+    "f1": 0.7636,
+    "exact_match": 0.0,
+    "gemini_calls": 9,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "MLP contains three layers - an input layer, an output layer and some hidden layers. Input layer receives the signal, the output layer gives a decision or prediction about the input and the computation of the MLP is conducted in the hidden layers. In our system, we use 100 layers. For weight optimization, we use Limited-memory Broyden\u2013Fletcher\u2013Goldfarb\u2013Shanno (LBFGS) optimization algorithm.",
+          "SVM gives an optimal hyper-plane and it maximizes the margin between classes. We use Radial Basis Function (RBF) kernel in our system to make decision boundary curve-shaped. For decision function shape, we use the original one-vs-one (ovo) decision function.",
+          "NBC is based on Bayes' Theorem which gives probability of an event occurrence based on some conditions related to that event. We use Multinomial Naive Bayes Classifier with smoothing parameter equals to 0.1. A zero probability cancels the effects of all the other probabilities.",
+          "Stochastic gradient descent optimizes an objective function with suitable smoothness properties BIBREF27. It selects few examples randomly instead of whole data for each iteration. We use 'L2' regularization for reduction of overfitting.",
+          "Gradient Boosting Classifier produces a prediction model consisting of weak prediction models. Gradient boosting uses decision trees. We use 100 boosting stages in this work.",
+          "K-NN is a supervised classification and regression algorithm. It uses the neighbours of the given sample to identify its class. K determines the number of neighbours needed to be considered. We set the value of K equals to 13 in this work.",
+          "RF is an ensemble learning technique. It constructs large number of decision trees during training and then predicts the majority class. We use 500 decision trees in the forest and \"entropy\" function to measure the quality of a split."
+        ],
+        "answer": "The ML-based approaches compared are: MLP (Multilayer Perceptron), SVM (Support Vector Machine), NBC (Naive Bayes Classifier), Stochastic gradient descent, Gradient Boosting Classifier, K-NN (K-Nearest Neighbors), and RF (Random Forest).",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 7,
+          "matched_spans": 7,
+          "matched_list": [
+            "MLP (Multilayer Perceptron)",
+            "SVM (Support Vector Machine)",
+            "NBC (Naive Bayes Classifier)",
+            "Stochastic gradient descent",
+            "Gradient Boosting Classifier",
+            "K-NN (K-Nearest Neighbors)",
+            "RF (Random Forest)"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "MLP",
+            "SVM",
+            "NBC",
+            "Stochastic gradient descent",
+            "Gradient Boosting Classifier",
+            "K-NN",
+            "RF"
+          ],
+          "explanation": "All ML-based approaches listed in the answer are explicitly mentioned in the provided context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

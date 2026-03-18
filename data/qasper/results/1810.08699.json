@@ -1,0 +1,205 @@
+[
+  {
+    "question": "what ner models were evaluated?",
+    "answer": "The evaluated NER models were Stanford NER, spaCy 2.0, and a recurrent model using bidirectional LSTM cells for character-based feature extraction and a CRF layer.",
+    "ground_truth": "Stanford NER spaCy 2.0  recurrent model with a CRF top layer",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "In this section we describe a number of experiments targeted to compare the performance of popular named entity recognition algorithms on our data. We trained and evaluated Stanford NER, spaCy 2.0, and a recurrent model similar to BIBREF13 , BIBREF14 that uses bidirectional LSTM cells for character-based feature extraction and CRF, described in Guillaume Genthial's Sequence Tagging with Tensorflow blog post BIBREF15 .",
+      "Stanford NER is conditional random fields (CRF) classifier based on lexical and contextual features such as the current word, character-level n-grams of up to length 6 at its beginning and the end, previous and next words, word shape and sequence features BIBREF16 . spaCy 2.0 uses a CNN-based transition system for named entity recognition. For each token, a Bloom embedding is calculated based on its lowercase form, prefix, suffix and shape, then using residual CNNs, a contextual representation of that token is extracted that potentially draws information from up to 4 tokens from each side BIBREF17 . Each update of the transition system's configuration is a classification task that uses the contextual representation of the top token on the stack, preceding and succeeding tokens, first two tokens of the buffer, and their leftmost, second leftmost, rightmost, second rightmost children.",
+      "The valid transition with the highest score is applied to the system. This approach reportedly performs within 1% of the current state-of-the-art for English . In our experiments, we tried out 50-, 100-, 200- and 300-dimensional pre-trained GloVe embeddings. Due to time constraints, we did not tune the rest of hyperparameters and used their default values. The main model that we focused on was the recurrent model with a CRF top layer, and the above-mentioned methods served mostly as baselines. The distinctive feature of this approach is the way contextual word embeddings are formed. For each token separately, to capture its word shape features, character-based representation is extracted using a bidirectional LSTM BIBREF18 . This representation gets concatenated with a distributional word vector such as GloVe, forming an intermediate word embedding.",
+      "Using another bidirectional LSTM cell on these intermediate word embeddings, the contextual representation of tokens is obtained (Figure FIGREF17 ). Finally, a CRF layer labels the sequence of these contextual representations. In our experiments, we used Guillaume Genthial's implementation of the algorithm. We set the size of character-based biLSTM to 100 and the size of second biLSTM network to 300."
+    ],
+    "nav_thinking": "Section 8 explicitly lists the models evaluated, and Section 9 provides the technical specifications for those models.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 3,
+      "matched_spans": 3,
+      "matched_list": [
+        "Stanford NER",
+        "spaCy 2.0",
+        "recurrent model using bidirectional LSTM cells for character-based feature extraction and a CRF layer"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "Stanford NER",
+        "spaCy 2.0",
+        "recurrent model",
+        "bidirectional LSTM cells",
+        "character-based feature extraction",
+        "CRF"
+      ],
+      "explanation": "All models and technical specifications mentioned in the answer are explicitly supported by the provided context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.1347,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.5556,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.2683,
+          "similarity": 0.7317,
+          "answer_without": "The evaluated NER models were Stanford NER, spaCy 2.0, and a recurrent model with a CRF top layer.",
+          "chunk_preview": "In this section we describe a number of experiments targeted to compare the performance of popular n..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.2556,
+          "similarity": 0.7444,
+          "answer_without": "The evaluated NER models were Stanford NER, spaCy 2.0, and a recurrent model with a CRF top layer (based on Guillaume Genthial's implementation).",
+          "chunk_preview": "Stanford NER is conditional random fields (CRF) classifier based on lexical and contextual features ..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0109,
+          "similarity": 0.9891,
+          "answer_without": "The evaluated NER models were Stanford NER, spaCy 2.0, and a recurrent model using bidirectional LSTM cells for character-based feature extraction and a CRF layer (based on Guillaume Genthial's implementation).",
+          "chunk_preview": "The valid transition with the highest score is applied to the system. This approach reportedly perfo..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0038,
+          "similarity": 0.9962,
+          "answer_without": "The evaluated NER models were Stanford NER, spaCy 2.0, and a recurrent model using bidirectional LSTM cells for character-based feature extraction and a CRF top layer.",
+          "chunk_preview": "Using another bidirectional LSTM cell on these intermediate word embeddings, the contextual represen..."
+        }
+      ]
+    },
+    "f1": 0.5556,
+    "exact_match": 0.0,
+    "gemini_calls": 6,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "In this section we describe a number of experiments targeted to compare the performance of popular named entity recognition algorithms on our data. We trained and evaluated Stanford NER, spaCy 2.0, and a recurrent model similar to BIBREF13 , BIBREF14 that uses bidirectional LSTM cells for character-based feature extraction and CRF, described in Guillaume Genthial's Sequence Tagging with Tensorflow blog post BIBREF15 .",
+          "Stanford NER is conditional random fields (CRF) classifier based on lexical and contextual features such as the current word, character-level n-grams of up to length 6 at its beginning and the end, previous and next words, word shape and sequence features BIBREF16 . spaCy 2.0 uses a CNN-based transition system for named entity recognition. For each token, a Bloom embedding is calculated based on its lowercase form, prefix, suffix and shape, then using residual CNNs, a contextual representation of that token is extracted that potentially draws information from up to 4 tokens from each side BIBREF17 . Each update of the transition system's configuration is a classification task that uses the contextual representation of the top token on the stack, preceding and succeeding tokens, first two tokens of the buffer, and their leftmost, second leftmost, rightmost, second rightmost children.",
+          "The valid transition with the highest score is applied to the system. This approach reportedly performs within 1% of the current state-of-the-art for English . In our experiments, we tried out 50-, 100-, 200- and 300-dimensional pre-trained GloVe embeddings. Due to time constraints, we did not tune the rest of hyperparameters and used their default values. The main model that we focused on was the recurrent model with a CRF top layer, and the above-mentioned methods served mostly as baselines. The distinctive feature of this approach is the way contextual word embeddings are formed. For each token separately, to capture its word shape features, character-based representation is extracted using a bidirectional LSTM BIBREF18 . This representation gets concatenated with a distributional word vector such as GloVe, forming an intermediate word embedding.",
+          "Using another bidirectional LSTM cell on these intermediate word embeddings, the contextual representation of tokens is obtained (Figure FIGREF17 ). Finally, a CRF layer labels the sequence of these contextual representations. In our experiments, we used Guillaume Genthial's implementation of the algorithm. We set the size of character-based biLSTM to 100 and the size of second biLSTM network to 300."
+        ],
+        "answer": "The evaluated NER models were Stanford NER, spaCy 2.0, and a recurrent model using bidirectional LSTM cells for character-based feature extraction and a CRF layer.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 3,
+          "matched_spans": 3,
+          "matched_list": [
+            "Stanford NER",
+            "spaCy 2.0",
+            "recurrent model using bidirectional LSTM cells for character-based feature extraction and a CRF layer"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "Stanford NER",
+            "spaCy 2.0",
+            "recurrent model",
+            "bidirectional LSTM cells",
+            "character-based feature extraction",
+            "CRF"
+          ],
+          "explanation": "All models and technical specifications mentioned in the answer are explicitly supported by the provided context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "what is the source of the news sentences?",
+    "answer": "The source of the news sentences is ilur.am.",
+    "ground_truth": "ilur.am",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "In order to evaluate the models trained on generated data, we manually annotated a named entities dataset comprising 53453 tokens and 2566 sentences selected from over 250 news texts from ilur.am. This dataset is comparable in size with the test sets of other languages (Table TABREF10 ). Included sentences are from political, sports, local and world news (Figures FIGREF8 , FIGREF9 ), covering the period between August 2012 and July 2018. The dataset provides annotations for 3 popular named entity classes: people (PER), organizations (ORG), and locations (LOC), and is released in CoNLL03 format with IOB tagging scheme. Tokens and sentences were segmented according to the UD standards for the Armenian language BIBREF11 . During annotation, we generally relied on categories and guidelines assembled by BBN Technologies for TREC 2002 question answering track. Only named entities corresponding to BBN's person name category were tagged as PER.",
+      "Those include proper names of people, including fictional people, first and last names, family names, unique nicknames. Similarly, organization name categories, including company names, government agencies, educational and academic institutions, sports clubs, musical ensembles and other groups, hospitals, museums, newspaper names, were marked as ORG. However, unlike BBN, we did not mark adjectival forms of organization names as named entities. BBN's gpe name, facility name, location name categories were combined and annotated as LOC. We ignored entities of other categories (e.g. works of art, law, or events), including those cases where an ORG, LOC or PER entity was inside an entity of extraneous type (e.g. \u0540\u0540 (RA) in \u0540\u0540 \u0554\u0580\u0565\u0561\u056f\u0561\u0576 \u0555\u0580\u0565\u0576\u057d\u0563\u056b\u0580\u0584 (RA Criminal Code) was not annotated as LOC). Quotation marks around a named entity were not annotated unless those quotations were a part of that entity's full official name (e.g. \u00ab\u0546\u0561\u056b\u0580\u056b\u057f \u0563\u0578\u0580\u056e\u0561\u0580\u0561\u0576\u00bb \u0553\u0532\u0538 (\"Nairit Plant\" CJSC)).",
+      "Depending on context, metonyms such as \u053f\u0580\u0565\u0574\u056c (Kremlin), \u0532\u0561\u0572\u0580\u0561\u0574\u0575\u0561\u0576 26 (Baghramyan 26) were annotated as ORG when referring to respective government agencies. Likewise, country or city names were also tagged as ORG when referring to sports teams representing them."
+    ],
+    "nav_thinking": "The summary for section 6 explicitly states that the gold-standard test dataset consists of news texts from 'ilur.am'.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 1,
+      "matched_spans": 1,
+      "matched_list": [
+        "The source of the news sentences is ilur.am"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "53453 tokens",
+        "2566 sentences",
+        "over 250 news texts",
+        "ilur.am",
+        "August 2012 and July 2018"
+      ],
+      "explanation": "The context explicitly states that the sentences were selected from over 250 news texts from ilur.am.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.2228,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.4,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.6684,
+          "similarity": 0.3316,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "In order to evaluate the models trained on generated data, we manually annotated a named entities da..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The source of the news sentences is ilur.am.",
+          "chunk_preview": "Those include proper names of people, including fictional people, first and last names, family names..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The source of the news sentences is ilur.am.",
+          "chunk_preview": "Depending on context, metonyms such as \u053f\u0580\u0565\u0574\u056c (Kremlin), \u0532\u0561\u0572\u0580\u0561\u0574\u0575\u0561\u0576 26 (Baghramyan 26) were annotated ..."
+        }
+      ]
+    },
+    "f1": 0.4,
+    "exact_match": 0.0,
+    "gemini_calls": 5,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "In order to evaluate the models trained on generated data, we manually annotated a named entities dataset comprising 53453 tokens and 2566 sentences selected from over 250 news texts from ilur.am. This dataset is comparable in size with the test sets of other languages (Table TABREF10 ). Included sentences are from political, sports, local and world news (Figures FIGREF8 , FIGREF9 ), covering the period between August 2012 and July 2018. The dataset provides annotations for 3 popular named entity classes: people (PER), organizations (ORG), and locations (LOC), and is released in CoNLL03 format with IOB tagging scheme. Tokens and sentences were segmented according to the UD standards for the Armenian language BIBREF11 . During annotation, we generally relied on categories and guidelines assembled by BBN Technologies for TREC 2002 question answering track. Only named entities corresponding to BBN's person name category were tagged as PER.",
+          "Those include proper names of people, including fictional people, first and last names, family names, unique nicknames. Similarly, organization name categories, including company names, government agencies, educational and academic institutions, sports clubs, musical ensembles and other groups, hospitals, museums, newspaper names, were marked as ORG. However, unlike BBN, we did not mark adjectival forms of organization names as named entities. BBN's gpe name, facility name, location name categories were combined and annotated as LOC. We ignored entities of other categories (e.g. works of art, law, or events), including those cases where an ORG, LOC or PER entity was inside an entity of extraneous type (e.g. \u0540\u0540 (RA) in \u0540\u0540 \u0554\u0580\u0565\u0561\u056f\u0561\u0576 \u0555\u0580\u0565\u0576\u057d\u0563\u056b\u0580\u0584 (RA Criminal Code) was not annotated as LOC). Quotation marks around a named entity were not annotated unless those quotations were a part of that entity's full official name (e.g. \u00ab\u0546\u0561\u056b\u0580\u056b\u057f \u0563\u0578\u0580\u056e\u0561\u0580\u0561\u0576\u00bb \u0553\u0532\u0538 (\"Nairit Plant\" CJSC)).",
+          "Depending on context, metonyms such as \u053f\u0580\u0565\u0574\u056c (Kremlin), \u0532\u0561\u0572\u0580\u0561\u0574\u0575\u0561\u0576 26 (Baghramyan 26) were annotated as ORG when referring to respective government agencies. Likewise, country or city names were also tagged as ORG when referring to sports teams representing them."
+        ],
+        "answer": "The source of the news sentences is ilur.am.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 1,
+          "matched_spans": 1,
+          "matched_list": [
+            "The source of the news sentences is ilur.am"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "53453 tokens",
+            "2566 sentences",
+            "over 250 news texts",
+            "ilur.am",
+            "August 2012 and July 2018"
+          ],
+          "explanation": "The context explicitly states that the sentences were selected from over 250 news texts from ilur.am.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

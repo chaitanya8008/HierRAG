@@ -1,0 +1,285 @@
+[
+  {
+    "question": "On which benchmarks they achieve the state of the art?",
+    "answer": "They achieve state-of-the-art accuracy on the SimpleQuestions (single-relation) and WebQSP (multi-relation) QA benchmarks.",
+    "ground_truth": "SimpleQuestions WebQSP",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Relation detection is a core component for many NLP applications including Knowledge Base Question Answering (KBQA). In this paper, we propose a hierarchical recurrent neural network enhanced by residual learning that detects KB relations given an input question. Our method uses deep residual bidirectional LSTMs to compare questions and relation names via different hierarchies of abstraction. Additionally, we propose a simple KBQA system that integrates entity linking and our proposed relation detector to enable one enhance another. Experimental results evidence that our approach achieves not only outstanding relation detection performance, but more importantly, it helps our KBQA system to achieve state-of-the-art accuracy for both single-relation (SimpleQuestions) and multi-relation (WebQSP) QA benchmarks."
+    ],
+    "nav_thinking": "The abstract explicitly mentions achieving state-of-the-art accuracy on the SimpleQuestions and WebQSP datasets, while the results sections provide the detailed performance metrics and comparisons.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 1,
+      "matched_spans": 1,
+      "matched_list": [
+        "state-of-the-art accuracy on the SimpleQuestions (single-relation) and WebQSP (multi-relation) QA benchmarks"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "SimpleQuestions",
+        "single-relation",
+        "WebQSP",
+        "multi-relation",
+        "state-of-the-art accuracy"
+      ],
+      "explanation": "The generated answer accurately reflects the information provided in the context regarding the benchmarks where the system achieves state-of-the-art results.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 1.0,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.2222,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 1.0,
+          "similarity": 0.0,
+          "answer_without": "",
+          "chunk_preview": "Relation detection is a core component for many NLP applications including Knowledge Base Question A...",
+          "note": "single chunk \u2014 sensitivity trivially 1.0"
+        }
+      ]
+    },
+    "f1": 0.2222,
+    "exact_match": 0.0,
+    "gemini_calls": 3,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Relation detection is a core component for many NLP applications including Knowledge Base Question Answering (KBQA). In this paper, we propose a hierarchical recurrent neural network enhanced by residual learning that detects KB relations given an input question. Our method uses deep residual bidirectional LSTMs to compare questions and relation names via different hierarchies of abstraction. Additionally, we propose a simple KBQA system that integrates entity linking and our proposed relation detector to enable one enhance another. Experimental results evidence that our approach achieves not only outstanding relation detection performance, but more importantly, it helps our KBQA system to achieve state-of-the-art accuracy for both single-relation (SimpleQuestions) and multi-relation (WebQSP) QA benchmarks."
+        ],
+        "answer": "They achieve state-of-the-art accuracy on the SimpleQuestions (single-relation) and WebQSP (multi-relation) QA benchmarks.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 1,
+          "matched_spans": 1,
+          "matched_list": [
+            "state-of-the-art accuracy on the SimpleQuestions (single-relation) and WebQSP (multi-relation) QA benchmarks"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "SimpleQuestions",
+            "single-relation",
+            "WebQSP",
+            "multi-relation",
+            "state-of-the-art accuracy"
+          ],
+          "explanation": "The generated answer accurately reflects the information provided in the context regarding the benchmarks where the system achieves state-of-the-art results.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "What they use in their propsoed framework?",
+    "answer": "They use word-level and relation-level representations, word embeddings, two BiLSTMs with shared parameters, and max-pooling.",
+    "ground_truth": "break the relation names into word sequences  relation-level and word-level relation representations bidirectional LSTMs (BiLSTMs)  residual learning method",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "This section describes our hierarchical sequence matching with residual learning approach for relation detection. In order to match the question to different aspects of a relation (with different abstraction levels), we deal with three problems as follows on learning question/relation representations.",
+      "We provide our model with both types of relation representation: word-level and relation-level. Therefore, the input relation becomes $\\mathbf {r}=\\lbrace r^{word}_1,\\cdots ,r^{word}_{M_1}\\rbrace  \\cup \\lbrace r^{rel}_1,\\cdots ,r^{rel}_{M_2}\\rbrace $ , where the first $M_1$ tokens are words (e.g. {episode, written}), and the last $M_2$ tokens are relation names, e.g., {episode_written} or {starring_roles, series} (when the target is a chain like in Figure 1 (b)). We transform each token above to its word embedding then use two BiLSTMs (with shared parameters) to get their hidden representations $[\\mathbf {B}^{word}_{1:M_1}:\\mathbf {B}^{rel}_{1:M_2}]$ (each row vector $\\mathbf {\\beta }_i$ is the concatenation between forward/backward representations at $i$ ). We initialize the relation sequence LSTMs with the final state representations of the word sequence, as a back-off for unseen relations. We apply one max-pooling on these two sets of vectors and get the final relation representation $\\mathbf {h}^r$ ."
+    ],
+    "nav_thinking": "The proposed framework is built upon the HR-BiLSTM model, which is detailed in the sections describing the model architecture, specifically the hierarchical sequence matching and representation construction.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 4,
+      "matched_spans": 4,
+      "matched_list": [
+        "word-level and relation-level representations",
+        "word embeddings",
+        "two BiLSTMs with shared parameters",
+        "max-pooling"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "word-level",
+        "relation-level",
+        "word embedding",
+        "two BiLSTMs",
+        "shared parameters",
+        "max-pooling"
+      ],
+      "explanation": "All components mentioned in the generated answer are explicitly described in the provided context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.4549,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.3871,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.0512,
+          "similarity": 0.9488,
+          "answer_without": "They use word-level and relation-level representations, two BiLSTMs with shared parameters, and max-pooling.",
+          "chunk_preview": "This section describes our hierarchical sequence matching with residual learning approach for relati..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.8585,
+          "similarity": 0.1415,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "We provide our model with both types of relation representation: word-level and relation-level. Ther..."
+        }
+      ]
+    },
+    "f1": 0.3871,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "This section describes our hierarchical sequence matching with residual learning approach for relation detection. In order to match the question to different aspects of a relation (with different abstraction levels), we deal with three problems as follows on learning question/relation representations.",
+          "We provide our model with both types of relation representation: word-level and relation-level. Therefore, the input relation becomes $\\mathbf {r}=\\lbrace r^{word}_1,\\cdots ,r^{word}_{M_1}\\rbrace  \\cup \\lbrace r^{rel}_1,\\cdots ,r^{rel}_{M_2}\\rbrace $ , where the first $M_1$ tokens are words (e.g. {episode, written}), and the last $M_2$ tokens are relation names, e.g., {episode_written} or {starring_roles, series} (when the target is a chain like in Figure 1 (b)). We transform each token above to its word embedding then use two BiLSTMs (with shared parameters) to get their hidden representations $[\\mathbf {B}^{word}_{1:M_1}:\\mathbf {B}^{rel}_{1:M_2}]$ (each row vector $\\mathbf {\\beta }_i$ is the concatenation between forward/backward representations at $i$ ). We initialize the relation sequence LSTMs with the final state representations of the word sequence, as a back-off for unseen relations. We apply one max-pooling on these two sets of vectors and get the final relation representation $\\mathbf {h}^r$ ."
+        ],
+        "answer": "They use word-level and relation-level representations, word embeddings, two BiLSTMs with shared parameters, and max-pooling.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 4,
+          "matched_spans": 4,
+          "matched_list": [
+            "word-level and relation-level representations",
+            "word embeddings",
+            "two BiLSTMs with shared parameters",
+            "max-pooling"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "word-level",
+            "relation-level",
+            "word embedding",
+            "two BiLSTMs",
+            "shared parameters",
+            "max-pooling"
+          ],
+          "explanation": "All components mentioned in the generated answer are explicitly described in the provided context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "What does KBQA abbreviate for",
+    "answer": "Knowledge Base Question Answering",
+    "ground_truth": "Knowledge Base Question Answering",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Relation detection is a core component for many NLP applications including Knowledge Base Question Answering (KBQA). In this paper, we propose a hierarchical recurrent neural network enhanced by residual learning that detects KB relations given an input question. Our method uses deep residual bidirectional LSTMs to compare questions and relation names via different hierarchies of abstraction. Additionally, we propose a simple KBQA system that integrates entity linking and our proposed relation detector to enable one enhance another. Experimental results evidence that our approach achieves not only outstanding relation detection performance, but more importantly, it helps our KBQA system to achieve state-of-the-art accuracy for both single-relation (SimpleQuestions) and multi-relation (WebQSP) QA benchmarks.",
+      "Knowledge Base Question Answering (KBQA) systems answer questions by obtaining information from KB tuples BIBREF0 , BIBREF1 , BIBREF2 , BIBREF3 , BIBREF4 , BIBREF5 . For an input question, these systems typically generate a KB query, which can be executed to retrieve the answers from a KB. Figure 1 illustrates the process used to parse two sample questions in a KBQA system: (a) a single-relation question, which can be answered with a single $<$ head-entity, relation, tail-entity $>$ KB tuple BIBREF6 , BIBREF7 , BIBREF2 ; and (b) a more complex case, where some constraints need to be handled for multiple entities in the question. The KBQA system in the figure performs two key tasks: (1) entity linking, which links $n$ -grams in questions to KB entities, and (2) relation detection, which identifies the KB relation(s) a question refers to.",
+      "The main focus of this work is to improve the relation detection subtask and further explore how it can contribute to the KBQA system. Although general relation detection methods are well studied in the NLP community, such studies usually do not take the end task of KBQA into consideration. As a result, there is a significant gap between general relation detection studies and KB-specific relation detection. First, in most general relation detection tasks, the number of target relations is limited, normally smaller than 100. In contrast, in KBQA even a small KB, like Freebase2M BIBREF2 , contains more than 6,000 relation types. Second, relation detection for KBQA often becomes a zero-shot learning task, since some test instances may have unseen relations in the training data. For example, the SimpleQuestions BIBREF2 data set has 14% of the golden test relations not observed in golden training tuples.",
+      "Third, as shown in Figure 1 (b), for some KBQA tasks like WebQuestions BIBREF0 , we need to predict a chain of relations instead of a single relation. This increases the number of target relation types and the sizes of candidate relation pools, further increasing the difficulty of KB relation detection. Owing to these reasons, KB relation detection is significantly more challenging compared to general relation detection tasks. This paper improves KB relation detection to cope with the problems mentioned above. First, in order to deal with the unseen relations, we propose to break the relation names into word sequences for question-relation matching. Second, noticing that original relation names can sometimes help to match longer question contexts, we propose to build both relation-level and word-level relation representations.",
+      "Third, we use deep bidirectional LSTMs (BiLSTMs) to learn different levels of question representations in order to match the different levels of relation information. Finally, we propose a residual learning method for sequence matching, which makes the model training easier and results in more abstract (deeper) question representations, thus improves hierarchical matching. In order to assess how the proposed improved relation detection could benefit the KBQA end task, we also propose a simple KBQA implementation composed of two-step relation detection. Given an input question and a set of candidate entities retrieved by an entity linker based on the question, our proposed relation detection model plays a key role in the KBQA process: (1) Re-ranking the entity candidates according to whether they connect to high confident relations detected from the raw question text by the relation detection model.",
+      "This step is important to deal with the ambiguities normally present in entity linking results. (2) Finding the core relation (chains) for each topic entity selection from a much smaller candidate entity set after re-ranking. The above steps are followed by an optional constraint detection step, when the question cannot be answered by single relations (e.g., multiple entities in the question). Finally the highest scored query from the above steps is used to query the KB for answers. Our main contributions include: (i) An improved relation detection model by hierarchical matching between questions and relations with residual learning; (ii) We demonstrate that the improved relation detector enables our simple KBQA system to achieve state-of-the-art results on both single-relation and multi-relation KBQA tasks."
+    ],
+    "nav_thinking": "The term KBQA is introduced and used throughout the paper, but the Abstract and Introduction are the most likely places where the abbreviation is explicitly defined in the context of the research topic.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 1,
+      "matched_spans": 1,
+      "matched_list": [
+        "Knowledge Base Question Answering"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "Knowledge Base Question Answering (KBQA)"
+      ],
+      "explanation": "The context explicitly defines KBQA as an abbreviation for Knowledge Base Question Answering.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.0,
+      "most_influential_idx": 0,
+      "baseline_f1": 1.0,
+      "baseline_em": 1.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "Knowledge Base Question Answering",
+          "chunk_preview": "Relation detection is a core component for many NLP applications including Knowledge Base Question A..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "Knowledge Base Question Answering",
+          "chunk_preview": "Knowledge Base Question Answering (KBQA) systems answer questions by obtaining information from KB t..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "Knowledge Base Question Answering",
+          "chunk_preview": "The main focus of this work is to improve the relation detection subtask and further explore how it ..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "Knowledge Base Question Answering",
+          "chunk_preview": "Third, as shown in Figure 1 (b), for some KBQA tasks like WebQuestions BIBREF0 , we need to predict ..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "Knowledge Base Question Answering",
+          "chunk_preview": "Third, we use deep bidirectional LSTMs (BiLSTMs) to learn different levels of question representatio..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "Knowledge Base Question Answering",
+          "chunk_preview": "This step is important to deal with the ambiguities normally present in entity linking results. (2) ..."
+        }
+      ]
+    },
+    "f1": 1.0,
+    "exact_match": 1.0,
+    "gemini_calls": 8,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Relation detection is a core component for many NLP applications including Knowledge Base Question Answering (KBQA). In this paper, we propose a hierarchical recurrent neural network enhanced by residual learning that detects KB relations given an input question. Our method uses deep residual bidirectional LSTMs to compare questions and relation names via different hierarchies of abstraction. Additionally, we propose a simple KBQA system that integrates entity linking and our proposed relation detector to enable one enhance another. Experimental results evidence that our approach achieves not only outstanding relation detection performance, but more importantly, it helps our KBQA system to achieve state-of-the-art accuracy for both single-relation (SimpleQuestions) and multi-relation (WebQSP) QA benchmarks.",
+          "Knowledge Base Question Answering (KBQA) systems answer questions by obtaining information from KB tuples BIBREF0 , BIBREF1 , BIBREF2 , BIBREF3 , BIBREF4 , BIBREF5 . For an input question, these systems typically generate a KB query, which can be executed to retrieve the answers from a KB. Figure 1 illustrates the process used to parse two sample questions in a KBQA system: (a) a single-relation question, which can be answered with a single $<$ head-entity, relation, tail-entity $>$ KB tuple BIBREF6 , BIBREF7 , BIBREF2 ; and (b) a more complex case, where some constraints need to be handled for multiple entities in the question. The KBQA system in the figure performs two key tasks: (1) entity linking, which links $n$ -grams in questions to KB entities, and (2) relation detection, which identifies the KB relation(s) a question refers to.",
+          "The main focus of this work is to improve the relation detection subtask and further explore how it can contribute to the KBQA system. Although general relation detection methods are well studied in the NLP community, such studies usually do not take the end task of KBQA into consideration. As a result, there is a significant gap between general relation detection studies and KB-specific relation detection. First, in most general relation detection tasks, the number of target relations is limited, normally smaller than 100. In contrast, in KBQA even a small KB, like Freebase2M BIBREF2 , contains more than 6,000 relation types. Second, relation detection for KBQA often becomes a zero-shot learning task, since some test instances may have unseen relations in the training data. For example, the SimpleQuestions BIBREF2 data set has 14% of the golden test relations not observed in golden training tuples.",
+          "Third, as shown in Figure 1 (b), for some KBQA tasks like WebQuestions BIBREF0 , we need to predict a chain of relations instead of a single relation. This increases the number of target relation types and the sizes of candidate relation pools, further increasing the difficulty of KB relation detection. Owing to these reasons, KB relation detection is significantly more challenging compared to general relation detection tasks. This paper improves KB relation detection to cope with the problems mentioned above. First, in order to deal with the unseen relations, we propose to break the relation names into word sequences for question-relation matching. Second, noticing that original relation names can sometimes help to match longer question contexts, we propose to build both relation-level and word-level relation representations.",
+          "Third, we use deep bidirectional LSTMs (BiLSTMs) to learn different levels of question representations in order to match the different levels of relation information. Finally, we propose a residual learning method for sequence matching, which makes the model training easier and results in more abstract (deeper) question representations, thus improves hierarchical matching. In order to assess how the proposed improved relation detection could benefit the KBQA end task, we also propose a simple KBQA implementation composed of two-step relation detection. Given an input question and a set of candidate entities retrieved by an entity linker based on the question, our proposed relation detection model plays a key role in the KBQA process: (1) Re-ranking the entity candidates according to whether they connect to high confident relations detected from the raw question text by the relation detection model.",
+          "This step is important to deal with the ambiguities normally present in entity linking results. (2) Finding the core relation (chains) for each topic entity selection from a much smaller candidate entity set after re-ranking. The above steps are followed by an optional constraint detection step, when the question cannot be answered by single relations (e.g., multiple entities in the question). Finally the highest scored query from the above steps is used to query the KB for answers. Our main contributions include: (i) An improved relation detection model by hierarchical matching between questions and relations with residual learning; (ii) We demonstrate that the improved relation detector enables our simple KBQA system to achieve state-of-the-art results on both single-relation and multi-relation KBQA tasks."
+        ],
+        "answer": "Knowledge Base Question Answering",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 1,
+          "matched_spans": 1,
+          "matched_list": [
+            "Knowledge Base Question Answering"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "Knowledge Base Question Answering (KBQA)"
+          ],
+          "explanation": "The context explicitly defines KBQA as an abbreviation for Knowledge Base Question Answering.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,224 @@
+[
+  {
+    "question": "What is the state-of-the-art model for the task?",
+    "answer": "The provided context does not explicitly name a specific \"state-of-the-art\" model, though it states that the authors' model performs better than other neural models (such as CC, OpATT, and NCP+CC) on the development and test sets.",
+    "ground_truth": "OpATT BIBREF6 Neural Content Planning with conditional copy (NCP+CC) BIBREF4",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Table TABREF23 displays the automatic evaluation results on both development and test set. We chose Conditional Copy (CC) model as our baseline, which is the best model in Wiseman. We included reported scores with updated IE model by Puduppully and our implementation's result on CC in this paper. Also, we compared our models with other existing works on this dataset including OpATT BIBREF6 and Neural Content Planning with conditional copy (NCP+CC) BIBREF4. In addition, we implemented three other hierarchical encoders that encoded tables' row dimension information in both record-level and row-level to compare with the hierarchical structure of encoder in our model. The decoder was equipped with dual attention BIBREF9. The one with LSTM cell is similar to the one in N18-2097 with 1 layer from {1,2,3}. The one with CNN cell BIBREF10 has kernel width 3 from {3, 5} and 10 layer from {5,10,15,20}.",
+      "The one with transformer-style encoder (MHSA) BIBREF11 has 8 head from {8, 10} and 5 layer from {2,3,4,5,6}. The heads and layers mentioned above were for both record-level encoder and row-level encoder respectively. The self-attention (SA) cell we used, as described in Section SECREF3, achieved better overall performance in terms of F1% of CS, CO and BLEU among the hierarchical encoders. Also we implemented a template system same as the one used in Wiseman which outputted eight sentences: an introductory sentence (two teams' points and who win), six top players' statistics (ranked by their points) and a conclusion sentence. We refer the readers to Wiseman's paper for more detailed information on templates. The gold reference's result is also included in Table TABREF23.",
+      "Overall, our model performs better than other neural models on both development and test set in terms of RG's P%, F1% score of CS, CO and BLEU, indicating our model's clear improvement on generating high-fidelity, informative and fluent texts. Also, our model with three dimension representations outperforms hierarchical encoders with only row dimension representation on development set. This indicates that cell and time dimension representation are important in representing the tables. Compared to reported baseline result in Wiseman, we achieved improvement of $22.27\\%$ in terms of RG, $26.84\\%$ in terms of CS F1%, $35.28\\%$ in terms of CO and $18.75\\%$ in terms of BLEU on test set. Unsurprisingly, template system achieves best on RG P% and CS R% due to the included domain knowledge. Also, the high RG # and low CS P% indicates that template will include vast information while many of them are deemed redundant.",
+      "In addition, the low CO and low BLEU indicates that the rigid structure of the template will produce texts that aren't as adaptive to the given tables and natural as those produced by neural models. Also, we conducted ablation study on our model to evaluate each component's contribution on development set. Based on the results, the absence of row-level encoder hurts our model's performance across all metrics especially the content selection ability. Row, column and time dimension information are important to the modeling of tables because subtracting any of them will result in performance drop. Also, position embedding is critical when modeling time dimension information according to the results. In addition, record fusion gate plays an important role because BLEU, CO, RG P% and CS P% drop significantly after subtracting it from full model. Results show that each component in the model contributes to the overall performance.",
+      "In addition, we compare our model with delayed copy model (DEL) BIBREF12 along with gold text, template system (TEM), conditional copy (CC) BIBREF2 and NCP+CC (NCP) BIBREF4. Li's model generate a template at first and then fill in the slots with delayed copy mechanism. Since its result in Li's paper was evaluated by IE model trained by Wiseman and \u201crelexicalization\u201d by Li, we adopted the corresponding IE model and re-implement \u201crelexicalization\u201d as suggested by Li for fair comparison. Please note that CC's evaluation results via our re-implemented \u201crelexicalization\u201d is comparable to the reported result in Li. We applied them on models other than DEL as shown in Table TABREF28 and report DEL's result from BIBREF12's paper. It shows that our model outperform Li's model significantly across all automatic evaluation metrics in Table TABREF28."
+    ],
+    "nav_thinking": "The section 'Experiments ::: Results ::: Automatic Evaluation' is the standard location in research papers where the proposed model is compared against baselines and state-of-the-art models to demonstrate performance.",
+    "groundedness": {
+      "score": 0.5,
+      "total_spans": 2,
+      "matched_spans": 1,
+      "matched_list": [
+        "the authors' model performs better than other neural models (such as CC, OpATT, and NCP+CC) on the development and test sets"
+      ],
+      "unmatched_list": [
+        "The provided context does not explicitly name a specific \"state-of-the-art\" model"
+      ],
+      "context_spans": [
+        "Conditional Copy (CC) model",
+        "OpATT",
+        "Neural Content Planning with conditional copy (NCP+CC)",
+        "our model performs better than other neural models on both development and test set"
+      ],
+      "explanation": "The answer is partially grounded; while it correctly identifies the performance comparison, it makes an unsupported claim about the absence of a 'state-of-the-art' label, which is not explicitly stated in the text.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.2073,
+      "most_influential_idx": 2,
+      "baseline_f1": 0.186,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.0834,
+          "similarity": 0.9166,
+          "answer_without": "The provided context does not explicitly name a \"state-of-the-art\" model, though it states that the authors' model performs better than other neural models (such as DEL, CC, and NCP) and the template system on the development and test sets across the evaluated metrics.",
+          "chunk_preview": "Table TABREF23 displays the automatic evaluation results on both development and test set. We chose ..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0119,
+          "similarity": 0.9881,
+          "answer_without": "The provided context does not explicitly name a \"state-of-the-art\" model, though it states that the authors' model performs better than other neural models (such as CC, OpATT, NCP+CC, and DEL) on the development and test sets.",
+          "chunk_preview": "The one with transformer-style encoder (MHSA) BIBREF11 has 8 head from {8, 10} and 5 layer from {2,3..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.8918,
+          "similarity": 0.1082,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "Overall, our model performs better than other neural models on both development and test set in term..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0492,
+          "similarity": 0.9508,
+          "answer_without": "The provided context does not explicitly name a \"state-of-the-art\" model, though it states that the authors' model performs better than other neural models (such as CC, NCP+CC, and DEL) on the development and test sets across the evaluated metrics.",
+          "chunk_preview": "In addition, the low CO and low BLEU indicates that the rigid structure of the template will produce..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The provided context does not explicitly name a specific \"state-of-the-art\" model, though it states that the authors' model performs better than other neural models (such as CC, OpATT, and NCP+CC) on the development and test sets.",
+          "chunk_preview": "In addition, we compare our model with delayed copy model (DEL) BIBREF12 along with gold text, templ..."
+        }
+      ]
+    },
+    "f1": 0.186,
+    "exact_match": 0.0,
+    "gemini_calls": 7,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Table TABREF23 displays the automatic evaluation results on both development and test set. We chose Conditional Copy (CC) model as our baseline, which is the best model in Wiseman. We included reported scores with updated IE model by Puduppully and our implementation's result on CC in this paper. Also, we compared our models with other existing works on this dataset including OpATT BIBREF6 and Neural Content Planning with conditional copy (NCP+CC) BIBREF4. In addition, we implemented three other hierarchical encoders that encoded tables' row dimension information in both record-level and row-level to compare with the hierarchical structure of encoder in our model. The decoder was equipped with dual attention BIBREF9. The one with LSTM cell is similar to the one in N18-2097 with 1 layer from {1,2,3}. The one with CNN cell BIBREF10 has kernel width 3 from {3, 5} and 10 layer from {5,10,15,20}.",
+          "The one with transformer-style encoder (MHSA) BIBREF11 has 8 head from {8, 10} and 5 layer from {2,3,4,5,6}. The heads and layers mentioned above were for both record-level encoder and row-level encoder respectively. The self-attention (SA) cell we used, as described in Section SECREF3, achieved better overall performance in terms of F1% of CS, CO and BLEU among the hierarchical encoders. Also we implemented a template system same as the one used in Wiseman which outputted eight sentences: an introductory sentence (two teams' points and who win), six top players' statistics (ranked by their points) and a conclusion sentence. We refer the readers to Wiseman's paper for more detailed information on templates. The gold reference's result is also included in Table TABREF23.",
+          "Overall, our model performs better than other neural models on both development and test set in terms of RG's P%, F1% score of CS, CO and BLEU, indicating our model's clear improvement on generating high-fidelity, informative and fluent texts. Also, our model with three dimension representations outperforms hierarchical encoders with only row dimension representation on development set. This indicates that cell and time dimension representation are important in representing the tables. Compared to reported baseline result in Wiseman, we achieved improvement of $22.27\\%$ in terms of RG, $26.84\\%$ in terms of CS F1%, $35.28\\%$ in terms of CO and $18.75\\%$ in terms of BLEU on test set. Unsurprisingly, template system achieves best on RG P% and CS R% due to the included domain knowledge. Also, the high RG # and low CS P% indicates that template will include vast information while many of them are deemed redundant.",
+          "In addition, the low CO and low BLEU indicates that the rigid structure of the template will produce texts that aren't as adaptive to the given tables and natural as those produced by neural models. Also, we conducted ablation study on our model to evaluate each component's contribution on development set. Based on the results, the absence of row-level encoder hurts our model's performance across all metrics especially the content selection ability. Row, column and time dimension information are important to the modeling of tables because subtracting any of them will result in performance drop. Also, position embedding is critical when modeling time dimension information according to the results. In addition, record fusion gate plays an important role because BLEU, CO, RG P% and CS P% drop significantly after subtracting it from full model. Results show that each component in the model contributes to the overall performance.",
+          "In addition, we compare our model with delayed copy model (DEL) BIBREF12 along with gold text, template system (TEM), conditional copy (CC) BIBREF2 and NCP+CC (NCP) BIBREF4. Li's model generate a template at first and then fill in the slots with delayed copy mechanism. Since its result in Li's paper was evaluated by IE model trained by Wiseman and \u201crelexicalization\u201d by Li, we adopted the corresponding IE model and re-implement \u201crelexicalization\u201d as suggested by Li for fair comparison. Please note that CC's evaluation results via our re-implemented \u201crelexicalization\u201d is comparable to the reported result in Li. We applied them on models other than DEL as shown in Table TABREF28 and report DEL's result from BIBREF12's paper. It shows that our model outperform Li's model significantly across all automatic evaluation metrics in Table TABREF28."
+        ],
+        "answer": "The provided context does not explicitly name a specific \"state-of-the-art\" model, though it states that the authors' model performs better than other neural models (such as CC, OpATT, and NCP+CC) on the development and test sets.",
+        "groundedness": {
+          "score": 0.5,
+          "total_spans": 2,
+          "matched_spans": 1,
+          "matched_list": [
+            "the authors' model performs better than other neural models (such as CC, OpATT, and NCP+CC) on the development and test sets"
+          ],
+          "unmatched_list": [
+            "The provided context does not explicitly name a specific \"state-of-the-art\" model"
+          ],
+          "context_spans": [
+            "Conditional Copy (CC) model",
+            "OpATT",
+            "Neural Content Planning with conditional copy (NCP+CC)",
+            "our model performs better than other neural models on both development and test set"
+          ],
+          "explanation": "The answer is partially grounded; while it correctly identifies the performance comparison, it makes an unsupported claim about the absence of a 'state-of-the-art' label, which is not explicitly stated in the text.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "What is the strong baseline?",
+    "answer": "The Conditional Copy (CC) model is the strong baseline.",
+    "ground_truth": "Conditional Copy (CC) model",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Table TABREF23 displays the automatic evaluation results on both development and test set. We chose Conditional Copy (CC) model as our baseline, which is the best model in Wiseman. We included reported scores with updated IE model by Puduppully and our implementation's result on CC in this paper. Also, we compared our models with other existing works on this dataset including OpATT BIBREF6 and Neural Content Planning with conditional copy (NCP+CC) BIBREF4. In addition, we implemented three other hierarchical encoders that encoded tables' row dimension information in both record-level and row-level to compare with the hierarchical structure of encoder in our model. The decoder was equipped with dual attention BIBREF9. The one with LSTM cell is similar to the one in N18-2097 with 1 layer from {1,2,3}. The one with CNN cell BIBREF10 has kernel width 3 from {3, 5} and 10 layer from {5,10,15,20}.",
+      "The one with transformer-style encoder (MHSA) BIBREF11 has 8 head from {8, 10} and 5 layer from {2,3,4,5,6}. The heads and layers mentioned above were for both record-level encoder and row-level encoder respectively. The self-attention (SA) cell we used, as described in Section SECREF3, achieved better overall performance in terms of F1% of CS, CO and BLEU among the hierarchical encoders. Also we implemented a template system same as the one used in Wiseman which outputted eight sentences: an introductory sentence (two teams' points and who win), six top players' statistics (ranked by their points) and a conclusion sentence. We refer the readers to Wiseman's paper for more detailed information on templates. The gold reference's result is also included in Table TABREF23.",
+      "Overall, our model performs better than other neural models on both development and test set in terms of RG's P%, F1% score of CS, CO and BLEU, indicating our model's clear improvement on generating high-fidelity, informative and fluent texts. Also, our model with three dimension representations outperforms hierarchical encoders with only row dimension representation on development set. This indicates that cell and time dimension representation are important in representing the tables. Compared to reported baseline result in Wiseman, we achieved improvement of $22.27\\%$ in terms of RG, $26.84\\%$ in terms of CS F1%, $35.28\\%$ in terms of CO and $18.75\\%$ in terms of BLEU on test set. Unsurprisingly, template system achieves best on RG P% and CS R% due to the included domain knowledge. Also, the high RG # and low CS P% indicates that template will include vast information while many of them are deemed redundant.",
+      "In addition, the low CO and low BLEU indicates that the rigid structure of the template will produce texts that aren't as adaptive to the given tables and natural as those produced by neural models. Also, we conducted ablation study on our model to evaluate each component's contribution on development set. Based on the results, the absence of row-level encoder hurts our model's performance across all metrics especially the content selection ability. Row, column and time dimension information are important to the modeling of tables because subtracting any of them will result in performance drop. Also, position embedding is critical when modeling time dimension information according to the results. In addition, record fusion gate plays an important role because BLEU, CO, RG P% and CS P% drop significantly after subtracting it from full model. Results show that each component in the model contributes to the overall performance.",
+      "In addition, we compare our model with delayed copy model (DEL) BIBREF12 along with gold text, template system (TEM), conditional copy (CC) BIBREF2 and NCP+CC (NCP) BIBREF4. Li's model generate a template at first and then fill in the slots with delayed copy mechanism. Since its result in Li's paper was evaluated by IE model trained by Wiseman and \u201crelexicalization\u201d by Li, we adopted the corresponding IE model and re-implement \u201crelexicalization\u201d as suggested by Li for fair comparison. Please note that CC's evaluation results via our re-implemented \u201crelexicalization\u201d is comparable to the reported result in Li. We applied them on models other than DEL as shown in Table TABREF28 and report DEL's result from BIBREF12's paper. It shows that our model outperform Li's model significantly across all automatic evaluation metrics in Table TABREF28."
+    ],
+    "nav_thinking": "The paper explicitly identifies the Conditional Copy (CC) model as the baseline in the results section, while the preliminaries section describes the base model used for the experiments.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 1,
+      "matched_spans": 1,
+      "matched_list": [
+        "Conditional Copy (CC) model is the strong baseline"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "Conditional Copy (CC) model",
+        "baseline",
+        "best model in Wiseman"
+      ],
+      "explanation": "The context explicitly identifies the Conditional Copy (CC) model as the baseline and notes it is the best model in Wiseman, supporting the claim that it is the strong baseline.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.3824,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.6667,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.956,
+          "similarity": 0.044,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "Table TABREF23 displays the automatic evaluation results on both development and test set. We chose ..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The Conditional Copy (CC) model is the strong baseline.",
+          "chunk_preview": "The one with transformer-style encoder (MHSA) BIBREF11 has 8 head from {8, 10} and 5 layer from {2,3..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.956,
+          "similarity": 0.044,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "Overall, our model performs better than other neural models on both development and test set in term..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The Conditional Copy (CC) model is the strong baseline.",
+          "chunk_preview": "In addition, the low CO and low BLEU indicates that the rigid structure of the template will produce..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The Conditional Copy (CC) model is the strong baseline.",
+          "chunk_preview": "In addition, we compare our model with delayed copy model (DEL) BIBREF12 along with gold text, templ..."
+        }
+      ]
+    },
+    "f1": 0.6667,
+    "exact_match": 0.0,
+    "gemini_calls": 7,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Table TABREF23 displays the automatic evaluation results on both development and test set. We chose Conditional Copy (CC) model as our baseline, which is the best model in Wiseman. We included reported scores with updated IE model by Puduppully and our implementation's result on CC in this paper. Also, we compared our models with other existing works on this dataset including OpATT BIBREF6 and Neural Content Planning with conditional copy (NCP+CC) BIBREF4. In addition, we implemented three other hierarchical encoders that encoded tables' row dimension information in both record-level and row-level to compare with the hierarchical structure of encoder in our model. The decoder was equipped with dual attention BIBREF9. The one with LSTM cell is similar to the one in N18-2097 with 1 layer from {1,2,3}. The one with CNN cell BIBREF10 has kernel width 3 from {3, 5} and 10 layer from {5,10,15,20}.",
+          "The one with transformer-style encoder (MHSA) BIBREF11 has 8 head from {8, 10} and 5 layer from {2,3,4,5,6}. The heads and layers mentioned above were for both record-level encoder and row-level encoder respectively. The self-attention (SA) cell we used, as described in Section SECREF3, achieved better overall performance in terms of F1% of CS, CO and BLEU among the hierarchical encoders. Also we implemented a template system same as the one used in Wiseman which outputted eight sentences: an introductory sentence (two teams' points and who win), six top players' statistics (ranked by their points) and a conclusion sentence. We refer the readers to Wiseman's paper for more detailed information on templates. The gold reference's result is also included in Table TABREF23.",
+          "Overall, our model performs better than other neural models on both development and test set in terms of RG's P%, F1% score of CS, CO and BLEU, indicating our model's clear improvement on generating high-fidelity, informative and fluent texts. Also, our model with three dimension representations outperforms hierarchical encoders with only row dimension representation on development set. This indicates that cell and time dimension representation are important in representing the tables. Compared to reported baseline result in Wiseman, we achieved improvement of $22.27\\%$ in terms of RG, $26.84\\%$ in terms of CS F1%, $35.28\\%$ in terms of CO and $18.75\\%$ in terms of BLEU on test set. Unsurprisingly, template system achieves best on RG P% and CS R% due to the included domain knowledge. Also, the high RG # and low CS P% indicates that template will include vast information while many of them are deemed redundant.",
+          "In addition, the low CO and low BLEU indicates that the rigid structure of the template will produce texts that aren't as adaptive to the given tables and natural as those produced by neural models. Also, we conducted ablation study on our model to evaluate each component's contribution on development set. Based on the results, the absence of row-level encoder hurts our model's performance across all metrics especially the content selection ability. Row, column and time dimension information are important to the modeling of tables because subtracting any of them will result in performance drop. Also, position embedding is critical when modeling time dimension information according to the results. In addition, record fusion gate plays an important role because BLEU, CO, RG P% and CS P% drop significantly after subtracting it from full model. Results show that each component in the model contributes to the overall performance.",
+          "In addition, we compare our model with delayed copy model (DEL) BIBREF12 along with gold text, template system (TEM), conditional copy (CC) BIBREF2 and NCP+CC (NCP) BIBREF4. Li's model generate a template at first and then fill in the slots with delayed copy mechanism. Since its result in Li's paper was evaluated by IE model trained by Wiseman and \u201crelexicalization\u201d by Li, we adopted the corresponding IE model and re-implement \u201crelexicalization\u201d as suggested by Li for fair comparison. Please note that CC's evaluation results via our re-implemented \u201crelexicalization\u201d is comparable to the reported result in Li. We applied them on models other than DEL as shown in Table TABREF28 and report DEL's result from BIBREF12's paper. It shows that our model outperform Li's model significantly across all automatic evaluation metrics in Table TABREF28."
+        ],
+        "answer": "The Conditional Copy (CC) model is the strong baseline.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 1,
+          "matched_spans": 1,
+          "matched_list": [
+            "Conditional Copy (CC) model is the strong baseline"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "Conditional Copy (CC) model",
+            "baseline",
+            "best model in Wiseman"
+          ],
+          "explanation": "The context explicitly identifies the Conditional Copy (CC) model as the baseline and notes it is the best model in Wiseman, supporting the claim that it is the strong baseline.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

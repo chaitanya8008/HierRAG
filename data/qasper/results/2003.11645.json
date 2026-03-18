@@ -1,0 +1,352 @@
+[
+  {
+    "question": "What hyperparameters are explored?",
+    "answer": "The hyperparameters explored include dimension sizes, window sizes, skipgram (s), and hierarchical softmax (h). Specific values mentioned include window sizes of 4 and 8, skipgram settings (s0, s1), hierarchical softmax settings (h0), and dimension sizes ranging from 100 to over 400.",
+    "ground_truth": "Dimension size, window size, architecture, algorithm, epochs, hidden dimension size, learning rate, loss function, optimizer algorithm.",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Table TABREF5 summarizes key results from the intrinsic evaluations for 300 dimensions. Table TABREF6 reveals the training time (in hours) and average embedding loading time (in seconds) representative of the various models used. Tables TABREF11 and TABREF12 summarize key results for the extrinsic evaluations. Figures FIGREF7, FIGREF9, FIGREF10, FIGREF13 and FIGREF14 present line graph of the eight combinations for different dimension sizes for Simple Wiki, trend of Simple Wiki and Billion Word corpora over several dimension sizes, analogy score comparison for models across datasets, NER mean F1 scores on the GMB dataset and SA mean F1 scores on the IMDb dataset, respectively. Combination of the skipgram using hierarchical softmax and window size of 8 for 300 dimensions outperformed others in analogy scores for the Wiki Abstract. However, its results are so poor, because of the tiny file size, they're not worth reporting here.",
+      "Hence, we'll focus on results from the Simple Wiki and Billion Word corpora. Best combination changes when corpus size increases, as will be noticed from table TABREF5. In terms of analogy score, for 10 epochs, w8s0h0 performs best while w8s1h0 performs best in terms of WordSim and corresponding Spearman correlation. Meanwhile, increasing the corpus size to BW, w4s1h0 performs best in terms of analogy score while w8s1h0 maintains its position as the best in terms of WordSim and Spearman correlation. Besides considering quality metrics, it can be observed from table TABREF6 that comparative ratio of values between the models is not commensurate with the results in intrinsic or extrinsic values, especially when we consider the amount of time and energy spent, since more training time results in more energy consumption (BIBREF23). Information on the length of training time for the released Mikolov model is not readily available.",
+      "However, it's interesting to note that their presumed best model, which was released is also s1h0. Its analogy score, which we tested and report, is confirmed in their paper. It beats our best models in only analogy score (even for Simple Wiki), performing worse in others. This is inspite of using a much bigger corpus of 3,000,000 vocabulary size and 100 billion words while Simple Wiki had vocabulary size of 367,811 and is 711MB. It is very likely our analogy scores will improve when we use a much larger corpus, as can be observed from table TABREF5, which involves just one billion words. Although the two best combinations in analogy (w8s0h0 & w4s0h0) for SW, as shown in fig. FIGREF7, decreased only slightly compared to others with increasing dimensions, the increased training time and much larger serialized model size render any possible minimal score advantage over higher dimensions undesirable.",
+      "As can be observed in fig. FIGREF9, from 100 dimensions, scores improve but start to drop after over 300 dimensions for SW and after over 400 dimensions for BW. More becomes worse! This trend is true for all combinations for all tests. Polynomial interpolation may be used to determine the optimal dimension in both corpora. Our models are available for confirmation and source codes are available on github. With regards to NER, most pretrained embeddings outperformed the default pytorch embedding, with our BW w4s1h0 model (which is best in BW analogy score) performing best in F1 score and closely followed by BIBREF0 model. On the other hand, with regards to SA, pytorch embedding outperformed the pretrained embeddings but was closely followed by our SW w8s0h0 model (which also had the best SW analogy score). BIBREF0 performed second worst of all, despite originating from a very huge corpus.",
+      "The combinations w8s0h0 & w4s0h0 of SW performed reasonably well in both extrinsic tasks, just as the default pytorch embedding did."
+    ],
+    "nav_thinking": "The Methodology section typically defines the experimental setup and parameters, while the Results and Discussion section explicitly lists the specific hyper-parameter values (like window size and dimensions) that were tested and found to be optimal.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 8,
+      "matched_spans": 8,
+      "matched_list": [
+        "dimension sizes",
+        "window sizes",
+        "skipgram (s)",
+        "hierarchical softmax (h)",
+        "window sizes of 4 and 8",
+        "skipgram settings (s0, s1)",
+        "hierarchical softmax settings (h0)",
+        "dimension sizes ranging from 100 to over 400"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "dimension sizes",
+        "window size of 8",
+        "w8s0h0",
+        "w8s1h0",
+        "w4s1h0",
+        "w4s0h0",
+        "100 dimensions",
+        "300 dimensions",
+        "400 dimensions"
+      ],
+      "explanation": "All hyperparameters and specific values mentioned in the answer are directly supported by the provided context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.1039,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.0976,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.1481,
+          "similarity": 0.8519,
+          "answer_without": "The hyperparameters explored are window size (w), subsampling (s), hierarchical softmax (h), and dimensions.",
+          "chunk_preview": "Table TABREF5 summarizes key results from the intrinsic evaluations for 300 dimensions. Table TABREF..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.1181,
+          "similarity": 0.8819,
+          "answer_without": "The hyperparameters explored include dimension sizes (specifically 100, 300, and 400), window sizes (specifically 4 and 8), and the use of hierarchical softmax (indicated by the 'h' parameter in combinations like w8s0h0).",
+          "chunk_preview": "Hence, we'll focus on results from the Simple Wiki and Billion Word corpora. Best combination change..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0627,
+          "similarity": 0.9373,
+          "answer_without": "The hyperparameters explored include dimension sizes (100, 300, 400), window sizes (w4, w8), skipgram/CBOW (s0, s1), and hierarchical softmax (h0).",
+          "chunk_preview": "However, it's interesting to note that their presumed best model, which was released is also s1h0. I..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.13,
+          "similarity": 0.87,
+          "answer_without": "The hyperparameters explored include dimension sizes, window sizes (specifically 4 and 8), training epochs (10), and the use of hierarchical softmax (indicated by the 'h' parameter).",
+          "chunk_preview": "As can be observed in fig. FIGREF9, from 100 dimensions, scores improve but start to drop after over..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.0607,
+          "similarity": 0.9393,
+          "answer_without": "The hyperparameters explored include dimension sizes (specifically 100, 300, and 400), window sizes (w4 and w8), skipgram/hierarchical softmax settings (s0, s1, h0), and training epochs (10).",
+          "chunk_preview": "The combinations w8s0h0 & w4s0h0 of SW performed reasonably well in both extrinsic tasks, just as th..."
+        }
+      ]
+    },
+    "f1": 0.0976,
+    "exact_match": 0.0,
+    "gemini_calls": 7,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Table TABREF5 summarizes key results from the intrinsic evaluations for 300 dimensions. Table TABREF6 reveals the training time (in hours) and average embedding loading time (in seconds) representative of the various models used. Tables TABREF11 and TABREF12 summarize key results for the extrinsic evaluations. Figures FIGREF7, FIGREF9, FIGREF10, FIGREF13 and FIGREF14 present line graph of the eight combinations for different dimension sizes for Simple Wiki, trend of Simple Wiki and Billion Word corpora over several dimension sizes, analogy score comparison for models across datasets, NER mean F1 scores on the GMB dataset and SA mean F1 scores on the IMDb dataset, respectively. Combination of the skipgram using hierarchical softmax and window size of 8 for 300 dimensions outperformed others in analogy scores for the Wiki Abstract. However, its results are so poor, because of the tiny file size, they're not worth reporting here.",
+          "Hence, we'll focus on results from the Simple Wiki and Billion Word corpora. Best combination changes when corpus size increases, as will be noticed from table TABREF5. In terms of analogy score, for 10 epochs, w8s0h0 performs best while w8s1h0 performs best in terms of WordSim and corresponding Spearman correlation. Meanwhile, increasing the corpus size to BW, w4s1h0 performs best in terms of analogy score while w8s1h0 maintains its position as the best in terms of WordSim and Spearman correlation. Besides considering quality metrics, it can be observed from table TABREF6 that comparative ratio of values between the models is not commensurate with the results in intrinsic or extrinsic values, especially when we consider the amount of time and energy spent, since more training time results in more energy consumption (BIBREF23). Information on the length of training time for the released Mikolov model is not readily available.",
+          "However, it's interesting to note that their presumed best model, which was released is also s1h0. Its analogy score, which we tested and report, is confirmed in their paper. It beats our best models in only analogy score (even for Simple Wiki), performing worse in others. This is inspite of using a much bigger corpus of 3,000,000 vocabulary size and 100 billion words while Simple Wiki had vocabulary size of 367,811 and is 711MB. It is very likely our analogy scores will improve when we use a much larger corpus, as can be observed from table TABREF5, which involves just one billion words. Although the two best combinations in analogy (w8s0h0 & w4s0h0) for SW, as shown in fig. FIGREF7, decreased only slightly compared to others with increasing dimensions, the increased training time and much larger serialized model size render any possible minimal score advantage over higher dimensions undesirable.",
+          "As can be observed in fig. FIGREF9, from 100 dimensions, scores improve but start to drop after over 300 dimensions for SW and after over 400 dimensions for BW. More becomes worse! This trend is true for all combinations for all tests. Polynomial interpolation may be used to determine the optimal dimension in both corpora. Our models are available for confirmation and source codes are available on github. With regards to NER, most pretrained embeddings outperformed the default pytorch embedding, with our BW w4s1h0 model (which is best in BW analogy score) performing best in F1 score and closely followed by BIBREF0 model. On the other hand, with regards to SA, pytorch embedding outperformed the pretrained embeddings but was closely followed by our SW w8s0h0 model (which also had the best SW analogy score). BIBREF0 performed second worst of all, despite originating from a very huge corpus.",
+          "The combinations w8s0h0 & w4s0h0 of SW performed reasonably well in both extrinsic tasks, just as the default pytorch embedding did."
+        ],
+        "answer": "The hyperparameters explored include dimension sizes, window sizes, skipgram (s), and hierarchical softmax (h). Specific values mentioned include window sizes of 4 and 8, skipgram settings (s0, s1), hierarchical softmax settings (h0), and dimension sizes ranging from 100 to over 400.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 8,
+          "matched_spans": 8,
+          "matched_list": [
+            "dimension sizes",
+            "window sizes",
+            "skipgram (s)",
+            "hierarchical softmax (h)",
+            "window sizes of 4 and 8",
+            "skipgram settings (s0, s1)",
+            "hierarchical softmax settings (h0)",
+            "dimension sizes ranging from 100 to over 400"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "dimension sizes",
+            "window size of 8",
+            "w8s0h0",
+            "w8s1h0",
+            "w4s1h0",
+            "w4s0h0",
+            "100 dimensions",
+            "300 dimensions",
+            "400 dimensions"
+          ],
+          "explanation": "All hyperparameters and specific values mentioned in the answer are directly supported by the provided context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "What Named Entity Recognition dataset is used?",
+    "answer": "GMB dataset.",
+    "ground_truth": "Groningen Meaning Bank",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Table TABREF5 summarizes key results from the intrinsic evaluations for 300 dimensions. Table TABREF6 reveals the training time (in hours) and average embedding loading time (in seconds) representative of the various models used. Tables TABREF11 and TABREF12 summarize key results for the extrinsic evaluations. Figures FIGREF7, FIGREF9, FIGREF10, FIGREF13 and FIGREF14 present line graph of the eight combinations for different dimension sizes for Simple Wiki, trend of Simple Wiki and Billion Word corpora over several dimension sizes, analogy score comparison for models across datasets, NER mean F1 scores on the GMB dataset and SA mean F1 scores on the IMDb dataset, respectively. Combination of the skipgram using hierarchical softmax and window size of 8 for 300 dimensions outperformed others in analogy scores for the Wiki Abstract. However, its results are so poor, because of the tiny file size, they're not worth reporting here.",
+      "Hence, we'll focus on results from the Simple Wiki and Billion Word corpora. Best combination changes when corpus size increases, as will be noticed from table TABREF5. In terms of analogy score, for 10 epochs, w8s0h0 performs best while w8s1h0 performs best in terms of WordSim and corresponding Spearman correlation. Meanwhile, increasing the corpus size to BW, w4s1h0 performs best in terms of analogy score while w8s1h0 maintains its position as the best in terms of WordSim and Spearman correlation. Besides considering quality metrics, it can be observed from table TABREF6 that comparative ratio of values between the models is not commensurate with the results in intrinsic or extrinsic values, especially when we consider the amount of time and energy spent, since more training time results in more energy consumption (BIBREF23). Information on the length of training time for the released Mikolov model is not readily available.",
+      "However, it's interesting to note that their presumed best model, which was released is also s1h0. Its analogy score, which we tested and report, is confirmed in their paper. It beats our best models in only analogy score (even for Simple Wiki), performing worse in others. This is inspite of using a much bigger corpus of 3,000,000 vocabulary size and 100 billion words while Simple Wiki had vocabulary size of 367,811 and is 711MB. It is very likely our analogy scores will improve when we use a much larger corpus, as can be observed from table TABREF5, which involves just one billion words. Although the two best combinations in analogy (w8s0h0 & w4s0h0) for SW, as shown in fig. FIGREF7, decreased only slightly compared to others with increasing dimensions, the increased training time and much larger serialized model size render any possible minimal score advantage over higher dimensions undesirable.",
+      "As can be observed in fig. FIGREF9, from 100 dimensions, scores improve but start to drop after over 300 dimensions for SW and after over 400 dimensions for BW. More becomes worse! This trend is true for all combinations for all tests. Polynomial interpolation may be used to determine the optimal dimension in both corpora. Our models are available for confirmation and source codes are available on github. With regards to NER, most pretrained embeddings outperformed the default pytorch embedding, with our BW w4s1h0 model (which is best in BW analogy score) performing best in F1 score and closely followed by BIBREF0 model. On the other hand, with regards to SA, pytorch embedding outperformed the pretrained embeddings but was closely followed by our SW w8s0h0 model (which also had the best SW analogy score). BIBREF0 performed second worst of all, despite originating from a very huge corpus.",
+      "The combinations w8s0h0 & w4s0h0 of SW performed reasonably well in both extrinsic tasks, just as the default pytorch embedding did."
+    ],
+    "nav_thinking": "The Results and Discussion section explicitly mentions performance metrics for specific datasets, including GMB, which is a common NER dataset. The Methodology section is a logical fallback as it describes the experimental setup and data usage.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 1,
+      "matched_spans": 1,
+      "matched_list": [
+        "GMB dataset"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "Simple Wiki",
+        "Billion Word",
+        "GMB dataset",
+        "IMDb dataset",
+        "Wiki Abstract"
+      ],
+      "explanation": "The context explicitly mentions 'NER mean F1 scores on the GMB dataset', which directly supports the answer.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.1796,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.0,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.8128,
+          "similarity": 0.1872,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "Table TABREF5 summarizes key results from the intrinsic evaluations for 300 dimensions. Table TABREF..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0329,
+          "similarity": 0.9671,
+          "answer_without": "The GMB dataset.",
+          "chunk_preview": "Hence, we'll focus on results from the Simple Wiki and Billion Word corpora. Best combination change..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "GMB dataset.",
+          "chunk_preview": "However, it's interesting to note that their presumed best model, which was released is also s1h0. I..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "GMB dataset.",
+          "chunk_preview": "As can be observed in fig. FIGREF9, from 100 dimensions, scores improve but start to drop after over..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.0523,
+          "similarity": 0.9477,
+          "answer_without": "GMB dataset",
+          "chunk_preview": "The combinations w8s0h0 & w4s0h0 of SW performed reasonably well in both extrinsic tasks, just as th..."
+        }
+      ]
+    },
+    "f1": 0.0,
+    "exact_match": 0.0,
+    "gemini_calls": 7,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Table TABREF5 summarizes key results from the intrinsic evaluations for 300 dimensions. Table TABREF6 reveals the training time (in hours) and average embedding loading time (in seconds) representative of the various models used. Tables TABREF11 and TABREF12 summarize key results for the extrinsic evaluations. Figures FIGREF7, FIGREF9, FIGREF10, FIGREF13 and FIGREF14 present line graph of the eight combinations for different dimension sizes for Simple Wiki, trend of Simple Wiki and Billion Word corpora over several dimension sizes, analogy score comparison for models across datasets, NER mean F1 scores on the GMB dataset and SA mean F1 scores on the IMDb dataset, respectively. Combination of the skipgram using hierarchical softmax and window size of 8 for 300 dimensions outperformed others in analogy scores for the Wiki Abstract. However, its results are so poor, because of the tiny file size, they're not worth reporting here.",
+          "Hence, we'll focus on results from the Simple Wiki and Billion Word corpora. Best combination changes when corpus size increases, as will be noticed from table TABREF5. In terms of analogy score, for 10 epochs, w8s0h0 performs best while w8s1h0 performs best in terms of WordSim and corresponding Spearman correlation. Meanwhile, increasing the corpus size to BW, w4s1h0 performs best in terms of analogy score while w8s1h0 maintains its position as the best in terms of WordSim and Spearman correlation. Besides considering quality metrics, it can be observed from table TABREF6 that comparative ratio of values between the models is not commensurate with the results in intrinsic or extrinsic values, especially when we consider the amount of time and energy spent, since more training time results in more energy consumption (BIBREF23). Information on the length of training time for the released Mikolov model is not readily available.",
+          "However, it's interesting to note that their presumed best model, which was released is also s1h0. Its analogy score, which we tested and report, is confirmed in their paper. It beats our best models in only analogy score (even for Simple Wiki), performing worse in others. This is inspite of using a much bigger corpus of 3,000,000 vocabulary size and 100 billion words while Simple Wiki had vocabulary size of 367,811 and is 711MB. It is very likely our analogy scores will improve when we use a much larger corpus, as can be observed from table TABREF5, which involves just one billion words. Although the two best combinations in analogy (w8s0h0 & w4s0h0) for SW, as shown in fig. FIGREF7, decreased only slightly compared to others with increasing dimensions, the increased training time and much larger serialized model size render any possible minimal score advantage over higher dimensions undesirable.",
+          "As can be observed in fig. FIGREF9, from 100 dimensions, scores improve but start to drop after over 300 dimensions for SW and after over 400 dimensions for BW. More becomes worse! This trend is true for all combinations for all tests. Polynomial interpolation may be used to determine the optimal dimension in both corpora. Our models are available for confirmation and source codes are available on github. With regards to NER, most pretrained embeddings outperformed the default pytorch embedding, with our BW w4s1h0 model (which is best in BW analogy score) performing best in F1 score and closely followed by BIBREF0 model. On the other hand, with regards to SA, pytorch embedding outperformed the pretrained embeddings but was closely followed by our SW w8s0h0 model (which also had the best SW analogy score). BIBREF0 performed second worst of all, despite originating from a very huge corpus.",
+          "The combinations w8s0h0 & w4s0h0 of SW performed reasonably well in both extrinsic tasks, just as the default pytorch embedding did."
+        ],
+        "answer": "GMB dataset.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 1,
+          "matched_spans": 1,
+          "matched_list": [
+            "GMB dataset"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "Simple Wiki",
+            "Billion Word",
+            "GMB dataset",
+            "IMDb dataset",
+            "Wiki Abstract"
+          ],
+          "explanation": "The context explicitly mentions 'NER mean F1 scores on the GMB dataset', which directly supports the answer.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "What sentiment analysis dataset is used?",
+    "answer": "IMDb dataset",
+    "ground_truth": "IMDb dataset of movie reviews",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Table TABREF5 summarizes key results from the intrinsic evaluations for 300 dimensions. Table TABREF6 reveals the training time (in hours) and average embedding loading time (in seconds) representative of the various models used. Tables TABREF11 and TABREF12 summarize key results for the extrinsic evaluations. Figures FIGREF7, FIGREF9, FIGREF10, FIGREF13 and FIGREF14 present line graph of the eight combinations for different dimension sizes for Simple Wiki, trend of Simple Wiki and Billion Word corpora over several dimension sizes, analogy score comparison for models across datasets, NER mean F1 scores on the GMB dataset and SA mean F1 scores on the IMDb dataset, respectively. Combination of the skipgram using hierarchical softmax and window size of 8 for 300 dimensions outperformed others in analogy scores for the Wiki Abstract. However, its results are so poor, because of the tiny file size, they're not worth reporting here.",
+      "Hence, we'll focus on results from the Simple Wiki and Billion Word corpora. Best combination changes when corpus size increases, as will be noticed from table TABREF5. In terms of analogy score, for 10 epochs, w8s0h0 performs best while w8s1h0 performs best in terms of WordSim and corresponding Spearman correlation. Meanwhile, increasing the corpus size to BW, w4s1h0 performs best in terms of analogy score while w8s1h0 maintains its position as the best in terms of WordSim and Spearman correlation. Besides considering quality metrics, it can be observed from table TABREF6 that comparative ratio of values between the models is not commensurate with the results in intrinsic or extrinsic values, especially when we consider the amount of time and energy spent, since more training time results in more energy consumption (BIBREF23). Information on the length of training time for the released Mikolov model is not readily available.",
+      "However, it's interesting to note that their presumed best model, which was released is also s1h0. Its analogy score, which we tested and report, is confirmed in their paper. It beats our best models in only analogy score (even for Simple Wiki), performing worse in others. This is inspite of using a much bigger corpus of 3,000,000 vocabulary size and 100 billion words while Simple Wiki had vocabulary size of 367,811 and is 711MB. It is very likely our analogy scores will improve when we use a much larger corpus, as can be observed from table TABREF5, which involves just one billion words. Although the two best combinations in analogy (w8s0h0 & w4s0h0) for SW, as shown in fig. FIGREF7, decreased only slightly compared to others with increasing dimensions, the increased training time and much larger serialized model size render any possible minimal score advantage over higher dimensions undesirable.",
+      "As can be observed in fig. FIGREF9, from 100 dimensions, scores improve but start to drop after over 300 dimensions for SW and after over 400 dimensions for BW. More becomes worse! This trend is true for all combinations for all tests. Polynomial interpolation may be used to determine the optimal dimension in both corpora. Our models are available for confirmation and source codes are available on github. With regards to NER, most pretrained embeddings outperformed the default pytorch embedding, with our BW w4s1h0 model (which is best in BW analogy score) performing best in F1 score and closely followed by BIBREF0 model. On the other hand, with regards to SA, pytorch embedding outperformed the pretrained embeddings but was closely followed by our SW w8s0h0 model (which also had the best SW analogy score). BIBREF0 performed second worst of all, despite originating from a very huge corpus.",
+      "The combinations w8s0h0 & w4s0h0 of SW performed reasonably well in both extrinsic tasks, just as the default pytorch embedding did."
+    ],
+    "nav_thinking": "The Results and Discussion section explicitly mentions the IMDb dataset in the context of performance metrics for Sentiment Analysis (SA). The Methodology section is a logical fallback as it typically details the specific datasets used for experiments.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 1,
+      "matched_spans": 1,
+      "matched_list": [
+        "IMDb dataset"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "SA mean F1 scores on the IMDb dataset"
+      ],
+      "explanation": "The context explicitly mentions that SA (sentiment analysis) mean F1 scores were evaluated on the IMDb dataset.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.1779,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.5714,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.8047,
+          "similarity": 0.1953,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "Table TABREF5 summarizes key results from the intrinsic evaluations for 300 dimensions. Table TABREF..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0532,
+          "similarity": 0.9468,
+          "answer_without": "The IMDb dataset.",
+          "chunk_preview": "Hence, we'll focus on results from the Simple Wiki and Billion Word corpora. Best combination change..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0316,
+          "similarity": 0.9684,
+          "answer_without": "IMDb dataset.",
+          "chunk_preview": "However, it's interesting to note that their presumed best model, which was released is also s1h0. I..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "IMDb dataset",
+          "chunk_preview": "As can be observed in fig. FIGREF9, from 100 dimensions, scores improve but start to drop after over..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "IMDb dataset",
+          "chunk_preview": "The combinations w8s0h0 & w4s0h0 of SW performed reasonably well in both extrinsic tasks, just as th..."
+        }
+      ]
+    },
+    "f1": 0.5714,
+    "exact_match": 0.0,
+    "gemini_calls": 7,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Table TABREF5 summarizes key results from the intrinsic evaluations for 300 dimensions. Table TABREF6 reveals the training time (in hours) and average embedding loading time (in seconds) representative of the various models used. Tables TABREF11 and TABREF12 summarize key results for the extrinsic evaluations. Figures FIGREF7, FIGREF9, FIGREF10, FIGREF13 and FIGREF14 present line graph of the eight combinations for different dimension sizes for Simple Wiki, trend of Simple Wiki and Billion Word corpora over several dimension sizes, analogy score comparison for models across datasets, NER mean F1 scores on the GMB dataset and SA mean F1 scores on the IMDb dataset, respectively. Combination of the skipgram using hierarchical softmax and window size of 8 for 300 dimensions outperformed others in analogy scores for the Wiki Abstract. However, its results are so poor, because of the tiny file size, they're not worth reporting here.",
+          "Hence, we'll focus on results from the Simple Wiki and Billion Word corpora. Best combination changes when corpus size increases, as will be noticed from table TABREF5. In terms of analogy score, for 10 epochs, w8s0h0 performs best while w8s1h0 performs best in terms of WordSim and corresponding Spearman correlation. Meanwhile, increasing the corpus size to BW, w4s1h0 performs best in terms of analogy score while w8s1h0 maintains its position as the best in terms of WordSim and Spearman correlation. Besides considering quality metrics, it can be observed from table TABREF6 that comparative ratio of values between the models is not commensurate with the results in intrinsic or extrinsic values, especially when we consider the amount of time and energy spent, since more training time results in more energy consumption (BIBREF23). Information on the length of training time for the released Mikolov model is not readily available.",
+          "However, it's interesting to note that their presumed best model, which was released is also s1h0. Its analogy score, which we tested and report, is confirmed in their paper. It beats our best models in only analogy score (even for Simple Wiki), performing worse in others. This is inspite of using a much bigger corpus of 3,000,000 vocabulary size and 100 billion words while Simple Wiki had vocabulary size of 367,811 and is 711MB. It is very likely our analogy scores will improve when we use a much larger corpus, as can be observed from table TABREF5, which involves just one billion words. Although the two best combinations in analogy (w8s0h0 & w4s0h0) for SW, as shown in fig. FIGREF7, decreased only slightly compared to others with increasing dimensions, the increased training time and much larger serialized model size render any possible minimal score advantage over higher dimensions undesirable.",
+          "As can be observed in fig. FIGREF9, from 100 dimensions, scores improve but start to drop after over 300 dimensions for SW and after over 400 dimensions for BW. More becomes worse! This trend is true for all combinations for all tests. Polynomial interpolation may be used to determine the optimal dimension in both corpora. Our models are available for confirmation and source codes are available on github. With regards to NER, most pretrained embeddings outperformed the default pytorch embedding, with our BW w4s1h0 model (which is best in BW analogy score) performing best in F1 score and closely followed by BIBREF0 model. On the other hand, with regards to SA, pytorch embedding outperformed the pretrained embeddings but was closely followed by our SW w8s0h0 model (which also had the best SW analogy score). BIBREF0 performed second worst of all, despite originating from a very huge corpus.",
+          "The combinations w8s0h0 & w4s0h0 of SW performed reasonably well in both extrinsic tasks, just as the default pytorch embedding did."
+        ],
+        "answer": "IMDb dataset",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 1,
+          "matched_spans": 1,
+          "matched_list": [
+            "IMDb dataset"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "SA mean F1 scores on the IMDb dataset"
+          ],
+          "explanation": "The context explicitly mentions that SA (sentiment analysis) mean F1 scores were evaluated on the IMDb dataset.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "question": "What datasets do they evaluate on?",
+    "answer": "They evaluate on the Wall Street Journal (WSJ) portion of the Penn Treebank.",
+    "ground_truth": "Wall Street Journal (WSJ) portion of the Penn Treebank",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "For both POS tagging and dependency parsing, we run experiments on the Wall Street Journal (WSJ) portion of the Penn Treebank. To create the observed data embeddings, we train skip-gram word embeddings BIBREF7 that are found to capture syntactic properties well when trained with small context window BIBREF8 , BIBREF9 . Following BIBREF9 , the dimensionality INLINEFORM0 is set to 100, and the training context window size is set to 1 to encode more syntactic information. The skip-gram embeddings are trained on the one billion word language modeling benchmark dataset BIBREF21 in addition to the WSJ corpus."
+    ],
+    "nav_thinking": "Section 10 is explicitly titled 'Data' and describes the datasets used, while Section 9 provides an experimental roadmap that introduces the datasets.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 1,
+      "matched_spans": 1,
+      "matched_list": [
+        "Wall Street Journal (WSJ) portion of the Penn Treebank"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "POS tagging",
+        "dependency parsing",
+        "Wall Street Journal (WSJ) portion of the Penn Treebank",
+        "skip-gram word embeddings",
+        "one billion word language modeling benchmark dataset",
+        "WSJ corpus"
+      ],
+      "explanation": "The answer accurately reflects the dataset mentioned in the context for the evaluation of POS tagging and dependency parsing.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 1.0,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.8571,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 1.0,
+          "similarity": 0.0,
+          "answer_without": "",
+          "chunk_preview": "For both POS tagging and dependency parsing, we run experiments on the Wall Street Journal (WSJ) por...",
+          "note": "single chunk \u2014 sensitivity trivially 1.0"
+        }
+      ]
+    },
+    "f1": 0.8571,
+    "exact_match": 0.0,
+    "gemini_calls": 3,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "For both POS tagging and dependency parsing, we run experiments on the Wall Street Journal (WSJ) portion of the Penn Treebank. To create the observed data embeddings, we train skip-gram word embeddings BIBREF7 that are found to capture syntactic properties well when trained with small context window BIBREF8 , BIBREF9 . Following BIBREF9 , the dimensionality INLINEFORM0 is set to 100, and the training context window size is set to 1 to encode more syntactic information. The skip-gram embeddings are trained on the one billion word language modeling benchmark dataset BIBREF21 in addition to the WSJ corpus."
+        ],
+        "answer": "They evaluate on the Wall Street Journal (WSJ) portion of the Penn Treebank.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 1,
+          "matched_spans": 1,
+          "matched_list": [
+            "Wall Street Journal (WSJ) portion of the Penn Treebank"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "POS tagging",
+            "dependency parsing",
+            "Wall Street Journal (WSJ) portion of the Penn Treebank",
+            "skip-gram word embeddings",
+            "one billion word language modeling benchmark dataset",
+            "WSJ corpus"
+          ],
+          "explanation": "The answer accurately reflects the dataset mentioned in the context for the evaluation of POS tagging and dependency parsing.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "What is the invertibility condition?",
+    "answer": "The invertibility condition requires that the neural projector satisfies two requirements: (1) INLINEFORM0 and (2) INLINEFORM1 exists.",
+    "ground_truth": "The neural projector must be invertible.",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "In this section, we introduce an invertibility condition for our neural projector to tackle the optimization challenge. Specifically, we constrain our neural projector with two requirements: (1) INLINEFORM0 and (2) INLINEFORM1 exists. Invertible transformations have been explored before in independent components analysis BIBREF14 , gaussianization BIBREF15 , and deep density models BIBREF16 , BIBREF17 , BIBREF18 , for unstructured data. Here, we generalize this style of approach to structured learning, and augment it with discrete latent variables ( INLINEFORM2 ). Under the invertibility condition, we derive a learning algorithm and give another view of our approach revealed by the objective function. Then, we present the architecture of a neural projector we use in experiments: a volume-preserving invertible neural network proposed by BIBREF16 for independent components estimation.",
+      "For ease of exposition, we explain the learning algorithm in terms of Markov structure without loss of generality. As shown in Eq. ( EQREF17 ), the optimization challenge in our approach comes from the intractability of the marginalized emission factor INLINEFORM0 . If we can marginalize out INLINEFORM1 and compute INLINEFORM2 , then the posterior and marginal likelihood of our Markov-structured model can be computed with the forward-backward algorithm. We can apply Eq. ( EQREF14 ) and obtain : INLINEFORM3 By using the change of variable rule to the integration, which allows the integration variable INLINEFORM0 to be replaced by INLINEFORM1 , the marginal emission factor can be computed in closed-form when the invertibility condition is satisfied: DISPLAYFORM0 where INLINEFORM0 is a conditional Gaussian distribution, INLINEFORM1 is the Jacobian matrix of function INLINEFORM2 at INLINEFORM3 , and INLINEFORM4 represents the absolute value of its determinant.",
+      "This Jacobian term is nonzero and differentiable if and only if INLINEFORM5 exists. ( EQREF19 ) shows that we can directly calculate the marginal emission distribution INLINEFORM0 . Denote the marginal data likelihood of Gaussian HMM as INLINEFORM1 , then the log marginal data likelihood of our model can be directly written as: DISPLAYFORM0 where INLINEFORM0 represents the new sequence of embeddings after applying INLINEFORM1 to each INLINEFORM2 . ( EQREF20 ) shows that the training objective of our model is simply the Gaussian HMM log likelihood with an additional Jacobian regularization term. From this view, our approach can be seen as equivalent to reversely projecting the data through INLINEFORM3 to another manifold INLINEFORM4 that is directly modeled by the Gaussian HMM, with a regularization term. Intuitively, we optimize the reverse projection INLINEFORM5 to modify the INLINEFORM6 space, making it more appropriate for the syntax model.",
+      "The Jacobian regularization term accounts for the volume expansion or contraction behavior of the projection. Maximizing it can be thought of as preventing information loss. In the extreme case, the Jacobian determinant is equal to zero, which means the projection is non-invertible and thus information is being lost through the projection. Such \u201cinformation preserving\u201d regularization is crucial during optimization, otherwise the trivial solution of always projecting data to the same single point to maximize likelihood is viable. More generally, for an arbitrary syntax model the data likelihood of our approach is: DISPLAYFORM0 If the syntax model itself allows for tractable inference and marginal likelihood computation, the same dynamic program can be used to marginalize out INLINEFORM0 . Therefore, our joint model inherits the tractability of the underlying syntax model."
+    ],
+    "nav_thinking": "Section 6 explicitly introduces the invertibility condition for the neural projector, while Section 7 explains how this condition is applied to enable closed-form computation during learning.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 1,
+      "matched_spans": 1,
+      "matched_list": [
+        "The invertibility condition requires that the neural projector satisfies two requirements: (1) INLINEFORM0 and (2) INLINEFORM1 exists."
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "invertibility condition",
+        "neural projector",
+        "INLINEFORM0",
+        "INLINEFORM1 exists"
+      ],
+      "explanation": "The answer accurately reflects the definition of the invertibility condition provided in the first context passage.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.1383,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.2727,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.5533,
+          "similarity": 0.4467,
+          "answer_without": "The invertibility condition is satisfied when the Jacobian term is nonzero and differentiable, which occurs if and only if the inverse of the Jacobian matrix exists.",
+          "chunk_preview": "In this section, we introduce an invertibility condition for our neural projector to tackle the opti..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The invertibility condition requires that the neural projector satisfies two requirements: (1) INLINEFORM0 and (2) INLINEFORM1 exists.",
+          "chunk_preview": "For ease of exposition, we explain the learning algorithm in terms of Markov structure without loss ..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The invertibility condition requires that the neural projector satisfies two requirements: (1) INLINEFORM0 and (2) INLINEFORM1 exists.",
+          "chunk_preview": "This Jacobian term is nonzero and differentiable if and only if INLINEFORM5 exists. ( EQREF19 ) show..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The invertibility condition requires that the neural projector satisfies two requirements: (1) INLINEFORM0 and (2) INLINEFORM1 exists.",
+          "chunk_preview": "The Jacobian regularization term accounts for the volume expansion or contraction behavior of the pr..."
+        }
+      ]
+    },
+    "f1": 0.2727,
+    "exact_match": 0.0,
+    "gemini_calls": 6,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "In this section, we introduce an invertibility condition for our neural projector to tackle the optimization challenge. Specifically, we constrain our neural projector with two requirements: (1) INLINEFORM0 and (2) INLINEFORM1 exists. Invertible transformations have been explored before in independent components analysis BIBREF14 , gaussianization BIBREF15 , and deep density models BIBREF16 , BIBREF17 , BIBREF18 , for unstructured data. Here, we generalize this style of approach to structured learning, and augment it with discrete latent variables ( INLINEFORM2 ). Under the invertibility condition, we derive a learning algorithm and give another view of our approach revealed by the objective function. Then, we present the architecture of a neural projector we use in experiments: a volume-preserving invertible neural network proposed by BIBREF16 for independent components estimation.",
+          "For ease of exposition, we explain the learning algorithm in terms of Markov structure without loss of generality. As shown in Eq. ( EQREF17 ), the optimization challenge in our approach comes from the intractability of the marginalized emission factor INLINEFORM0 . If we can marginalize out INLINEFORM1 and compute INLINEFORM2 , then the posterior and marginal likelihood of our Markov-structured model can be computed with the forward-backward algorithm. We can apply Eq. ( EQREF14 ) and obtain : INLINEFORM3 By using the change of variable rule to the integration, which allows the integration variable INLINEFORM0 to be replaced by INLINEFORM1 , the marginal emission factor can be computed in closed-form when the invertibility condition is satisfied: DISPLAYFORM0 where INLINEFORM0 is a conditional Gaussian distribution, INLINEFORM1 is the Jacobian matrix of function INLINEFORM2 at INLINEFORM3 , and INLINEFORM4 represents the absolute value of its determinant.",
+          "This Jacobian term is nonzero and differentiable if and only if INLINEFORM5 exists. ( EQREF19 ) shows that we can directly calculate the marginal emission distribution INLINEFORM0 . Denote the marginal data likelihood of Gaussian HMM as INLINEFORM1 , then the log marginal data likelihood of our model can be directly written as: DISPLAYFORM0 where INLINEFORM0 represents the new sequence of embeddings after applying INLINEFORM1 to each INLINEFORM2 . ( EQREF20 ) shows that the training objective of our model is simply the Gaussian HMM log likelihood with an additional Jacobian regularization term. From this view, our approach can be seen as equivalent to reversely projecting the data through INLINEFORM3 to another manifold INLINEFORM4 that is directly modeled by the Gaussian HMM, with a regularization term. Intuitively, we optimize the reverse projection INLINEFORM5 to modify the INLINEFORM6 space, making it more appropriate for the syntax model.",
+          "The Jacobian regularization term accounts for the volume expansion or contraction behavior of the projection. Maximizing it can be thought of as preventing information loss. In the extreme case, the Jacobian determinant is equal to zero, which means the projection is non-invertible and thus information is being lost through the projection. Such \u201cinformation preserving\u201d regularization is crucial during optimization, otherwise the trivial solution of always projecting data to the same single point to maximize likelihood is viable. More generally, for an arbitrary syntax model the data likelihood of our approach is: DISPLAYFORM0 If the syntax model itself allows for tractable inference and marginal likelihood computation, the same dynamic program can be used to marginalize out INLINEFORM0 . Therefore, our joint model inherits the tractability of the underlying syntax model."
+        ],
+        "answer": "The invertibility condition requires that the neural projector satisfies two requirements: (1) INLINEFORM0 and (2) INLINEFORM1 exists.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 1,
+          "matched_spans": 1,
+          "matched_list": [
+            "The invertibility condition requires that the neural projector satisfies two requirements: (1) INLINEFORM0 and (2) INLINEFORM1 exists."
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "invertibility condition",
+            "neural projector",
+            "INLINEFORM0",
+            "INLINEFORM1 exists"
+          ],
+          "explanation": "The answer accurately reflects the definition of the invertibility condition provided in the first context passage.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

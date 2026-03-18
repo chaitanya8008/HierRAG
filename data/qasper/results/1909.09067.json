@@ -1,0 +1,207 @@
+[
+  {
+    "question": "Which information about text structure is included in the corpus?",
+    "answer": "The corpus includes information on paragraphs and lines. Additionally, the study by battisti-2019 identifies the number of images, number of paragraphs, number of lines, number of words of a specific font type, and adherence to a one-sentence-per-line rule as structural information contained in the corpus.",
+    "ground_truth": "paragraphs lines Information on physical page segmentation (for PDFs only), paragraph segmentation, and line segmentation",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "The corpus contains PDFs and webpages collected from web sources in Germany, Austria, and Switzerland at the end of 2018/beginning of 2019. The web sources mostly consist of websites of governments, specialised institutions, translation agencies, and non-profit organisations (92 different domains). The documents cover a range of topics, such as politics (e.g., instructions for voting), health (e.g., what to do in case of pregnancy), and culture (e.g., introduction to art museums). For the webpages, a static dump of all documents was created. Following this, the documents were manually checked to verify the language. The main content was subsequently extracted, i.e., HTML markup and boilerplate removed using the Beautiful Soup library for Python. Information on text structure (e.g., paragraphs, lines) and typography (e.g., boldface, italics) was retained. Similarly, image information (content, position, and dimensions of an image) was preserved.",
+      "For PDFs, the PDFlib Text and Image Extraction Toolkit (TET) was used to extract the plain text and record information on text structure, typography, and images. The toolkit produces output in an XML format (TETML).",
+      "battisti-2019 applied unsupervised machine learning techniques to the simplified German texts of the corpus presented in this paper with the aim of investigating evidence of multiple complexity levels. While the detailed results are beyond the scope of this paper, the author found features based on the structural information that is a unique property of this corpus (e.g., number of images, number of paragraphs, number of lines, number of words of a specific font type, and adherence to a one-sentence-per-line rule) to be predictive of the level of difficulty of a simplified German text. To our knowledge, this is the first study to deliver empirical proof of the relevance of such features."
+    ],
+    "nav_thinking": "Section 4 explicitly mentions the extraction of text structure such as paragraph information, while Section 8 confirms which specific structural features (paragraphs, lines, etc.) are included and validated for readability assessment.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 2,
+      "matched_spans": 2,
+      "matched_list": [
+        "The corpus includes information on paragraphs and lines.",
+        "the study by battisti-2019 identifies the number of images, number of paragraphs, number of lines, number of words of a specific font type, and adherence to a one-sentence-per-line rule as structural information contained in the corpus."
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "Information on text structure (e.g., paragraphs, lines)",
+        "number of images",
+        "number of paragraphs",
+        "number of lines",
+        "number of words of a specific font type",
+        "adherence to a one-sentence-per-line rule"
+      ],
+      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.116,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.2609,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.0565,
+          "similarity": 0.9435,
+          "answer_without": "The corpus includes information on the number of images, number of paragraphs, number of lines, number of words of a specific font type, and adherence to a one-sentence-per-line rule.",
+          "chunk_preview": "The corpus contains PDFs and webpages collected from web sources in Germany, Austria, and Switzerlan..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.1458,
+          "similarity": 0.8542,
+          "answer_without": "The corpus includes information on paragraphs and lines.",
+          "chunk_preview": "For PDFs, the PDFlib Text and Image Extraction Toolkit (TET) was used to extract the plain text and ..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.1458,
+          "similarity": 0.8542,
+          "answer_without": "The corpus includes information on paragraphs and lines.",
+          "chunk_preview": "battisti-2019 applied unsupervised machine learning techniques to the simplified German texts of the..."
+        }
+      ]
+    },
+    "f1": 0.2609,
+    "exact_match": 0.0,
+    "gemini_calls": 5,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "The corpus contains PDFs and webpages collected from web sources in Germany, Austria, and Switzerland at the end of 2018/beginning of 2019. The web sources mostly consist of websites of governments, specialised institutions, translation agencies, and non-profit organisations (92 different domains). The documents cover a range of topics, such as politics (e.g., instructions for voting), health (e.g., what to do in case of pregnancy), and culture (e.g., introduction to art museums). For the webpages, a static dump of all documents was created. Following this, the documents were manually checked to verify the language. The main content was subsequently extracted, i.e., HTML markup and boilerplate removed using the Beautiful Soup library for Python. Information on text structure (e.g., paragraphs, lines) and typography (e.g., boldface, italics) was retained. Similarly, image information (content, position, and dimensions of an image) was preserved.",
+          "For PDFs, the PDFlib Text and Image Extraction Toolkit (TET) was used to extract the plain text and record information on text structure, typography, and images. The toolkit produces output in an XML format (TETML).",
+          "battisti-2019 applied unsupervised machine learning techniques to the simplified German texts of the corpus presented in this paper with the aim of investigating evidence of multiple complexity levels. While the detailed results are beyond the scope of this paper, the author found features based on the structural information that is a unique property of this corpus (e.g., number of images, number of paragraphs, number of lines, number of words of a specific font type, and adherence to a one-sentence-per-line rule) to be predictive of the level of difficulty of a simplified German text. To our knowledge, this is the first study to deliver empirical proof of the relevance of such features."
+        ],
+        "answer": "The corpus includes information on paragraphs and lines. Additionally, the study by battisti-2019 identifies the number of images, number of paragraphs, number of lines, number of words of a specific font type, and adherence to a one-sentence-per-line rule as structural information contained in the corpus.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 2,
+          "matched_spans": 2,
+          "matched_list": [
+            "The corpus includes information on paragraphs and lines.",
+            "the study by battisti-2019 identifies the number of images, number of paragraphs, number of lines, number of words of a specific font type, and adherence to a one-sentence-per-line rule as structural information contained in the corpus."
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "Information on text structure (e.g., paragraphs, lines)",
+            "number of images",
+            "number of paragraphs",
+            "number of lines",
+            "number of words of a specific font type",
+            "adherence to a one-sentence-per-line rule"
+          ],
+          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "Which information about typography is included in the corpus?",
+    "answer": "The corpus includes information on font type, font style (e.g., italics, bold print), and detailed font configurations.",
+    "ground_truth": "font type font style Information on the font type and font style (e.g., italics, bold print) of a token and its position on the physical page",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Annotations were added in the Text Corpus Format by WebLicht (TCF) developed as part of CLARIN. TCF supports standoff annotation, which allows for representation of annotations with conflicting hierarchies. TCF does not assign a separate file for each annotation layer; instead, the source text and all annotation layers are stored jointly in a single file. A token layer acts as the key element to which all other annotation layers are linked. The following types of annotations were added: text structure, fonts, images, tokens, parts of speech, morphological units, lemmas, sentences, and dependency parses. TCF does not readily accommodate the incorporation of all of these types of information.",
+      "We therefore extended the format in the following ways: Information on the font type and font style (e.g., italics, bold print) of a token and its position on the physical page (for PDFs only) was specified as attributes to the token elements of the tokens layer (cf.",
+      "Figure FIGREF34 for an example) Information on physical page segmentation (for PDFs only), paragraph segmentation, and line segmentation was added as part of a textspan element in the textstructure layer A separate images layer was introduced to hold image elements that take as attributes the x and y coordinates of the images, their dimensions (width and height), and the number of the page on which they occur A separate fonts layer was introduced to preserve detailed information on the font configurations referenced in the tokens layer Linguistic annotation was added automatically using the ParZu dependency parser for German BIBREF19 (for tokens and dependency parses), the NLTK toolkit BIBREF20 (for sentences), the TreeTagger BIBREF21 (for part-of-speech tags and lemmas), and Zmorge BIBREF22 (for morphological units). Figure FIGREF34 shows a sample corpus annotation. Together, the metadata shown in Figure FIGREF11 and the annotations presented in Figure FIGREF34 constitute a complete TCF file.",
+      "battisti-2019 applied unsupervised machine learning techniques to the simplified German texts of the corpus presented in this paper with the aim of investigating evidence of multiple complexity levels. While the detailed results are beyond the scope of this paper, the author found features based on the structural information that is a unique property of this corpus (e.g., number of images, number of paragraphs, number of lines, number of words of a specific font type, and adherence to a one-sentence-per-line rule) to be predictive of the level of difficulty of a simplified German text. To our knowledge, this is the first study to deliver empirical proof of the relevance of such features."
+    ],
+    "nav_thinking": "Section 6 explicitly mentions the extension of the TCF format to include font types and styles, while Section 8 confirms that specific font types are used as predictive features for readability.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 3,
+      "matched_spans": 3,
+      "matched_list": [
+        "information on font type",
+        "font style (e.g., italics, bold print)",
+        "detailed font configurations"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "font type",
+        "font style (e.g., italics, bold print)",
+        "detailed information on the font configurations",
+        "fonts layer",
+        "tokens layer"
+      ],
+      "explanation": "All claims in the generated answer are directly supported by the provided context passages, which explicitly mention the inclusion of font type, font style, and detailed font configurations.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.0672,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.6857,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.033,
+          "similarity": 0.967,
+          "answer_without": "The corpus includes information on font type, font style (e.g., italics, bold print), and detailed font configurations preserved in a separate fonts layer.",
+          "chunk_preview": "Annotations were added in the Text Corpus Format by WebLicht (TCF) developed as part of CLARIN. TCF ..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.1846,
+          "similarity": 0.8154,
+          "answer_without": "The corpus includes a fonts layer that preserves detailed information on font configurations referenced in the tokens layer, as well as information regarding the number of words of a specific font type.",
+          "chunk_preview": "We therefore extended the format in the following ways: Information on the font type and font style ..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0479,
+          "similarity": 0.9521,
+          "answer_without": "The corpus includes information on font type, font style (e.g., italics, bold print), and the number of words of a specific font type.",
+          "chunk_preview": "Figure FIGREF34 for an example) Information on physical page segmentation (for PDFs only), paragraph..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0034,
+          "similarity": 0.9966,
+          "answer_without": "The corpus includes information on font type, font style (e.g., italics, bold print), and detailed information on font configurations.",
+          "chunk_preview": "battisti-2019 applied unsupervised machine learning techniques to the simplified German texts of the..."
+        }
+      ]
+    },
+    "f1": 0.6857,
+    "exact_match": 0.0,
+    "gemini_calls": 6,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Annotations were added in the Text Corpus Format by WebLicht (TCF) developed as part of CLARIN. TCF supports standoff annotation, which allows for representation of annotations with conflicting hierarchies. TCF does not assign a separate file for each annotation layer; instead, the source text and all annotation layers are stored jointly in a single file. A token layer acts as the key element to which all other annotation layers are linked. The following types of annotations were added: text structure, fonts, images, tokens, parts of speech, morphological units, lemmas, sentences, and dependency parses. TCF does not readily accommodate the incorporation of all of these types of information.",
+          "We therefore extended the format in the following ways: Information on the font type and font style (e.g., italics, bold print) of a token and its position on the physical page (for PDFs only) was specified as attributes to the token elements of the tokens layer (cf.",
+          "Figure FIGREF34 for an example) Information on physical page segmentation (for PDFs only), paragraph segmentation, and line segmentation was added as part of a textspan element in the textstructure layer A separate images layer was introduced to hold image elements that take as attributes the x and y coordinates of the images, their dimensions (width and height), and the number of the page on which they occur A separate fonts layer was introduced to preserve detailed information on the font configurations referenced in the tokens layer Linguistic annotation was added automatically using the ParZu dependency parser for German BIBREF19 (for tokens and dependency parses), the NLTK toolkit BIBREF20 (for sentences), the TreeTagger BIBREF21 (for part-of-speech tags and lemmas), and Zmorge BIBREF22 (for morphological units). Figure FIGREF34 shows a sample corpus annotation. Together, the metadata shown in Figure FIGREF11 and the annotations presented in Figure FIGREF34 constitute a complete TCF file.",
+          "battisti-2019 applied unsupervised machine learning techniques to the simplified German texts of the corpus presented in this paper with the aim of investigating evidence of multiple complexity levels. While the detailed results are beyond the scope of this paper, the author found features based on the structural information that is a unique property of this corpus (e.g., number of images, number of paragraphs, number of lines, number of words of a specific font type, and adherence to a one-sentence-per-line rule) to be predictive of the level of difficulty of a simplified German text. To our knowledge, this is the first study to deliver empirical proof of the relevance of such features."
+        ],
+        "answer": "The corpus includes information on font type, font style (e.g., italics, bold print), and detailed font configurations.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 3,
+          "matched_spans": 3,
+          "matched_list": [
+            "information on font type",
+            "font style (e.g., italics, bold print)",
+            "detailed font configurations"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "font type",
+            "font style (e.g., italics, bold print)",
+            "detailed information on the font configurations",
+            "fonts layer",
+            "tokens layer"
+          ],
+          "explanation": "All claims in the generated answer are directly supported by the provided context passages, which explicitly mention the inclusion of font type, font style, and detailed font configurations.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

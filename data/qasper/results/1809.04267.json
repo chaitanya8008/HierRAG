@@ -1,0 +1,112 @@
+[
+  {
+    "question": "Where is a question generation model used?",
+    "answer": "The question generation model is used to generate a question based on the semantics of a candidate answer by taking the path between an \u201canchor\u201d and the candidate answer as input.",
+    "ground_truth": "The question generation model provides each candidate answer with a score by measuring semantic relevance between the question and the generated question based on the semantics of the candidate answer.",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "In this section, we present the generation model which generates a question based on the semantics of a candidate answer. Afterward, we introduce how our paraphrasing model, which measures the semantic relevance between the generated question and the original question, is pretrained.",
+      "Our question generation model takes the path between an \u201canchor\u201d and the candidate answer, and outputs a question. We adopt the sequence to sequence architecture as our basic question generation model due to its effectiveness in natural language generation tasks. The hierarchical encoder and the hierarchical attention mechanism are introduced to take into account the structure of the input facts. Facts from external KBs are conventionally integrated into the model using the same way as described in the matching model. As illustrated in Figure 3 , the question generation model contains an encoder and a decoder. We use a hierarchical encoder consisting of two layers to model the meaning of each element (subject, predicate or object) and the relationship between them. Since each element might contain multiple words, we use RNN as the word layer encoder to get the representation of each element.",
+      "We define the fact level sequence as a path starting from the anchor and ending at the candidate answer. Another RNN is used as the fact level encoder. The last hidden state at the fact layer is fed to the decoder. We develop a hierarchical attention mechanism in the decoder, which first makes soft alignment over the hidden states at the fact layer, the output of which is further used to attend to hidden states at the word level. Specifically, given the decoder hidden state $h^{dec}_{t-1}$ , we use a fact-level attention model $Att_{fct}$ to calculate the contextual vector, which is further combined with the current hidden state $h^{dec}_{t}$ , resulting in $c_{fct}$ .",
+      "The contextual vector is calculated through weighted averaging over hidden vectors at the fact level, which is given as follows, where $\\odot $ is dot product, $h^{fld}_j$ is the $j$ -th hidden state at the fact layer from the encoder, and $l_f$ is the number of hidden states at the fact level. $$c_{fct} &= GRU(h^{dec}_{t}, \\sum _{j=1}^{{l_f}} \\alpha _{tj}h^{fct}_j) \\\\\n\\alpha _{tj} &= \\frac{ exp(h^{dec}_{t-1} \\odot h^{fct}_j)}{\\sum _{k=1}^{{l_f}}exp(h^{dec}_{t-1} \\odot h^{fct}_k)}$$   (Eq. 19) Similarly, we feed $c_{fct}$ to the word-level attention function $Att_{wrd}$ and calculate over hidden vectors at the word-level. The output $c_{wrd}$ will be concatenated with $h^{dec}_{t}$ to predict the next word. Since many entity names of great importance are rare words from the input, we use the copying mechanism BIBREF20 that learns when to replicate words from the input or to predict words from the target vocabulary.",
+      "The probability distribution of generating the word $y$ is calculated as follows, in which the $softmax$ function is calculated over a combined logits from both sides. $$\\begin{split}\n&p(y)=\\frac{exp({e_y \\odot W_g[h_t^{dec};c_{wrd}]})+exp(s_c(y))}{Z}\\\\\n&s_c(y) = c_{wrd} \\odot {tanh(W_ch_t^{wrd})}\n\\end{split}$$   (Eq. 20) We train our question generation model with maximum likelihood estimation. The loss function is given as follows, where $D$ is the training corpus. We use beam search in the inference process. $$l = -\\sum _{(x,y)\\in D} \\sum _t log p(y_t |y_{<t}, x)$$   (Eq. 21) An advantage of the model is that external knowledge could be easily incorporated with the same mechanism as we have described in section Incorporating External Knowledge. We enhance the representation of an argument or a predicate by concatenating open KB vectors into encoder hidden states."
+    ],
+    "nav_thinking": "The question asks where the question generation model is used. Section 8 introduces the model, and Section 9 details its specific architecture and application in the framework.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 2,
+      "matched_spans": 2,
+      "matched_list": [
+        "The question generation model is used to generate a question based on the semantics of a candidate answer",
+        "taking the path between an \u201canchor\u201d and the candidate answer as input"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "generates a question based on the semantics of a candidate answer",
+        "takes the path between an \u201canchor\u201d and the candidate answer",
+        "outputs a question"
+      ],
+      "explanation": "The generated answer accurately reflects the purpose and input mechanism of the question generation model as described in the provided context.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.1937,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.6087,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.9026,
+          "similarity": 0.0974,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "In this section, we present the generation model which generates a question based on the semantics o..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0649,
+          "similarity": 0.9351,
+          "answer_without": "The question generation model is used to generate a question based on the semantics of a candidate answer.",
+          "chunk_preview": "Our question generation model takes the path between an \u201canchor\u201d and the candidate answer, and outpu..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The question generation model is used to generate a question based on the semantics of a candidate answer by taking the path between an \u201canchor\u201d and the candidate answer as input.",
+          "chunk_preview": "We define the fact level sequence as a path starting from the anchor and ending at the candidate ans..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0009,
+          "similarity": 0.9991,
+          "answer_without": "The question generation model is used to generate a question based on the semantics of a candidate answer, taking the path between an \u201canchor\u201d and the candidate answer as input.",
+          "chunk_preview": "The contextual vector is calculated through weighted averaging over hidden vectors at the fact level..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The question generation model is used to generate a question based on the semantics of a candidate answer by taking the path between an \u201canchor\u201d and the candidate answer as input.",
+          "chunk_preview": "The probability distribution of generating the word $y$ is calculated as follows, in which the $soft..."
+        }
+      ]
+    },
+    "f1": 0.6087,
+    "exact_match": 0.0,
+    "gemini_calls": 7,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "In this section, we present the generation model which generates a question based on the semantics of a candidate answer. Afterward, we introduce how our paraphrasing model, which measures the semantic relevance between the generated question and the original question, is pretrained.",
+          "Our question generation model takes the path between an \u201canchor\u201d and the candidate answer, and outputs a question. We adopt the sequence to sequence architecture as our basic question generation model due to its effectiveness in natural language generation tasks. The hierarchical encoder and the hierarchical attention mechanism are introduced to take into account the structure of the input facts. Facts from external KBs are conventionally integrated into the model using the same way as described in the matching model. As illustrated in Figure 3 , the question generation model contains an encoder and a decoder. We use a hierarchical encoder consisting of two layers to model the meaning of each element (subject, predicate or object) and the relationship between them. Since each element might contain multiple words, we use RNN as the word layer encoder to get the representation of each element.",
+          "We define the fact level sequence as a path starting from the anchor and ending at the candidate answer. Another RNN is used as the fact level encoder. The last hidden state at the fact layer is fed to the decoder. We develop a hierarchical attention mechanism in the decoder, which first makes soft alignment over the hidden states at the fact layer, the output of which is further used to attend to hidden states at the word level. Specifically, given the decoder hidden state $h^{dec}_{t-1}$ , we use a fact-level attention model $Att_{fct}$ to calculate the contextual vector, which is further combined with the current hidden state $h^{dec}_{t}$ , resulting in $c_{fct}$ .",
+          "The contextual vector is calculated through weighted averaging over hidden vectors at the fact level, which is given as follows, where $\\odot $ is dot product, $h^{fld}_j$ is the $j$ -th hidden state at the fact layer from the encoder, and $l_f$ is the number of hidden states at the fact level. $$c_{fct} &= GRU(h^{dec}_{t}, \\sum _{j=1}^{{l_f}} \\alpha _{tj}h^{fct}_j) \\\\\n\\alpha _{tj} &= \\frac{ exp(h^{dec}_{t-1} \\odot h^{fct}_j)}{\\sum _{k=1}^{{l_f}}exp(h^{dec}_{t-1} \\odot h^{fct}_k)}$$   (Eq. 19) Similarly, we feed $c_{fct}$ to the word-level attention function $Att_{wrd}$ and calculate over hidden vectors at the word-level. The output $c_{wrd}$ will be concatenated with $h^{dec}_{t}$ to predict the next word. Since many entity names of great importance are rare words from the input, we use the copying mechanism BIBREF20 that learns when to replicate words from the input or to predict words from the target vocabulary.",
+          "The probability distribution of generating the word $y$ is calculated as follows, in which the $softmax$ function is calculated over a combined logits from both sides. $$\\begin{split}\n&p(y)=\\frac{exp({e_y \\odot W_g[h_t^{dec};c_{wrd}]})+exp(s_c(y))}{Z}\\\\\n&s_c(y) = c_{wrd} \\odot {tanh(W_ch_t^{wrd})}\n\\end{split}$$   (Eq. 20) We train our question generation model with maximum likelihood estimation. The loss function is given as follows, where $D$ is the training corpus. We use beam search in the inference process. $$l = -\\sum _{(x,y)\\in D} \\sum _t log p(y_t |y_{<t}, x)$$   (Eq. 21) An advantage of the model is that external knowledge could be easily incorporated with the same mechanism as we have described in section Incorporating External Knowledge. We enhance the representation of an argument or a predicate by concatenating open KB vectors into encoder hidden states."
+        ],
+        "answer": "The question generation model is used to generate a question based on the semantics of a candidate answer by taking the path between an \u201canchor\u201d and the candidate answer as input.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 2,
+          "matched_spans": 2,
+          "matched_list": [
+            "The question generation model is used to generate a question based on the semantics of a candidate answer",
+            "taking the path between an \u201canchor\u201d and the candidate answer as input"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "generates a question based on the semantics of a candidate answer",
+            "takes the path between an \u201canchor\u201d and the candidate answer",
+            "outputs a question"
+          ],
+          "explanation": "The generated answer accurately reflects the purpose and input mechanism of the question generation model as described in the provided context.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

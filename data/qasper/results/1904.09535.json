@@ -1,0 +1,202 @@
+[
+  {
+    "question": "What neural network modules are included in NeuronBlocks?",
+    "answer": "NeuronBlocks includes the following neural network modules:\n\n*   **Embedding Layer:** Word/character embedding and handcrafted feature embedding (e.g., pos-tagging).\n*   **Neural Network Layers:** RNN, CNN, QRNN, Transformer, Highway network, and Encoder-Decoder architecture.\n*   **Attention Layers:** Linear/Bi-linear Attention, Full Attention, and Bidirectional attention flow.\n*   **Regularization Layers:** Dropout, Layer Norm, and Batch Norm.\n*   **Loss Functions:** PyTorch built-in functions and Focal Loss.",
+    "ground_truth": "Embedding Layer Neural Network Layers Loss Function Metrics",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "We recognize the following major functional categories of neural network components. Each category covers as many commonly used modules as possible. The Block Zoo is an open framework, and more modules can be added in the future. [itemsep= -0.4em,topsep = 0.3em, align=left, labelsep=-0.6em, leftmargin=1.2em] Embedding Layer: Word/character embedding and extra handcrafted feature embedding such as pos-tagging are supported. Neural Network Layers: Block zoo provides common layers like RNN, CNN, QRNN BIBREF2 , Transformer BIBREF3 , Highway network, Encoder Decoder architecture, etc. Furthermore, attention mechanisms are widely used in neural networks. Thus we also support multiple attention layers, such as Linear/Bi-linear Attention, Full Attention BIBREF4 , Bidirectional attention flow BIBREF5 , etc. Meanwhile, regularization layers such as Dropout, Layer Norm, Batch Norm, etc are also supported for improving generalization ability. Loss Function: Besides of the loss functions built in PyTorch, we offer more options such as Focal Loss BIBREF6 .",
+      "Metrics: For classification task, AUC, Accuracy, Precision/Recall, F1 metrics are supported. For sequence labeling task, F1/Accuracy are supported. For knowledge distillation task, MSE/RMSE are supported. For MRC task, ExactMatch/F1 are supported."
+    ],
+    "nav_thinking": "The 'Block Zoo' section explicitly details the categories and types of neural network modules available in the toolkit, making it the most direct source of information.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 5,
+      "matched_spans": 5,
+      "matched_list": [
+        "Word/character embedding and handcrafted feature embedding (e.g., pos-tagging)",
+        "RNN, CNN, QRNN, Transformer, Highway network, and Encoder-Decoder architecture",
+        "Linear/Bi-linear Attention, Full Attention, and Bidirectional attention flow",
+        "Dropout, Layer Norm, and Batch Norm",
+        "PyTorch built-in functions and Focal Loss"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "Embedding Layer: Word/character embedding and extra handcrafted feature embedding such as pos-tagging",
+        "RNN, CNN, QRNN, Transformer, Highway network, Encoder Decoder architecture",
+        "Linear/Bi-linear Attention, Full Attention, Bidirectional attention flow",
+        "Dropout, Layer Norm, Batch Norm",
+        "loss functions built in PyTorch",
+        "Focal Loss"
+      ],
+      "explanation": "All neural network modules listed in the generated answer are explicitly supported by the provided context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.48,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.2353,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.9601,
+          "similarity": 0.0399,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "We recognize the following major functional categories of neural network components. Each category c..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "NeuronBlocks includes the following neural network modules:\n\n*   **Embedding Layer:** Word/character embedding and handcrafted feature embedding (e.g., pos-tagging).\n*   **Neural Network Layers:** RNN, CNN, QRNN, Transformer, Highway network, and Encoder-Decoder architecture.\n*   **Attention Layers:** Linear/Bi-linear Attention, Full Attention, and Bidirectional attention flow.\n*   **Regularization Layers:** Dropout, Layer Norm, and Batch Norm.\n*   **Loss Functions:** PyTorch built-in functions and Focal Loss.",
+          "chunk_preview": "Metrics: For classification task, AUC, Accuracy, Precision/Recall, F1 metrics are supported. For seq..."
+        }
+      ]
+    },
+    "f1": 0.2353,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "We recognize the following major functional categories of neural network components. Each category covers as many commonly used modules as possible. The Block Zoo is an open framework, and more modules can be added in the future. [itemsep= -0.4em,topsep = 0.3em, align=left, labelsep=-0.6em, leftmargin=1.2em] Embedding Layer: Word/character embedding and extra handcrafted feature embedding such as pos-tagging are supported. Neural Network Layers: Block zoo provides common layers like RNN, CNN, QRNN BIBREF2 , Transformer BIBREF3 , Highway network, Encoder Decoder architecture, etc. Furthermore, attention mechanisms are widely used in neural networks. Thus we also support multiple attention layers, such as Linear/Bi-linear Attention, Full Attention BIBREF4 , Bidirectional attention flow BIBREF5 , etc. Meanwhile, regularization layers such as Dropout, Layer Norm, Batch Norm, etc are also supported for improving generalization ability. Loss Function: Besides of the loss functions built in PyTorch, we offer more options such as Focal Loss BIBREF6 .",
+          "Metrics: For classification task, AUC, Accuracy, Precision/Recall, F1 metrics are supported. For sequence labeling task, F1/Accuracy are supported. For knowledge distillation task, MSE/RMSE are supported. For MRC task, ExactMatch/F1 are supported."
+        ],
+        "answer": "NeuronBlocks includes the following neural network modules:\n\n*   **Embedding Layer:** Word/character embedding and handcrafted feature embedding (e.g., pos-tagging).\n*   **Neural Network Layers:** RNN, CNN, QRNN, Transformer, Highway network, and Encoder-Decoder architecture.\n*   **Attention Layers:** Linear/Bi-linear Attention, Full Attention, and Bidirectional attention flow.\n*   **Regularization Layers:** Dropout, Layer Norm, and Batch Norm.\n*   **Loss Functions:** PyTorch built-in functions and Focal Loss.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 5,
+          "matched_spans": 5,
+          "matched_list": [
+            "Word/character embedding and handcrafted feature embedding (e.g., pos-tagging)",
+            "RNN, CNN, QRNN, Transformer, Highway network, and Encoder-Decoder architecture",
+            "Linear/Bi-linear Attention, Full Attention, and Bidirectional attention flow",
+            "Dropout, Layer Norm, and Batch Norm",
+            "PyTorch built-in functions and Focal Loss"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "Embedding Layer: Word/character embedding and extra handcrafted feature embedding such as pos-tagging",
+            "RNN, CNN, QRNN, Transformer, Highway network, Encoder Decoder architecture",
+            "Linear/Bi-linear Attention, Full Attention, Bidirectional attention flow",
+            "Dropout, Layer Norm, Batch Norm",
+            "loss functions built in PyTorch",
+            "Focal Loss"
+          ],
+          "explanation": "All neural network modules listed in the generated answer are explicitly supported by the provided context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "How do the authors evidence the claim that many engineers find it a big overhead to choose from multiple frameworks, models and optimization techniques?",
+    "answer": "The authors evidence this claim by noting that building models under general-purpose frameworks like TensorFlow, PyTorch, and Keras requires a \"large overhead of mastering these framework details,\" leading many engineers to favor higher-level abstractions that hide these details.",
+    "ground_truth": "By conducting a survey among engineers",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Deep Neural Networks (DNN) have been widely employed in industry for solving various Natural Language Processing (NLP) tasks, such as text classification, sequence labeling, question answering, etc. However, when engineers apply DNN models to address specific NLP tasks, they often face the following challenges. The above challenges often hinder the productivity of engineers, and result in less optimal solutions to their given tasks. This motivates us to develop an NLP toolkit for DNN models, which facilitates engineers to develop DNN approaches. Before designing this NLP toolkit, we conducted a survey among engineers and identified a spectrum of three typical personas. To satisfy the requirements of all the above three personas, the NLP toolkit has to be generic enough to cover as many tasks as possible. At the same time, it also needs to be flexible enough to allow alternative network architectures as well as customized modules.",
+      "Therefore, we analyzed the NLP jobs submitted to a commercial centralized GPU cluster. Table TABREF11 showed that about 87.5% NLP related jobs belong to a few common tasks, including sentence classification, text matching, sequence labeling, MRC, etc. It further suggested that more than 90% of the networks were composed of several common components, such as embedding, CNN/RNN, Transformer and so on. Based on the above observations, we developed NeuronBlocks, a DNN toolkit for NLP tasks. The basic idea is to provide two layers of support to the engineers. The upper layer targets common NLP tasks. For each task, the toolkit contains several end-to-end network templates, which can be immediately instantiated with simple configuration. The bottom layer consists of a suite of reusable and standard components, which can be adopted as building blocks to construct networks with complex architecture.",
+      "By following the interface guidelines, users can also contribute to this gallery of components with their own modules. The technical contributions of NeuronBlocks are summarized into the following three aspects.",
+      "There are several general-purpose deep learning frameworks, such as TensorFlow, PyTorch and Keras, which have gained popularity in NLP community. These frameworks offer huge flexibility in DNN model design and support various NLP tasks. However, building models under these frameworks requires a large overhead of mastering these framework details. Therefore, higher level abstraction to hide the framework details is favored by many engineers. There are also several popular deep learning toolkits in NLP, including OpenNMT BIBREF0 , AllenNLP BIBREF1 etc. OpenNMT is an open-source toolkit mainly targeting neural machine translation or other natural language generation tasks. AllenNLP provides several pre-built models for NLP tasks, such as semantic role labeling, machine comprehension, textual entailment, etc. Although these toolkits reduce the development cost, they are limited to certain tasks, and thus not flexible enough to support new network architectures or new components."
+    ],
+    "nav_thinking": "The introduction and related work sections are the most likely places where the authors would justify the need for their tool by discussing the challenges and overhead faced by engineers in the current landscape.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 2,
+      "matched_spans": 2,
+      "matched_list": [
+        "building models under general-purpose frameworks like TensorFlow, PyTorch, and Keras requires a \"large overhead of mastering these framework details\"",
+        "many engineers to favor higher-level abstractions that hide these details"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "TensorFlow",
+        "PyTorch",
+        "Keras",
+        "large overhead of mastering these framework details",
+        "higher level abstraction to hide the framework details is favored by many engineers"
+      ],
+      "explanation": "The answer accurately reflects the context's explanation regarding the overhead of mastering framework details and the preference for higher-level abstractions.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.4366,
+      "most_influential_idx": 2,
+      "baseline_f1": 0.1395,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.0051,
+          "similarity": 0.9949,
+          "answer_without": "The authors evidence this claim by noting that building models under general-purpose frameworks (such as TensorFlow, PyTorch, and Keras) requires a \"large overhead of mastering these framework details,\" leading many engineers to favor higher-level abstractions that hide these details.",
+          "chunk_preview": "Deep Neural Networks (DNN) have been widely employed in industry for solving various Natural Languag..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0051,
+          "similarity": 0.9949,
+          "answer_without": "The authors evidence this claim by noting that building models under general-purpose frameworks (such as TensorFlow, PyTorch, and Keras) requires a \"large overhead of mastering these framework details,\" leading many engineers to favor higher-level abstractions that hide these details.",
+          "chunk_preview": "Therefore, we analyzed the NLP jobs submitted to a commercial centralized GPU cluster. Table TABREF1..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.8681,
+          "similarity": 0.1319,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "By following the interface guidelines, users can also contribute to this gallery of components with ..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.8681,
+          "similarity": 0.1319,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "There are several general-purpose deep learning frameworks, such as TensorFlow, PyTorch and Keras, w..."
+        }
+      ]
+    },
+    "f1": 0.1395,
+    "exact_match": 0.0,
+    "gemini_calls": 6,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Deep Neural Networks (DNN) have been widely employed in industry for solving various Natural Language Processing (NLP) tasks, such as text classification, sequence labeling, question answering, etc. However, when engineers apply DNN models to address specific NLP tasks, they often face the following challenges. The above challenges often hinder the productivity of engineers, and result in less optimal solutions to their given tasks. This motivates us to develop an NLP toolkit for DNN models, which facilitates engineers to develop DNN approaches. Before designing this NLP toolkit, we conducted a survey among engineers and identified a spectrum of three typical personas. To satisfy the requirements of all the above three personas, the NLP toolkit has to be generic enough to cover as many tasks as possible. At the same time, it also needs to be flexible enough to allow alternative network architectures as well as customized modules.",
+          "Therefore, we analyzed the NLP jobs submitted to a commercial centralized GPU cluster. Table TABREF11 showed that about 87.5% NLP related jobs belong to a few common tasks, including sentence classification, text matching, sequence labeling, MRC, etc. It further suggested that more than 90% of the networks were composed of several common components, such as embedding, CNN/RNN, Transformer and so on. Based on the above observations, we developed NeuronBlocks, a DNN toolkit for NLP tasks. The basic idea is to provide two layers of support to the engineers. The upper layer targets common NLP tasks. For each task, the toolkit contains several end-to-end network templates, which can be immediately instantiated with simple configuration. The bottom layer consists of a suite of reusable and standard components, which can be adopted as building blocks to construct networks with complex architecture.",
+          "By following the interface guidelines, users can also contribute to this gallery of components with their own modules. The technical contributions of NeuronBlocks are summarized into the following three aspects.",
+          "There are several general-purpose deep learning frameworks, such as TensorFlow, PyTorch and Keras, which have gained popularity in NLP community. These frameworks offer huge flexibility in DNN model design and support various NLP tasks. However, building models under these frameworks requires a large overhead of mastering these framework details. Therefore, higher level abstraction to hide the framework details is favored by many engineers. There are also several popular deep learning toolkits in NLP, including OpenNMT BIBREF0 , AllenNLP BIBREF1 etc. OpenNMT is an open-source toolkit mainly targeting neural machine translation or other natural language generation tasks. AllenNLP provides several pre-built models for NLP tasks, such as semantic role labeling, machine comprehension, textual entailment, etc. Although these toolkits reduce the development cost, they are limited to certain tasks, and thus not flexible enough to support new network architectures or new components."
+        ],
+        "answer": "The authors evidence this claim by noting that building models under general-purpose frameworks like TensorFlow, PyTorch, and Keras requires a \"large overhead of mastering these framework details,\" leading many engineers to favor higher-level abstractions that hide these details.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 2,
+          "matched_spans": 2,
+          "matched_list": [
+            "building models under general-purpose frameworks like TensorFlow, PyTorch, and Keras requires a \"large overhead of mastering these framework details\"",
+            "many engineers to favor higher-level abstractions that hide these details"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "TensorFlow",
+            "PyTorch",
+            "Keras",
+            "large overhead of mastering these framework details",
+            "higher level abstraction to hide the framework details is favored by many engineers"
+          ],
+          "explanation": "The answer accurately reflects the context's explanation regarding the overhead of mastering framework details and the preference for higher-level abstractions.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

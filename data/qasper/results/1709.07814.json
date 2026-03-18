@@ -1,0 +1,285 @@
+[
+  {
+    "question": "Which architecture do they use for the encoder and decoder?",
+    "answer": "The encoder uses four convolutional layers, two NIN layers, and three bidirectional LSTMs (Bi-LSTM). The decoder uses one unidirectional LSTM followed by a softmax layer.",
+    "ground_truth": "we construct an encoder with several convolutional layers BIBREF14 followed by NIN layers BIBREF15 as the lower part in the encoder and integrate them with deep bidirectional long short-term memory (Bi-LSTM) BIBREF16 at the higher part On the decoder side, we use a standard deep unidirectional LSTM with global attention BIBREF13 that is calculated by a multi-layer perceptron (MLP)",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Our attention-based Wav2Text architecture uses four convolutional layers, followed by two NIN layers at the lower part of the encoder module. For all the convolutional layers, we used a leaky rectifier unit (LReLU) BIBREF20 activation function with leakiness INLINEFORM0 . Inside the first NIN layers, we stacked three consecutive filters with LReLU activation function. For the second NIN layers, we stacked two consecutive filters with tanh and identity activation function. For the feature transfer learning training phase, we used Momentum SGD with a learning rate of 0.01 and momentum of 0.9. Table TABREF11 summarizes the details of the layer settings for the convolutional and NIN layers. On the top layers of the encoder after the transferred convolutional and NIN layers, we put three bidirectional LSTMs (Bi-LSTM) with 256 hidden units (total 512 units for both directions).",
+      "To reduce the computational time, we used hierarchical subsampling BIBREF21 , BIBREF22 , BIBREF10 . We applied subsampling on all the Bi-LSTM layers and reduced the length by a factor of 8. On the decoder side, the previous input phonemes / characters were converted into real vectors by a 128-dimensional embedding matrix. We used one unidirectional LSTM with 512 hidden units and followed by a softmax layer to output the character probability. For the end-to-end training phase, we froze the parameter values from the transferred layers from epoch 0 to epoch 10, and after epoch 10 we jointly optimized all the parameters together until the end of training (a total 40 epochs). We used an Adam BIBREF23 optimizer with a learning rate of 0.0005.",
+      "In the decoding phase, we used a beam search strategy with beam size INLINEFORM0 and we adjusted the score by dividing with the transcription length to prevent the decoder from favoring shorter transcriptions. We did not use any language model or lexicon dictionary for decoding. All of our models were implemented on the PyTorch framework . For comparison, we also evaluated the standard attention-based encoder decoder with Mel-scale spectrogram input as the baseline. Here, we used similar settings as the proposed model, except we replaced the convolutional and NIN layers with a feedforward layer (512 hidden units)."
+    ],
+    "nav_thinking": "Section 5 explicitly describes the model architecture, including the specific layers used for the encoder, while Section 2 provides the general definition of the encoder-decoder framework used in the paper.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 5,
+      "matched_spans": 5,
+      "matched_list": [
+        "encoder uses four convolutional layers",
+        "two NIN layers",
+        "three bidirectional LSTMs (Bi-LSTM)",
+        "decoder uses one unidirectional LSTM",
+        "followed by a softmax layer"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "four convolutional layers",
+        "two NIN layers",
+        "three bidirectional LSTMs (Bi-LSTM)",
+        "one unidirectional LSTM",
+        "softmax layer"
+      ],
+      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.0921,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.4478,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.198,
+          "similarity": 0.802,
+          "answer_without": "The encoder uses Bi-LSTM layers with hierarchical subsampling, and the decoder uses a unidirectional LSTM with 512 hidden units.",
+          "chunk_preview": "Our attention-based Wav2Text architecture uses four convolutional layers, followed by two NIN layers..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0783,
+          "similarity": 0.9217,
+          "answer_without": "The encoder uses four convolutional layers, two NIN layers, and three bidirectional LSTMs (Bi-LSTM). The provided context does not specify the architecture of the decoder, other than noting it uses a beam search strategy.",
+          "chunk_preview": "To reduce the computational time, we used hierarchical subsampling BIBREF21 , BIBREF22 , BIBREF10 . ..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The encoder uses four convolutional layers, two NIN layers, and three bidirectional LSTMs (Bi-LSTM). The decoder uses one unidirectional LSTM followed by a softmax layer.",
+          "chunk_preview": "In the decoding phase, we used a beam search strategy with beam size INLINEFORM0 and we adjusted the..."
+        }
+      ]
+    },
+    "f1": 0.4478,
+    "exact_match": 0.0,
+    "gemini_calls": 5,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Our attention-based Wav2Text architecture uses four convolutional layers, followed by two NIN layers at the lower part of the encoder module. For all the convolutional layers, we used a leaky rectifier unit (LReLU) BIBREF20 activation function with leakiness INLINEFORM0 . Inside the first NIN layers, we stacked three consecutive filters with LReLU activation function. For the second NIN layers, we stacked two consecutive filters with tanh and identity activation function. For the feature transfer learning training phase, we used Momentum SGD with a learning rate of 0.01 and momentum of 0.9. Table TABREF11 summarizes the details of the layer settings for the convolutional and NIN layers. On the top layers of the encoder after the transferred convolutional and NIN layers, we put three bidirectional LSTMs (Bi-LSTM) with 256 hidden units (total 512 units for both directions).",
+          "To reduce the computational time, we used hierarchical subsampling BIBREF21 , BIBREF22 , BIBREF10 . We applied subsampling on all the Bi-LSTM layers and reduced the length by a factor of 8. On the decoder side, the previous input phonemes / characters were converted into real vectors by a 128-dimensional embedding matrix. We used one unidirectional LSTM with 512 hidden units and followed by a softmax layer to output the character probability. For the end-to-end training phase, we froze the parameter values from the transferred layers from epoch 0 to epoch 10, and after epoch 10 we jointly optimized all the parameters together until the end of training (a total 40 epochs). We used an Adam BIBREF23 optimizer with a learning rate of 0.0005.",
+          "In the decoding phase, we used a beam search strategy with beam size INLINEFORM0 and we adjusted the score by dividing with the transcription length to prevent the decoder from favoring shorter transcriptions. We did not use any language model or lexicon dictionary for decoding. All of our models were implemented on the PyTorch framework . For comparison, we also evaluated the standard attention-based encoder decoder with Mel-scale spectrogram input as the baseline. Here, we used similar settings as the proposed model, except we replaced the convolutional and NIN layers with a feedforward layer (512 hidden units)."
+        ],
+        "answer": "The encoder uses four convolutional layers, two NIN layers, and three bidirectional LSTMs (Bi-LSTM). The decoder uses one unidirectional LSTM followed by a softmax layer.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 5,
+          "matched_spans": 5,
+          "matched_list": [
+            "encoder uses four convolutional layers",
+            "two NIN layers",
+            "three bidirectional LSTMs (Bi-LSTM)",
+            "decoder uses one unidirectional LSTM",
+            "followed by a softmax layer"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "four convolutional layers",
+            "two NIN layers",
+            "three bidirectional LSTMs (Bi-LSTM)",
+            "one unidirectional LSTM",
+            "softmax layer"
+          ],
+          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "How does their decoder generate text?",
+    "answer": "The decoder generates text by predicting the target sequence probability at time $t$ based on previous output and context information. It uses a standard deep unidirectional LSTM with global attention, which is calculated by a multi-layer perceptron (MLP).",
+    "ground_truth": "decoder task, which predicts the target sequence probability at time INLINEFORM3 based on previous output and context information",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "The encoder-decoder model is a neural network that directly models conditional probability INLINEFORM0 where INLINEFORM1 is the source sequence with length INLINEFORM2 and INLINEFORM3 is the target sequence with length INLINEFORM4 . It consists of encoder, decoder and attention modules. The encoder task processes an input sequence INLINEFORM5 and outputs representative information INLINEFORM6 for the decoder. The attention module is an extension scheme that assists the decoder to find relevant information on the encoder side based on the current decoder hidden states BIBREF12 , BIBREF13 . Usually, the attention module produces context information INLINEFORM7 at time INLINEFORM8 based on the encoder and decoder hidden states: DISPLAYFORM0 There are several variations for score function : DISPLAYFORM0 where INLINEFORM0 , INLINEFORM1 is the number of hidden units for the encoder and INLINEFORM2 is the number of hidden units for the decoder.",
+      "Finally, the decoder task, which predicts the target sequence probability at time INLINEFORM3 based on previous output and context information INLINEFORM4 , can be formulated as: DISPLAYFORM0 The most common input INLINEFORM0 for speech recognition tasks is a sequence of feature vectors such as log Mel-spectral spectrogram and/or MFCC. Therefore, INLINEFORM1 where D is the number of the features and S is the total length of the utterance in frames. The output INLINEFORM2 can be either phoneme or grapheme (character) sequence. In this work, we use the raw waveform as the input representation instead of spectral-based features and a grapheme (character) sequence as the output representation.",
+      "In contrast to most encoder-decoder architectures, which are purely based on recurrent neural network (RNNs) framework, we construct an encoder with several convolutional layers BIBREF14 followed by NIN layers BIBREF15 as the lower part in the encoder and integrate them with deep bidirectional long short-term memory (Bi-LSTM) BIBREF16 at the higher part. We use convolutional layers because they are suitable for extracting local information from raw speech. We use a striding mechanism to reduce the dimension from the input frames BIBREF17 , while the NIN layer represents more complex structures on the top of the convolutional layers. On the decoder side, we use a standard deep unidirectional LSTM with global attention BIBREF13 that is calculated by a multi-layer perceptron (MLP) as described in Eq. For more details, we illustrate our architecture in Figure FIGREF4 ."
+    ],
+    "nav_thinking": "Section 2 explicitly defines the encoder-decoder architecture and the role of the decoder in the modeling process. Section 6 provides additional technical details regarding the decoder's input feedback mechanism used during text generation.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 2,
+      "matched_spans": 2,
+      "matched_list": [
+        "The decoder generates text by predicting the target sequence probability at time t based on previous output and context information.",
+        "It uses a standard deep unidirectional LSTM with global attention, which is calculated by a multi-layer perceptron (MLP)."
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "decoder task, which predicts the target sequence probability at time INLINEFORM3 based on previous output and context information",
+        "decoder side, we use a standard deep unidirectional LSTM",
+        "global attention BIBREF13 that is calculated by a multi-layer perceptron (MLP)"
+      ],
+      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.1133,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.5556,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.0116,
+          "similarity": 0.9884,
+          "answer_without": "The decoder generates text using a standard deep unidirectional LSTM with global attention, which is calculated by a multi-layer perceptron (MLP). It predicts the target sequence probability at time $t$ based on previous output and context information.",
+          "chunk_preview": "The encoder-decoder model is a neural network that directly models conditional probability INLINEFOR..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.1833,
+          "similarity": 0.8167,
+          "answer_without": "The decoder uses a standard deep unidirectional LSTM with global attention, which is calculated by a multi-layer perceptron (MLP).",
+          "chunk_preview": "Finally, the decoder task, which predicts the target sequence probability at time INLINEFORM3 based ..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.1451,
+          "similarity": 0.8549,
+          "answer_without": "The decoder generates text by predicting the target sequence probability at time $t$ based on the previous output and context information.",
+          "chunk_preview": "In contrast to most encoder-decoder architectures, which are purely based on recurrent neural networ..."
+        }
+      ]
+    },
+    "f1": 0.5556,
+    "exact_match": 0.0,
+    "gemini_calls": 5,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "The encoder-decoder model is a neural network that directly models conditional probability INLINEFORM0 where INLINEFORM1 is the source sequence with length INLINEFORM2 and INLINEFORM3 is the target sequence with length INLINEFORM4 . It consists of encoder, decoder and attention modules. The encoder task processes an input sequence INLINEFORM5 and outputs representative information INLINEFORM6 for the decoder. The attention module is an extension scheme that assists the decoder to find relevant information on the encoder side based on the current decoder hidden states BIBREF12 , BIBREF13 . Usually, the attention module produces context information INLINEFORM7 at time INLINEFORM8 based on the encoder and decoder hidden states: DISPLAYFORM0 There are several variations for score function : DISPLAYFORM0 where INLINEFORM0 , INLINEFORM1 is the number of hidden units for the encoder and INLINEFORM2 is the number of hidden units for the decoder.",
+          "Finally, the decoder task, which predicts the target sequence probability at time INLINEFORM3 based on previous output and context information INLINEFORM4 , can be formulated as: DISPLAYFORM0 The most common input INLINEFORM0 for speech recognition tasks is a sequence of feature vectors such as log Mel-spectral spectrogram and/or MFCC. Therefore, INLINEFORM1 where D is the number of the features and S is the total length of the utterance in frames. The output INLINEFORM2 can be either phoneme or grapheme (character) sequence. In this work, we use the raw waveform as the input representation instead of spectral-based features and a grapheme (character) sequence as the output representation.",
+          "In contrast to most encoder-decoder architectures, which are purely based on recurrent neural network (RNNs) framework, we construct an encoder with several convolutional layers BIBREF14 followed by NIN layers BIBREF15 as the lower part in the encoder and integrate them with deep bidirectional long short-term memory (Bi-LSTM) BIBREF16 at the higher part. We use convolutional layers because they are suitable for extracting local information from raw speech. We use a striding mechanism to reduce the dimension from the input frames BIBREF17 , while the NIN layer represents more complex structures on the top of the convolutional layers. On the decoder side, we use a standard deep unidirectional LSTM with global attention BIBREF13 that is calculated by a multi-layer perceptron (MLP) as described in Eq. For more details, we illustrate our architecture in Figure FIGREF4 ."
+        ],
+        "answer": "The decoder generates text by predicting the target sequence probability at time $t$ based on previous output and context information. It uses a standard deep unidirectional LSTM with global attention, which is calculated by a multi-layer perceptron (MLP).",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 2,
+          "matched_spans": 2,
+          "matched_list": [
+            "The decoder generates text by predicting the target sequence probability at time t based on previous output and context information.",
+            "It uses a standard deep unidirectional LSTM with global attention, which is calculated by a multi-layer perceptron (MLP)."
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "decoder task, which predicts the target sequence probability at time INLINEFORM3 based on previous output and context information",
+            "decoder side, we use a standard deep unidirectional LSTM",
+            "global attention BIBREF13 that is calculated by a multi-layer perceptron (MLP)"
+          ],
+          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "Which dataset do they use?",
+    "answer": "They use the WSJ dataset (specifically WSJ-SI84 and WSJ-SI284).",
+    "ground_truth": "WSJ",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "In this study, we investigate the performance of our proposed models on WSJ BIBREF5 . We used the same definitions of the training, development and test set as the Kaldi s5 recipe BIBREF18 . The raw speech waveforms were segmented into multiple frames with a 25ms window size and a 10ms step size. We normalized the raw speech waveform into the range -1 to 1. For spectral based features such as MFCC and log Mel-spectrogram, we normalized the features for each dimension into zero mean and unit variance. For WSJ, we separated into two experiments by using WSJ-SI84 only and WSJ-SI284 data. We used dev_93 for our validation set and eval_92 for our test set. We used the character sequence as our decoder target and followed the preprocessing step proposed by BIBREF19 .",
+      "The text from all the utterances was mapped into a 32-character set: 26 (a-z) alphabet, apostrophe, period, dash, space, noise, and \u201ceos\"."
+    ],
+    "nav_thinking": "The section titled 'Speech Data' explicitly mentions the dataset used in the experimental setup, making it the primary source. The 'Result' section also references the datasets used for performance evaluation.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 3,
+      "matched_spans": 3,
+      "matched_list": [
+        "WSJ dataset",
+        "WSJ-SI84",
+        "WSJ-SI284"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "WSJ",
+        "WSJ-SI84",
+        "WSJ-SI284",
+        "dev_93",
+        "eval_92"
+      ],
+      "explanation": "The answer accurately identifies the dataset and specific subsets mentioned in the context.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.4476,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.2,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.8951,
+          "similarity": 0.1049,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "In this study, we investigate the performance of our proposed models on WSJ BIBREF5 . We used the sa..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "They use the WSJ dataset (specifically WSJ-SI84 and WSJ-SI284).",
+          "chunk_preview": "The text from all the utterances was mapped into a 32-character set: 26 (a-z) alphabet, apostrophe, ..."
+        }
+      ]
+    },
+    "f1": 0.2,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "In this study, we investigate the performance of our proposed models on WSJ BIBREF5 . We used the same definitions of the training, development and test set as the Kaldi s5 recipe BIBREF18 . The raw speech waveforms were segmented into multiple frames with a 25ms window size and a 10ms step size. We normalized the raw speech waveform into the range -1 to 1. For spectral based features such as MFCC and log Mel-spectrogram, we normalized the features for each dimension into zero mean and unit variance. For WSJ, we separated into two experiments by using WSJ-SI84 only and WSJ-SI284 data. We used dev_93 for our validation set and eval_92 for our test set. We used the character sequence as our decoder target and followed the preprocessing step proposed by BIBREF19 .",
+          "The text from all the utterances was mapped into a 32-character set: 26 (a-z) alphabet, apostrophe, period, dash, space, noise, and \u201ceos\"."
+        ],
+        "answer": "They use the WSJ dataset (specifically WSJ-SI84 and WSJ-SI284).",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 3,
+          "matched_spans": 3,
+          "matched_list": [
+            "WSJ dataset",
+            "WSJ-SI84",
+            "WSJ-SI284"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "WSJ",
+            "WSJ-SI84",
+            "WSJ-SI284",
+            "dev_93",
+            "eval_92"
+          ],
+          "explanation": "The answer accurately identifies the dataset and specific subsets mentioned in the context.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

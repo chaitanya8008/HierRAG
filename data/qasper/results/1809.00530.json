@@ -1,0 +1,315 @@
+[
+  {
+    "question": "How many labels do the datasets have?",
+    "answer": "The provided context does not specify the number of labels; it only states that INLINEFORM5 denotes the number of classes.",
+    "ground_truth": "719313",
+    "tier_used": "fallback",
+    "retrieved_chunks": [
+      "We conduct most of our experiments under an unsupervised domain adaptation setting, where we have no labeled data from the target domain. Consider two sets INLINEFORM0 and INLINEFORM1 . INLINEFORM2 is from the source domain with INLINEFORM3 labeled examples, where INLINEFORM4 is a one-hot vector representation of sentiment label and INLINEFORM5 denotes the number of classes. INLINEFORM6 is from the target domain with INLINEFORM7 unlabeled examples. INLINEFORM8 denotes the total number of training documents including both labeled and unlabeled. We aim to learn a sentiment classifier from INLINEFORM13 and INLINEFORM14 such that the classifier would work well on the target domain. We also present some results under a setting where we assume that a small number of labeled target examples are available (see Figure FIGREF27 ).",
+      "For the proposed model, we denote INLINEFORM0 parameterized by INLINEFORM1 as a neural-based feature encoder that maps documents from both domains to a shared feature space, and INLINEFORM2 parameterized by INLINEFORM3 as a fully connected layer with softmax activation serving as the sentiment classifier. We aim to learn feature representations that are domain-invariant and at the same time discriminative on both domains, thus we simultaneously consider three factors in our objective: (1) minimize the classification error on the labeled source examples; (2) minimize the domain discrepancy; and (3) leverage unlabeled data via semi-supervised learning. Suppose we already have the encoded features of documents INLINEFORM0 (see Section SECREF10 ), the objective function for purpose (1) is thus the cross entropy loss on the labeled source examples DISPLAYFORM0 where INLINEFORM0 denotes the predicted label distribution.",
+      "In the following subsections, we will explain how to perform feature adaptation and domain adaptive semi-supervised learning in details for purpose (2) and (3) respectively."
+    ],
+    "nav_thinking": "Section 7 discusses the construction of the new datasets and mentions the limitations of the standard Amazon benchmark, while Section 15 provides specific details on the Amazon benchmark's label structure (binary classification).",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 2,
+      "matched_spans": 2,
+      "matched_list": [
+        "The provided context does not specify the number of labels",
+        "INLINEFORM5 denotes the number of classes"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "INLINEFORM5 denotes the number of classes"
+      ],
+      "explanation": "The answer correctly identifies that the context defines a variable for the number of classes without providing a specific numerical value.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.3797,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.0,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.7908,
+          "similarity": 0.2092,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "We conduct most of our experiments under an unsupervised domain adaptation setting, where we have no..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.1741,
+          "similarity": 0.8259,
+          "answer_without": "The number of classes is denoted by INLINEFORM5.",
+          "chunk_preview": "For the proposed model, we denote INLINEFORM0 parameterized by INLINEFORM1 as a neural-based feature..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.1741,
+          "similarity": 0.8259,
+          "answer_without": "The number of classes is denoted by INLINEFORM5.",
+          "chunk_preview": "In the following subsections, we will explain how to perform feature adaptation and domain adaptive ..."
+        }
+      ]
+    },
+    "f1": 0.0,
+    "exact_match": 0.0,
+    "gemini_calls": 6,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Existing benchmark datasets such as the Amazon benchmark BIBREF0 typically remove reviews with neutral labels in both domains. This is problematic as the label information of the target domain is not accessible in an unsupervised domain adaptation setting. Furthermore, removing neutral instances may bias the dataset favorably for max-margin-based algorithms like ours, since the resulting dataset has all uncertain labels removed, leaving only high confidence examples. Therefore, we construct new datasets by ourselves. The results on the original Amazon benchmark is qualitatively similar, and we present them in Appendix SECREF6 for completeness since most of previous works reported results on it. Small-scale datasets: Our new dataset was derived from the large-scale Amazon datasets released by McAuley et al. ( BIBREF24 ). It contains four domains: Book (BK), Electronics (E), Beauty (BT), and Music (M). Each domain contains two datasets.",
+          "Set 1 contains 6000 instances with exactly balanced class labels, and set 2 contains 6000 instances that are randomly sampled from the large dataset, preserving the original label distribution, which we believe better reflects the label distribution in real life. The examples in these two sets do not overlap. Detailed statistics of the generated datasets are given in Table TABREF9 . In all our experiments on the small-scale datasets, we use set 1 of the source domain as the only source with sentiment label information during training, and we evaluate the trained model on set 1 of the target domain. Since we cannot control the label distribution of unlabeled data during training, we consider two different settings: Setting (1): Only set 1 of the target domain is used as the unlabeled set.",
+          "This tells us how the method performs in a condition when the target domain has a close-to-balanced label distribution. As we also evaluate on set 1 of the target domain, this is also considered as a transductive setting. Setting (2): Set 2 from both the source and target domains are used as unlabeled sets. Since set 2 is directly sampled from millions of reviews, it better reflects real-life sentiment distribution. Large-scale datasets: We further conduct experiments on four much larger datasets: IMDB (I), Yelp2014 (Y), Cell Phone (C), and Baby (B). IMDB and Yelp2014 were previously used in BIBREF25 , BIBREF26 . Cell phone and Baby are from the large-scale Amazon dataset BIBREF24 , BIBREF27 . Detailed statistics are summarized in Table TABREF9 .",
+          "We keep all reviews in the original datasets and consider a transductive setting where all target examples are used for both training (without label information) and evaluation. We perform sampling to balance the classes of labeled source data in each minibatch INLINEFORM3 during training.",
+          "Most previous works BIBREF0 , BIBREF1 , BIBREF6 , BIBREF7 , BIBREF29 carried out experiments on the Amazon benchmark released by Blitzer et al. ( BIBREF0 ). The dataset contains 4 different domains: Book (B), DVDs (D), Electronics (E), and Kitchen (K). Following their experimental settings, we consider the binary classification task to predict whether a review is positive or negative on the target domain. Each domain consists of 1000 positive and 1000 negative reviews respectively. We also allow 4000 unlabeled reviews to be used for both the source and the target domains, of which the positive and negative reviews are balanced as well, following the settings in previous works. We construct 12 cross-domain sentiment classification tasks and split the labeled data in each domain into a training set of 1600 reviews and a test set of 400 reviews.",
+          "The classifier is trained on the training set of the source domain and is evaluated on the test set of the target domain. The comparison results are shown in Table TABREF37 ."
+        ],
+        "answer": "Not found in context.",
+        "groundedness": {
+          "score": 0.0,
+          "total_spans": 0,
+          "matched_spans": 0,
+          "matched_list": [],
+          "unmatched_list": [],
+          "context_spans": [],
+          "explanation": "Answer explicitly states the context contains no answer.",
+          "passes": false,
+          "uncertain": false
+        },
+        "passed": false
+      },
+      {
+        "tier": "fallback",
+        "chunks": [
+          "We conduct most of our experiments under an unsupervised domain adaptation setting, where we have no labeled data from the target domain. Consider two sets INLINEFORM0 and INLINEFORM1 . INLINEFORM2 is from the source domain with INLINEFORM3 labeled examples, where INLINEFORM4 is a one-hot vector representation of sentiment label and INLINEFORM5 denotes the number of classes. INLINEFORM6 is from the target domain with INLINEFORM7 unlabeled examples. INLINEFORM8 denotes the total number of training documents including both labeled and unlabeled. We aim to learn a sentiment classifier from INLINEFORM13 and INLINEFORM14 such that the classifier would work well on the target domain. We also present some results under a setting where we assume that a small number of labeled target examples are available (see Figure FIGREF27 ).",
+          "For the proposed model, we denote INLINEFORM0 parameterized by INLINEFORM1 as a neural-based feature encoder that maps documents from both domains to a shared feature space, and INLINEFORM2 parameterized by INLINEFORM3 as a fully connected layer with softmax activation serving as the sentiment classifier. We aim to learn feature representations that are domain-invariant and at the same time discriminative on both domains, thus we simultaneously consider three factors in our objective: (1) minimize the classification error on the labeled source examples; (2) minimize the domain discrepancy; and (3) leverage unlabeled data via semi-supervised learning. Suppose we already have the encoded features of documents INLINEFORM0 (see Section SECREF10 ), the objective function for purpose (1) is thus the cross entropy loss on the labeled source examples DISPLAYFORM0 where INLINEFORM0 denotes the predicted label distribution.",
+          "In the following subsections, we will explain how to perform feature adaptation and domain adaptive semi-supervised learning in details for purpose (2) and (3) respectively."
+        ],
+        "answer": "The provided context does not specify the number of labels; it only states that INLINEFORM5 denotes the number of classes.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 2,
+          "matched_spans": 2,
+          "matched_list": [
+            "The provided context does not specify the number of labels",
+            "INLINEFORM5 denotes the number of classes"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "INLINEFORM5 denotes the number of classes"
+          ],
+          "explanation": "The answer correctly identifies that the context defines a variable for the number of classes without providing a specific numerical value.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "What is the architecture of the model?",
+    "answer": "The model architecture consists of a one-layer CNN feature encoder, which includes a convolution layer followed by a max-over-time pooling layer.",
+    "ground_truth": "one-layer CNN structure from previous works BIBREF22 , BIBREF4",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "We have left the feature encoder INLINEFORM0 unspecified, for which, a few options can be considered. In our implementation, we adopt a one-layer CNN structure from previous works BIBREF22 , BIBREF4 , as it has been demonstrated to work well for sentiment classification tasks. Given a review document INLINEFORM1 consisting of INLINEFORM2 words, we begin by associating each word with a continuous word embedding BIBREF23 INLINEFORM3 from an embedding matrix INLINEFORM4 , where INLINEFORM5 is the vocabulary size and INLINEFORM6 is the embedding dimension. INLINEFORM7 is jointly updated with other network parameters during training.",
+      "Given a window of dense word embeddings INLINEFORM8 , the convolution layer first concatenates these vectors to form a vector INLINEFORM9 of length INLINEFORM10 and then the output vector is computed by Equation ( EQREF11 ): DISPLAYFORM0 INLINEFORM0 , INLINEFORM1 is the parameter set of the encoder INLINEFORM2 and is shared across all windows of the sequence. INLINEFORM3 is an element-wise non-linear activation function. The convolution operation can capture local contextual dependencies of the input sequence and the extracted feature vectors are similar to INLINEFORM4 -grams. After the convolution operation is applied to the whole sequence, we obtain a list of hidden vectors INLINEFORM5 . A max-over-time pooling layer is applied to obtain the final vector representation INLINEFORM6 of the input document."
+    ],
+    "nav_thinking": "Section 6 explicitly describes the CNN encoder architecture, while Section 9 provides specific hyper-parameters and configuration details for that architecture.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 3,
+      "matched_spans": 3,
+      "matched_list": [
+        "one-layer CNN feature encoder",
+        "convolution layer",
+        "max-over-time pooling layer"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "one-layer CNN structure",
+        "feature encoder",
+        "convolution layer",
+        "max-over-time pooling layer"
+      ],
+      "explanation": "The generated answer accurately summarizes the model architecture described in the context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.2808,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.2222,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.3312,
+          "similarity": 0.6688,
+          "answer_without": "The model architecture consists of a convolution layer that concatenates dense word embeddings, followed by a max-over-time pooling layer to obtain the final document representation.",
+          "chunk_preview": "We have left the feature encoder INLINEFORM0 unspecified, for which, a few options can be considered..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.2304,
+          "similarity": 0.7696,
+          "answer_without": "The model uses a one-layer CNN structure.",
+          "chunk_preview": "Given a window of dense word embeddings INLINEFORM8 , the convolution layer first concatenates these..."
+        }
+      ]
+    },
+    "f1": 0.2222,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "We have left the feature encoder INLINEFORM0 unspecified, for which, a few options can be considered. In our implementation, we adopt a one-layer CNN structure from previous works BIBREF22 , BIBREF4 , as it has been demonstrated to work well for sentiment classification tasks. Given a review document INLINEFORM1 consisting of INLINEFORM2 words, we begin by associating each word with a continuous word embedding BIBREF23 INLINEFORM3 from an embedding matrix INLINEFORM4 , where INLINEFORM5 is the vocabulary size and INLINEFORM6 is the embedding dimension. INLINEFORM7 is jointly updated with other network parameters during training.",
+          "Given a window of dense word embeddings INLINEFORM8 , the convolution layer first concatenates these vectors to form a vector INLINEFORM9 of length INLINEFORM10 and then the output vector is computed by Equation ( EQREF11 ): DISPLAYFORM0 INLINEFORM0 , INLINEFORM1 is the parameter set of the encoder INLINEFORM2 and is shared across all windows of the sequence. INLINEFORM3 is an element-wise non-linear activation function. The convolution operation can capture local contextual dependencies of the input sequence and the extracted feature vectors are similar to INLINEFORM4 -grams. After the convolution operation is applied to the whole sequence, we obtain a list of hidden vectors INLINEFORM5 . A max-over-time pooling layer is applied to obtain the final vector representation INLINEFORM6 of the input document."
+        ],
+        "answer": "The model architecture consists of a one-layer CNN feature encoder, which includes a convolution layer followed by a max-over-time pooling layer.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 3,
+          "matched_spans": 3,
+          "matched_list": [
+            "one-layer CNN feature encoder",
+            "convolution layer",
+            "max-over-time pooling layer"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "one-layer CNN structure",
+            "feature encoder",
+            "convolution layer",
+            "max-over-time pooling layer"
+          ],
+          "explanation": "The generated answer accurately summarizes the model architecture described in the context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "What are the baseline methods?",
+    "answer": "The baseline methods are:\n\n1.  **Naive**: A non-domain-adaptive baseline using bag-of-words representations and an SVM classifier trained on the source domain.\n2.  **mSDA**: A method based on discrete input features using 1000 pivot features, 3 stacked layers, and a 0.5 corruption probability.\n3.  **NaiveNN**: A non-domain-adaptive CNN trained on the source domain.\n4.  **AuxNN**: A neural model that exploits auxiliary tasks for cross-domain sentiment classification.\n5.  **ADAN**: A method that uses adversarial training to reduce representation differences between domains.\n6.  **MMD**: A method that minimizes domain discrepancy by jointly minimizing classification loss on the source domain and MMD between domains using a Gaussian RBF kernel.",
+    "ground_truth": "(1) Naive (2) mSDA BIBREF7 (3) NaiveNN (4) AuxNN BIBREF4 (5) ADAN BIBREF16 (6) MMD",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "We compare with the following baselines: (1) Naive: A non-domain-adaptive baseline with bag-of-words representations and SVM classifier trained on the source domain. (2) mSDA BIBREF7 : This is the state-of-the-art method based on discrete input features. Top 1000 bag-of-words features are kept as pivot features. We set the number of stacked layers to 3 and the corruption probability to 0.5. (3) NaiveNN: This is a non-domain-adaptive CNN trained on source domain, which is a variant of our model by setting INLINEFORM0 , INLINEFORM1 , and INLINEFORM2 to zeros. (4) AuxNN BIBREF4 : This is a neural model that exploits auxiliary tasks, which has achieved state-of-the-art results on cross-domain sentiment classification. The sentence encoder used in this model is the same as ours. (5) ADAN BIBREF16 : This method exploits adversarial training to reduce representation difference between domains. The original paper uses a simple feedforward network as encoder.",
+      "For fair comparison, we replace it with our CNN-based encoder. We train 5 iterations on the discriminator per iteration on the encoder and sentiment classifier as suggested in their paper. (6) MMD: MMD has been widely used for minimizing domain discrepancy on images. In those works BIBREF9 , BIBREF13 , variants of deep CNNs are used for encoding images and the MMDs of multiple layers are jointly minimized. In NLP, adding more layers of CNNs may not be very helpful and thus those models from image-related tasks can not be directly applied to our problem. To compare with MMD-based method, we train a model that jointly minimize the classification loss INLINEFORM0 on the source domain and MMD between INLINEFORM1 and INLINEFORM2 . For computing MMD, we use a Gaussian RBF which is a common choice for characteristic kernel.",
+      "In addition to the above baselines, we also show results of different variants of our model. DAS as shown in Algorithm SECREF6 denotes our full model. DAS-EM denotes the model with only entropy minimization for semi-supervised learning (set INLINEFORM0 ). DAS-SE denotes the model with only self-ensemble bootstrapping for semi-supervised learning (set INLINEFORM1 ). FANN (feature-adaptation neural network) denotes the model without semi-supervised learning performed (set both INLINEFORM2 and INLINEFORM3 to zeros)."
+    ],
+    "nav_thinking": "The section titled 'Models for Comparison' explicitly lists and describes the baseline models used in the paper to evaluate the proposed framework.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 6,
+      "matched_spans": 6,
+      "matched_list": [
+        "Naive: A non-domain-adaptive baseline using bag-of-words representations and an SVM classifier trained on the source domain.",
+        "mSDA: A method based on discrete input features using 1000 pivot features, 3 stacked layers, and a 0.5 corruption probability.",
+        "NaiveNN: A non-domain-adaptive CNN trained on the source domain.",
+        "AuxNN: A neural model that exploits auxiliary tasks for cross-domain sentiment classification.",
+        "ADAN: A method that uses adversarial training to reduce representation differences between domains.",
+        "MMD: A method that minimizes domain discrepancy by jointly minimizing classification loss on the source domain and MMD between domains using a Gaussian RBF kernel."
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "Naive: A non-domain-adaptive baseline with bag-of-words representations and SVM classifier",
+        "mSDA: discrete input features",
+        "Top 1000 bag-of-words features",
+        "3 stacked layers",
+        "corruption probability to 0.5",
+        "NaiveNN: non-domain-adaptive CNN trained on source domain",
+        "AuxNN: neural model that exploits auxiliary tasks",
+        "ADAN: exploits adversarial training to reduce representation difference",
+        "MMD: minimize classification loss on the source domain and MMD between domains",
+        "Gaussian RBF"
+      ],
+      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.1726,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.2824,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.4635,
+          "similarity": 0.5365,
+          "answer_without": "The baseline methods are MMD, DAS-EM, DAS-SE, and FANN.",
+          "chunk_preview": "We compare with the following baselines: (1) Naive: A non-domain-adaptive baseline with bag-of-words..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.04,
+          "similarity": 0.96,
+          "answer_without": "The baseline methods are:\n\n1.  **Naive**: A non-domain-adaptive baseline using bag-of-words representations and an SVM classifier trained on the source domain.\n2.  **mSDA**: A state-of-the-art method based on discrete input features using 1000 pivot features, 3 stacked layers, and a 0.5 corruption probability.\n3.  **NaiveNN**: A non-domain-adaptive CNN trained on the source domain.\n4.  **AuxNN**: A neural model that exploits auxiliary tasks for cross-domain sentiment classification.\n5.  **ADAN**: A method that uses adversarial training to reduce representation differences between domains.",
+          "chunk_preview": "For fair comparison, we replace it with our CNN-based encoder. We train 5 iterations on the discrimi..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0143,
+          "similarity": 0.9857,
+          "answer_without": "The baseline methods are:\n\n1.  **Naive**: A non-domain-adaptive baseline using bag-of-words representations and an SVM classifier trained on the source domain.\n2.  **mSDA**: A state-of-the-art method based on discrete input features using 1000 pivot features, 3 stacked layers, and a 0.5 corruption probability.\n3.  **NaiveNN**: A non-domain-adaptive CNN trained on the source domain.\n4.  **AuxNN**: A neural model that exploits auxiliary tasks for cross-domain sentiment classification.\n5.  **ADAN**: A method that uses adversarial training to reduce representation differences between domains.\n6.  **MMD**: A method that minimizes domain discrepancy by jointly minimizing classification loss on the source domain and the MMD between domains using a Gaussian RBF kernel.",
+          "chunk_preview": "In addition to the above baselines, we also show results of different variants of our model. DAS as ..."
+        }
+      ]
+    },
+    "f1": 0.2824,
+    "exact_match": 0.0,
+    "gemini_calls": 5,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "We compare with the following baselines: (1) Naive: A non-domain-adaptive baseline with bag-of-words representations and SVM classifier trained on the source domain. (2) mSDA BIBREF7 : This is the state-of-the-art method based on discrete input features. Top 1000 bag-of-words features are kept as pivot features. We set the number of stacked layers to 3 and the corruption probability to 0.5. (3) NaiveNN: This is a non-domain-adaptive CNN trained on source domain, which is a variant of our model by setting INLINEFORM0 , INLINEFORM1 , and INLINEFORM2 to zeros. (4) AuxNN BIBREF4 : This is a neural model that exploits auxiliary tasks, which has achieved state-of-the-art results on cross-domain sentiment classification. The sentence encoder used in this model is the same as ours. (5) ADAN BIBREF16 : This method exploits adversarial training to reduce representation difference between domains. The original paper uses a simple feedforward network as encoder.",
+          "For fair comparison, we replace it with our CNN-based encoder. We train 5 iterations on the discriminator per iteration on the encoder and sentiment classifier as suggested in their paper. (6) MMD: MMD has been widely used for minimizing domain discrepancy on images. In those works BIBREF9 , BIBREF13 , variants of deep CNNs are used for encoding images and the MMDs of multiple layers are jointly minimized. In NLP, adding more layers of CNNs may not be very helpful and thus those models from image-related tasks can not be directly applied to our problem. To compare with MMD-based method, we train a model that jointly minimize the classification loss INLINEFORM0 on the source domain and MMD between INLINEFORM1 and INLINEFORM2 . For computing MMD, we use a Gaussian RBF which is a common choice for characteristic kernel.",
+          "In addition to the above baselines, we also show results of different variants of our model. DAS as shown in Algorithm SECREF6 denotes our full model. DAS-EM denotes the model with only entropy minimization for semi-supervised learning (set INLINEFORM0 ). DAS-SE denotes the model with only self-ensemble bootstrapping for semi-supervised learning (set INLINEFORM1 ). FANN (feature-adaptation neural network) denotes the model without semi-supervised learning performed (set both INLINEFORM2 and INLINEFORM3 to zeros)."
+        ],
+        "answer": "The baseline methods are:\n\n1.  **Naive**: A non-domain-adaptive baseline using bag-of-words representations and an SVM classifier trained on the source domain.\n2.  **mSDA**: A method based on discrete input features using 1000 pivot features, 3 stacked layers, and a 0.5 corruption probability.\n3.  **NaiveNN**: A non-domain-adaptive CNN trained on the source domain.\n4.  **AuxNN**: A neural model that exploits auxiliary tasks for cross-domain sentiment classification.\n5.  **ADAN**: A method that uses adversarial training to reduce representation differences between domains.\n6.  **MMD**: A method that minimizes domain discrepancy by jointly minimizing classification loss on the source domain and MMD between domains using a Gaussian RBF kernel.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 6,
+          "matched_spans": 6,
+          "matched_list": [
+            "Naive: A non-domain-adaptive baseline using bag-of-words representations and an SVM classifier trained on the source domain.",
+            "mSDA: A method based on discrete input features using 1000 pivot features, 3 stacked layers, and a 0.5 corruption probability.",
+            "NaiveNN: A non-domain-adaptive CNN trained on the source domain.",
+            "AuxNN: A neural model that exploits auxiliary tasks for cross-domain sentiment classification.",
+            "ADAN: A method that uses adversarial training to reduce representation differences between domains.",
+            "MMD: A method that minimizes domain discrepancy by jointly minimizing classification loss on the source domain and MMD between domains using a Gaussian RBF kernel."
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "Naive: A non-domain-adaptive baseline with bag-of-words representations and SVM classifier",
+            "mSDA: discrete input features",
+            "Top 1000 bag-of-words features",
+            "3 stacked layers",
+            "corruption probability to 0.5",
+            "NaiveNN: non-domain-adaptive CNN trained on source domain",
+            "AuxNN: neural model that exploits auxiliary tasks",
+            "ADAN: exploits adversarial training to reduce representation difference",
+            "MMD: minimize classification loss on the source domain and MMD between domains",
+            "Gaussian RBF"
+          ],
+          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

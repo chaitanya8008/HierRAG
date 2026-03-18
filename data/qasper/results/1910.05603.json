@@ -1,0 +1,173 @@
+[
+  {
+    "question": "What is the language model combination technique used in the paper?",
+    "answer": "The language models are combined based on perplexity calculated on a small text of a domain that the system is optimized for.",
+    "ground_truth": "system combination on the decoding lattice level combination weights",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Our language model training pipeline is described in Figure FIGREF6. First, we collect and clean large amount of text data from various sources including news, manual labeled conversation video. Then, the collected data is categorized into domains. This is an important step as the ASR performance is highly depends on the speech domain. After that, the text is fed into a data cleaning pipeline to clean bad tone marks, normalizing numbers and dates. For each domain text data, we train an n-gram language modelBIBREF1 that is optimized for that domain. As the results, we have more than 10 language models. These language models are combined based on perplexity calculated on a small text of a domain that we want to optimize for. In our system, the language model is used in 2 pass-decoding.",
+      "In the first pass, the language model is combined with acoustic and lexicon model to form a full decoding graph. In this stage, the language model is typically small in size by utilizing pruning method. In the second stage, we use a un-pruned language model to rescore decoded lattices.",
+      "To further improve the performance, we adopt system combination on the decoding lattice level. By combining systems, we can take advantage of the strength of each model that is optimized for different domains. The results for 2 test sets is showed on Table TABREF17 and TABREF18. As we can see, for both test sets, system combination significantly reduce the WER. The best result for vlsp2018 of 4.85% WER is obtained by the combination weights 0.6:0.4 where 0.6 is given to the general language model and 0.4 is given to the conversation one. On the vlsp2019 set, the ratio is change slightly by 0.7:0.3 to deliver the best result of 15.09%."
+    ],
+    "nav_thinking": "Section 4 explicitly describes the training and combination of domain-specific n-gram language models, while Section 10 provides details on the lattice-level combination approach used for the final system.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 1,
+      "matched_spans": 1,
+      "matched_list": [
+        "The language models are combined based on perplexity calculated on a small text of a domain that the system is optimized for."
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "language models are combined based on perplexity",
+        "calculated on a small text of a domain",
+        "that we want to optimize for"
+      ],
+      "explanation": "The generated answer accurately reflects the methodology described in the context regarding the combination of language models based on domain-specific perplexity.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.128,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.2222,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.3726,
+          "similarity": 0.6274,
+          "answer_without": "The language model combination technique used is system combination on the decoding lattice level, which involves assigning specific combination weights to different language models (e.g., 0.6:0.4 or 0.7:0.3).",
+          "chunk_preview": "Our language model training pipeline is described in Figure FIGREF6. First, we collect and clean lar..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The language models are combined based on perplexity calculated on a small text of a domain that the system is optimized for.",
+          "chunk_preview": "In the first pass, the language model is combined with acoustic and lexicon model to form a full dec..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0113,
+          "similarity": 0.9887,
+          "answer_without": "The language models are combined based on perplexity calculated on a small text of a domain that the system aims to optimize for.",
+          "chunk_preview": "To further improve the performance, we adopt system combination on the decoding lattice level. By co..."
+        }
+      ]
+    },
+    "f1": 0.2222,
+    "exact_match": 0.0,
+    "gemini_calls": 5,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Our language model training pipeline is described in Figure FIGREF6. First, we collect and clean large amount of text data from various sources including news, manual labeled conversation video. Then, the collected data is categorized into domains. This is an important step as the ASR performance is highly depends on the speech domain. After that, the text is fed into a data cleaning pipeline to clean bad tone marks, normalizing numbers and dates. For each domain text data, we train an n-gram language modelBIBREF1 that is optimized for that domain. As the results, we have more than 10 language models. These language models are combined based on perplexity calculated on a small text of a domain that we want to optimize for. In our system, the language model is used in 2 pass-decoding.",
+          "In the first pass, the language model is combined with acoustic and lexicon model to form a full decoding graph. In this stage, the language model is typically small in size by utilizing pruning method. In the second stage, we use a un-pruned language model to rescore decoded lattices.",
+          "To further improve the performance, we adopt system combination on the decoding lattice level. By combining systems, we can take advantage of the strength of each model that is optimized for different domains. The results for 2 test sets is showed on Table TABREF17 and TABREF18. As we can see, for both test sets, system combination significantly reduce the WER. The best result for vlsp2018 of 4.85% WER is obtained by the combination weights 0.6:0.4 where 0.6 is given to the general language model and 0.4 is given to the conversation one. On the vlsp2019 set, the ratio is change slightly by 0.7:0.3 to deliver the best result of 15.09%."
+        ],
+        "answer": "The language models are combined based on perplexity calculated on a small text of a domain that the system is optimized for.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 1,
+          "matched_spans": 1,
+          "matched_list": [
+            "The language models are combined based on perplexity calculated on a small text of a domain that the system is optimized for."
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "language models are combined based on perplexity",
+            "calculated on a small text of a domain",
+            "that we want to optimize for"
+          ],
+          "explanation": "The generated answer accurately reflects the methodology described in the context regarding the combination of language models based on domain-specific perplexity.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "What are the deep learning architectures used in the task?",
+    "answer": "The deep learning architectures used are a DNN-based acoustic model and a DNN-HMM hybrid system.",
+    "ground_truth": "DNN-based acoustic model BIBREF0",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "We adopt a DNN-based acoustic model BIBREF0 with 11 hidden layers and the alignment used to train the model is derived from a HMM-GMM model trained with SAT criterion. In a conventional Gaussian Mixture Model - Hidden Markov Model (GMM-HMM) acoustic model, the state emission log-likelihood of the observation feature vector $o_t$ for certain tied state $s_j$ of HMMs at time $t$ is computed as where M is the number of Gaussian mixtures in the GMM for state $j$ and $\\pi _{jm}$ is the mixing weight. As the outputs from DNNs represent the state posteriors $p(s_j|\\mathbf {o}_t)$, a DNN-HMM hybrid system uses pseudo log-likelihood as the state emissions that is computed as where the state priors log $p(s_j )$ can be estimated using the state alignments on the training speech data."
+    ],
+    "nav_thinking": "The question asks for deep learning architectures, and section 3 explicitly details the DNN-based acoustic model architecture. Section 2 provides a high-level overview of the system components, which serves as a useful context.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 2,
+      "matched_spans": 2,
+      "matched_list": [
+        "DNN-based acoustic model",
+        "DNN-HMM hybrid system"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "DNN-based acoustic model",
+        "11 hidden layers",
+        "HMM-GMM model",
+        "SAT criterion",
+        "Gaussian Mixture Model - Hidden Markov Model (GMM-HMM)",
+        "DNN-HMM hybrid system"
+      ],
+      "explanation": "The generated answer accurately identifies the two architectures explicitly mentioned in the provided context.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 1.0,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.4211,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 1.0,
+          "similarity": 0.0,
+          "answer_without": "",
+          "chunk_preview": "We adopt a DNN-based acoustic model BIBREF0 with 11 hidden layers and the alignment used to train th...",
+          "note": "single chunk \u2014 sensitivity trivially 1.0"
+        }
+      ]
+    },
+    "f1": 0.4211,
+    "exact_match": 0.0,
+    "gemini_calls": 3,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "We adopt a DNN-based acoustic model BIBREF0 with 11 hidden layers and the alignment used to train the model is derived from a HMM-GMM model trained with SAT criterion. In a conventional Gaussian Mixture Model - Hidden Markov Model (GMM-HMM) acoustic model, the state emission log-likelihood of the observation feature vector $o_t$ for certain tied state $s_j$ of HMMs at time $t$ is computed as where M is the number of Gaussian mixtures in the GMM for state $j$ and $\\pi _{jm}$ is the mixing weight. As the outputs from DNNs represent the state posteriors $p(s_j|\\mathbf {o}_t)$, a DNN-HMM hybrid system uses pseudo log-likelihood as the state emissions that is computed as where the state priors log $p(s_j )$ can be estimated using the state alignments on the training speech data."
+        ],
+        "answer": "The deep learning architectures used are a DNN-based acoustic model and a DNN-HMM hybrid system.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 2,
+          "matched_spans": 2,
+          "matched_list": [
+            "DNN-based acoustic model",
+            "DNN-HMM hybrid system"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "DNN-based acoustic model",
+            "11 hidden layers",
+            "HMM-GMM model",
+            "SAT criterion",
+            "Gaussian Mixture Model - Hidden Markov Model (GMM-HMM)",
+            "DNN-HMM hybrid system"
+          ],
+          "explanation": "The generated answer accurately identifies the two architectures explicitly mentioned in the provided context.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

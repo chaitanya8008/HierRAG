@@ -1,0 +1,103 @@
+[
+  {
+    "question": "How long of dialog history is captured?",
+    "answer": "The dialog history captured is 3 and 5 turns.",
+    "ground_truth": "two previous turns",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "The experiment results on language modeling perplexity for models using different dialog turn size are shown in Table 1 . $K$ value indicates the number of turns in the dialog. Perplexity is calculated on the last turn, with preceding turns used as context to the model. As can be seen from the results, all RNN based models outperform the n-gram model by large margin. The BoW-Context-RNNLM and DRNNLM beat the Single-Turn-RNNLM consistently. Our implementation of the context dependent CCDCLM performs worse than Single-Turn-RNNLM. This might due to fact that the target turn word prediction depends too much on the previous turn context vector, which connects directly to the hidden state of current turn RNN at each time step. The model performance on training set might not generalize well during inference given the limited size of the training set.",
+      "The proposed IDCLM and ESIDCLM beat the single turn RNNLM consistently under different context turn sizes. ESIDCLM shows the best language modeling performance under dialog turn size of 3 and 5, outperforming IDCLM by a small margin. IDCLM beats all baseline models when using dialog turn size of 5, and produces slightly worse perplexity than DRNNLM when using dialog turn size of 3. To analyze the best potential gain that may be achieved by introducing linguistic context, we compare the proposed contextual models to DACLM, the model that uses true dialog act history for dialog context modeling. As shown in Table 1 , the gap between our proposed models and DACLM is not wide. This gives a positive hint that the proposed contextual models may implicitly capture the dialog context state changes.",
+      "For fine-grained analyses of the model performance, we further compute the test set perplexity per POS tag and per dialog act tag. We selected the most frequent POS tags and dialog act tags in SwDA corpus, and report the tag based perplexity relative changes ( $\\%$ ) of the proposed models comparing to Single-Turn-RNNLM. A negative number indicates performance gain. Table 2 shows the model perplexity per POS tag. All the three context dependent models produce consistent performance gain over the Single-Turn-RNNLM for pronouns, prepositions, and adverbs, with pronouns having the largest perplexity improvement. However, the proposed contextual models are less effective in capturing nouns. This suggests that the proposed contextual RNN language models exploit the context to achieve superior prediction on certain but not all POS types. Further exploration on the model design is required if we want to better capture words of a specific type.",
+      "For the dialog act tag based results in Table 3 , the three contextual models show consistent performance gain on Statement-non-opinion type utterances. The perplexity changes for other dialog act tags vary for different models."
+    ],
+    "nav_thinking": "Section 12 explicitly mentions that the experiment results analyze different dialog turn sizes (K) and explains how the dialog history is used as context, making it the most likely place to find the specific length of history captured.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 1,
+      "matched_spans": 1,
+      "matched_list": [
+        "The dialog history captured is 3 and 5 turns."
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "K value indicates the number of turns in the dialog",
+        "ESIDCLM shows the best language modeling performance under dialog turn size of 3 and 5",
+        "IDCLM beats all baseline models when using dialog turn size of 5",
+        "IDCLM ... produces slightly worse perplexity than DRNNLM when using dialog turn size of 3"
+      ],
+      "explanation": "The context explicitly mentions experiments conducted using dialog turn sizes of 3 and 5, supporting the claim that these are the captured history lengths.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.3057,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.1667,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.1563,
+          "similarity": 0.8437,
+          "answer_without": "The dialog history is captured using dialog turn sizes of 3 and 5.",
+          "chunk_preview": "The experiment results on language modeling perplexity for models using different dialog turn size a..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.8259,
+          "similarity": 0.1741,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "The proposed IDCLM and ESIDCLM beat the single turn RNNLM consistently under different context turn ..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The dialog history captured is 3 and 5 turns.",
+          "chunk_preview": "For fine-grained analyses of the model performance, we further compute the test set perplexity per P..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.2408,
+          "similarity": 0.7592,
+          "answer_without": "The dialog turn sizes mentioned in the context are 3 and 5.",
+          "chunk_preview": "For the dialog act tag based results in Table 3 , the three contextual models show consistent perfor..."
+        }
+      ]
+    },
+    "f1": 0.1667,
+    "exact_match": 0.0,
+    "gemini_calls": 6,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "The experiment results on language modeling perplexity for models using different dialog turn size are shown in Table 1 . $K$ value indicates the number of turns in the dialog. Perplexity is calculated on the last turn, with preceding turns used as context to the model. As can be seen from the results, all RNN based models outperform the n-gram model by large margin. The BoW-Context-RNNLM and DRNNLM beat the Single-Turn-RNNLM consistently. Our implementation of the context dependent CCDCLM performs worse than Single-Turn-RNNLM. This might due to fact that the target turn word prediction depends too much on the previous turn context vector, which connects directly to the hidden state of current turn RNN at each time step. The model performance on training set might not generalize well during inference given the limited size of the training set.",
+          "The proposed IDCLM and ESIDCLM beat the single turn RNNLM consistently under different context turn sizes. ESIDCLM shows the best language modeling performance under dialog turn size of 3 and 5, outperforming IDCLM by a small margin. IDCLM beats all baseline models when using dialog turn size of 5, and produces slightly worse perplexity than DRNNLM when using dialog turn size of 3. To analyze the best potential gain that may be achieved by introducing linguistic context, we compare the proposed contextual models to DACLM, the model that uses true dialog act history for dialog context modeling. As shown in Table 1 , the gap between our proposed models and DACLM is not wide. This gives a positive hint that the proposed contextual models may implicitly capture the dialog context state changes.",
+          "For fine-grained analyses of the model performance, we further compute the test set perplexity per POS tag and per dialog act tag. We selected the most frequent POS tags and dialog act tags in SwDA corpus, and report the tag based perplexity relative changes ( $\\%$ ) of the proposed models comparing to Single-Turn-RNNLM. A negative number indicates performance gain. Table 2 shows the model perplexity per POS tag. All the three context dependent models produce consistent performance gain over the Single-Turn-RNNLM for pronouns, prepositions, and adverbs, with pronouns having the largest perplexity improvement. However, the proposed contextual models are less effective in capturing nouns. This suggests that the proposed contextual RNN language models exploit the context to achieve superior prediction on certain but not all POS types. Further exploration on the model design is required if we want to better capture words of a specific type.",
+          "For the dialog act tag based results in Table 3 , the three contextual models show consistent performance gain on Statement-non-opinion type utterances. The perplexity changes for other dialog act tags vary for different models."
+        ],
+        "answer": "The dialog history captured is 3 and 5 turns.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 1,
+          "matched_spans": 1,
+          "matched_list": [
+            "The dialog history captured is 3 and 5 turns."
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "K value indicates the number of turns in the dialog",
+            "ESIDCLM shows the best language modeling performance under dialog turn size of 3 and 5",
+            "IDCLM beats all baseline models when using dialog turn size of 5",
+            "IDCLM ... produces slightly worse perplexity than DRNNLM when using dialog turn size of 3"
+          ],
+          "explanation": "The context explicitly mentions experiments conducted using dialog turn sizes of 3 and 5, supporting the claim that these are the captured history lengths.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,273 @@
+[
+  {
+    "question": "what is the domain of the corpus?",
+    "answer": "The domain of the corpus is telephone calls.",
+    "ground_truth": "telephone calls",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Although we did not have access to a low-resource dataset, there is a corpus of noisy multi-speaker speech that simulates many of the conditions we expect to find in our motivating applications: the CALLHOME Spanish\u2013English speech translation dataset (LDC2014T23; Post el al., 2013). We ran UTD over all 104 telephone calls, which pair 11 hours of audio with Spanish transcripts and their crowdsourced English translations. The transcripts contain 168,195 Spanish word tokens (10,674 types), and the translations contain 159,777 English word tokens (6,723 types). Though our system does not require Spanish transcripts, we use them to evaluate UTD and to simulate a perfect UTD system, called the oracle. For MT training, we use the pseudotext and translations of 50 calls, and we filter out stopwords in the translations with NLTK BIBREF15 .",
+      "Since UTD is better at matching patterns from the same speaker (\u00a7 SECREF8 ), we created two types of 90/10% train/test split: at the call level and at the utterance level. For the latter, 90% of the utterances are randomly chosen for the training set (independent of which call they occur in), and the rest go in the test set. Hence at the utterance level, but not the call level, some speakers are included in both training and test data. Although the utterance-level split is optimistic, it allows us to investigate how multiple speakers affect system performance. In either case, the oracle has about 38k Spanish tokens to train on."
+    ],
+    "nav_thinking": "The 'Dataset' section explicitly describes the corpus used in the study, including its source and content type, which directly addresses the domain of the corpus.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 1,
+      "matched_spans": 1,
+      "matched_list": [
+        "telephone calls"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "CALLHOME Spanish\u2013English speech translation dataset",
+        "104 telephone calls",
+        "11 hours of audio",
+        "Spanish transcripts",
+        "English translations"
+      ],
+      "explanation": "The context explicitly states that the corpus consists of 104 telephone calls, directly supporting the generated answer.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.4118,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.4444,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.8236,
+          "similarity": 0.1764,
+          "answer_without": "Spanish.",
+          "chunk_preview": "Although we did not have access to a low-resource dataset, there is a corpus of noisy multi-speaker ..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The domain of the corpus is telephone calls.",
+          "chunk_preview": "Since UTD is better at matching patterns from the same speaker (\u00a7 SECREF8 ), we created two types of..."
+        }
+      ]
+    },
+    "f1": 0.4444,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Although we did not have access to a low-resource dataset, there is a corpus of noisy multi-speaker speech that simulates many of the conditions we expect to find in our motivating applications: the CALLHOME Spanish\u2013English speech translation dataset (LDC2014T23; Post el al., 2013). We ran UTD over all 104 telephone calls, which pair 11 hours of audio with Spanish transcripts and their crowdsourced English translations. The transcripts contain 168,195 Spanish word tokens (10,674 types), and the translations contain 159,777 English word tokens (6,723 types). Though our system does not require Spanish transcripts, we use them to evaluate UTD and to simulate a perfect UTD system, called the oracle. For MT training, we use the pseudotext and translations of 50 calls, and we filter out stopwords in the translations with NLTK BIBREF15 .",
+          "Since UTD is better at matching patterns from the same speaker (\u00a7 SECREF8 ), we created two types of 90/10% train/test split: at the call level and at the utterance level. For the latter, 90% of the utterances are randomly chosen for the training set (independent of which call they occur in), and the rest go in the test set. Hence at the utterance level, but not the call level, some speakers are included in both training and test data. Although the utterance-level split is optimistic, it allows us to investigate how multiple speakers affect system performance. In either case, the oracle has about 38k Spanish tokens to train on."
+        ],
+        "answer": "The domain of the corpus is telephone calls.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 1,
+          "matched_spans": 1,
+          "matched_list": [
+            "telephone calls"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "CALLHOME Spanish\u2013English speech translation dataset",
+            "104 telephone calls",
+            "11 hours of audio",
+            "Spanish transcripts",
+            "English translations"
+          ],
+          "explanation": "The context explicitly states that the corpus consists of 104 telephone calls, directly supporting the generated answer.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "what challenges are identified?",
+    "answer": "The identified challenges are:\n\n*   **Pseudotext limitations:** The system relies on ZRTools pseudotext, which presents challenges for MT.\n*   **Noisy clusters:** Because UTD is unsupervised, discovered clusters are noisy, leading to incorrect matches and inconsistencies in translation distribution.\n*   **Cross-speaker matches:** These are known to be particularly challenging for UTD.\n*   **Low accuracy across calls:** Matches across calls are the least accurate.\n*   **Low cluster purity:** Average cluster purity is only 34%, with 66% of discovered patterns failing to match the most frequent type in their cluster.",
+    "ground_truth": "Assigning wrong words to a cluster Splitting words across different clusters sparse, giving low coverage",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Our system relies on the pseudotext produced by ZRTools (the only freely available UTD system we are aware of), which presents several challenges for MT. We used the default ZRTools parameters, and it might be possible to tune them to our task, but we leave this to future work.",
+      "Since UTD is unsupervised, the discovered clusters are noisy. FIGREF4 shows an example of an incorrect match between the acoustically similar \u201cqu\u00e9 tal vas con\u201d and \u201cte trabajo y\u201d in utterances B and C, leading to a common assignment to c2. Such inconsistencies in turn affect the translation distribution conditioned on c2. Many of these errors are due to cross-speaker matches, which are known to be more challenging for UTD BIBREF16 , BIBREF17 , BIBREF18 . Most matches in our corpus are across calls, yet these are also the least accurate (Table TABREF9 ). Within-utterance matches, which are always from the same speaker, are the most reliable, but make up the smallest proportion of the discovered pairs. Within-call matches fall in between. Overall, average cluster purity is only 34%, meaning that 66% of discovered patterns do not match the most frequent type in their cluster."
+    ],
+    "nav_thinking": "The paper explicitly dedicates sections 4 through 7 to analyzing specific challenges encountered in the system, while the abstract provides a high-level summary of these issues.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 7,
+      "matched_spans": 7,
+      "matched_list": [
+        "system relies on ZRTools pseudotext",
+        "UTD is unsupervised",
+        "discovered clusters are noisy",
+        "cross-speaker matches are challenging",
+        "matches across calls are the least accurate",
+        "average cluster purity is only 34%",
+        "66% of discovered patterns do not match the most frequent type"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "ZRTools",
+        "pseudotext",
+        "UTD is unsupervised",
+        "discovered clusters are noisy",
+        "cross-speaker matches",
+        "matches across calls are the least accurate",
+        "average cluster purity is only 34%",
+        "66% of discovered patterns do not match the most frequent type"
+      ],
+      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.279,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.1389,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.1406,
+          "similarity": 0.8594,
+          "answer_without": "The identified challenges are:\n*   **Noisy clusters:** Due to the unsupervised nature of UTD.\n*   **Incorrect matches:** Acoustically similar but semantically different phrases are incorrectly grouped.\n*   **Cross-speaker matches:** These are inherently more challenging and prone to errors.\n*   **Low accuracy across calls:** Matches across calls are the least accurate.\n*   **Low cluster purity:** Average cluster purity is only 34%, with 66% of patterns failing to match the most frequent type in their cluster.",
+          "chunk_preview": "Our system relies on the pseudotext produced by ZRTools (the only freely available UTD system we are..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.4173,
+          "similarity": 0.5827,
+          "answer_without": "The challenges identified are those presented by the pseudotext produced by ZRTools for MT.",
+          "chunk_preview": "Since UTD is unsupervised, the discovered clusters are noisy. FIGREF4 shows an example of an incorre..."
+        }
+      ]
+    },
+    "f1": 0.1389,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Our system relies on the pseudotext produced by ZRTools (the only freely available UTD system we are aware of), which presents several challenges for MT. We used the default ZRTools parameters, and it might be possible to tune them to our task, but we leave this to future work.",
+          "Since UTD is unsupervised, the discovered clusters are noisy. FIGREF4 shows an example of an incorrect match between the acoustically similar \u201cqu\u00e9 tal vas con\u201d and \u201cte trabajo y\u201d in utterances B and C, leading to a common assignment to c2. Such inconsistencies in turn affect the translation distribution conditioned on c2. Many of these errors are due to cross-speaker matches, which are known to be more challenging for UTD BIBREF16 , BIBREF17 , BIBREF18 . Most matches in our corpus are across calls, yet these are also the least accurate (Table TABREF9 ). Within-utterance matches, which are always from the same speaker, are the most reliable, but make up the smallest proportion of the discovered pairs. Within-call matches fall in between. Overall, average cluster purity is only 34%, meaning that 66% of discovered patterns do not match the most frequent type in their cluster."
+        ],
+        "answer": "The identified challenges are:\n\n*   **Pseudotext limitations:** The system relies on ZRTools pseudotext, which presents challenges for MT.\n*   **Noisy clusters:** Because UTD is unsupervised, discovered clusters are noisy, leading to incorrect matches and inconsistencies in translation distribution.\n*   **Cross-speaker matches:** These are known to be particularly challenging for UTD.\n*   **Low accuracy across calls:** Matches across calls are the least accurate.\n*   **Low cluster purity:** Average cluster purity is only 34%, with 66% of discovered patterns failing to match the most frequent type in their cluster.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 7,
+          "matched_spans": 7,
+          "matched_list": [
+            "system relies on ZRTools pseudotext",
+            "UTD is unsupervised",
+            "discovered clusters are noisy",
+            "cross-speaker matches are challenging",
+            "matches across calls are the least accurate",
+            "average cluster purity is only 34%",
+            "66% of discovered patterns do not match the most frequent type"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "ZRTools",
+            "pseudotext",
+            "UTD is unsupervised",
+            "discovered clusters are noisy",
+            "cross-speaker matches",
+            "matches across calls are the least accurate",
+            "average cluster purity is only 34%",
+            "66% of discovered patterns do not match the most frequent type"
+          ],
+          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "what is the size of the speech corpus?",
+    "answer": "The speech corpus consists of 104 telephone calls, totaling 11 hours of audio.",
+    "ground_truth": "104 telephone calls transcripts contain 168,195 Spanish word tokens  translations contain 159,777 English word tokens",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Although we did not have access to a low-resource dataset, there is a corpus of noisy multi-speaker speech that simulates many of the conditions we expect to find in our motivating applications: the CALLHOME Spanish\u2013English speech translation dataset (LDC2014T23; Post el al., 2013). We ran UTD over all 104 telephone calls, which pair 11 hours of audio with Spanish transcripts and their crowdsourced English translations. The transcripts contain 168,195 Spanish word tokens (10,674 types), and the translations contain 159,777 English word tokens (6,723 types). Though our system does not require Spanish transcripts, we use them to evaluate UTD and to simulate a perfect UTD system, called the oracle. For MT training, we use the pseudotext and translations of 50 calls, and we filter out stopwords in the translations with NLTK BIBREF15 .",
+      "Since UTD is better at matching patterns from the same speaker (\u00a7 SECREF8 ), we created two types of 90/10% train/test split: at the call level and at the utterance level. For the latter, 90% of the utterances are randomly chosen for the training set (independent of which call they occur in), and the rest go in the test set. Hence at the utterance level, but not the call level, some speakers are included in both training and test data. Although the utterance-level split is optimistic, it allows us to investigate how multiple speakers affect system performance. In either case, the oracle has about 38k Spanish tokens to train on."
+    ],
+    "nav_thinking": "The 'Dataset' section explicitly mentions the size of the corpus in terms of the number of calls and hours of audio.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 2,
+      "matched_spans": 2,
+      "matched_list": [
+        "104 telephone calls",
+        "11 hours of audio"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "104 telephone calls",
+        "11 hours of audio",
+        "CALLHOME Spanish\u2013English speech translation dataset"
+      ],
+      "explanation": "The generated answer accurately reflects the size of the corpus as stated in the provided context.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.4841,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.2308,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.7919,
+          "similarity": 0.2081,
+          "answer_without": "The oracle has about 38k Spanish tokens to train on.",
+          "chunk_preview": "Although we did not have access to a low-resource dataset, there is a corpus of noisy multi-speaker ..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.1763,
+          "similarity": 0.8237,
+          "answer_without": "The speech corpus consists of 11 hours of audio.",
+          "chunk_preview": "Since UTD is better at matching patterns from the same speaker (\u00a7 SECREF8 ), we created two types of..."
+        }
+      ]
+    },
+    "f1": 0.2308,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Although we did not have access to a low-resource dataset, there is a corpus of noisy multi-speaker speech that simulates many of the conditions we expect to find in our motivating applications: the CALLHOME Spanish\u2013English speech translation dataset (LDC2014T23; Post el al., 2013). We ran UTD over all 104 telephone calls, which pair 11 hours of audio with Spanish transcripts and their crowdsourced English translations. The transcripts contain 168,195 Spanish word tokens (10,674 types), and the translations contain 159,777 English word tokens (6,723 types). Though our system does not require Spanish transcripts, we use them to evaluate UTD and to simulate a perfect UTD system, called the oracle. For MT training, we use the pseudotext and translations of 50 calls, and we filter out stopwords in the translations with NLTK BIBREF15 .",
+          "Since UTD is better at matching patterns from the same speaker (\u00a7 SECREF8 ), we created two types of 90/10% train/test split: at the call level and at the utterance level. For the latter, 90% of the utterances are randomly chosen for the training set (independent of which call they occur in), and the rest go in the test set. Hence at the utterance level, but not the call level, some speakers are included in both training and test data. Although the utterance-level split is optimistic, it allows us to investigate how multiple speakers affect system performance. In either case, the oracle has about 38k Spanish tokens to train on."
+        ],
+        "answer": "The speech corpus consists of 104 telephone calls, totaling 11 hours of audio.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 2,
+          "matched_spans": 2,
+          "matched_list": [
+            "104 telephone calls",
+            "11 hours of audio"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "104 telephone calls",
+            "11 hours of audio",
+            "CALLHOME Spanish\u2013English speech translation dataset"
+          ],
+          "explanation": "The generated answer accurately reflects the size of the corpus as stated in the provided context.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

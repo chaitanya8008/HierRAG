@@ -1,0 +1,140 @@
+[
+  {
+    "question": "How is segmentation quality evaluated?",
+    "answer": "Segmentation quality is evaluated by comparing the automatically produced segmentation ($L_c$) with a reference segmentation ($L_r$) based on the correspondence of word pairs representing segment borders. The evaluation counts the common pair intersection of these two lists to calculate precision ($P$), recall ($R$), and the $F$-score.",
+    "ground_truth": "Segmentation quality is evaluated by calculating the precision, recall, and F-score of the automatic segmentations in comparison to the segmentations made by expert annotators from the ANNODIS subcorpus.",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "In this first exploratory work, only documents in French were considered, but the system can be adapted to other languages. The evaluation is based on the correspondence of word pairs representing a border. In this way we compare the Annodis segmentation with the automatically produced segmentation. For each pair of reference segments, a $L_r$ list of word pairs is provided: the last word of the first segment and the first word of the second.",
+      "For example, considering the reference text wik1_01_02-04-2006.seg, from Annodis corpus: [Le Ban Amendment]$_1$ [Apr\u00e8s avoir adopt\u00e9 la Convention,]_2 [un certain nombre de PED et d'associations de d\u00e9fense de l'environnement soutinrent]_3 [que le document n'allait pas assez loin.]_4 [De nombreux pays et ONG milit\u00e8rent]_5 [en faveur d'une interdiction totale de l'exp\u00e9dition de d\u00e9chets dangereux \u00e0 destinations des PED.]_6 [Plus exactement,]_7 [la Convention originale n'interdisait pas l'exportation de d\u00e9chets,]_8 [except\u00e9 vers l'Antarctique.]_9 [Elle n'exigeait]_10 [qu'une proc\u00e9dure de consentement pr\u00e9alable en connaissance de cause]_11 [(PIC, Prior Informed Consent).]_12 Here are the word pairs of the created reference list (punctuation marks are disregarded): $L_r$={[Convention \u2013 un], [soutinrent \u2013 que], [loin \u2013 de], [milit\u00e8rent \u2013 en], [exactement \u2013 la], [PED \u2013 plus], [exactement \u2013 la], [d\u00e9chets \u2013 except\u00e9], [Antartique \u2013 Elle], [exigeait \u2013 qu'une], [cause \u2013 PIC] } We decided to count the word pairs instead of the segments, as this is a first version of the evaluation protocol.",
+      "In fact, the segments may be nested, which complicates the evaluation process. Although there are some errors, word boundaries allow us to detect segments more easily. We have built a second $L_c$ list for the automatically identified segments, following the same criteria of $L_r$. The $L_r$ and $L_c$ lists regroup, pair by pair, the segment border. We then count the common pair intersection of the two lists. Each pair in the $L_c$ list is also present in the $L_r$ reference list and is a correctly assigned to the class pair. A word pair belonging to the $L_c$ list but not belonging to the $L_r$ reference list, will be a pair assigned to the class.",
+      "For that same text, the $L_c$ list of candidate pairs obtained with the Segmentator$_{\\mu }$ is: $L_r$={[loin\u2013De], [pays\u2013et], [milit\u00e8rent\u2013en], [dangereux\u2013\u00e0], [PED\u2013Plus], [Antarctique\u2013Elle], [pr\u00e9alable\u2013en], [cause\u2013PIC] } We calculate the precision $P$, the recall $R$ and the $F$-score on the text corpus used in our tests, as follow: The precision, the recall and the $F$-score for this example is: $P$ = 5 / 11 = 0.45; $R$ = 5 / 8 = 0.625; F-score = 2 $\\times \\frac{ 0.45 \\times 0.625}{ 0.45 + 0.625} = 0.523$. We used the documents in the Annodis corpus without segmentation, because they had been segmented with the Segmenter$_{\\mu }$ and with the grammar segmenters. Two batch of tests were performed. The first on the $D$ set of documents common to the two subcorpus \u201cspecialist\u201d $E$ and \u201cnaive\u201d $N$ from Annodis. $D$ contains 38 documents with 13 364 words.",
+      "This first test allowed to measure the distance between the human markers. In fact, in order to get an idea of the quality of the human segmentations, the cuts in the texts made by the specialists were measured it versus the so-called \u201cnaifs\u201d note takers and vice versa. The second series of tests consisted of using all the documents of the subcorpus \u201cspecialist\u201d $E$, because the documents of the subcorpus of Annodis are not identical. Then we benchmarked the performance of the three systems automatically.",
+      "In this section we will compare the results of the different segmentation systems through automatic evaluations. First of all, the human segmentation, from the subcorpus $D$ composed of common documents. The results are presented in the table tab:humains. The first row shows the performance of the $I$ segments, taking the experts as a reference, while the second presents the process in the opposite direction. We have found that segmentation by experts and naive produces two subcorpus $E$ and $N$ with very similar characteristics. This surprised us, as we expected a more important difference between them. In any case, we deduced that, at least in this corpus, it is not necessary to be an expert in linguistics to discursively segment the documents. As far as system evaluations are concerned, we use the 78 $E$ documents as reference. Table TABREF26 shows the results.",
+      "In the case of the Experts, the grammatical verb-nominal version (V-N) had better F-score performance. The verbal version (V) obtained a better accuracy $P$ than the verb-nominal (V-N). In the case of the Naive, the performance F-score, $P$ and $R$ is very similar from the Experts."
+    ],
+    "nav_thinking": "Section 7 explicitly mentions the evaluation methodology (comparing word pairs representing borders), while Section 8 provides the results of these evaluations.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 4,
+      "matched_spans": 4,
+      "matched_list": [
+        "Segmentation quality is evaluated by comparing the automatically produced segmentation (Lc) with a reference segmentation (Lr)",
+        "based on the correspondence of word pairs representing segment borders",
+        "The evaluation counts the common pair intersection of these two lists",
+        "to calculate precision (P), recall (R), and the F-score"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "evaluation is based on the correspondence of word pairs representing a border",
+        "compare the Annodis segmentation with the automatically produced segmentation",
+        "L_r list of word pairs",
+        "L_c list for the automatically identified segments",
+        "count the common pair intersection of the two lists",
+        "calculate the precision P, the recall R and the F-score"
+      ],
+      "explanation": "The generated answer accurately summarizes the evaluation methodology described in the context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.0678,
+      "most_influential_idx": 2,
+      "baseline_f1": 0.4062,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.0606,
+          "similarity": 0.9394,
+          "answer_without": "Segmentation quality is evaluated by counting word pairs at segment borders rather than segments themselves. This involves:\n\n*   Creating a reference list ($L_r$) of word pairs at segment boundaries.\n*   Creating a candidate list ($L_c$) of word pairs from the automatically identified segments using the same criteria.\n*   Calculating the common pair intersection between $L_r$ and $L_c$.\n*   Computing precision ($P$), recall ($R$), and $F$-score based on these intersections.",
+          "chunk_preview": "In this first exploratory work, only documents in French were considered, but the system can be adap..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0513,
+          "similarity": 0.9487,
+          "answer_without": "Segmentation quality is evaluated by comparing the automatically produced segmentation with a reference segmentation (such as human-annotated segments). This is done by creating lists of word pairs representing segment borders ($L_r$ for reference and $L_c$ for candidate segments) and counting the common pair intersection. Performance is then measured using precision ($P$), recall ($R$), and the $F$-score.",
+          "chunk_preview": "For example, considering the reference text wik1_01_02-04-2006.seg, from Annodis corpus: [Le Ban Ame..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0933,
+          "similarity": 0.9067,
+          "answer_without": "Segmentation quality is evaluated by comparing the correspondence of word pairs representing a border between the reference segmentation and the automatically produced segmentation. Specifically, a list of word pairs is created for each (consisting of the last word of one segment and the first word of the next), and precision, recall, and F-score are calculated based on these pairs.",
+          "chunk_preview": "In fact, the segments may be nested, which complicates the evaluation process. Although there are so..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0895,
+          "similarity": 0.9105,
+          "answer_without": "Segmentation quality is evaluated by comparing the automatically produced segmentation against a reference segmentation (Annodis corpus). This is done by creating lists of word pairs representing segment borders ($L_r$ for reference and $L_c$ for automatic) and counting the common pair intersection of the two lists. Performance is measured using F-score, precision ($P$), and recall ($R$).",
+          "chunk_preview": "For that same text, the $L_c$ list of candidate pairs obtained with the Segmentator$_{\\mu }$ is: $L_..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.0708,
+          "similarity": 0.9292,
+          "answer_without": "Segmentation quality is evaluated by comparing the automatically produced segmentation against a reference segmentation (such as Annodis). This is done by creating lists of word pairs representing segment borders ($L_r$ for reference and $L_c$ for candidate segments), where each pair consists of the last word of one segment and the first word of the next. The evaluation calculates precision ($P$), recall ($R$), and $F$-score based on the intersection of these two lists.",
+          "chunk_preview": "This first test allowed to measure the distance between the human markers. In fact, in order to get ..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.0889,
+          "similarity": 0.9111,
+          "answer_without": "Segmentation quality is evaluated by comparing the automatically produced segmentation against a reference segmentation (Annodis corpus). This is done by creating lists of word pairs representing segment borders ($L_r$ for reference and $L_c$ for candidate segments), where each pair consists of the last word of one segment and the first word of the next. Quality is measured by calculating precision ($P$), recall ($R$), and the $F$-score based on the intersection of these two lists.",
+          "chunk_preview": "In this section we will compare the results of the different segmentation systems through automatic ..."
+        },
+        {
+          "chunk_idx": 6,
+          "sensitivity": 0.0205,
+          "similarity": 0.9795,
+          "answer_without": "Segmentation quality is evaluated by comparing the automatically produced segmentation against a reference segmentation. This is done by creating lists of word pairs representing segment borders (the last word of one segment and the first word of the next). The evaluation counts the common pair intersection between the reference list ($L_r$) and the candidate list ($L_c$), and calculates precision ($P$), recall ($R$), and the $F$-score.",
+          "chunk_preview": "In the case of the Experts, the grammatical verb-nominal version (V-N) had better F-score performanc..."
+        }
+      ]
+    },
+    "f1": 0.4062,
+    "exact_match": 0.0,
+    "gemini_calls": 9,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "In this first exploratory work, only documents in French were considered, but the system can be adapted to other languages. The evaluation is based on the correspondence of word pairs representing a border. In this way we compare the Annodis segmentation with the automatically produced segmentation. For each pair of reference segments, a $L_r$ list of word pairs is provided: the last word of the first segment and the first word of the second.",
+          "For example, considering the reference text wik1_01_02-04-2006.seg, from Annodis corpus: [Le Ban Amendment]$_1$ [Apr\u00e8s avoir adopt\u00e9 la Convention,]_2 [un certain nombre de PED et d'associations de d\u00e9fense de l'environnement soutinrent]_3 [que le document n'allait pas assez loin.]_4 [De nombreux pays et ONG milit\u00e8rent]_5 [en faveur d'une interdiction totale de l'exp\u00e9dition de d\u00e9chets dangereux \u00e0 destinations des PED.]_6 [Plus exactement,]_7 [la Convention originale n'interdisait pas l'exportation de d\u00e9chets,]_8 [except\u00e9 vers l'Antarctique.]_9 [Elle n'exigeait]_10 [qu'une proc\u00e9dure de consentement pr\u00e9alable en connaissance de cause]_11 [(PIC, Prior Informed Consent).]_12 Here are the word pairs of the created reference list (punctuation marks are disregarded): $L_r$={[Convention \u2013 un], [soutinrent \u2013 que], [loin \u2013 de], [milit\u00e8rent \u2013 en], [exactement \u2013 la], [PED \u2013 plus], [exactement \u2013 la], [d\u00e9chets \u2013 except\u00e9], [Antartique \u2013 Elle], [exigeait \u2013 qu'une], [cause \u2013 PIC] } We decided to count the word pairs instead of the segments, as this is a first version of the evaluation protocol.",
+          "In fact, the segments may be nested, which complicates the evaluation process. Although there are some errors, word boundaries allow us to detect segments more easily. We have built a second $L_c$ list for the automatically identified segments, following the same criteria of $L_r$. The $L_r$ and $L_c$ lists regroup, pair by pair, the segment border. We then count the common pair intersection of the two lists. Each pair in the $L_c$ list is also present in the $L_r$ reference list and is a correctly assigned to the class pair. A word pair belonging to the $L_c$ list but not belonging to the $L_r$ reference list, will be a pair assigned to the class.",
+          "For that same text, the $L_c$ list of candidate pairs obtained with the Segmentator$_{\\mu }$ is: $L_r$={[loin\u2013De], [pays\u2013et], [milit\u00e8rent\u2013en], [dangereux\u2013\u00e0], [PED\u2013Plus], [Antarctique\u2013Elle], [pr\u00e9alable\u2013en], [cause\u2013PIC] } We calculate the precision $P$, the recall $R$ and the $F$-score on the text corpus used in our tests, as follow: The precision, the recall and the $F$-score for this example is: $P$ = 5 / 11 = 0.45; $R$ = 5 / 8 = 0.625; F-score = 2 $\\times \\frac{ 0.45 \\times 0.625}{ 0.45 + 0.625} = 0.523$. We used the documents in the Annodis corpus without segmentation, because they had been segmented with the Segmenter$_{\\mu }$ and with the grammar segmenters. Two batch of tests were performed. The first on the $D$ set of documents common to the two subcorpus \u201cspecialist\u201d $E$ and \u201cnaive\u201d $N$ from Annodis. $D$ contains 38 documents with 13 364 words.",
+          "This first test allowed to measure the distance between the human markers. In fact, in order to get an idea of the quality of the human segmentations, the cuts in the texts made by the specialists were measured it versus the so-called \u201cnaifs\u201d note takers and vice versa. The second series of tests consisted of using all the documents of the subcorpus \u201cspecialist\u201d $E$, because the documents of the subcorpus of Annodis are not identical. Then we benchmarked the performance of the three systems automatically.",
+          "In this section we will compare the results of the different segmentation systems through automatic evaluations. First of all, the human segmentation, from the subcorpus $D$ composed of common documents. The results are presented in the table tab:humains. The first row shows the performance of the $I$ segments, taking the experts as a reference, while the second presents the process in the opposite direction. We have found that segmentation by experts and naive produces two subcorpus $E$ and $N$ with very similar characteristics. This surprised us, as we expected a more important difference between them. In any case, we deduced that, at least in this corpus, it is not necessary to be an expert in linguistics to discursively segment the documents. As far as system evaluations are concerned, we use the 78 $E$ documents as reference. Table TABREF26 shows the results.",
+          "In the case of the Experts, the grammatical verb-nominal version (V-N) had better F-score performance. The verbal version (V) obtained a better accuracy $P$ than the verb-nominal (V-N). In the case of the Naive, the performance F-score, $P$ and $R$ is very similar from the Experts."
+        ],
+        "answer": "Segmentation quality is evaluated by comparing the automatically produced segmentation ($L_c$) with a reference segmentation ($L_r$) based on the correspondence of word pairs representing segment borders. The evaluation counts the common pair intersection of these two lists to calculate precision ($P$), recall ($R$), and the $F$-score.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 4,
+          "matched_spans": 4,
+          "matched_list": [
+            "Segmentation quality is evaluated by comparing the automatically produced segmentation (Lc) with a reference segmentation (Lr)",
+            "based on the correspondence of word pairs representing segment borders",
+            "The evaluation counts the common pair intersection of these two lists",
+            "to calculate precision (P), recall (R), and the F-score"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "evaluation is based on the correspondence of word pairs representing a border",
+            "compare the Annodis segmentation with the automatically produced segmentation",
+            "L_r list of word pairs",
+            "L_c list for the automatically identified segments",
+            "count the common pair intersection of the two lists",
+            "calculate the precision P, the recall R and the F-score"
+          ],
+          "explanation": "The generated answer accurately summarizes the evaluation methodology described in the context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

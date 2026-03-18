@@ -1,0 +1,164 @@
+[
+  {
+    "question": "What word embeddings do they test?",
+    "answer": "They test Bernoulli embeddings (b-emb), continuous bag-of-words (CBOW), Distributed Memory version of Paragraph Vector (PV-DM), and Global Vectors (GloVe).",
+    "ground_truth": "Bernoulli embeddings (b-emb) BIBREF1 , continuous bag-of-words (CBOW) BIBREF5 , Distributed Memory version of Paragraph Vector (PV-DM) BIBREF11 and the Global Vectors (GloVe) BIBREF6 model",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "We studied the performance of EqEmb on articles from the arXiv. EqEmb models provide better fits than existing embedding approaches, and infer meaningful semantic relationships between equations and words in the collection. We present a comparison of the proposed models to existing word embeddings approaches. These are: the Bernoulli embeddings (b-emb) BIBREF1 , continuous bag-of-words (CBOW) BIBREF5 , Distributed Memory version of Paragraph Vector (PV-DM) BIBREF11 and the Global Vectors (GloVe) BIBREF6 model."
+    ],
+    "nav_thinking": "Section 7 explicitly lists the established word embedding models used for comparison in the empirical study, while Section 12 provides additional context on the models compared during the evaluation of semantic similarity.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 4,
+      "matched_spans": 4,
+      "matched_list": [
+        "Bernoulli embeddings (b-emb)",
+        "continuous bag-of-words (CBOW)",
+        "Distributed Memory version of Paragraph Vector (PV-DM)",
+        "Global Vectors (GloVe)"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "Bernoulli embeddings (b-emb)",
+        "continuous bag-of-words (CBOW)",
+        "Distributed Memory version of Paragraph Vector (PV-DM)",
+        "Global Vectors (GloVe)"
+      ],
+      "explanation": "All word embeddings listed in the generated answer are explicitly mentioned in the provided context passage.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 1.0,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.9091,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 1.0,
+          "similarity": 0.0,
+          "answer_without": "",
+          "chunk_preview": "We studied the performance of EqEmb on articles from the arXiv. EqEmb models provide better fits tha...",
+          "note": "single chunk \u2014 sensitivity trivially 1.0"
+        }
+      ]
+    },
+    "f1": 0.9091,
+    "exact_match": 0.0,
+    "gemini_calls": 3,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "We studied the performance of EqEmb on articles from the arXiv. EqEmb models provide better fits than existing embedding approaches, and infer meaningful semantic relationships between equations and words in the collection. We present a comparison of the proposed models to existing word embeddings approaches. These are: the Bernoulli embeddings (b-emb) BIBREF1 , continuous bag-of-words (CBOW) BIBREF5 , Distributed Memory version of Paragraph Vector (PV-DM) BIBREF11 and the Global Vectors (GloVe) BIBREF6 model."
+        ],
+        "answer": "They test Bernoulli embeddings (b-emb), continuous bag-of-words (CBOW), Distributed Memory version of Paragraph Vector (PV-DM), and Global Vectors (GloVe).",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 4,
+          "matched_spans": 4,
+          "matched_list": [
+            "Bernoulli embeddings (b-emb)",
+            "continuous bag-of-words (CBOW)",
+            "Distributed Memory version of Paragraph Vector (PV-DM)",
+            "Global Vectors (GloVe)"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "Bernoulli embeddings (b-emb)",
+            "continuous bag-of-words (CBOW)",
+            "Distributed Memory version of Paragraph Vector (PV-DM)",
+            "Global Vectors (GloVe)"
+          ],
+          "explanation": "All word embeddings listed in the generated answer are explicitly mentioned in the provided context passage.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "How do they define similar equations?",
+    "answer": "Similar equations are defined by computing the Euclidean distance between the context vector representations of the equations.",
+    "ground_truth": "By using Euclidean distance computed between the context vector representations of the equations",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "In addition to words, EqEmb models can capture the semantic similarity between equations in the collection. We performed qualitative analysis of the model performance using all discovered equations across the 4 collection. Table TABREF24 shows the query equation used in the previous analysis and its 5 most similar equations discovered using EqEmb-U. For qualitative comparisons across the other embedding models, in Appendix A we provide results over the same query using CBOW, PV-DM, GloVe and EqEmb. In Appendix A reader should notice the difference in performance between EqEmb-U and EqEmb compared to existing embedding models which fail to discover semantically similar equations. tab:irexample1,tab:nlpexample2 show two additional example equation and its 5 most similar equations and words discovered using the EqEmb model.",
+      "Similar words were ranked by computing Cosine distance between the embedding vector ( INLINEFORM0 ) representation of the query equation and the context vector representation of the words ( INLINEFORM1 ). Similar equations were discovered using Euclidean distance computed between the context vector representations of the equations ( INLINEFORM2 ). We give additional example results in Appendix B."
+    ],
+    "nav_thinking": "Section 12 is explicitly titled 'Discovering Semantically Similar Equations' and discusses the qualitative ability of the models to capture this similarity. Section 11 is also relevant as it describes calculating cosine distances between vectors to find similar terms, which is the underlying mechanism for defining similarity.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 1,
+      "matched_spans": 1,
+      "matched_list": [
+        "Similar equations are defined by computing the Euclidean distance between the context vector representations of the equations"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "Similar equations were discovered",
+        "Euclidean distance",
+        "computed between the context vector representations of the equations"
+      ],
+      "explanation": "The answer accurately reflects the definition provided in the second paragraph of the context.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.4538,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.7692,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.0103,
+          "similarity": 0.9897,
+          "answer_without": "Similar equations are defined by the Euclidean distance computed between the context vector representations of the equations.",
+          "chunk_preview": "In addition to words, EqEmb models can capture the semantic similarity between equations in the coll..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.8974,
+          "similarity": 0.1026,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "Similar words were ranked by computing Cosine distance between the embedding vector ( INLINEFORM0 ) ..."
+        }
+      ]
+    },
+    "f1": 0.7692,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "In addition to words, EqEmb models can capture the semantic similarity between equations in the collection. We performed qualitative analysis of the model performance using all discovered equations across the 4 collection. Table TABREF24 shows the query equation used in the previous analysis and its 5 most similar equations discovered using EqEmb-U. For qualitative comparisons across the other embedding models, in Appendix A we provide results over the same query using CBOW, PV-DM, GloVe and EqEmb. In Appendix A reader should notice the difference in performance between EqEmb-U and EqEmb compared to existing embedding models which fail to discover semantically similar equations. tab:irexample1,tab:nlpexample2 show two additional example equation and its 5 most similar equations and words discovered using the EqEmb model.",
+          "Similar words were ranked by computing Cosine distance between the embedding vector ( INLINEFORM0 ) representation of the query equation and the context vector representation of the words ( INLINEFORM1 ). Similar equations were discovered using Euclidean distance computed between the context vector representations of the equations ( INLINEFORM2 ). We give additional example results in Appendix B."
+        ],
+        "answer": "Similar equations are defined by computing the Euclidean distance between the context vector representations of the equations.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 1,
+          "matched_spans": 1,
+          "matched_list": [
+            "Similar equations are defined by computing the Euclidean distance between the context vector representations of the equations"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "Similar equations were discovered",
+            "Euclidean distance",
+            "computed between the context vector representations of the equations"
+          ],
+          "explanation": "The answer accurately reflects the definition provided in the second paragraph of the context.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

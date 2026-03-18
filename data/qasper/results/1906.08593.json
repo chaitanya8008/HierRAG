@@ -1,0 +1,186 @@
+[
+  {
+    "question": "Which neural architecture do they use as a base for their attention conflict mechanisms?",
+    "answer": "Two stacked GRU layers.",
+    "ground_truth": "GRU-based encoder, interaction block, and classifier consisting of stacked fully-connected layers.",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "We create two models both of which constitutes of three main parts: encoder, interaction and classifier and take two sequences as input. Except interaction, all the other parts are exactly identical between the two models. The encoder is shared among the sequences simply uses two stacked GRU layers. The interaction part consists of only attention for one model while for the another one it consists of attention and conflict combined as shown in (eqn.11) . The classifier part is simply stacked fully-connected layers. Figure 3 shows a block diagram of how our model looks like."
+    ],
+    "nav_thinking": "Section 9 explicitly describes the model architecture, including the encoder, which is the base component used for the interaction layer where the attention and conflict mechanisms are applied.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 1,
+      "matched_spans": 1,
+      "matched_list": [
+        "Two stacked GRU layers"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "two stacked GRU layers",
+        "encoder",
+        "interaction",
+        "classifier",
+        "attention",
+        "conflict",
+        "fully-connected layers"
+      ],
+      "explanation": "The context explicitly states that the encoder, which serves as the base for the model, uses two stacked GRU layers.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 1.0,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.3529,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 1.0,
+          "similarity": 0.0,
+          "answer_without": "",
+          "chunk_preview": "We create two models both of which constitutes of three main parts: encoder, interaction and classif...",
+          "note": "single chunk \u2014 sensitivity trivially 1.0"
+        }
+      ]
+    },
+    "f1": 0.3529,
+    "exact_match": 0.0,
+    "gemini_calls": 3,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "We create two models both of which constitutes of three main parts: encoder, interaction and classifier and take two sequences as input. Except interaction, all the other parts are exactly identical between the two models. The encoder is shared among the sequences simply uses two stacked GRU layers. The interaction part consists of only attention for one model while for the another one it consists of attention and conflict combined as shown in (eqn.11) . The classifier part is simply stacked fully-connected layers. Figure 3 shows a block diagram of how our model looks like."
+        ],
+        "answer": "Two stacked GRU layers.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 1,
+          "matched_spans": 1,
+          "matched_list": [
+            "Two stacked GRU layers"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "two stacked GRU layers",
+            "encoder",
+            "interaction",
+            "classifier",
+            "attention",
+            "conflict",
+            "fully-connected layers"
+          ],
+          "explanation": "The context explicitly states that the encoder, which serves as the base for the model, uses two stacked GRU layers.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "On which tasks do they test their conflict method?",
+    "answer": "They test their conflict method on Task 1 and Task 2.",
+    "ground_truth": "Task 1: Quora Duplicate Question Pair Detection Task 2: Ranking questions",
+    "tier_used": "fallback",
+    "retrieved_chunks": [
+      "For both tasks, we compute classification accuracy using three model variants and report the results in Table 1 and Table 2. We observe that model with both attention and conflict combined gives the best results. We also show the training loss curve for both the models having attention and attention combined with conflict respectively. Figure 4 and 5 shows these curves for Task 1 and Task 2 respectively. The curves are smoothed using moving average having an window size of 8. We notice that the conflict model has much steeper slope and converges to a much better minima in both the tasks. It can also be noticed that in the training procedure for the model which has both attention and conflict, the updates are much smoother."
+    ],
+    "nav_thinking": "The paper explicitly lists the tasks used for evaluation in sections titled 'Task 1' and 'Task 2'.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 2,
+      "matched_spans": 2,
+      "matched_list": [
+        "Task 1",
+        "Task 2"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "Task 1",
+        "Task 2",
+        "conflict method",
+        "training loss curve",
+        "Figure 4",
+        "Figure 5"
+      ],
+      "explanation": "The context explicitly mentions Task 1 and Task 2 in relation to the conflict model's training curves and performance, confirming the answer is fully grounded.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 1.0,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.3,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 1.0,
+          "similarity": 0.0,
+          "answer_without": "",
+          "chunk_preview": "For both tasks, we compute classification accuracy using three model variants and report the results...",
+          "note": "single chunk \u2014 sensitivity trivially 1.0"
+        }
+      ]
+    },
+    "f1": 0.3,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "The dataset includes pairs of questions labelled as 1 or 0 depending on whether a pair is duplicate or not respectively. This is a popular pair-level classification task on which extensive work has already been done before like BIBREF7 , BIBREF8 . For this task, we make the output layer of our model to predict two probabilities for non-duplicate and duplicate. We sample the data from the original dataset so that it contains equal positive and negative classes. Original dataset has some class imbalance but for sake simplicity we don't consider it. The final data that we use has roughly 400,000 question pairs and we split this data into train and test using 8:2 ratio. We train all our models for roughly 2 epochs with a batch size of 64. We use a hidden dimension of 150 throughout the model.",
+          "The embedding layer uses ELMO BIBREF9 which has proven to be very useful in various downstream language understanding tasks. Our FC layers consists of four dense layers with INLINEFORM0 activation after each layer. The dropout rate is kept as 0.2 for every recurrent and FC linear layers. We use Adam optimizer in our experiment with epsilon=1e-8, beta=0.9 and learning rate=1e-3.",
+          "People Also Ask is a feature in Bing search result page where related questions are recommended to the user. User may click on a question to view the answer. Clicking is a positive feedback that shows user's interest in the question. We use this click logs to build a question classifier using the same model in Figure 3. The problem statement is very similar to BIBREF10 where they use logistic regression to predict whether an user would click on ad. Our goal is to classify if a question is potential high-click question or not for a given query. For this, we first create a labelled data set using the click logs where any question having CTR lower than 0.3 is labelled as 0 and a question having CTR more than 0.7 as 1.",
+          "Our final data resembles that of a pair-level classifier, as in Task 1, where user query and candidate questions are input. With these data set, we train a binary classifier to detect high-click and low-click questions."
+        ],
+        "answer": "Not found in context.",
+        "groundedness": {
+          "score": 0.0,
+          "total_spans": 0,
+          "matched_spans": 0,
+          "matched_list": [],
+          "unmatched_list": [],
+          "context_spans": [],
+          "explanation": "Answer explicitly states the context contains no answer.",
+          "passes": false,
+          "uncertain": false
+        },
+        "passed": false
+      },
+      {
+        "tier": "fallback",
+        "chunks": [
+          "For both tasks, we compute classification accuracy using three model variants and report the results in Table 1 and Table 2. We observe that model with both attention and conflict combined gives the best results. We also show the training loss curve for both the models having attention and attention combined with conflict respectively. Figure 4 and 5 shows these curves for Task 1 and Task 2 respectively. The curves are smoothed using moving average having an window size of 8. We notice that the conflict model has much steeper slope and converges to a much better minima in both the tasks. It can also be noticed that in the training procedure for the model which has both attention and conflict, the updates are much smoother."
+        ],
+        "answer": "They test their conflict method on Task 1 and Task 2.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 2,
+          "matched_spans": 2,
+          "matched_list": [
+            "Task 1",
+            "Task 2"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "Task 1",
+            "Task 2",
+            "conflict method",
+            "training loss curve",
+            "Figure 4",
+            "Figure 5"
+          ],
+          "explanation": "The context explicitly mentions Task 1 and Task 2 in relation to the conflict model's training curves and performance, confirming the answer is fully grounded.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

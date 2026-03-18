@@ -1,0 +1,93 @@
+[
+  {
+    "question": "How were the human judgements assembled?",
+    "answer": "The human judgements were assembled by a group of 50 native speakers, well-versed in both English and Tamil, who acted as annotators. They evaluated a randomized selection of 100 sentences from the test set results.",
+    "ground_truth": "50 human annotators ranked a random sample of 100 translations by Adequacy, Fluency and overall ranking on a 5-point scale.",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "To ensure that the increase in BLEU score correlated to actual increase in performance of translation, human evaluation metrics like adequacy, precision and ranking values (between RNNSearch and RNNMorph outputs) were estimated in Table TABREF30 . A group of 50 native people who were well-versed in both English and Tamil languages acted as annotators for the evaluation. A collection of samples of about 100 sentences were taken from the test set results for comparison. This set included a randomized selection of the translation results to ensure the objectivity of evaluation. Fluency and adequacy results for the RNNMorph results are tabulated. Adequacy rating was calculated on a 5-point scale of how much of the meaning is conveyed by the translation (All, Most, Much, Little, None). The fluency rating was calculated based on grammatical correctness on a 5-point scale of (Flawless, Good, Non-native, Disfluent, Incomprehensive).",
+      "For the comparison process, the RNNMorph and the RNNSearch + Word2Vec models\u2019 sentence level translations were individually ranked between each other, permitting the two translations to have ties in the ranking. The intra-annotator values were computed for these metrics and the scores are shown in Table TABREF32 BIBREF12 , BIBREF13 . The human evaluation Kappa co-efficient results are calculated with respect to: DISPLAYFORM0 It was observed that the ranking Kappa co-efficient for intra-annotator ranking of the RNNMorph model was at 0.573, higher that the 0.410 of the RNNSearch+Word2Vec model, implying that the annotators found the RNNMorph model to produce better results when compared to the RNNSearch + Word2Vec model."
+    ],
+    "nav_thinking": "The question asks about the assembly of human judgements, which is directly addressed in the section dedicated to human evaluation methodology.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 4,
+      "matched_spans": 4,
+      "matched_list": [
+        "group of 50 native speakers",
+        "well-versed in both English and Tamil",
+        "evaluated a randomized selection of 100 sentences",
+        "from the test set results"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "group of 50 native people",
+        "well-versed in both English and Tamil languages",
+        "collection of samples of about 100 sentences",
+        "taken from the test set results",
+        "randomized selection"
+      ],
+      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.1901,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.3019,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.3802,
+          "similarity": 0.6198,
+          "answer_without": "The human judgements were assembled by individually ranking the sentence-level translations of the RNNMorph and RNNSearch + Word2Vec models against each other, with ties permitted.",
+          "chunk_preview": "To ensure that the increase in BLEU score correlated to actual increase in performance of translatio..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The human judgements were assembled by a group of 50 native speakers, well-versed in both English and Tamil, who acted as annotators. They evaluated a randomized selection of 100 sentences from the test set results.",
+          "chunk_preview": "For the comparison process, the RNNMorph and the RNNSearch + Word2Vec models\u2019 sentence level transla..."
+        }
+      ]
+    },
+    "f1": 0.3019,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "To ensure that the increase in BLEU score correlated to actual increase in performance of translation, human evaluation metrics like adequacy, precision and ranking values (between RNNSearch and RNNMorph outputs) were estimated in Table TABREF30 . A group of 50 native people who were well-versed in both English and Tamil languages acted as annotators for the evaluation. A collection of samples of about 100 sentences were taken from the test set results for comparison. This set included a randomized selection of the translation results to ensure the objectivity of evaluation. Fluency and adequacy results for the RNNMorph results are tabulated. Adequacy rating was calculated on a 5-point scale of how much of the meaning is conveyed by the translation (All, Most, Much, Little, None). The fluency rating was calculated based on grammatical correctness on a 5-point scale of (Flawless, Good, Non-native, Disfluent, Incomprehensive).",
+          "For the comparison process, the RNNMorph and the RNNSearch + Word2Vec models\u2019 sentence level translations were individually ranked between each other, permitting the two translations to have ties in the ranking. The intra-annotator values were computed for these metrics and the scores are shown in Table TABREF32 BIBREF12 , BIBREF13 . The human evaluation Kappa co-efficient results are calculated with respect to: DISPLAYFORM0 It was observed that the ranking Kappa co-efficient for intra-annotator ranking of the RNNMorph model was at 0.573, higher that the 0.410 of the RNNSearch+Word2Vec model, implying that the annotators found the RNNMorph model to produce better results when compared to the RNNSearch + Word2Vec model."
+        ],
+        "answer": "The human judgements were assembled by a group of 50 native speakers, well-versed in both English and Tamil, who acted as annotators. They evaluated a randomized selection of 100 sentences from the test set results.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 4,
+          "matched_spans": 4,
+          "matched_list": [
+            "group of 50 native speakers",
+            "well-versed in both English and Tamil",
+            "evaluated a randomized selection of 100 sentences",
+            "from the test set results"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "group of 50 native people",
+            "well-versed in both English and Tamil languages",
+            "collection of samples of about 100 sentences",
+            "taken from the test set results",
+            "randomized selection"
+          ],
+          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

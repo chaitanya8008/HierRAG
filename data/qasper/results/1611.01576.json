@@ -1,0 +1,287 @@
+[
+  {
+    "question": "What languages pairs are used in machine translation?",
+    "answer": "German\u2013English.",
+    "ground_truth": "German\u2013English",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "We evaluate the sequence-to-sequence QRNN architecture described in SECREF5 on a challenging neural machine translation task, IWSLT German\u2013English spoken-domain translation, applying fully character-level segmentation. This dataset consists of 209,772 sentence pairs of parallel training data from transcribed TED and TEDx presentations, with a mean sentence length of 103 characters for German and 93 for English. We remove training sentences with more than 300 characters in English or German, and use a unified vocabulary of 187 Unicode code points. Our best performance on a development set (TED.tst2013) was achieved using a four-layer encoder\u2013decoder QRNN with 320 units per layer, no dropout or INLINEFORM0 regularization, and gradient rescaling to a maximum magnitude of 5. Inputs were supplied to the encoder reversed, while the encoder convolutions were not masked. The first encoder layer used convolutional filter width INLINEFORM1 , while the other encoder layers used INLINEFORM2 .",
+      "Optimization was performed for 10 epochs on minibatches of 16 examples using Adam BIBREF28 with INLINEFORM3 , INLINEFORM4 , INLINEFORM5 , and INLINEFORM6 . Decoding was performed using beam search with beam width 8 and length normalization INLINEFORM7 . The modified log-probability ranking criterion is provided in the appendix. Results using this architecture were compared to an equal-sized four-layer encoder\u2013decoder LSTM with attention, applying dropout of 0.2. We again optimized using Adam; other hyperparameters were equal to their values for the QRNN and the same beam search procedure was applied. Table TABREF17 shows that the QRNN outperformed the character-level LSTM, almost matching the performance of a word-level attentional baseline."
+    ],
+    "nav_thinking": "The section titled 'Character-level Neural Machine Translation' explicitly mentions the language pair used in the translation task.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 1,
+      "matched_spans": 1,
+      "matched_list": [
+        "German\u2013English"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "IWSLT German\u2013English spoken-domain translation",
+        "209,772 sentence pairs",
+        "TED and TEDx presentations",
+        "four-layer encoder\u2013decoder QRNN",
+        "four-layer encoder\u2013decoder LSTM"
+      ],
+      "explanation": "The context explicitly mentions the use of the IWSLT German\u2013English translation task, which supports the generated answer.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.3869,
+      "most_influential_idx": 0,
+      "baseline_f1": 1.0,
+      "baseline_em": 1.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.7737,
+          "similarity": 0.2263,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "We evaluate the sequence-to-sequence QRNN architecture described in SECREF5 on a challenging neural ..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "German\u2013English.",
+          "chunk_preview": "Optimization was performed for 10 epochs on minibatches of 16 examples using Adam BIBREF28 with INLI..."
+        }
+      ]
+    },
+    "f1": 1.0,
+    "exact_match": 1.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "We evaluate the sequence-to-sequence QRNN architecture described in SECREF5 on a challenging neural machine translation task, IWSLT German\u2013English spoken-domain translation, applying fully character-level segmentation. This dataset consists of 209,772 sentence pairs of parallel training data from transcribed TED and TEDx presentations, with a mean sentence length of 103 characters for German and 93 for English. We remove training sentences with more than 300 characters in English or German, and use a unified vocabulary of 187 Unicode code points. Our best performance on a development set (TED.tst2013) was achieved using a four-layer encoder\u2013decoder QRNN with 320 units per layer, no dropout or INLINEFORM0 regularization, and gradient rescaling to a maximum magnitude of 5. Inputs were supplied to the encoder reversed, while the encoder convolutions were not masked. The first encoder layer used convolutional filter width INLINEFORM1 , while the other encoder layers used INLINEFORM2 .",
+          "Optimization was performed for 10 epochs on minibatches of 16 examples using Adam BIBREF28 with INLINEFORM3 , INLINEFORM4 , INLINEFORM5 , and INLINEFORM6 . Decoding was performed using beam search with beam width 8 and length normalization INLINEFORM7 . The modified log-probability ranking criterion is provided in the appendix. Results using this architecture were compared to an equal-sized four-layer encoder\u2013decoder LSTM with attention, applying dropout of 0.2. We again optimized using Adam; other hyperparameters were equal to their values for the QRNN and the same beam search procedure was applied. Table TABREF17 shows that the QRNN outperformed the character-level LSTM, almost matching the performance of a word-level attentional baseline."
+        ],
+        "answer": "German\u2013English.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 1,
+          "matched_spans": 1,
+          "matched_list": [
+            "German\u2013English"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "IWSLT German\u2013English spoken-domain translation",
+            "209,772 sentence pairs",
+            "TED and TEDx presentations",
+            "four-layer encoder\u2013decoder QRNN",
+            "four-layer encoder\u2013decoder LSTM"
+          ],
+          "explanation": "The context explicitly mentions the use of the IWSLT German\u2013English translation task, which supports the generated answer.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "What sentiment classification dataset is used?",
+    "answer": "The IMDb movie review dataset.",
+    "ground_truth": "the IMDb movie review dataset BIBREF17",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "We evaluate the QRNN architecture on a popular document-level sentiment classification benchmark, the IMDb movie review dataset BIBREF17 . The dataset consists of a balanced sample of 25,000 positive and 25,000 negative reviews, divided into equal-size train and test sets, with an average document length of 231 words BIBREF18 . We compare only to other results that do not make use of additional unlabeled data (thus excluding e.g., BIBREF19 ). Our best performance on a held-out development set was achieved using a four-layer densely-connected QRNN with 256 units per layer and word vectors initialized using 300-dimensional cased GloVe embeddings BIBREF20 . Dropout of 0.3 was applied between layers, and we used INLINEFORM0 regularization of INLINEFORM1 . Optimization was performed on minibatches of 24 examples using RMSprop BIBREF21 with learning rate of INLINEFORM2 , INLINEFORM3 , and INLINEFORM4 .",
+      "Small batch sizes and long sequence lengths provide an ideal situation for demonstrating the QRNN's performance advantages over traditional recurrent architectures. We observed a speedup of 3.2x on IMDb train time per epoch compared to the optimized LSTM implementation provided in NVIDIA's cuDNN library. For specific batch sizes and sequence lengths, a 16x speed gain is possible. Figure FIGREF15 provides extensive speed comparisons. In Figure FIGREF12 , we visualize the hidden state vectors INLINEFORM0 of the final QRNN layer on part of an example from the IMDb dataset. Even without any post-processing, changes in the hidden state are visible and interpretable in regards to the input. This is a consequence of the elementwise nature of the recurrent pooling function, which delays direct interaction between different channels of the hidden state until the computation of the next QRNN layer."
+    ],
+    "nav_thinking": "The section titled 'Sentiment Classification' explicitly mentions the dataset used for that specific task, while the 'Experiments' section provides a high-level summary of all tasks performed.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 1,
+      "matched_spans": 1,
+      "matched_list": [
+        "IMDb movie review dataset"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "IMDb movie review dataset",
+        "25,000 positive and 25,000 negative reviews",
+        "document-level sentiment classification benchmark",
+        "QRNN architecture",
+        "300-dimensional cased GloVe embeddings",
+        "RMSprop",
+        "NVIDIA's cuDNN library"
+      ],
+      "explanation": "The answer correctly identifies the dataset mentioned in the context as the IMDb movie review dataset.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.1249,
+      "most_influential_idx": 0,
+      "baseline_f1": 1.0,
+      "baseline_em": 1.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.2497,
+          "similarity": 0.7503,
+          "answer_without": "IMDb dataset.",
+          "chunk_preview": "We evaluate the QRNN architecture on a popular document-level sentiment classification benchmark, th..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The IMDb movie review dataset.",
+          "chunk_preview": "Small batch sizes and long sequence lengths provide an ideal situation for demonstrating the QRNN's ..."
+        }
+      ]
+    },
+    "f1": 1.0,
+    "exact_match": 1.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "We evaluate the QRNN architecture on a popular document-level sentiment classification benchmark, the IMDb movie review dataset BIBREF17 . The dataset consists of a balanced sample of 25,000 positive and 25,000 negative reviews, divided into equal-size train and test sets, with an average document length of 231 words BIBREF18 . We compare only to other results that do not make use of additional unlabeled data (thus excluding e.g., BIBREF19 ). Our best performance on a held-out development set was achieved using a four-layer densely-connected QRNN with 256 units per layer and word vectors initialized using 300-dimensional cased GloVe embeddings BIBREF20 . Dropout of 0.3 was applied between layers, and we used INLINEFORM0 regularization of INLINEFORM1 . Optimization was performed on minibatches of 24 examples using RMSprop BIBREF21 with learning rate of INLINEFORM2 , INLINEFORM3 , and INLINEFORM4 .",
+          "Small batch sizes and long sequence lengths provide an ideal situation for demonstrating the QRNN's performance advantages over traditional recurrent architectures. We observed a speedup of 3.2x on IMDb train time per epoch compared to the optimized LSTM implementation provided in NVIDIA's cuDNN library. For specific batch sizes and sequence lengths, a 16x speed gain is possible. Figure FIGREF15 provides extensive speed comparisons. In Figure FIGREF12 , we visualize the hidden state vectors INLINEFORM0 of the final QRNN layer on part of an example from the IMDb dataset. Even without any post-processing, changes in the hidden state are visible and interpretable in regards to the input. This is a consequence of the elementwise nature of the recurrent pooling function, which delays direct interaction between different channels of the hidden state until the computation of the next QRNN layer."
+        ],
+        "answer": "The IMDb movie review dataset.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 1,
+          "matched_spans": 1,
+          "matched_list": [
+            "IMDb movie review dataset"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "IMDb movie review dataset",
+            "25,000 positive and 25,000 negative reviews",
+            "document-level sentiment classification benchmark",
+            "QRNN architecture",
+            "300-dimensional cased GloVe embeddings",
+            "RMSprop",
+            "NVIDIA's cuDNN library"
+          ],
+          "explanation": "The answer correctly identifies the dataset mentioned in the context as the IMDb movie review dataset.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "What pooling function is used?",
+    "answer": "The pooling functions used are f-pooling, fo-pooling, and ifo-pooling, which are constructed from elementwise gates (forget gate and output gate) of a traditional LSTM cell. The simplest option is referred to as \"dynamic average pooling.\"",
+    "ground_truth": "dynamic average pooling",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Each layer of a quasi-recurrent neural network consists of two kinds of subcomponents, analogous to convolution and pooling layers in CNNs. The convolutional component, like convolutional layers in CNNs, allows fully parallel computation across both minibatches and spatial dimensions, in this case the sequence dimension. The pooling component, like pooling layers in CNNs, lacks trainable parameters and allows fully parallel computation across minibatch and feature dimensions. Given an input sequence INLINEFORM0 of INLINEFORM1 INLINEFORM2 -dimensional vectors INLINEFORM3 , the convolutional subcomponent of a QRNN performs convolutions in the timestep dimension with a bank of INLINEFORM4 filters, producing a sequence INLINEFORM5 of INLINEFORM6 -dimensional candidate vectors INLINEFORM7 . In order to be useful for tasks that include prediction of the next token, the filters must not allow the computation for any given timestep to access information from future timesteps.",
+      "That is, with filters of width INLINEFORM8 , each INLINEFORM9 depends only on INLINEFORM10 through INLINEFORM11 . This concept, known as a masked convolution BIBREF11 , is implemented by padding the input to the left by the convolution's filter size minus one. We apply additional convolutions with separate filter banks to obtain sequences of vectors for the elementwise gates that are needed for the pooling function. While the candidate vectors are passed through a INLINEFORM0 nonlinearity, the gates use an elementwise sigmoid. If the pooling function requires a forget gate INLINEFORM1 and an output gate INLINEFORM2 at each timestep, the full set of computations in the convolutional component is then: DISPLAYFORM0 where INLINEFORM0 , INLINEFORM1 , and INLINEFORM2 , each in INLINEFORM3 , are the convolutional filter banks and INLINEFORM4 denotes a masked convolution along the timestep dimension.",
+      "Note that if the filter width is 2, these equations reduce to the LSTM-like DISPLAYFORM0 Convolution filters of larger width effectively compute higher INLINEFORM0 -gram features at each timestep; thus larger widths are especially important for character-level tasks. Suitable functions for the pooling subcomponent can be constructed from the familiar elementwise gates of the traditional LSTM cell. We seek a function controlled by gates that can mix states across timesteps, but which acts independently on each channel of the state vector. The simplest option, which BIBREF12 term \u201cdynamic average pooling\u201d, uses only a forget gate: DISPLAYFORM0 We term these three options f-pooling, fo-pooling, and ifo-pooling respectively; in each case we initialize INLINEFORM0 or INLINEFORM1 to zero.",
+      "Although the recurrent parts of these functions must be calculated for each timestep in sequence, their simplicity and parallelism along feature dimensions means that, in practice, evaluating them over even long sequences requires a negligible amount of computation time. A single QRNN layer thus performs an input-dependent pooling, followed by a gated linear combination of convolutional features. As with convolutional neural networks, two or more QRNN layers should be stacked to create a model with the capacity to approximate more complex functions."
+    ],
+    "nav_thinking": "The 'Model' section explicitly mentions that the architecture consists of a pooling component, making it the most likely place to define the specific pooling function used. The 'Abstract' provides a high-level overview and might mention the function name as well.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 3,
+      "matched_spans": 3,
+      "matched_list": [
+        "The pooling functions used are f-pooling, fo-pooling, and ifo-pooling",
+        "constructed from elementwise gates (forget gate and output gate) of a traditional LSTM cell",
+        "The simplest option is referred to as \"dynamic average pooling.\""
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "f-pooling",
+        "fo-pooling",
+        "ifo-pooling",
+        "elementwise gates of the traditional LSTM cell",
+        "dynamic average pooling",
+        "forget gate",
+        "output gate"
+      ],
+      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.3233,
+      "most_influential_idx": 2,
+      "baseline_f1": 0.1818,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.2035,
+          "similarity": 0.7965,
+          "answer_without": "The pooling functions used are dynamic average pooling, f-pooling, fo-pooling, and ifo-pooling.",
+          "chunk_preview": "Each layer of a quasi-recurrent neural network consists of two kinds of subcomponents, analogous to ..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.017,
+          "similarity": 0.983,
+          "answer_without": "The pooling functions used are f-pooling, fo-pooling, and ifo-pooling, which are constructed from elementwise gates of an LSTM cell. The simplest option is dynamic average pooling.",
+          "chunk_preview": "That is, with filters of width INLINEFORM8 , each INLINEFORM9 depends only on INLINEFORM10 through I..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 1.0,
+          "similarity": 0.0,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "Note that if the filter width is 2, these equations reduce to the LSTM-like DISPLAYFORM0 Convolution..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0727,
+          "similarity": 0.9273,
+          "answer_without": "The pooling function is constructed from elementwise gates of a traditional LSTM cell, specifically using forget gates (f-pooling), forget and output gates (fo-pooling), or input, forget, and output gates (ifo-pooling). The simplest option is \"dynamic average pooling,\" which uses only a forget gate.",
+          "chunk_preview": "Although the recurrent parts of these functions must be calculated for each timestep in sequence, th..."
+        }
+      ]
+    },
+    "f1": 0.1818,
+    "exact_match": 0.0,
+    "gemini_calls": 6,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Each layer of a quasi-recurrent neural network consists of two kinds of subcomponents, analogous to convolution and pooling layers in CNNs. The convolutional component, like convolutional layers in CNNs, allows fully parallel computation across both minibatches and spatial dimensions, in this case the sequence dimension. The pooling component, like pooling layers in CNNs, lacks trainable parameters and allows fully parallel computation across minibatch and feature dimensions. Given an input sequence INLINEFORM0 of INLINEFORM1 INLINEFORM2 -dimensional vectors INLINEFORM3 , the convolutional subcomponent of a QRNN performs convolutions in the timestep dimension with a bank of INLINEFORM4 filters, producing a sequence INLINEFORM5 of INLINEFORM6 -dimensional candidate vectors INLINEFORM7 . In order to be useful for tasks that include prediction of the next token, the filters must not allow the computation for any given timestep to access information from future timesteps.",
+          "That is, with filters of width INLINEFORM8 , each INLINEFORM9 depends only on INLINEFORM10 through INLINEFORM11 . This concept, known as a masked convolution BIBREF11 , is implemented by padding the input to the left by the convolution's filter size minus one. We apply additional convolutions with separate filter banks to obtain sequences of vectors for the elementwise gates that are needed for the pooling function. While the candidate vectors are passed through a INLINEFORM0 nonlinearity, the gates use an elementwise sigmoid. If the pooling function requires a forget gate INLINEFORM1 and an output gate INLINEFORM2 at each timestep, the full set of computations in the convolutional component is then: DISPLAYFORM0 where INLINEFORM0 , INLINEFORM1 , and INLINEFORM2 , each in INLINEFORM3 , are the convolutional filter banks and INLINEFORM4 denotes a masked convolution along the timestep dimension.",
+          "Note that if the filter width is 2, these equations reduce to the LSTM-like DISPLAYFORM0 Convolution filters of larger width effectively compute higher INLINEFORM0 -gram features at each timestep; thus larger widths are especially important for character-level tasks. Suitable functions for the pooling subcomponent can be constructed from the familiar elementwise gates of the traditional LSTM cell. We seek a function controlled by gates that can mix states across timesteps, but which acts independently on each channel of the state vector. The simplest option, which BIBREF12 term \u201cdynamic average pooling\u201d, uses only a forget gate: DISPLAYFORM0 We term these three options f-pooling, fo-pooling, and ifo-pooling respectively; in each case we initialize INLINEFORM0 or INLINEFORM1 to zero.",
+          "Although the recurrent parts of these functions must be calculated for each timestep in sequence, their simplicity and parallelism along feature dimensions means that, in practice, evaluating them over even long sequences requires a negligible amount of computation time. A single QRNN layer thus performs an input-dependent pooling, followed by a gated linear combination of convolutional features. As with convolutional neural networks, two or more QRNN layers should be stacked to create a model with the capacity to approximate more complex functions."
+        ],
+        "answer": "The pooling functions used are f-pooling, fo-pooling, and ifo-pooling, which are constructed from elementwise gates (forget gate and output gate) of a traditional LSTM cell. The simplest option is referred to as \"dynamic average pooling.\"",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 3,
+          "matched_spans": 3,
+          "matched_list": [
+            "The pooling functions used are f-pooling, fo-pooling, and ifo-pooling",
+            "constructed from elementwise gates (forget gate and output gate) of a traditional LSTM cell",
+            "The simplest option is referred to as \"dynamic average pooling.\""
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "f-pooling",
+            "fo-pooling",
+            "ifo-pooling",
+            "elementwise gates of the traditional LSTM cell",
+            "dynamic average pooling",
+            "forget gate",
+            "output gate"
+          ],
+          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,179 @@
+[
+  {
+    "question": "Which text embedding methodologies are used?",
+    "answer": "Doc2Vec.",
+    "ground_truth": "Document to Vector (Doc2Vec)",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Once the Doc2Vec model is trained, we use it to infer a vector for each of the $N=3229$ records in our analysis set. We then construct a normalised cosine similarity matrix between the vectors by: computing the matrix of cosine similarities between all pairs of records, $S_\\text{cos}$ ; transforming it into a distance matrix $D_{cos} = 1-S_{cos}$ ; applying element-wise max norm to obtain $\\hat{D}=\\Vert D_{cos}\\Vert _{max}$ ; and normalising the similarity matrix $\\hat{S} = 1-\\hat{D}$ which has elements in the interval $[0,1]$ . The similarity matrix can be thought of as the adjacency matrix of a fully connected weighted graph. However, such a graph contains many edges with small weights reflecting weak similarities in high-dimensional noisy datasets even the least similar nodes present a substantial degree of similarity. Such weak similarities are in most cases redundant, as they can be explained through stronger pairwise similarities present in the graph.",
+      "These weak, redundant edges obscure the graph structure, as shown by the diffuse, spherical visualisation of the full graph layout in Figure 2 A. To reveal the graph structure, we obtain a MST-kNN graph from the normalised similarity matrix BIBREF8 . This is a simple sparsification based on a geometric heuristic that preserves the global connectivity of the graph while retaining details about the local geometry of the dataset. The MST-kNN algorithm starts by computing the minimum spanning tree (MST) of the full matrix $\\hat{D}$ , i.e., the tree with $(N-1)$ edges connecting all nodes in the graph with minimal sum of edge weights (distances). The MST is computed using the Kruskal algorithm implemented in SciPy BIBREF25 . To this MST, we add edges connecting each node to its $k$ nearest nodes (kNN) if they are not already in the MST. Here $k$ is an user-defined parameter.",
+      "The binary adjacency matrix of the MST-kNN graphs, $E_\\text{MST-kNN}$ , is Hadamard-multiplied with $\\hat{S}$ to give the adjacency matrix $A$ of the weighted, undirected sparsified graph. The MST-kNN method avoids a direct thresholding of the weights in $\\hat{S}$ , and obtains a graph description that preserves local geometric information together with a global subgraph (the MST) that captures properties of the full dataset. The network layout visualisations in Figure 2 B\u2013E give an intuitive picture of the effect of the sparsification. The highly sparse graphs obtained when the number of neighbours $k$ is very small are not robust. As $k$ is increased, the local similarities between documents induce the formation of dense subgraphs (which appear closer in the graph visualisation layout). When the number of neighbours becomes too large, the local structure becomes diffuse and the subgraphs lose coherence, signalling the degradation of the local graph structure.",
+      "Figure 2 shows that the MST-kNN graph with $k=13$ presents a reasonable balance between local and global structure. Relatively sparse graphs that preserve important edges and global connectivity of the dataset (guaranteed here by the MST) have computational advantages when using community detection algorithms. The MST-kNN construction has been reported to be robust to the selection of the parameter $k$ due to the guaranteed connectivity provided by the MST BIBREF8 . In the following, we fix $k=13$ for our analysis with the multi-scale graph partitioning framework, but we have scanned values of $k \\in [1,50]$ in the graph construction from our data and have found that the construction is robust as long as $k$ is nor too small (i.e., $k > 13$ ). The detailed comparisons are shown in Section sec:comparisons.",
+      "The MST-kNN construction has the advantage of its simplicity and robustness, and the fact that it balances the local and global structure of the data. However, the area of network inference and graph construction from data, and graph sparsification is very active, and several alternative approaches exist based on different heuristics, e.g., Graphical Lasso BIBREF26 , Planar Maximally Filtered Graph BIBREF27 , spectral sparsification BIBREF28 , or the Relaxed Minimum Spanning Tree (RMST) BIBREF29 . We have experimented with some of those methods and obtained comparable results. A detailed comparison of sparsification methods as well as the choice of distance in defining the similarity matrix $\\hat{S}$ is left for future work.",
+      "Our framework consists of a series of steps for which there are choices and alternatives. Although it is not possible to provide comparisons to the myriad of methods and possibilities available, we have examined quantitatively the robustness of the results to parametric and methodological choices in different steps of the framework: (i) the importance of using Doc2Vec embeddings instead of BoW vectors, (ii) the size of training corpus for Doc2Vec; (iii) the sparsity of the MST-kNN similarity graph construction. We have also carried out quantitative comparisons to other methods, including: (i) LDA-BoW, and (ii) clustering with other community detection methods. We provide a brief summary here and additional material in the SI. The use of fixed-sized vector embeddings (Doc2Vec) instead of standard bag of words (BoW) is an integral part of our pipeline. Doc2Vec produces lower dimensional vector representations (as compared to BoW) with higher semantic and syntactic content.",
+      "It has been reported that Doc2Vec outperforms BoW representations in practical benchmarks of semantic similarity, as well as being less sensitive to hyper-parameters BIBREF22 . To quantify the improvement provided by Doc2Vec in our framework, we constructed a MST-kNN graph following the same steps but starting with TF-iDF vectors for each document. We then ran MS on this TF-iDF similarity graph, and compared the results to those obtained from the Doc2Vec similarity graph. Figure 7 shows that the Doc2Vec version outperforms the BoW version across all resolutions in terms of both $NMI$ and $\\widehat{PMI}$ scores. As shown in Table 1 , we have tested the effect of the size of the training corpus on the Doc2Vec model. We trained Doc2Vec on two additional training sets of 1 million and 2 million records (randomly chosen from the full set of $\\sim $ 13 million records).",
+      "We then followed the same procedure to construct the MST-kNN similarity graph and carried out the MS analysis. The results, presented in Figure S3 in the SI, show that the performance is affected only mildly by the size of the Doc2Vec training set. To examine the effect of sparsification in the graph construction, we have studied the dependence of quality of the partitions against the number of neighbours, $k$ , in the MST-kNN graph. Our numerics, shown in Figure S4 in the SI, indicate that both the $NMI$ and $\\widehat{PMI}$ scores of the MS clusterings reach a similar level of quality for values of $k$ above 13-16, with minor improvement after that. Hence our results are robust to the choice of $k$ , provided it is not too small. Due to computational efficiency, we thus favour a relatively small $k$ , but not too small.",
+      "We carried out a comparison with LDA, a widely used methodology for text analysis. A key difference between standard LDA and our MS method is the fact that a different LDA model needs to be trained separately for each number of topics pre-determined by the user. To offer a comparison across the methods, We obtained five LDA models corresponding to the five MS levels we considered in detail. The results in Table 2 show that MS and LDA give partitions that are comparably similar to the hand-coded categories (as measured with $NMI$ ), with some differences depending on the scale, whereas the MS clusterings have higher topic coherence (as given by $\\widehat{PMI}$ ) across all scales. To give an indication of the computational cost, we ran both methods on the same servers.",
+      "Our method takes approximately 13 hours in total to compute both the Doc2Vec model on 13 million records (11 hours) and the full MS scan with 400 partitions across all resolutions (2 hours). The time required to train just the 5 LDA models on the same corpus amounts to 30 hours (with timings ranging from $\\sim $ 2 hours for the 3 topic LDA model to 12.5 hours for the 44 topic LDA model). This comparison also highlights the conceptual difference between our multi-scale methodology and LDA topic modelling. While LDA computes topics at a pre-determined level of resolution, our method obtains partitions at all resolutions in one sweep of the Markov time, from which relevant partitions are chosen based on their robustness. However, the MS partitions at all resolutions are available for further investigation if so needed.",
+      "We have used several algorithms readily available in code libraries (i.e., the iGraph module for Python) to cluster/partition the same kNN-MST graph. Figure S5 in the SI shows the comparison against several well-known partitioning methods (Modularity Optimisation BIBREF44 , InfoMap BIBREF4 , Walktrap BIBREF45 , Label Propagation BIBREF46 , and Multi-resolution Louvain BIBREF35 ) which give just one partition (or two in the case of the Louvain implementation in iGraph) into a particular number of clusters, in contrast with our multiscale MS analysis. Our results show that MS provides improved or equal results to other graph partitioning methods for both $NMI$ and $\\widehat{PMI}$ across all scales. Only for very fine resolution with more than 50 clusters, Infomap, which partitions graphs into small clique-like subgraphs BIBREF32 , BIBREF47 , provides a slightly improved $NMI$ for that particular scale.",
+      "Therefore, MS allows us to find relevant, yet high quality clusterings across all scales by sweeping the Markov time parameter."
+    ],
+    "nav_thinking": "Section 6 explicitly mentions the training of a Doc2Vec model for text embedding, and Section 12 discusses the comparison between Doc2Vec and Bag of Words (BoW) as embedding/representation methodologies.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 1,
+      "matched_spans": 1,
+      "matched_list": [
+        "Doc2Vec"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "Doc2Vec",
+        "N=3229",
+        "normalised cosine similarity matrix",
+        "MST-kNN",
+        "Kruskal algorithm",
+        "SciPy"
+      ],
+      "explanation": "The context explicitly states that the Doc2Vec model is used to infer vectors for the records, which directly supports the answer.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.4978,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.4,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.5127,
+          "similarity": 0.4873,
+          "answer_without": "The text embedding methodologies used are Doc2Vec and Bag of Words (BoW) vectors (specifically TF-iDF).",
+          "chunk_preview": "Once the Doc2Vec model is trained, we use it to infer a vector for each of the $N=3229$ records in o..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.4967,
+          "similarity": 0.5033,
+          "answer_without": "The text embedding methodologies used are Doc2Vec, bag of words (BoW), and TF-iDF.",
+          "chunk_preview": "These weak, redundant edges obscure the graph structure, as shown by the diffuse, spherical visualis..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.4967,
+          "similarity": 0.5033,
+          "answer_without": "The text embedding methodologies used are Doc2Vec, Bag of Words (BoW), and TF-iDF.",
+          "chunk_preview": "The binary adjacency matrix of the MST-kNN graphs, $E_\\text{MST-kNN}$ , is Hadamard-multiplied with ..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.5031,
+          "similarity": 0.4969,
+          "answer_without": "The text embedding methodologies used are Doc2Vec and bag of words (BoW), specifically including TF-iDF vectors.",
+          "chunk_preview": "Figure 2 shows that the MST-kNN graph with $k=13$ presents a reasonable balance between local and gl..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.4967,
+          "similarity": 0.5033,
+          "answer_without": "The text embedding methodologies used are Doc2Vec, Bag of Words (BoW), and TF-iDF.",
+          "chunk_preview": "The MST-kNN construction has the advantage of its simplicity and robustness, and the fact that it ba..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.4834,
+          "similarity": 0.5166,
+          "answer_without": "The text embedding methodologies used are Doc2Vec and TF-iDF.",
+          "chunk_preview": "Our framework consists of a series of steps for which there are choices and alternatives. Although i..."
+        },
+        {
+          "chunk_idx": 6,
+          "sensitivity": 0.4747,
+          "similarity": 0.5253,
+          "answer_without": "The text embedding methodologies used are Doc2Vec and Bag of Words (BoW).",
+          "chunk_preview": "It has been reported that Doc2Vec outperforms BoW representations in practical benchmarks of semanti..."
+        },
+        {
+          "chunk_idx": 7,
+          "sensitivity": 0.4967,
+          "similarity": 0.5033,
+          "answer_without": "The text embedding methodologies used are Doc2Vec, Bag of Words (BoW), and TF-iDF.",
+          "chunk_preview": "We then followed the same procedure to construct the MST-kNN similarity graph and carried out the MS..."
+        },
+        {
+          "chunk_idx": 8,
+          "sensitivity": 0.5031,
+          "similarity": 0.4969,
+          "answer_without": "The text embedding methodologies used are Doc2Vec and Bag of Words (BoW), specifically including TF-iDF vectors.",
+          "chunk_preview": "We carried out a comparison with LDA, a widely used methodology for text analysis. A key difference ..."
+        },
+        {
+          "chunk_idx": 9,
+          "sensitivity": 0.5031,
+          "similarity": 0.4969,
+          "answer_without": "The text embedding methodologies used are Doc2Vec and Bag of Words (BoW), specifically including TF-iDF vectors.",
+          "chunk_preview": "Our method takes approximately 13 hours in total to compute both the Doc2Vec model on 13 million rec..."
+        },
+        {
+          "chunk_idx": 10,
+          "sensitivity": 0.5031,
+          "similarity": 0.4969,
+          "answer_without": "The text embedding methodologies used are Doc2Vec and Bag of Words (BoW), specifically including TF-iDF vectors.",
+          "chunk_preview": "We have used several algorithms readily available in code libraries (i.e., the iGraph module for Pyt..."
+        },
+        {
+          "chunk_idx": 11,
+          "sensitivity": 0.5031,
+          "similarity": 0.4969,
+          "answer_without": "The text embedding methodologies used are Doc2Vec and Bag of Words (BoW), specifically including TF-iDF vectors.",
+          "chunk_preview": "Therefore, MS allows us to find relevant, yet high quality clusterings across all scales by sweeping..."
+        }
+      ]
+    },
+    "f1": 0.4,
+    "exact_match": 0.0,
+    "gemini_calls": 14,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Once the Doc2Vec model is trained, we use it to infer a vector for each of the $N=3229$ records in our analysis set. We then construct a normalised cosine similarity matrix between the vectors by: computing the matrix of cosine similarities between all pairs of records, $S_\\text{cos}$ ; transforming it into a distance matrix $D_{cos} = 1-S_{cos}$ ; applying element-wise max norm to obtain $\\hat{D}=\\Vert D_{cos}\\Vert _{max}$ ; and normalising the similarity matrix $\\hat{S} = 1-\\hat{D}$ which has elements in the interval $[0,1]$ . The similarity matrix can be thought of as the adjacency matrix of a fully connected weighted graph. However, such a graph contains many edges with small weights reflecting weak similarities in high-dimensional noisy datasets even the least similar nodes present a substantial degree of similarity. Such weak similarities are in most cases redundant, as they can be explained through stronger pairwise similarities present in the graph.",
+          "These weak, redundant edges obscure the graph structure, as shown by the diffuse, spherical visualisation of the full graph layout in Figure 2 A. To reveal the graph structure, we obtain a MST-kNN graph from the normalised similarity matrix BIBREF8 . This is a simple sparsification based on a geometric heuristic that preserves the global connectivity of the graph while retaining details about the local geometry of the dataset. The MST-kNN algorithm starts by computing the minimum spanning tree (MST) of the full matrix $\\hat{D}$ , i.e., the tree with $(N-1)$ edges connecting all nodes in the graph with minimal sum of edge weights (distances). The MST is computed using the Kruskal algorithm implemented in SciPy BIBREF25 . To this MST, we add edges connecting each node to its $k$ nearest nodes (kNN) if they are not already in the MST. Here $k$ is an user-defined parameter.",
+          "The binary adjacency matrix of the MST-kNN graphs, $E_\\text{MST-kNN}$ , is Hadamard-multiplied with $\\hat{S}$ to give the adjacency matrix $A$ of the weighted, undirected sparsified graph. The MST-kNN method avoids a direct thresholding of the weights in $\\hat{S}$ , and obtains a graph description that preserves local geometric information together with a global subgraph (the MST) that captures properties of the full dataset. The network layout visualisations in Figure 2 B\u2013E give an intuitive picture of the effect of the sparsification. The highly sparse graphs obtained when the number of neighbours $k$ is very small are not robust. As $k$ is increased, the local similarities between documents induce the formation of dense subgraphs (which appear closer in the graph visualisation layout). When the number of neighbours becomes too large, the local structure becomes diffuse and the subgraphs lose coherence, signalling the degradation of the local graph structure.",
+          "Figure 2 shows that the MST-kNN graph with $k=13$ presents a reasonable balance between local and global structure. Relatively sparse graphs that preserve important edges and global connectivity of the dataset (guaranteed here by the MST) have computational advantages when using community detection algorithms. The MST-kNN construction has been reported to be robust to the selection of the parameter $k$ due to the guaranteed connectivity provided by the MST BIBREF8 . In the following, we fix $k=13$ for our analysis with the multi-scale graph partitioning framework, but we have scanned values of $k \\in [1,50]$ in the graph construction from our data and have found that the construction is robust as long as $k$ is nor too small (i.e., $k > 13$ ). The detailed comparisons are shown in Section sec:comparisons.",
+          "The MST-kNN construction has the advantage of its simplicity and robustness, and the fact that it balances the local and global structure of the data. However, the area of network inference and graph construction from data, and graph sparsification is very active, and several alternative approaches exist based on different heuristics, e.g., Graphical Lasso BIBREF26 , Planar Maximally Filtered Graph BIBREF27 , spectral sparsification BIBREF28 , or the Relaxed Minimum Spanning Tree (RMST) BIBREF29 . We have experimented with some of those methods and obtained comparable results. A detailed comparison of sparsification methods as well as the choice of distance in defining the similarity matrix $\\hat{S}$ is left for future work.",
+          "Our framework consists of a series of steps for which there are choices and alternatives. Although it is not possible to provide comparisons to the myriad of methods and possibilities available, we have examined quantitatively the robustness of the results to parametric and methodological choices in different steps of the framework: (i) the importance of using Doc2Vec embeddings instead of BoW vectors, (ii) the size of training corpus for Doc2Vec; (iii) the sparsity of the MST-kNN similarity graph construction. We have also carried out quantitative comparisons to other methods, including: (i) LDA-BoW, and (ii) clustering with other community detection methods. We provide a brief summary here and additional material in the SI. The use of fixed-sized vector embeddings (Doc2Vec) instead of standard bag of words (BoW) is an integral part of our pipeline. Doc2Vec produces lower dimensional vector representations (as compared to BoW) with higher semantic and syntactic content.",
+          "It has been reported that Doc2Vec outperforms BoW representations in practical benchmarks of semantic similarity, as well as being less sensitive to hyper-parameters BIBREF22 . To quantify the improvement provided by Doc2Vec in our framework, we constructed a MST-kNN graph following the same steps but starting with TF-iDF vectors for each document. We then ran MS on this TF-iDF similarity graph, and compared the results to those obtained from the Doc2Vec similarity graph. Figure 7 shows that the Doc2Vec version outperforms the BoW version across all resolutions in terms of both $NMI$ and $\\widehat{PMI}$ scores. As shown in Table 1 , we have tested the effect of the size of the training corpus on the Doc2Vec model. We trained Doc2Vec on two additional training sets of 1 million and 2 million records (randomly chosen from the full set of $\\sim $ 13 million records).",
+          "We then followed the same procedure to construct the MST-kNN similarity graph and carried out the MS analysis. The results, presented in Figure S3 in the SI, show that the performance is affected only mildly by the size of the Doc2Vec training set. To examine the effect of sparsification in the graph construction, we have studied the dependence of quality of the partitions against the number of neighbours, $k$ , in the MST-kNN graph. Our numerics, shown in Figure S4 in the SI, indicate that both the $NMI$ and $\\widehat{PMI}$ scores of the MS clusterings reach a similar level of quality for values of $k$ above 13-16, with minor improvement after that. Hence our results are robust to the choice of $k$ , provided it is not too small. Due to computational efficiency, we thus favour a relatively small $k$ , but not too small.",
+          "We carried out a comparison with LDA, a widely used methodology for text analysis. A key difference between standard LDA and our MS method is the fact that a different LDA model needs to be trained separately for each number of topics pre-determined by the user. To offer a comparison across the methods, We obtained five LDA models corresponding to the five MS levels we considered in detail. The results in Table 2 show that MS and LDA give partitions that are comparably similar to the hand-coded categories (as measured with $NMI$ ), with some differences depending on the scale, whereas the MS clusterings have higher topic coherence (as given by $\\widehat{PMI}$ ) across all scales. To give an indication of the computational cost, we ran both methods on the same servers.",
+          "Our method takes approximately 13 hours in total to compute both the Doc2Vec model on 13 million records (11 hours) and the full MS scan with 400 partitions across all resolutions (2 hours). The time required to train just the 5 LDA models on the same corpus amounts to 30 hours (with timings ranging from $\\sim $ 2 hours for the 3 topic LDA model to 12.5 hours for the 44 topic LDA model). This comparison also highlights the conceptual difference between our multi-scale methodology and LDA topic modelling. While LDA computes topics at a pre-determined level of resolution, our method obtains partitions at all resolutions in one sweep of the Markov time, from which relevant partitions are chosen based on their robustness. However, the MS partitions at all resolutions are available for further investigation if so needed.",
+          "We have used several algorithms readily available in code libraries (i.e., the iGraph module for Python) to cluster/partition the same kNN-MST graph. Figure S5 in the SI shows the comparison against several well-known partitioning methods (Modularity Optimisation BIBREF44 , InfoMap BIBREF4 , Walktrap BIBREF45 , Label Propagation BIBREF46 , and Multi-resolution Louvain BIBREF35 ) which give just one partition (or two in the case of the Louvain implementation in iGraph) into a particular number of clusters, in contrast with our multiscale MS analysis. Our results show that MS provides improved or equal results to other graph partitioning methods for both $NMI$ and $\\widehat{PMI}$ across all scales. Only for very fine resolution with more than 50 clusters, Infomap, which partitions graphs into small clique-like subgraphs BIBREF32 , BIBREF47 , provides a slightly improved $NMI$ for that particular scale.",
+          "Therefore, MS allows us to find relevant, yet high quality clusterings across all scales by sweeping the Markov time parameter."
+        ],
+        "answer": "Doc2Vec.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 1,
+          "matched_spans": 1,
+          "matched_list": [
+            "Doc2Vec"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "Doc2Vec",
+            "N=3229",
+            "normalised cosine similarity matrix",
+            "MST-kNN",
+            "Kruskal algorithm",
+            "SciPy"
+          ],
+          "explanation": "The context explicitly states that the Doc2Vec model is used to infer vectors for the records, which directly supports the answer.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

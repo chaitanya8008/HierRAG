@@ -1,0 +1,222 @@
+[
+  {
+    "question": "what is the state of the art?",
+    "answer": "The provided context does not define a single \"state of the art,\" but it identifies several systems as state-of-the-art annotators, including Entityclassifier.eu, Stanford NER, Babelfy, DBpedia Spotlight, HMM, MEMM, CRF, CDN-based models, and the GENIA chunker for LingPipe.",
+    "ground_truth": "Babelfy, DBpedia Spotlight, Entityclassifier.eu, FOX, LingPipe MUC-7, NERD-ML, Stanford NER, TagMe 2",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "We now discuss the evaluation of our DATEXIS-NER system on common and idiosyncratic data. Table TABREF35 shows the comparison of DATEXIS-NER with eight state-of-the-art annotators on four common news data sets. Both common and medical models are configured identically and trained on only 2000 labeled sentences, without any external prior knowledge. We observe that DATEXIS-NER achieves the highest recall scores of all tested annotators, with 95%\u201398% on all measured data sets. Moreover, DATEXIS-NER precision scores are equal or better than median. Overall, we achieve high micro-F1 scores of 84%\u201394% on news entity recognition, which is slightly better than the ontology-based Entityclassifier.eu NER and reveals a better generalization than the 3-type Stanford NER with distributional semantics. We notice that systems specialized on word-sense disambiguation (Babelfy, DBpedia Spotlight) don't perform well on \u201craw\u201d untyped entity recognition tasks. The highest precision scores are reached by Stanford NER.",
+      "We also notice a low precision of all annotators on the ACE2004 dataset and high variance in MSNBC performance, which are probably caused by differing annotation standards. Table TABREF45 shows the results of biomedical entity recognition compared to the participants of the JNLPBA 2004 bio-entity recognition task BIBREF14 . We notice that for these well-written Medline abstracts, there is not such a strong skew between precision and recall. Our DATEXIS-NER system outperforms the HMM, MEMM, CRF and CDN based models with a micro-F1 score of 84%. However, the highly specialized GENIA chunker for LingPipe achieves higher scores. This chunker is a very simple generative model predictor that is based on a sliding window of two tokens, word shape and dictionaries. We interpret this score as strong overfitting using a dictionary of the well-defined GENIA terms. Therefore, this model will generalize hardly considering the simple model.",
+      "We can confirm this presumption in the common data sets, where the MUC-6 trained HMM LingPipe chunker performs on average on unseen data. We evaluate different configurations of the components that we describe in Section SECREF22 . Table TABREF47 shows the results of experiments on both CoNLL2003 and GENIA data sets. We report the highest macro-F1 scores for BIO2 labeling for the configuration of letter-trigram word vectors and bidirectional LSTM. We notice that dictionary-based word encodings (DICT) work well for idiosyncratic medical domains, whereas they suffer from high word ambiguity in the news texts. Pretrained word2vec embeddings (EMB) perform well on news data, but cannot adapt to the medical domain without retraining, because of a large number of unseen words. Therefore, word2vec generally achieves a high precision on news texts, but low recall on medical text. The letter-trigram approach (TRI) combines both word vector generalization and robustness towards idiosyncratic language.",
+      "We observe that the contextual LSTM model achieves scores throughout in the 85%\u201394% range and significantly outperforms the feed-forward (FF) baseline that shows a maximum of 75%. Bidirectional LSTMs can further improve label classification in both precision and recall."
+    ],
+    "nav_thinking": "The evaluation results section directly compares the proposed model against existing state-of-the-art annotators, while the evaluation section provides the context for these comparisons.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 9,
+      "matched_spans": 9,
+      "matched_list": [
+        "Entityclassifier.eu",
+        "Stanford NER",
+        "Babelfy",
+        "DBpedia Spotlight",
+        "HMM",
+        "MEMM",
+        "CRF",
+        "CDN-based models",
+        "GENIA chunker for LingPipe"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "DATEXIS-NER",
+        "Entityclassifier.eu NER",
+        "Stanford NER",
+        "Babelfy",
+        "DBpedia Spotlight",
+        "HMM",
+        "MEMM",
+        "CRF",
+        "CDN based models",
+        "GENIA chunker for LingPipe"
+      ],
+      "explanation": "The answer correctly identifies the systems mentioned in the context as state-of-the-art annotators or models compared against the DATEXIS-NER system.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.2172,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.3077,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.5331,
+          "similarity": 0.4669,
+          "answer_without": "The provided context does not explicitly define a \"state of the art,\" though it notes that the GENIA chunker achieves higher scores than the DATEXIS-NER system on the GENIA dataset, and the contextual LSTM model achieves scores in the 85%\u201394% range.",
+          "chunk_preview": "We now discuss the evaluation of our DATEXIS-NER system on common and idiosyncratic data. Table TABR..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.1767,
+          "similarity": 0.8233,
+          "answer_without": "The provided context does not define \"the state of the art\" as a general concept, but it identifies eight specific annotators as state-of-the-art, including Entityclassifier.eu NER, Stanford NER, Babelfy, DBpedia Spotlight, and LingPipe.",
+          "chunk_preview": "We also notice a low precision of all annotators on the ACE2004 dataset and high variance in MSNBC p..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.048,
+          "similarity": 0.952,
+          "answer_without": "The provided context does not define a single \"state of the art,\" but identifies several systems as state-of-the-art annotators, including Entityclassifier.eu, Stanford NER, Babelfy, DBpedia Spotlight, and the GENIA chunker.",
+          "chunk_preview": "We can confirm this presumption in the common data sets, where the MUC-6 trained HMM LingPipe chunke..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.111,
+          "similarity": 0.889,
+          "answer_without": "The provided context does not define \"the state of the art\" as a single entity; rather, it identifies several systems as state-of-the-art annotators, including Entityclassifier.eu, Stanford NER, Babelfy, DBpedia Spotlight, HMM, MEMM, CRF, CDN-based models, and the GENIA chunker.",
+          "chunk_preview": "We observe that the contextual LSTM model achieves scores throughout in the 85%\u201394% range and signif..."
+        }
+      ]
+    },
+    "f1": 0.3077,
+    "exact_match": 0.0,
+    "gemini_calls": 6,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "We now discuss the evaluation of our DATEXIS-NER system on common and idiosyncratic data. Table TABREF35 shows the comparison of DATEXIS-NER with eight state-of-the-art annotators on four common news data sets. Both common and medical models are configured identically and trained on only 2000 labeled sentences, without any external prior knowledge. We observe that DATEXIS-NER achieves the highest recall scores of all tested annotators, with 95%\u201398% on all measured data sets. Moreover, DATEXIS-NER precision scores are equal or better than median. Overall, we achieve high micro-F1 scores of 84%\u201394% on news entity recognition, which is slightly better than the ontology-based Entityclassifier.eu NER and reveals a better generalization than the 3-type Stanford NER with distributional semantics. We notice that systems specialized on word-sense disambiguation (Babelfy, DBpedia Spotlight) don't perform well on \u201craw\u201d untyped entity recognition tasks. The highest precision scores are reached by Stanford NER.",
+          "We also notice a low precision of all annotators on the ACE2004 dataset and high variance in MSNBC performance, which are probably caused by differing annotation standards. Table TABREF45 shows the results of biomedical entity recognition compared to the participants of the JNLPBA 2004 bio-entity recognition task BIBREF14 . We notice that for these well-written Medline abstracts, there is not such a strong skew between precision and recall. Our DATEXIS-NER system outperforms the HMM, MEMM, CRF and CDN based models with a micro-F1 score of 84%. However, the highly specialized GENIA chunker for LingPipe achieves higher scores. This chunker is a very simple generative model predictor that is based on a sliding window of two tokens, word shape and dictionaries. We interpret this score as strong overfitting using a dictionary of the well-defined GENIA terms. Therefore, this model will generalize hardly considering the simple model.",
+          "We can confirm this presumption in the common data sets, where the MUC-6 trained HMM LingPipe chunker performs on average on unseen data. We evaluate different configurations of the components that we describe in Section SECREF22 . Table TABREF47 shows the results of experiments on both CoNLL2003 and GENIA data sets. We report the highest macro-F1 scores for BIO2 labeling for the configuration of letter-trigram word vectors and bidirectional LSTM. We notice that dictionary-based word encodings (DICT) work well for idiosyncratic medical domains, whereas they suffer from high word ambiguity in the news texts. Pretrained word2vec embeddings (EMB) perform well on news data, but cannot adapt to the medical domain without retraining, because of a large number of unseen words. Therefore, word2vec generally achieves a high precision on news texts, but low recall on medical text. The letter-trigram approach (TRI) combines both word vector generalization and robustness towards idiosyncratic language.",
+          "We observe that the contextual LSTM model achieves scores throughout in the 85%\u201394% range and significantly outperforms the feed-forward (FF) baseline that shows a maximum of 75%. Bidirectional LSTMs can further improve label classification in both precision and recall."
+        ],
+        "answer": "The provided context does not define a single \"state of the art,\" but it identifies several systems as state-of-the-art annotators, including Entityclassifier.eu, Stanford NER, Babelfy, DBpedia Spotlight, HMM, MEMM, CRF, CDN-based models, and the GENIA chunker for LingPipe.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 9,
+          "matched_spans": 9,
+          "matched_list": [
+            "Entityclassifier.eu",
+            "Stanford NER",
+            "Babelfy",
+            "DBpedia Spotlight",
+            "HMM",
+            "MEMM",
+            "CRF",
+            "CDN-based models",
+            "GENIA chunker for LingPipe"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "DATEXIS-NER",
+            "Entityclassifier.eu NER",
+            "Stanford NER",
+            "Babelfy",
+            "DBpedia Spotlight",
+            "HMM",
+            "MEMM",
+            "CRF",
+            "CDN based models",
+            "GENIA chunker for LingPipe"
+          ],
+          "explanation": "The answer correctly identifies the systems mentioned in the context as state-of-the-art annotators or models compared against the DATEXIS-NER system.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "what standard dataset were used?",
+    "answer": "The standard datasets used are the GENIA Corpus (specifically GENIA technical term annotations 3.02) and CoNLL2003.",
+    "ground_truth": "The GENIA Corpus  CoNLL2003",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "We train two models with identical parameterization, each with 2000 randomly chosen labeled sentences from a standard data set. To show the effectiveness of the components, we evaluate different configurations of this setting with 2000 random sentences from the remaining set. The model was trained using Deeplearning4j with nd4j-x86 backend. Training the TRI+BLSTM configuration on a commodity Intel i7 notebook with 4 cores at 2.8GHz takes approximately 50 minutes. Table TABREF33 gives an overview of the standard data sets we use for training. The GENIA Corpus BIBREF3 contains biomedical abstracts from the PubMed database. We use GENIA technical term annotations 3.02, which cover linguistic expressions to entities of interest in molecular biology, e.g. proteins, genes and cells. CoNLL2003 BIBREF14 is a standard NER dataset based on the Reuters RCV-1 news corpus. It covers named entities of type person, location, organization and misc.",
+      "For testing the overall annotation performance, we utilize CoNLL2003-testA and a 50 document split from GENIA. Additionally, we test on the complete KORE50 BIBREF21 , ACE2004 BIBREF22 and MSNBC data sets using the GERBIL evaluation framework BIBREF23 ."
+    ],
+    "nav_thinking": "Section 7 explicitly describes the experimental setup and lists the specific datasets used for evaluation. Section 6 provides an overview of the evaluation strategy and mentions that the system was tested across five gold standard datasets.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 3,
+      "matched_spans": 3,
+      "matched_list": [
+        "GENIA Corpus",
+        "GENIA technical term annotations 3.02",
+        "CoNLL2003"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "GENIA Corpus",
+        "GENIA technical term annotations 3.02",
+        "CoNLL2003",
+        "KORE50",
+        "ACE2004",
+        "MSNBC"
+      ],
+      "explanation": "The answer correctly identifies the datasets mentioned in the context as standard datasets used for training.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.1275,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.4211,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.2551,
+          "similarity": 0.7449,
+          "answer_without": "The standard datasets used are CoNLL2003-testA, GENIA (50 document split), KORE50, ACE2004, and MSNBC.",
+          "chunk_preview": "We train two models with identical parameterization, each with 2000 randomly chosen labeled sentence..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The standard datasets used are the GENIA Corpus (specifically GENIA technical term annotations 3.02) and CoNLL2003.",
+          "chunk_preview": "For testing the overall annotation performance, we utilize CoNLL2003-testA and a 50 document split f..."
+        }
+      ]
+    },
+    "f1": 0.4211,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "We train two models with identical parameterization, each with 2000 randomly chosen labeled sentences from a standard data set. To show the effectiveness of the components, we evaluate different configurations of this setting with 2000 random sentences from the remaining set. The model was trained using Deeplearning4j with nd4j-x86 backend. Training the TRI+BLSTM configuration on a commodity Intel i7 notebook with 4 cores at 2.8GHz takes approximately 50 minutes. Table TABREF33 gives an overview of the standard data sets we use for training. The GENIA Corpus BIBREF3 contains biomedical abstracts from the PubMed database. We use GENIA technical term annotations 3.02, which cover linguistic expressions to entities of interest in molecular biology, e.g. proteins, genes and cells. CoNLL2003 BIBREF14 is a standard NER dataset based on the Reuters RCV-1 news corpus. It covers named entities of type person, location, organization and misc.",
+          "For testing the overall annotation performance, we utilize CoNLL2003-testA and a 50 document split from GENIA. Additionally, we test on the complete KORE50 BIBREF21 , ACE2004 BIBREF22 and MSNBC data sets using the GERBIL evaluation framework BIBREF23 ."
+        ],
+        "answer": "The standard datasets used are the GENIA Corpus (specifically GENIA technical term annotations 3.02) and CoNLL2003.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 3,
+          "matched_spans": 3,
+          "matched_list": [
+            "GENIA Corpus",
+            "GENIA technical term annotations 3.02",
+            "CoNLL2003"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "GENIA Corpus",
+            "GENIA technical term annotations 3.02",
+            "CoNLL2003",
+            "KORE50",
+            "ACE2004",
+            "MSNBC"
+          ],
+          "explanation": "The answer correctly identifies the datasets mentioned in the context as standard datasets used for training.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

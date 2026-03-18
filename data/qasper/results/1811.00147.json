@@ -1,0 +1,81 @@
+[
+  {
+    "question": "How are meaningful chains in the graph selected?",
+    "answer": "Meaningful chains are selected by performing a 2nd order random walk using parameters p and q to determine the degree of breadth-first and depth-first sampling.",
+    "ground_truth": "utilize the machinery of language modeling using deep neural networks to learn Dolores embeddings.",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "Having motivated the model and discussed preliminaries, we now describe the first component of Dolores \u2013 the path generator. Let S denote the set of entity-relation chains obtained by doing random walks in the knowledge graph. We adopt a component of node2vec BIBREF30 to construct S. In particular, we perform a 2nd order random walk with two parameters p and q that determine the degree of breadth-first sampling and depth-first sampling. Specifically as Grover and Leskovec ( BIBREF30 ) described, p controls the likelihood of immediately revisiting a node in the walk whereas q controls whether the walk is biased towards nodes close to starting node or away from starting node. We emphasize that while node2vec has additional steps to learn dense continuous representations of nodes, we adopt only its first component to generate a corpus of random walks representing paths in knowledge graphs."
+    ],
+    "nav_thinking": "The Path Generator section explicitly describes the methodology for creating entity-relation chains using random walks and sampling strategies, which directly addresses how these chains are selected.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 2,
+      "matched_spans": 2,
+      "matched_list": [
+        "Meaningful chains are selected by performing a 2nd order random walk",
+        "using parameters p and q to determine the degree of breadth-first and depth-first sampling"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "2nd order random walk",
+        "parameters p and q",
+        "degree of breadth-first sampling",
+        "depth-first sampling",
+        "node2vec"
+      ],
+      "explanation": "The answer accurately reflects the process described in the context for generating paths, which the text equates to the set of entity-relation chains.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 1.0,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.2051,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 1.0,
+          "similarity": 0.0,
+          "answer_without": "",
+          "chunk_preview": "Having motivated the model and discussed preliminaries, we now describe the first component of Dolor...",
+          "note": "single chunk \u2014 sensitivity trivially 1.0"
+        }
+      ]
+    },
+    "f1": 0.2051,
+    "exact_match": 0.0,
+    "gemini_calls": 3,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "Having motivated the model and discussed preliminaries, we now describe the first component of Dolores \u2013 the path generator. Let S denote the set of entity-relation chains obtained by doing random walks in the knowledge graph. We adopt a component of node2vec BIBREF30 to construct S. In particular, we perform a 2nd order random walk with two parameters p and q that determine the degree of breadth-first sampling and depth-first sampling. Specifically as Grover and Leskovec ( BIBREF30 ) described, p controls the likelihood of immediately revisiting a node in the walk whereas q controls whether the walk is biased towards nodes close to starting node or away from starting node. We emphasize that while node2vec has additional steps to learn dense continuous representations of nodes, we adopt only its first component to generate a corpus of random walks representing paths in knowledge graphs."
+        ],
+        "answer": "Meaningful chains are selected by performing a 2nd order random walk using parameters p and q to determine the degree of breadth-first and depth-first sampling.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 2,
+          "matched_spans": 2,
+          "matched_list": [
+            "Meaningful chains are selected by performing a 2nd order random walk",
+            "using parameters p and q to determine the degree of breadth-first and depth-first sampling"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "2nd order random walk",
+            "parameters p and q",
+            "degree of breadth-first sampling",
+            "depth-first sampling",
+            "node2vec"
+          ],
+          "explanation": "The answer accurately reflects the process described in the context for generating paths, which the text equates to the set of entity-relation chains.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

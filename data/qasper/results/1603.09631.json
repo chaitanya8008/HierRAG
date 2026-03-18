@@ -1,0 +1,183 @@
+[
+  {
+    "question": "How was this data collected?",
+    "answer": "The data was collected using the crowdsourcing platform CrowdFlower (CF), where workers were instructed to use a chat-like interface to help a system answer questions randomly selected from the Simple questions BIBREF7 dataset.",
+    "ground_truth": "CrowdFlower",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "A perfect data collection scenario for our dataset would use real running dialog system providing general information from the knowledge base to real users. This system could then ask for explanations and answers for questions which it is not able to answer. However, getting access to systems with real users is usually hard. Therefore, we used the crowdsourcing platform CrowdFlower (CF) for our data collection. A CF worker gets a task instructing them to use our chat-like interface to help the system with a question which is randomly selected from training examples of Simple questions BIBREF7 dataset. To complete the task user has to communicate with the system through the three phase dialog discussing question paraphrase (see Section \"Interactive Learning Evaluation\" ), explanation (see Section \"Future Work\" ) and answer of the question (see Section \"Conclusion\" ).",
+      "To avoid poor English level of dialogs we involved CF workers from English speaking countries only. The collected dialogs has been annotated (see Section \"Acknowledgments\" ) by expert annotators afterwards. The described procedure leads to dialogs like the one shown in the Figure 2 ."
+    ],
+    "nav_thinking": "Section 5 provides the high-level overview of the dataset collection process, while sections 6, 7, and 8 detail the specific phases of that process.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 4,
+      "matched_spans": 4,
+      "matched_list": [
+        "collected using the crowdsourcing platform CrowdFlower (CF)",
+        "workers were instructed to use a chat-like interface",
+        "help a system answer questions",
+        "randomly selected from the Simple questions BIBREF7 dataset"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "crowdsourcing platform CrowdFlower (CF)",
+        "chat-like interface",
+        "help the system with a question",
+        "randomly selected from training examples of Simple questions BIBREF7 dataset"
+      ],
+      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.4468,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.069,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.8615,
+          "similarity": 0.1385,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "A perfect data collection scenario for our dataset would use real running dialog system providing ge..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0321,
+          "similarity": 0.9679,
+          "answer_without": "The data was collected using the crowdsourcing platform CrowdFlower (CF), where workers used a chat-like interface to communicate with the system regarding questions randomly selected from the Simple questions BIBREF7 dataset.",
+          "chunk_preview": "To avoid poor English level of dialogs we involved CF workers from English speaking countries only. ..."
+        }
+      ]
+    },
+    "f1": 0.069,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "A perfect data collection scenario for our dataset would use real running dialog system providing general information from the knowledge base to real users. This system could then ask for explanations and answers for questions which it is not able to answer. However, getting access to systems with real users is usually hard. Therefore, we used the crowdsourcing platform CrowdFlower (CF) for our data collection. A CF worker gets a task instructing them to use our chat-like interface to help the system with a question which is randomly selected from training examples of Simple questions BIBREF7 dataset. To complete the task user has to communicate with the system through the three phase dialog discussing question paraphrase (see Section \"Interactive Learning Evaluation\" ), explanation (see Section \"Future Work\" ) and answer of the question (see Section \"Conclusion\" ).",
+          "To avoid poor English level of dialogs we involved CF workers from English speaking countries only. The collected dialogs has been annotated (see Section \"Acknowledgments\" ) by expert annotators afterwards. The described procedure leads to dialogs like the one shown in the Figure 2 ."
+        ],
+        "answer": "The data was collected using the crowdsourcing platform CrowdFlower (CF), where workers were instructed to use a chat-like interface to help a system answer questions randomly selected from the Simple questions BIBREF7 dataset.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 4,
+          "matched_spans": 4,
+          "matched_list": [
+            "collected using the crowdsourcing platform CrowdFlower (CF)",
+            "workers were instructed to use a chat-like interface",
+            "help a system answer questions",
+            "randomly selected from the Simple questions BIBREF7 dataset"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "crowdsourcing platform CrowdFlower (CF)",
+            "chat-like interface",
+            "help the system with a question",
+            "randomly selected from training examples of Simple questions BIBREF7 dataset"
+          ],
+          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "What is the average length of dialog?",
+    "answer": "The average length of dialog is approximately 4.49 turns (8533 turns divided by 1900 dialogs).",
+    "ground_truth": "4.49 turns",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "We collected the dataset with 1900 dialogs and 8533 turns. Topics discussed in dialogs are questions randomly chosen from training examples of Simple questions BIBREF7 dataset. From this dataset we also took the correct answers in form of Freebase entities. Our dataset consists of standard data split into training, development and test files. The basic properties of those files are as follows: Each file contains complete dialogs enriched by outputs of NLU (see Section \"Natural Language Understanding (NLU)\" ) that were used during the data collection. On top of that, each dialog is labeled by the correct answer for the question and expert annotation of the user answer hint which tells whether the hint points to the correct answer, incorrect answer, or no answer at all. 351 of all collected dialogs contain correct answer provided by users and 702 dialogs have incorrect answer.",
+      "In the remaining 847 dialogs users did not want to answer the question. The collected dialogs also contain 1828 paraphrases and 1539 explanations for 1870 questions. An answer for a question was labeled as correct by annotators only when it was evident to them that the answer points to the same Freebase entity that was present in Simple questions dataset for that particular question. However, a large amount of questions from that dataset is quite general - with many possible answers. Therefore lot of answers from users were labeled as incorrect even though those answers perfectly fit the question. Our annotators identified that 285 of the incorrect answers were answers for such general questions.",
+      "Example of this situation can be demonstrated by question 'Name an actor' which was correctly answered by 'Brad Pitt is an actor', however, to be consistent with Simple questions annotation, which is 'Kelly Atwood', annotators were forced to mark it as an incorrect answer."
+    ],
+    "nav_thinking": "The section 'Dataset Properties' explicitly mentions the total number of dialogs and turns, which allows for the calculation of the average length of a dialog.",
+    "groundedness": {
+      "score": 0.5,
+      "total_spans": 2,
+      "matched_spans": 1,
+      "matched_list": [
+        "8533 turns divided by 1900 dialogs"
+      ],
+      "unmatched_list": [
+        "average length of dialog is approximately 4.49 turns"
+      ],
+      "context_spans": [
+        "1900 dialogs",
+        "8533 turns"
+      ],
+      "explanation": "While the math is correct based on the provided numbers, the context does not explicitly state that the average length is 4.49 turns, making the claim an inference rather than a direct fact from the text.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.3138,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.3333,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.9396,
+          "similarity": 0.0604,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "We collected the dataset with 1900 dialogs and 8533 turns. Topics discussed in dialogs are questions..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The average length of dialog is approximately 4.49 turns (8533 turns divided by 1900 dialogs).",
+          "chunk_preview": "In the remaining 847 dialogs users did not want to answer the question. The collected dialogs also c..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0017,
+          "similarity": 0.9983,
+          "answer_without": "The average length of a dialog is approximately 4.49 turns (8533 turns divided by 1900 dialogs).",
+          "chunk_preview": "Example of this situation can be demonstrated by question 'Name an actor' which was correctly answer..."
+        }
+      ]
+    },
+    "f1": 0.3333,
+    "exact_match": 0.0,
+    "gemini_calls": 5,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "We collected the dataset with 1900 dialogs and 8533 turns. Topics discussed in dialogs are questions randomly chosen from training examples of Simple questions BIBREF7 dataset. From this dataset we also took the correct answers in form of Freebase entities. Our dataset consists of standard data split into training, development and test files. The basic properties of those files are as follows: Each file contains complete dialogs enriched by outputs of NLU (see Section \"Natural Language Understanding (NLU)\" ) that were used during the data collection. On top of that, each dialog is labeled by the correct answer for the question and expert annotation of the user answer hint which tells whether the hint points to the correct answer, incorrect answer, or no answer at all. 351 of all collected dialogs contain correct answer provided by users and 702 dialogs have incorrect answer.",
+          "In the remaining 847 dialogs users did not want to answer the question. The collected dialogs also contain 1828 paraphrases and 1539 explanations for 1870 questions. An answer for a question was labeled as correct by annotators only when it was evident to them that the answer points to the same Freebase entity that was present in Simple questions dataset for that particular question. However, a large amount of questions from that dataset is quite general - with many possible answers. Therefore lot of answers from users were labeled as incorrect even though those answers perfectly fit the question. Our annotators identified that 285 of the incorrect answers were answers for such general questions.",
+          "Example of this situation can be demonstrated by question 'Name an actor' which was correctly answered by 'Brad Pitt is an actor', however, to be consistent with Simple questions annotation, which is 'Kelly Atwood', annotators were forced to mark it as an incorrect answer."
+        ],
+        "answer": "The average length of dialog is approximately 4.49 turns (8533 turns divided by 1900 dialogs).",
+        "groundedness": {
+          "score": 0.5,
+          "total_spans": 2,
+          "matched_spans": 1,
+          "matched_list": [
+            "8533 turns divided by 1900 dialogs"
+          ],
+          "unmatched_list": [
+            "average length of dialog is approximately 4.49 turns"
+          ],
+          "context_spans": [
+            "1900 dialogs",
+            "8533 turns"
+          ],
+          "explanation": "While the math is correct based on the provided numbers, the context does not explicitly state that the average length is 4.49 turns, making the claim an inference rather than a direct fact from the text.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]

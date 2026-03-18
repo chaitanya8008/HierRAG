@@ -1,0 +1,285 @@
+[
+  {
+    "question": "Which datasets are used?",
+    "answer": "The datasets used are the ShapeWorldICE datasets, which include three types of captioning tasks: existential descriptions, spatial descriptions, and quantification descriptions, each with two variants.",
+    "ground_truth": "Existential (OneShape, MultiShapes), Spacial (TwoShapes, Multishapes), Quantification (Count, Ratio) datasets are generated from ShapeWorldICE",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "We develop a variety of ShapeWorldICE datasets, with a similar idea to the \u201cskill tasks\u201d in the bAbI framework BIBREF22. Table TABREF4 gives an overview for different ShapeWorldICE datasets we use in this paper. We consider three different types of captioning tasks, each of which focuses on a distinct aspect of reasoning abilities. Existential descriptions examine whether a certain object is present in an image. Spatial descriptions identify spatial relationships among visual objects. Quantification descriptions involve count-based and ratio-based statements, with an explicit focus on inspecting models for their counting ability. We develop two variants for each type of dataset to enable different levels of visual complexity or specific aspects of the same reasoning type. All the training and test captions sampled in this work are in English. Each dataset variant consists of around 200k training instances and 4,096 validation instances, plus 4,096 test instances.",
+      "Each training instance consists of an image and a reference caption. At test time, only the test images are available to the evaluated models. Underlying world models are kept from the models and are used for later GTD evaluation. For each test instance, we sample ten reference captions of the same distribution as the training captions to enable the comparison of our proposed metrics to BLEU and SPICE. We fine-tune our model hyperparameters based on the performance on the validation set. All reported results are measured on the test split with the parameters yielding the best validation performance."
+    ],
+    "nav_thinking": "The section titled 'Experimental Setup ::: Datasets' explicitly describes the datasets used in the study, while the 'Related work ::: Synthetic datasets' section provides context on the types of synthetic datasets adopted for the framework.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 3,
+      "matched_spans": 3,
+      "matched_list": [
+        "datasets used are the ShapeWorldICE datasets",
+        "include three types of captioning tasks: existential descriptions, spatial descriptions, and quantification descriptions",
+        "each with two variants"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "ShapeWorldICE datasets",
+        "three different types of captioning tasks",
+        "Existential descriptions",
+        "Spatial descriptions",
+        "Quantification descriptions",
+        "two variants for each type of dataset"
+      ],
+      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.4442,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.2941,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.8884,
+          "similarity": 0.1116,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "We develop a variety of ShapeWorldICE datasets, with a similar idea to the \u201cskill tasks\u201d in the bAbI..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The datasets used are the ShapeWorldICE datasets, which include three types of captioning tasks: existential descriptions, spatial descriptions, and quantification descriptions, each with two variants.",
+          "chunk_preview": "Each training instance consists of an image and a reference caption. At test time, only the test ima..."
+        }
+      ]
+    },
+    "f1": 0.2941,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "We develop a variety of ShapeWorldICE datasets, with a similar idea to the \u201cskill tasks\u201d in the bAbI framework BIBREF22. Table TABREF4 gives an overview for different ShapeWorldICE datasets we use in this paper. We consider three different types of captioning tasks, each of which focuses on a distinct aspect of reasoning abilities. Existential descriptions examine whether a certain object is present in an image. Spatial descriptions identify spatial relationships among visual objects. Quantification descriptions involve count-based and ratio-based statements, with an explicit focus on inspecting models for their counting ability. We develop two variants for each type of dataset to enable different levels of visual complexity or specific aspects of the same reasoning type. All the training and test captions sampled in this work are in English. Each dataset variant consists of around 200k training instances and 4,096 validation instances, plus 4,096 test instances.",
+          "Each training instance consists of an image and a reference caption. At test time, only the test images are available to the evaluated models. Underlying world models are kept from the models and are used for later GTD evaluation. For each test instance, we sample ten reference captions of the same distribution as the training captions to enable the comparison of our proposed metrics to BLEU and SPICE. We fine-tune our model hyperparameters based on the performance on the validation set. All reported results are measured on the test split with the parameters yielding the best validation performance."
+        ],
+        "answer": "The datasets used are the ShapeWorldICE datasets, which include three types of captioning tasks: existential descriptions, spatial descriptions, and quantification descriptions, each with two variants.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 3,
+          "matched_spans": 3,
+          "matched_list": [
+            "datasets used are the ShapeWorldICE datasets",
+            "include three types of captioning tasks: existential descriptions, spatial descriptions, and quantification descriptions",
+            "each with two variants"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "ShapeWorldICE datasets",
+            "three different types of captioning tasks",
+            "Existential descriptions",
+            "Spatial descriptions",
+            "Quantification descriptions",
+            "two variants for each type of dataset"
+          ],
+          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "Which existing models are evaluated?",
+    "answer": "The evaluated models are the Show&Tell model and the LRCN1u model.",
+    "ground_truth": "Show&Tell and LRCN1u",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "We experiment with two image captioning models: the Show&Tell model BIBREF0 and the LRCN1u model BIBREF1. Both models follow the basic encoder-decoder architecture design that uses a CNN encoder to condense the visual information into an image embedding, which in turn conditions an LSTM decoder to generate a natural language caption. The main difference between the two models is the way they condition the decoder. The Show&Tell model feeds the image embedding as the \u201cpredecessor word embedding\u201d to the first produced word, while the LRCN1u model concatenates the image features with the embedded previous word as the input to the sequence model at each time step. We follow the common practice in image captioning to use a CNN component pretrained on object detection and fine-tune its parameters on the image captioning task.",
+      "The encoder and decoder components are jointly optimized with respect to the standard cross-entropy sequence loss on the respective ShapeWorldICE dataset. For all our experiments, we train models end-to-end for a fixed number of 100k iterations with a batch size of 64. We use Adam optimization BIBREF26 with a learning rate of 0.001. Word embeddings are randomly initialized and jointly trained during the training."
+    ],
+    "nav_thinking": "Section 9 is explicitly titled 'Experimental Setup ::: Models' and its summary confirms it outlines the two models tested. Section 10 provides the results of these specific models.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 2,
+      "matched_spans": 2,
+      "matched_list": [
+        "Show&Tell model",
+        "LRCN1u model"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "Show&Tell model",
+        "LRCN1u model",
+        "encoder-decoder architecture",
+        "CNN encoder",
+        "LSTM decoder",
+        "ShapeWorldICE dataset",
+        "100k iterations",
+        "batch size of 64",
+        "Adam optimization",
+        "learning rate of 0.001"
+      ],
+      "explanation": "The answer correctly identifies the two models mentioned in the context as the ones being evaluated.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.4659,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.6154,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.9319,
+          "similarity": 0.0681,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "We experiment with two image captioning models: the Show&Tell model BIBREF0 and the LRCN1u model BIB..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The evaluated models are the Show&Tell model and the LRCN1u model.",
+          "chunk_preview": "The encoder and decoder components are jointly optimized with respect to the standard cross-entropy ..."
+        }
+      ]
+    },
+    "f1": 0.6154,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "We experiment with two image captioning models: the Show&Tell model BIBREF0 and the LRCN1u model BIBREF1. Both models follow the basic encoder-decoder architecture design that uses a CNN encoder to condense the visual information into an image embedding, which in turn conditions an LSTM decoder to generate a natural language caption. The main difference between the two models is the way they condition the decoder. The Show&Tell model feeds the image embedding as the \u201cpredecessor word embedding\u201d to the first produced word, while the LRCN1u model concatenates the image features with the embedded previous word as the input to the sequence model at each time step. We follow the common practice in image captioning to use a CNN component pretrained on object detection and fine-tune its parameters on the image captioning task.",
+          "The encoder and decoder components are jointly optimized with respect to the standard cross-entropy sequence loss on the respective ShapeWorldICE dataset. For all our experiments, we train models end-to-end for a fixed number of 100k iterations with a batch size of 64. We use Adam optimization BIBREF26 with a learning rate of 0.001. Word embeddings are randomly initialized and jointly trained during the training."
+        ],
+        "answer": "The evaluated models are the Show&Tell model and the LRCN1u model.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 2,
+          "matched_spans": 2,
+          "matched_list": [
+            "Show&Tell model",
+            "LRCN1u model"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "Show&Tell model",
+            "LRCN1u model",
+            "encoder-decoder architecture",
+            "CNN encoder",
+            "LSTM decoder",
+            "ShapeWorldICE dataset",
+            "100k iterations",
+            "batch size of 64",
+            "Adam optimization",
+            "learning rate of 0.001"
+          ],
+          "explanation": "The answer correctly identifies the two models mentioned in the context as the ones being evaluated.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "How is diversity measured?",
+    "answer": "Diversity is measured by computing a score as the ratio of the observed number of language constructions to the optimal number of language constructions. Language constructions are defined as reduced caption representations that record whether an object is described by shape, color, or a color-shape combination. The optimal number is determined by using randomly sampled ground-truth reference captions as a proxy.",
+    "ground_truth": "diversity score as the ratio of observed number versus optimal number",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "While grammaticality and truthfulness are essential requirements for image captions, these criteria alone can easily be \u201cgamed\u201d by specializing on a small set of generic statements which are true most of the time. In the context of abstract shapes, such captions include examples like \u201cThere is a shape\u201d or \u201cAt least zero shapes are blue\u201d (which is technically true even if there is no blue shape). This motivates the third fundamental requirement of captioning output to be diverse. As ShapeWorldICE exploits a limited size of open-class words, we emphasize the diversity in ShapeWorldICE at the sentence level rather than the word level. Since the ground-truth reference captions in ShapeWorld are randomly sampled, we take the sampled captions accompanying the test images as a proxy for optimal caption diversity, and compare it with the empirical output diversity of the evaluated model on these test images.",
+      "Practically, we look at language constructions used and compute the corresponding diversity score as the ratio of observed number versus optimal number: Language constructions here correspond to reduced caption representations which only record whether an object is described by shape (e.g., \u201csquare\u201d), color (e.g., \u201cred shape\u201d) or color-shape combination (e.g., \u201cred square\u201d). So the statement \u201cA square is red\u201d and \u201cA circle is blue\u201d are considered the same, while \u201cA shape is red\u201d is different."
+    ],
+    "nav_thinking": "The section titled 'GTD Evaluation Framework ::: Diversity' explicitly addresses the diversity requirement and how it is measured within the proposed framework.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 3,
+      "matched_spans": 3,
+      "matched_list": [
+        "Diversity is measured by computing a score as the ratio of the observed number of language constructions to the optimal number of language constructions.",
+        "Language constructions are defined as reduced caption representations that record whether an object is described by shape, color, or a color-shape combination.",
+        "The optimal number is determined by using randomly sampled ground-truth reference captions as a proxy."
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "diversity score as the ratio of observed number versus optimal number",
+        "Language constructions",
+        "reduced caption representations",
+        "shape",
+        "color",
+        "color-shape combination",
+        "randomly sampled ground-truth reference captions",
+        "proxy for optimal caption diversity"
+      ],
+      "explanation": "The generated answer accurately reflects the methodology for measuring diversity described in the provided context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.1461,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.3529,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.0424,
+          "similarity": 0.9576,
+          "answer_without": "Diversity is measured by computing the ratio of the observed number of language constructions to the optimal number. Language constructions are defined as reduced caption representations that record whether an object is described by shape, color, or a color-shape combination.",
+          "chunk_preview": "While grammaticality and truthfulness are essential requirements for image captions, these criteria ..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.2497,
+          "similarity": 0.7503,
+          "answer_without": "Diversity is measured by comparing the empirical output diversity of the evaluated model on test images against the diversity of randomly sampled ground-truth reference captions, which serve as a proxy for optimal diversity.",
+          "chunk_preview": "Practically, we look at language constructions used and compute the corresponding diversity score as..."
+        }
+      ]
+    },
+    "f1": 0.3529,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "While grammaticality and truthfulness are essential requirements for image captions, these criteria alone can easily be \u201cgamed\u201d by specializing on a small set of generic statements which are true most of the time. In the context of abstract shapes, such captions include examples like \u201cThere is a shape\u201d or \u201cAt least zero shapes are blue\u201d (which is technically true even if there is no blue shape). This motivates the third fundamental requirement of captioning output to be diverse. As ShapeWorldICE exploits a limited size of open-class words, we emphasize the diversity in ShapeWorldICE at the sentence level rather than the word level. Since the ground-truth reference captions in ShapeWorld are randomly sampled, we take the sampled captions accompanying the test images as a proxy for optimal caption diversity, and compare it with the empirical output diversity of the evaluated model on these test images.",
+          "Practically, we look at language constructions used and compute the corresponding diversity score as the ratio of observed number versus optimal number: Language constructions here correspond to reduced caption representations which only record whether an object is described by shape (e.g., \u201csquare\u201d), color (e.g., \u201cred shape\u201d) or color-shape combination (e.g., \u201cred square\u201d). So the statement \u201cA square is red\u201d and \u201cA circle is blue\u201d are considered the same, while \u201cA shape is red\u201d is different."
+        ],
+        "answer": "Diversity is measured by computing a score as the ratio of the observed number of language constructions to the optimal number of language constructions. Language constructions are defined as reduced caption representations that record whether an object is described by shape, color, or a color-shape combination. The optimal number is determined by using randomly sampled ground-truth reference captions as a proxy.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 3,
+          "matched_spans": 3,
+          "matched_list": [
+            "Diversity is measured by computing a score as the ratio of the observed number of language constructions to the optimal number of language constructions.",
+            "Language constructions are defined as reduced caption representations that record whether an object is described by shape, color, or a color-shape combination.",
+            "The optimal number is determined by using randomly sampled ground-truth reference captions as a proxy."
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "diversity score as the ratio of observed number versus optimal number",
+            "Language constructions",
+            "reduced caption representations",
+            "shape",
+            "color",
+            "color-shape combination",
+            "randomly sampled ground-truth reference captions",
+            "proxy for optimal caption diversity"
+          ],
+          "explanation": "The generated answer accurately reflects the methodology for measuring diversity described in the provided context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  }
+]
