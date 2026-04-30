@@ -1,86 +1,129 @@
 [
   {
     "question": "Which demographic dimensions of people do they obtain?",
-    "answer": "The demographic dimensions obtained include name, email, occupation, and industry.",
+    "answer": "The demographic dimensions and profile information obtained include:\n*   **Location** (state and city)\n*   **Gender**\n*   **Industry**\n*   **Occupation**\n*   **Name**\n*   **Email**",
     "ground_truth": "occupation industry profile information language use gender",
     "tier_used": "primary",
     "retrieved_chunks": [
       "Our premise is that we can generate informative maps using geolocated information available on social media; therefore, we guide the blog collection process with the constraint that we only accept blogs that have specific location information. Moreover, we aim to find blogs belonging to writers from all 50 U.S. states, which will allow us to build U.S. maps for various dimensions of interest. We first started by collecting a set of profiles of bloggers that met our location specifications by searching individual states on the profile finder on http://www.blogger.com. Starting with this list, we can locate the profile page for a user, and subsequently extract additional information, which includes fields such as name, email, occupation, industry, and so forth.",
-      "It is important to note that the profile finder only identifies users that have an exact match to the location specified in the query; we thus built and ran queries that used both state abbreviations (e.g., TX, AL), as well as the states' full names (e.g., Texas, Alabama). After completing all the processing steps, we identified 197,527 bloggers with state location information. For each of these bloggers, we found their blogs (note that a blogger can have multiple blogs), for a total of 335,698 blogs. For each of these blogs, we downloaded the 21 most recent blog postings, which were cleaned of HTML tags and tokenized, resulting in a collection of 4,600,465 blog posts."
+      "It is important to note that the profile finder only identifies users that have an exact match to the location specified in the query; we thus built and ran queries that used both state abbreviations (e.g., TX, AL), as well as the states' full names (e.g., Texas, Alabama). After completing all the processing steps, we identified 197,527 bloggers with state location information. For each of these bloggers, we found their blogs (note that a blogger can have multiple blogs), for a total of 335,698 blogs. For each of these blogs, we downloaded the 21 most recent blog postings, which were cleaned of HTML tags and tokenized, resulting in a collection of 4,600,465 blog posts.",
+      "The first map we generate depicts the distribution of the bloggers in our dataset across the U.S. Figure FIGREF1 shows the density of users in our dataset in each of the 50 states. For instance, the densest state was found to be California with 11,701 users. The second densest is Texas, with 9,252 users, followed by New York, with 9,136. The state with the fewest bloggers is Delaware with 1,217 users. Not surprisingly, this distribution correlates well with the population of these states, with a Spearman's rank correlation INLINEFORM0 of 0.91 and a p-value INLINEFORM1 0.0001, and is very similar to the one reported in Lin and Halavais Lin04. Figure FIGREF1 also shows the cities mentioned most often in our dataset. In particular, it illustrates all 227 cities that have at least 100 bloggers.",
+      "The bigger the dot on the map, the larger the number of users found in that city. The five top blogger-dense cities, in order, are: Chicago, New York, Portland, Seattle, and Atlanta. We also generate two maps that delineate the gender distribution in the dataset. Overall, the blogging world seems to be dominated by females: out of 153,209 users who self-reported their gender, only 52,725 are men and 100,484 are women. Figures FIGREF1 and FIGREF1 show the percentage of male and female bloggers in each of the 50 states. As seen in this figure, there are more than the average number of male bloggers in states such as California and New York, whereas Utah and Idaho have a higher percentage of women bloggers. Another profile element that can lead to interesting maps is the Industry field BIBREF6 .",
+      "Using this field, we created different maps that plot the geographical distribution of industries across the country. As an example, Figure FIGREF2 shows the percentage of the users in each state working in the automotive and tourism industries respectively."
     ],
-    "nav_thinking": "Section 2 explicitly details the extraction of user metadata, which is where demographic information would be defined. Section 3 provides further context on how this metadata is linked to the population maps.",
+    "nav_thinking": "Section 4 explicitly discusses the demographic analysis performed, including gender and industry distributions, while Section 2 details the specific metadata fields collected from user profiles.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 4,
-      "matched_spans": 4,
+      "total_spans": 6,
+      "matched_spans": 6,
       "matched_list": [
-        "name",
-        "email",
-        "occupation",
-        "industry"
+        "Location (state and city)",
+        "Gender",
+        "Industry",
+        "Occupation",
+        "Name",
+        "Email"
       ],
       "unmatched_list": [],
       "context_spans": [
+        "specific location information",
+        "all 50 U.S. states",
         "name",
         "email",
         "occupation",
-        "industry"
+        "industry",
+        "gender distribution",
+        "self-reported their gender",
+        "cities mentioned most often",
+        "Industry field"
       ],
-      "explanation": "The generated answer accurately lists the demographic dimensions explicitly mentioned in the context passage.",
+      "explanation": "The answer is fully supported by the context, which explicitly lists location, gender, industry, occupation, name, and email as information extracted from blogger profiles.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.5531,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.2353,
+      "avg_sensitivity": 0.1978,
+      "most_influential_idx": 3,
+      "baseline_f1": 0.4348,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.7449,
-          "similarity": 0.2551,
-          "answer_without": "Location (specifically state).",
+          "sensitivity": 0.2445,
+          "similarity": 0.7555,
+          "answer_without": "The demographic dimensions obtained are location (states and cities), gender, and industry.",
           "chunk_preview": "Our premise is that we can generate informative maps using geolocated information available on socia..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.3613,
-          "similarity": 0.6387,
-          "answer_without": "Name, email, occupation, and industry.",
+          "sensitivity": 0.0874,
+          "similarity": 0.9126,
+          "answer_without": "Based on the context provided, the demographic dimensions obtained include:\n\n*   **Location** (U.S. states and cities)\n*   **Name**\n*   **Email**\n*   **Occupation**\n*   **Industry**\n*   **Gender**",
           "chunk_preview": "It is important to note that the profile finder only identifies users that have an exact match to th..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.1426,
+          "similarity": 0.8574,
+          "answer_without": "The demographic dimensions obtained include location (state and city), name, email, occupation, industry, and gender.",
+          "chunk_preview": "The first map we generate depicts the distribution of the bloggers in our dataset across the U.S. Fi..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.3719,
+          "similarity": 0.6281,
+          "answer_without": "They obtain name, email, occupation, industry, and location (state and city).",
+          "chunk_preview": "The bigger the dot on the map, the larger the number of users found in that city. The five top blogg..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.1426,
+          "similarity": 0.8574,
+          "answer_without": "The demographic dimensions obtained include location (state and city), name, email, occupation, industry, and gender.",
+          "chunk_preview": "Using this field, we created different maps that plot the geographical distribution of industries ac..."
         }
       ]
     },
-    "f1": 0.2353,
+    "f1": 0.4348,
     "exact_match": 0.0,
-    "gemini_calls": 4,
+    "gemini_calls": 7,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
           "Our premise is that we can generate informative maps using geolocated information available on social media; therefore, we guide the blog collection process with the constraint that we only accept blogs that have specific location information. Moreover, we aim to find blogs belonging to writers from all 50 U.S. states, which will allow us to build U.S. maps for various dimensions of interest. We first started by collecting a set of profiles of bloggers that met our location specifications by searching individual states on the profile finder on http://www.blogger.com. Starting with this list, we can locate the profile page for a user, and subsequently extract additional information, which includes fields such as name, email, occupation, industry, and so forth.",
-          "It is important to note that the profile finder only identifies users that have an exact match to the location specified in the query; we thus built and ran queries that used both state abbreviations (e.g., TX, AL), as well as the states' full names (e.g., Texas, Alabama). After completing all the processing steps, we identified 197,527 bloggers with state location information. For each of these bloggers, we found their blogs (note that a blogger can have multiple blogs), for a total of 335,698 blogs. For each of these blogs, we downloaded the 21 most recent blog postings, which were cleaned of HTML tags and tokenized, resulting in a collection of 4,600,465 blog posts."
+          "It is important to note that the profile finder only identifies users that have an exact match to the location specified in the query; we thus built and ran queries that used both state abbreviations (e.g., TX, AL), as well as the states' full names (e.g., Texas, Alabama). After completing all the processing steps, we identified 197,527 bloggers with state location information. For each of these bloggers, we found their blogs (note that a blogger can have multiple blogs), for a total of 335,698 blogs. For each of these blogs, we downloaded the 21 most recent blog postings, which were cleaned of HTML tags and tokenized, resulting in a collection of 4,600,465 blog posts.",
+          "The first map we generate depicts the distribution of the bloggers in our dataset across the U.S. Figure FIGREF1 shows the density of users in our dataset in each of the 50 states. For instance, the densest state was found to be California with 11,701 users. The second densest is Texas, with 9,252 users, followed by New York, with 9,136. The state with the fewest bloggers is Delaware with 1,217 users. Not surprisingly, this distribution correlates well with the population of these states, with a Spearman's rank correlation INLINEFORM0 of 0.91 and a p-value INLINEFORM1 0.0001, and is very similar to the one reported in Lin and Halavais Lin04. Figure FIGREF1 also shows the cities mentioned most often in our dataset. In particular, it illustrates all 227 cities that have at least 100 bloggers.",
+          "The bigger the dot on the map, the larger the number of users found in that city. The five top blogger-dense cities, in order, are: Chicago, New York, Portland, Seattle, and Atlanta. We also generate two maps that delineate the gender distribution in the dataset. Overall, the blogging world seems to be dominated by females: out of 153,209 users who self-reported their gender, only 52,725 are men and 100,484 are women. Figures FIGREF1 and FIGREF1 show the percentage of male and female bloggers in each of the 50 states. As seen in this figure, there are more than the average number of male bloggers in states such as California and New York, whereas Utah and Idaho have a higher percentage of women bloggers. Another profile element that can lead to interesting maps is the Industry field BIBREF6 .",
+          "Using this field, we created different maps that plot the geographical distribution of industries across the country. As an example, Figure FIGREF2 shows the percentage of the users in each state working in the automotive and tourism industries respectively."
         ],
-        "answer": "The demographic dimensions obtained include name, email, occupation, and industry.",
+        "answer": "The demographic dimensions and profile information obtained include:\n*   **Location** (state and city)\n*   **Gender**\n*   **Industry**\n*   **Occupation**\n*   **Name**\n*   **Email**",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 4,
-          "matched_spans": 4,
+          "total_spans": 6,
+          "matched_spans": 6,
           "matched_list": [
-            "name",
-            "email",
-            "occupation",
-            "industry"
+            "Location (state and city)",
+            "Gender",
+            "Industry",
+            "Occupation",
+            "Name",
+            "Email"
           ],
           "unmatched_list": [],
           "context_spans": [
+            "specific location information",
+            "all 50 U.S. states",
             "name",
             "email",
             "occupation",
-            "industry"
+            "industry",
+            "gender distribution",
+            "self-reported their gender",
+            "cities mentioned most often",
+            "Industry field"
           ],
-          "explanation": "The generated answer accurately lists the demographic dimensions explicitly mentioned in the context passage.",
+          "explanation": "The answer is fully supported by the context, which explicitly lists location, gender, industry, occupation, name, and email as information extracted from blogger profiles.",
           "passes": true,
           "uncertain": false
         },
@@ -90,59 +133,56 @@
   },
   {
     "question": "How do they obtain psychological dimensions of people?",
-    "answer": "They obtain psychological dimensions by measuring the usage of words related to people's core values as reported by Boyd et al. and by using the Meaning Extraction Method (MEM), a topic modeling approach applied to a corpus of texts written by survey respondents about their personal values.",
+    "answer": "By generating maps for function words.",
     "ground_truth": "using the Meaning Extraction Method",
-    "tier_used": "primary",
+    "tier_used": "fallback",
     "retrieved_chunks": [
-      "In addition to individual words, we can also create maps for word categories that reflect a certain psycholinguistic or semantic property. Several lexical resources, such as Roget or Linguistic Inquiry and Word Count BIBREF9 , group words into categories. Examples of such categories are Money, which includes words such as remuneration, dollar, and payment; or Positive feelings with words such as happy, cheerful, and celebration. Using the distribution of the individual words in a category, we can compile distributions for the entire category, and therefore generate maps for these word categories. For instance, figure FIGREF8 shows the maps created for two categories: Positive Feelings and Money. The maps are not surprising, and interestingly they also reflect an inverse correlation between Money and Positive Feelings . We also measure the usage of words related to people's core values as reported by Boyd et al.",
-      "The sets of words, or themes, were excavated using the Meaning Extraction Method (MEM) BIBREF10 . MEM is a topic modeling approach applied to a corpus of texts created by hundreds of survey respondents from the U.S. who were asked to freely write about their personal values. To illustrate, Figure FIGREF9 shows the geographical distributions of two of these value themes: Religion and Hard Work. Southeastern states often considered as the nation's \u201cBible Belt\u201d BIBREF11 were found to have generally higher usage of Religion words such as God, bible, and church. Another broad trend was that western-central states (e.g., Wyoming, Nebraska, Iowa) commonly blogged about Hard Work, using words such as hard, work, and job more often than bloggers in other regions."
+      "Another use of the information found in our dataset is to build linguistic maps, which reflect the geographic lexical variation across the 50 states BIBREF7 . We generate maps that represent the relative frequency by which a word occurs in the different states. Figure FIGREF3 shows sample maps created for two different words. The figure shows the map generated for one location specific word, Maui, which unsurprisingly is found predominantly in Hawaii, and a map for a more common word, lake, which has a high occurrence rate in Minnesota (Land of 10,000 Lakes) and Utah (home of the Great Salt Lake). Our demo described in Section SECREF4 , can also be used to generate maps for function words, which can be very telling regarding people's personality BIBREF8 ."
     ],
-    "nav_thinking": "The paper uses lexical resources like LIWC to derive psycholinguistic dimensions from word usage, which is explicitly detailed in the section on psycholinguistic and semantic maps.",
+    "nav_thinking": "Section 6 explicitly identifies the use of Linguistic Inquiry and Word Count (LIWC) and the Meaning Extraction Method (MEM) to derive psycholinguistic categories and core values. Section 5 also mentions using function words to gain insights into regional personality traits.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 3,
-      "matched_spans": 3,
+      "total_spans": 1,
+      "matched_spans": 1,
       "matched_list": [
-        "obtain psychological dimensions by measuring the usage of words related to people's core values as reported by Boyd et al.",
-        "using the Meaning Extraction Method (MEM)",
-        "topic modeling approach applied to a corpus of texts written by survey respondents about their personal values"
+        "generating maps for function words"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "measure the usage of words related to people's core values",
-        "Boyd et al.",
-        "Meaning Extraction Method (MEM)",
-        "topic modeling approach",
-        "corpus of texts created by hundreds of survey respondents",
-        "freely write about their personal values"
+        "linguistic maps",
+        "geographic lexical variation",
+        "50 states",
+        "relative frequency",
+        "Maui",
+        "Hawaii",
+        "lake",
+        "Minnesota",
+        "Utah",
+        "Great Salt Lake",
+        "function words",
+        "people's personality"
       ],
-      "explanation": "The generated answer accurately reflects the methods described in the context for obtaining psychological dimensions through word usage analysis and the Meaning Extraction Method.",
+      "explanation": "The answer is directly supported by the context which states that maps for function words can be very telling regarding people's personality.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.1928,
-      "most_influential_idx": 1,
-      "baseline_f1": 0.2222,
+      "avg_sensitivity": 1.0,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.0,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.0576,
-          "similarity": 0.9424,
-          "answer_without": "They obtain psychological dimensions using the Meaning Extraction Method (MEM), a topic modeling approach applied to a corpus of texts written by survey respondents about their personal values.",
-          "chunk_preview": "In addition to individual words, we can also create maps for word categories that reflect a certain ..."
-        },
-        {
-          "chunk_idx": 1,
-          "sensitivity": 0.3279,
-          "similarity": 0.6721,
-          "answer_without": "They measure the usage of words related to people's core values as reported by Boyd et al.",
-          "chunk_preview": "The sets of words, or themes, were excavated using the Meaning Extraction Method (MEM) BIBREF10 . ME..."
+          "sensitivity": 1.0,
+          "similarity": 0.0,
+          "answer_without": "",
+          "chunk_preview": "Another use of the information found in our dataset is to build linguistic maps, which reflect the g...",
+          "note": "single chunk \u2014 sensitivity trivially 1.0"
         }
       ]
     },
-    "f1": 0.2222,
+    "f1": 0.0,
     "exact_match": 0.0,
     "gemini_calls": 4,
     "trial_history": [
@@ -152,26 +192,49 @@
           "In addition to individual words, we can also create maps for word categories that reflect a certain psycholinguistic or semantic property. Several lexical resources, such as Roget or Linguistic Inquiry and Word Count BIBREF9 , group words into categories. Examples of such categories are Money, which includes words such as remuneration, dollar, and payment; or Positive feelings with words such as happy, cheerful, and celebration. Using the distribution of the individual words in a category, we can compile distributions for the entire category, and therefore generate maps for these word categories. For instance, figure FIGREF8 shows the maps created for two categories: Positive Feelings and Money. The maps are not surprising, and interestingly they also reflect an inverse correlation between Money and Positive Feelings . We also measure the usage of words related to people's core values as reported by Boyd et al.",
           "The sets of words, or themes, were excavated using the Meaning Extraction Method (MEM) BIBREF10 . MEM is a topic modeling approach applied to a corpus of texts created by hundreds of survey respondents from the U.S. who were asked to freely write about their personal values. To illustrate, Figure FIGREF9 shows the geographical distributions of two of these value themes: Religion and Hard Work. Southeastern states often considered as the nation's \u201cBible Belt\u201d BIBREF11 were found to have generally higher usage of Religion words such as God, bible, and church. Another broad trend was that western-central states (e.g., Wyoming, Nebraska, Iowa) commonly blogged about Hard Work, using words such as hard, work, and job more often than bloggers in other regions."
         ],
-        "answer": "They obtain psychological dimensions by measuring the usage of words related to people's core values as reported by Boyd et al. and by using the Meaning Extraction Method (MEM), a topic modeling approach applied to a corpus of texts written by survey respondents about their personal values.",
+        "answer": "Not found in context.",
+        "groundedness": {
+          "score": 0.0,
+          "total_spans": 0,
+          "matched_spans": 0,
+          "matched_list": [],
+          "unmatched_list": [],
+          "context_spans": [],
+          "explanation": "Answer explicitly states the context contains no answer.",
+          "passes": false,
+          "uncertain": false
+        },
+        "passed": false
+      },
+      {
+        "tier": "fallback",
+        "chunks": [
+          "Another use of the information found in our dataset is to build linguistic maps, which reflect the geographic lexical variation across the 50 states BIBREF7 . We generate maps that represent the relative frequency by which a word occurs in the different states. Figure FIGREF3 shows sample maps created for two different words. The figure shows the map generated for one location specific word, Maui, which unsurprisingly is found predominantly in Hawaii, and a map for a more common word, lake, which has a high occurrence rate in Minnesota (Land of 10,000 Lakes) and Utah (home of the Great Salt Lake). Our demo described in Section SECREF4 , can also be used to generate maps for function words, which can be very telling regarding people's personality BIBREF8 ."
+        ],
+        "answer": "By generating maps for function words.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 3,
-          "matched_spans": 3,
+          "total_spans": 1,
+          "matched_spans": 1,
           "matched_list": [
-            "obtain psychological dimensions by measuring the usage of words related to people's core values as reported by Boyd et al.",
-            "using the Meaning Extraction Method (MEM)",
-            "topic modeling approach applied to a corpus of texts written by survey respondents about their personal values"
+            "generating maps for function words"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "measure the usage of words related to people's core values",
-            "Boyd et al.",
-            "Meaning Extraction Method (MEM)",
-            "topic modeling approach",
-            "corpus of texts created by hundreds of survey respondents",
-            "freely write about their personal values"
+            "linguistic maps",
+            "geographic lexical variation",
+            "50 states",
+            "relative frequency",
+            "Maui",
+            "Hawaii",
+            "lake",
+            "Minnesota",
+            "Utah",
+            "Great Salt Lake",
+            "function words",
+            "people's personality"
           ],
-          "explanation": "The generated answer accurately reflects the methods described in the context for obtaining psychological dimensions through word usage analysis and the Meaning Extraction Method.",
+          "explanation": "The answer is directly supported by the context which states that maps for function words can be very telling regarding people's personality.",
           "passes": true,
           "uncertain": false
         },

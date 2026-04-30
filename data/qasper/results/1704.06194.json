@@ -1,74 +1,146 @@
 [
   {
     "question": "On which benchmarks they achieve the state of the art?",
-    "answer": "They achieve state-of-the-art accuracy on the SimpleQuestions (single-relation) and WebQSP (multi-relation) QA benchmarks.",
+    "answer": "The HR-BiLSTM model achieves state-of-the-art results on **SimpleQuestions** and **WebQSP** (specifically for relation detection). For the KBQA end-task, it achieves a new state-of-the-art on **SimpleQuestions** and results comparable to the state-of-the-art on **WebQSP**.",
     "ground_truth": "SimpleQuestions WebQSP",
     "tier_used": "primary",
     "retrieved_chunks": [
-      "Relation detection is a core component for many NLP applications including Knowledge Base Question Answering (KBQA). In this paper, we propose a hierarchical recurrent neural network enhanced by residual learning that detects KB relations given an input question. Our method uses deep residual bidirectional LSTMs to compare questions and relation names via different hierarchies of abstraction. Additionally, we propose a simple KBQA system that integrates entity linking and our proposed relation detector to enable one enhance another. Experimental results evidence that our approach achieves not only outstanding relation detection performance, but more importantly, it helps our KBQA system to achieve state-of-the-art accuracy for both single-relation (SimpleQuestions) and multi-relation (WebQSP) QA benchmarks."
+      "Table 2 shows the results on two relation detection tasks. The AMPCNN result is from BIBREF20 , which yielded state-of-the-art scores by outperforming several attention-based methods. We re-implemented the BiCNN model from BIBREF4 , where both questions and relations are represented with the word hash trick on character tri-grams. The baseline BiLSTM with relation word sequence appears to be the best baseline on WebQSP and is close to the previous best result of AMPCNN on SimpleQuestions. Our proposed HR-BiLSTM outperformed the best baselines on both tasks by margins of 2-3% (p $<$ 0.001 and 0.01 compared to the best baseline BiLSTM w/ words on SQ and WQ respectively). Note that using only relation names instead of words results in a weaker baseline BiLSTM model. The model yields a significant performance drop on SimpleQuestions (91.2% to 88.9%).",
+      "However, the drop is much smaller on WebQSP, and it suggests that unseen relations have a much bigger impact on SimpleQuestions. The bottom of Table 2 shows ablation results of the proposed HR-BiLSTM. First, hierarchical matching between questions and both relation names and relation words yields improvement on both datasets, especially for SimpleQuestions (93.3% vs. Second, residual learning helps hierarchical matching compared to weighted-sum and attention-based baselines (see Section \"Hierarchical Matching between Relation and Question\" ). For the attention-based baseline, we tried the model from BIBREF24 and its one-way variations, where the one-way model gives better results. Note that residual learning significantly helps on WebQSP (80.65% to 82.53%), while it does not help as much on SimpleQuestions. On SimpleQuestions, even removing the deep layers only causes a small drop in performance.",
+      "WebQSP benefits more from residual and deeper architecture, possibly because in this dataset it is more important to handle larger scope of context matching. Finally, on WebQSP, replacing BiLSTM with CNN in our hierarchical matching framework results in a large performance drop. Yet on SimpleQuestions the gap is much smaller. We believe this is because the LSTM relation encoder can better learn the composition of chains of relations in WebQSP, as it is better at dealing with longer dependencies. Next, we present empirical evidences, which show why our HR-BiLSTM model achieves the best scores. We use WebQSP for the analysis purposes. First, we have the hypothesis that training of the weighted-sum model usually falls to local optima, since deep BiLSTMs do not guarantee that the two-levels of question hidden representations are comparable.",
+      "This is evidenced by that during training one layer usually gets a weight close to 0 thus is ignored. For example, one run gives us weights of -75.39/0.14 for the two layers (we take exponential for the final weighted sum). It also gives much lower training accuracy (91.94%) compared to HR-BiLSTM (95.67%), suffering from training difficulty. Second, compared to our deep BiLSTM with shortcut connections, we have the hypothesis that for KB relation detection, training deep BiLSTMs is more difficult without shortcut connections. Our experiments suggest that deeper BiLSTM does not always result in lower training accuracy. In the experiments a two-layer BiLSTM converges to 94.99%, even lower than the 95.25% achieved by a single-layer BiLSTM.",
+      "Under our setting the two-layer model captures the single-layer model as a special case (so it could potentially better fit the training data), this result suggests that the deep BiLSTM without shortcut connections might suffers more from training difficulty. Finally, we hypothesize that HR-BiLSTM is more than combination of two BiLSTMs with residual connections, because it encourages the hierarchical architecture to learn different levels of abstraction. To verify this, we replace the deep BiLSTM question encoder with two single-layer BiLSTMs (both on words) with shortcut connections between their hidden states. This decreases test accuracy to 76.11%. It gives similar training accuracy compared to HR-BiLSTM, indicating a more serious over-fitting problem. This proves that the residual and deep structures both contribute to the good performance of HR-BiLSTM.",
+      "Table 3 compares our system with two published baselines (1) STAGG BIBREF4 , the state-of-the-art on WebQSP and (2) AMPCNN BIBREF20 , the state-of-the-art on SimpleQuestions. Since these two baselines are specially designed/tuned for one particular dataset, they do not generalize well when applied to the other dataset. In order to highlight the effect of different relation detection models on the KBQA end-task, we also implemented another baseline that uses our KBQA system but replaces HR-BiLSTM with our implementation of AMPCNN (for SimpleQuestions) or the char-3-gram BiCNN (for WebQSP) relation detectors (second block in Table 3 ). Compared to the baseline relation detector (3rd row of results), our method, which includes an improved relation detector (HR-BiLSTM), improves the KBQA end task by 2-3% (4th row).",
+      "Note that in contrast to previous KBQA systems, our system does not use joint-inference or feature-based re-ranking step, nevertheless it still achieves better or comparable results to the state-of-the-art. The third block of the table details two ablation tests for the proposed components in our KBQA systems: (1) Removing the entity re-ranking step significantly decreases the scores. Since the re-ranking step relies on the relation detection models, this shows that our HR-BiLSTM model contributes to the good performance in multiple ways. Appendix C gives the detailed performance of the re-ranking step. (2) In contrast to the conclusion in BIBREF4 , constraint detection is crucial for our system. This is probably because our joint performance on topic entity and core-chain detection is more accurate (77.5% top-1 accuracy), leaving a huge potential (77.5% vs. 58.0%) for the constraint detection module to improve.",
+      "Finally, like STAGG, which uses multiple relation detectors (see yih2015semantic for the three models used), we also try to use the top-3 relation detectors from Section \"Relation Detection Results\" . As shown on the last row of Table 3 , this gives a significant performance boost, resulting in a new state-of-the-art result on SimpleQuestions and a result comparable to the state-of-the-art on WebQSP."
     ],
-    "nav_thinking": "The abstract explicitly mentions achieving state-of-the-art accuracy on the SimpleQuestions and WebQSP datasets, while the results sections provide the detailed performance metrics and comparisons.",
+    "nav_thinking": "The abstract and the results sections (13 and 14) explicitly mention achieving state-of-the-art results on specific benchmarks like SimpleQuestions and WebQSP.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 1,
-      "matched_spans": 1,
+      "total_spans": 3,
+      "matched_spans": 3,
       "matched_list": [
-        "state-of-the-art accuracy on the SimpleQuestions (single-relation) and WebQSP (multi-relation) QA benchmarks"
+        "HR-BiLSTM model achieves state-of-the-art results on SimpleQuestions and WebQSP (specifically for relation detection)",
+        "For the KBQA end-task, it achieves a new state-of-the-art on SimpleQuestions",
+        "results comparable to the state-of-the-art on WebQSP"
       ],
       "unmatched_list": [],
       "context_spans": [
+        "HR-BiLSTM",
         "SimpleQuestions",
-        "single-relation",
         "WebQSP",
-        "multi-relation",
-        "state-of-the-art accuracy"
+        "relation detection tasks",
+        "outperformed the best baselines on both tasks",
+        "KBQA end-task",
+        "new state-of-the-art result on SimpleQuestions",
+        "comparable to the state-of-the-art on WebQSP"
       ],
-      "explanation": "The generated answer accurately reflects the information provided in the context regarding the benchmarks where the system achieves state-of-the-art results.",
+      "explanation": "The answer is fully supported by the context, which explicitly mentions outperforming baselines in relation detection and achieving new or comparable state-of-the-art results in the KBQA end-task for both datasets.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 1.0,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.2222,
+      "avg_sensitivity": 0.2374,
+      "most_influential_idx": 7,
+      "baseline_f1": 0.1481,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 1.0,
-          "similarity": 0.0,
-          "answer_without": "",
-          "chunk_preview": "Relation detection is a core component for many NLP applications including Knowledge Base Question A...",
-          "note": "single chunk \u2014 sensitivity trivially 1.0"
+          "sensitivity": 0.2863,
+          "similarity": 0.7137,
+          "answer_without": "The system achieves a new state-of-the-art result on **SimpleQuestions** and a result comparable to the state-of-the-art on **WebQSP**.",
+          "chunk_preview": "Table 2 shows the results on two relation detection tasks. The AMPCNN result is from BIBREF20 , whic..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.3,
+          "similarity": 0.7,
+          "answer_without": "The system achieves a new state-of-the-art result on **SimpleQuestions**. On **WebQSP**, it achieves results comparable to the state-of-the-art and outperformed previous best baselines.",
+          "chunk_preview": "However, the drop is much smaller on WebQSP, and it suggests that unseen relations have a much bigge..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.1695,
+          "similarity": 0.8305,
+          "answer_without": "The authors achieve state-of-the-art results on the following benchmarks:\n\n*   **SimpleQuestions:** Achieved a new state-of-the-art result for the KBQA end-task and outperformed previous best results for relation detection.\n*   **WebQSP:** Outperformed the best baselines for the relation detection task (achieving results comparable to the state-of-the-art for the KBQA end-task).",
+          "chunk_preview": "WebQSP benefits more from residual and deeper architecture, possibly because in this dataset it is m..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.1633,
+          "similarity": 0.8367,
+          "answer_without": "The HR-BiLSTM model achieves the state of the art on **SimpleQuestions** and results comparable to the state of the art on **WebQSP**. The text also notes that the model outperformed the best baselines on both tasks.",
+          "chunk_preview": "This is evidenced by that during training one layer usually gets a weight close to 0 thus is ignored..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.1567,
+          "similarity": 0.8433,
+          "answer_without": "The proposed HR-BiLSTM achieves state-of-the-art results on **SimpleQuestions** and results comparable to the state-of-the-art on **WebQSP**.",
+          "chunk_preview": "Under our setting the two-layer model captures the single-layer model as a special case (so it could..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.3117,
+          "similarity": 0.6883,
+          "answer_without": "The model achieves the state of the art on **SimpleQuestions**. It also achieves results comparable to the state of the art on **WebQSP**.",
+          "chunk_preview": "Table 3 compares our system with two published baselines (1) STAGG BIBREF4 , the state-of-the-art on..."
+        },
+        {
+          "chunk_idx": 6,
+          "sensitivity": 0.117,
+          "similarity": 0.883,
+          "answer_without": "The system achieves the state of the art on the following benchmarks:\n\n*   **SimpleQuestions:** The model achieved a new state-of-the-art result on this benchmark.\n*   **WebQSP:** The HR-BiLSTM outperformed the best baselines for the relation detection task on this benchmark (though the final KBQA end-task result was described as \"comparable\" to the state of the art).",
+          "chunk_preview": "Note that in contrast to previous KBQA systems, our system does not use joint-inference or feature-b..."
+        },
+        {
+          "chunk_idx": 7,
+          "sensitivity": 0.3944,
+          "similarity": 0.6056,
+          "answer_without": "SimpleQuestions and WebQSP.",
+          "chunk_preview": "Finally, like STAGG, which uses multiple relation detectors (see yih2015semantic for the three model..."
         }
       ]
     },
-    "f1": 0.2222,
+    "f1": 0.1481,
     "exact_match": 0.0,
-    "gemini_calls": 3,
+    "gemini_calls": 10,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "Relation detection is a core component for many NLP applications including Knowledge Base Question Answering (KBQA). In this paper, we propose a hierarchical recurrent neural network enhanced by residual learning that detects KB relations given an input question. Our method uses deep residual bidirectional LSTMs to compare questions and relation names via different hierarchies of abstraction. Additionally, we propose a simple KBQA system that integrates entity linking and our proposed relation detector to enable one enhance another. Experimental results evidence that our approach achieves not only outstanding relation detection performance, but more importantly, it helps our KBQA system to achieve state-of-the-art accuracy for both single-relation (SimpleQuestions) and multi-relation (WebQSP) QA benchmarks."
+          "Table 2 shows the results on two relation detection tasks. The AMPCNN result is from BIBREF20 , which yielded state-of-the-art scores by outperforming several attention-based methods. We re-implemented the BiCNN model from BIBREF4 , where both questions and relations are represented with the word hash trick on character tri-grams. The baseline BiLSTM with relation word sequence appears to be the best baseline on WebQSP and is close to the previous best result of AMPCNN on SimpleQuestions. Our proposed HR-BiLSTM outperformed the best baselines on both tasks by margins of 2-3% (p $<$ 0.001 and 0.01 compared to the best baseline BiLSTM w/ words on SQ and WQ respectively). Note that using only relation names instead of words results in a weaker baseline BiLSTM model. The model yields a significant performance drop on SimpleQuestions (91.2% to 88.9%).",
+          "However, the drop is much smaller on WebQSP, and it suggests that unseen relations have a much bigger impact on SimpleQuestions. The bottom of Table 2 shows ablation results of the proposed HR-BiLSTM. First, hierarchical matching between questions and both relation names and relation words yields improvement on both datasets, especially for SimpleQuestions (93.3% vs. Second, residual learning helps hierarchical matching compared to weighted-sum and attention-based baselines (see Section \"Hierarchical Matching between Relation and Question\" ). For the attention-based baseline, we tried the model from BIBREF24 and its one-way variations, where the one-way model gives better results. Note that residual learning significantly helps on WebQSP (80.65% to 82.53%), while it does not help as much on SimpleQuestions. On SimpleQuestions, even removing the deep layers only causes a small drop in performance.",
+          "WebQSP benefits more from residual and deeper architecture, possibly because in this dataset it is more important to handle larger scope of context matching. Finally, on WebQSP, replacing BiLSTM with CNN in our hierarchical matching framework results in a large performance drop. Yet on SimpleQuestions the gap is much smaller. We believe this is because the LSTM relation encoder can better learn the composition of chains of relations in WebQSP, as it is better at dealing with longer dependencies. Next, we present empirical evidences, which show why our HR-BiLSTM model achieves the best scores. We use WebQSP for the analysis purposes. First, we have the hypothesis that training of the weighted-sum model usually falls to local optima, since deep BiLSTMs do not guarantee that the two-levels of question hidden representations are comparable.",
+          "This is evidenced by that during training one layer usually gets a weight close to 0 thus is ignored. For example, one run gives us weights of -75.39/0.14 for the two layers (we take exponential for the final weighted sum). It also gives much lower training accuracy (91.94%) compared to HR-BiLSTM (95.67%), suffering from training difficulty. Second, compared to our deep BiLSTM with shortcut connections, we have the hypothesis that for KB relation detection, training deep BiLSTMs is more difficult without shortcut connections. Our experiments suggest that deeper BiLSTM does not always result in lower training accuracy. In the experiments a two-layer BiLSTM converges to 94.99%, even lower than the 95.25% achieved by a single-layer BiLSTM.",
+          "Under our setting the two-layer model captures the single-layer model as a special case (so it could potentially better fit the training data), this result suggests that the deep BiLSTM without shortcut connections might suffers more from training difficulty. Finally, we hypothesize that HR-BiLSTM is more than combination of two BiLSTMs with residual connections, because it encourages the hierarchical architecture to learn different levels of abstraction. To verify this, we replace the deep BiLSTM question encoder with two single-layer BiLSTMs (both on words) with shortcut connections between their hidden states. This decreases test accuracy to 76.11%. It gives similar training accuracy compared to HR-BiLSTM, indicating a more serious over-fitting problem. This proves that the residual and deep structures both contribute to the good performance of HR-BiLSTM.",
+          "Table 3 compares our system with two published baselines (1) STAGG BIBREF4 , the state-of-the-art on WebQSP and (2) AMPCNN BIBREF20 , the state-of-the-art on SimpleQuestions. Since these two baselines are specially designed/tuned for one particular dataset, they do not generalize well when applied to the other dataset. In order to highlight the effect of different relation detection models on the KBQA end-task, we also implemented another baseline that uses our KBQA system but replaces HR-BiLSTM with our implementation of AMPCNN (for SimpleQuestions) or the char-3-gram BiCNN (for WebQSP) relation detectors (second block in Table 3 ). Compared to the baseline relation detector (3rd row of results), our method, which includes an improved relation detector (HR-BiLSTM), improves the KBQA end task by 2-3% (4th row).",
+          "Note that in contrast to previous KBQA systems, our system does not use joint-inference or feature-based re-ranking step, nevertheless it still achieves better or comparable results to the state-of-the-art. The third block of the table details two ablation tests for the proposed components in our KBQA systems: (1) Removing the entity re-ranking step significantly decreases the scores. Since the re-ranking step relies on the relation detection models, this shows that our HR-BiLSTM model contributes to the good performance in multiple ways. Appendix C gives the detailed performance of the re-ranking step. (2) In contrast to the conclusion in BIBREF4 , constraint detection is crucial for our system. This is probably because our joint performance on topic entity and core-chain detection is more accurate (77.5% top-1 accuracy), leaving a huge potential (77.5% vs. 58.0%) for the constraint detection module to improve.",
+          "Finally, like STAGG, which uses multiple relation detectors (see yih2015semantic for the three models used), we also try to use the top-3 relation detectors from Section \"Relation Detection Results\" . As shown on the last row of Table 3 , this gives a significant performance boost, resulting in a new state-of-the-art result on SimpleQuestions and a result comparable to the state-of-the-art on WebQSP."
         ],
-        "answer": "They achieve state-of-the-art accuracy on the SimpleQuestions (single-relation) and WebQSP (multi-relation) QA benchmarks.",
+        "answer": "The HR-BiLSTM model achieves state-of-the-art results on **SimpleQuestions** and **WebQSP** (specifically for relation detection). For the KBQA end-task, it achieves a new state-of-the-art on **SimpleQuestions** and results comparable to the state-of-the-art on **WebQSP**.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 1,
-          "matched_spans": 1,
+          "total_spans": 3,
+          "matched_spans": 3,
           "matched_list": [
-            "state-of-the-art accuracy on the SimpleQuestions (single-relation) and WebQSP (multi-relation) QA benchmarks"
+            "HR-BiLSTM model achieves state-of-the-art results on SimpleQuestions and WebQSP (specifically for relation detection)",
+            "For the KBQA end-task, it achieves a new state-of-the-art on SimpleQuestions",
+            "results comparable to the state-of-the-art on WebQSP"
           ],
           "unmatched_list": [],
           "context_spans": [
+            "HR-BiLSTM",
             "SimpleQuestions",
-            "single-relation",
             "WebQSP",
-            "multi-relation",
-            "state-of-the-art accuracy"
+            "relation detection tasks",
+            "outperformed the best baselines on both tasks",
+            "KBQA end-task",
+            "new state-of-the-art result on SimpleQuestions",
+            "comparable to the state-of-the-art on WebQSP"
           ],
-          "explanation": "The generated answer accurately reflects the information provided in the context regarding the benchmarks where the system achieves state-of-the-art results.",
+          "explanation": "The answer is fully supported by the context, which explicitly mentions outperforming baselines in relation detection and achieving new or comparable state-of-the-art results in the KBQA end-task for both datasets.",
           "passes": true,
           "uncertain": false
         },
@@ -78,90 +150,129 @@
   },
   {
     "question": "What they use in their propsoed framework?",
-    "answer": "They use word-level and relation-level representations, word embeddings, two BiLSTMs with shared parameters, and max-pooling.",
+    "answer": "In their proposed framework, they use a **Hierarchical Residual BiLSTM (HR-BiLSTM)** model. This includes:\n\n*   **Two BiLSTM layers** with shortcut connections (residual learning) between them.\n*   **Hierarchical sequence matching** to compare question representations from different layers to the relation representation space.\n*   **Max-pooling** to generate final question representations.\n*   **Ranking loss** to maximize the margin between gold relations and candidate relations during training.",
     "ground_truth": "break the relation names into word sequences  relation-level and word-level relation representations bidirectional LSTMs (BiLSTMs)  residual learning method",
     "tier_used": "primary",
     "retrieved_chunks": [
       "This section describes our hierarchical sequence matching with residual learning approach for relation detection. In order to match the question to different aspects of a relation (with different abstraction levels), we deal with three problems as follows on learning question/relation representations.",
-      "We provide our model with both types of relation representation: word-level and relation-level. Therefore, the input relation becomes $\\mathbf {r}=\\lbrace r^{word}_1,\\cdots ,r^{word}_{M_1}\\rbrace  \\cup \\lbrace r^{rel}_1,\\cdots ,r^{rel}_{M_2}\\rbrace $ , where the first $M_1$ tokens are words (e.g. {episode, written}), and the last $M_2$ tokens are relation names, e.g., {episode_written} or {starring_roles, series} (when the target is a chain like in Figure 1 (b)). We transform each token above to its word embedding then use two BiLSTMs (with shared parameters) to get their hidden representations $[\\mathbf {B}^{word}_{1:M_1}:\\mathbf {B}^{rel}_{1:M_2}]$ (each row vector $\\mathbf {\\beta }_i$ is the concatenation between forward/backward representations at $i$ ). We initialize the relation sequence LSTMs with the final state representations of the word sequence, as a back-off for unseen relations. We apply one max-pooling on these two sets of vectors and get the final relation representation $\\mathbf {h}^r$ ."
+      "Now we have question contexts of different lengths encoded in $\\mathbf {\\Gamma }^{(1)}_{1:N}$ and $\\mathbf {\\Gamma }^{(2)}_{1:N}$ . Unlike the standard usage of deep BiLSTMs that employs the representations in the final layer for prediction, here we expect that two layers of question representations can be complementary to each other and both should be compared to the relation representation space (Hierarchical Matching). This is important for our task since each relation token can correspond to phrases of different lengths, mainly because of syntactic variations. For example in Table 1 , the relation word written could be matched to either the same single word in the question or a much longer phrase be the writer of. We could perform the above hierarchical matching by computing the similarity between each layer of $\\mathbf {\\Gamma }$ and $\\mathbf {h}^r$ separately and doing the (weighted) sum between the two scores.",
+      "However this does not give significant improvement (see Table 2 ). Our analysis in Section \"Relation Detection Results\" shows that this naive method suffers from the training difficulty, evidenced by that the converged training loss of this model is much higher than that of a single-layer baseline model. This is mainly because (1) Deep BiLSTMs do not guarantee that the two-levels of question hidden representations are comparable, the training usually falls to local optima where one layer has good matching scores and the other always has weight close to 0. (2) The training of deeper architectures itself is more difficult. To overcome the above difficulties, we adopt the idea from Residual Networks BIBREF23 for hierarchical matching by adding shortcut connections between two BiLSTM layers.",
+      "We proposed two ways of such Hierarchical Residual Matching: (1) Connecting each $\\mathbf {\\gamma }^{(1)}_i$ and $\\mathbf {\\gamma }^{(2)}_i$ , resulting in a $\\mathbf {\\gamma }^{^{\\prime }}_i=\\mathbf {\\gamma }^{(1)}_i + \\mathbf {\\gamma }^{(2)}_i$ for each position $i$ . Then the final question representation $\\mathbf {h}^q$ becomes a max-pooling over all $\\mathbf {\\gamma }^{^{\\prime }}_i$ s, 1 $\\le $ i $\\le $ $N$ . (2) Applying max-pooling on $\\mathbf {\\Gamma }^{(1)}_{1:N}$ and $\\mathbf {\\gamma }^{(2)}_i$0 to get $\\mathbf {\\gamma }^{(2)}_i$1 and $\\mathbf {\\gamma }^{(2)}_i$2 , respectively, then setting $\\mathbf {\\gamma }^{(2)}_i$3 . Finally we compute the matching score of $\\mathbf {\\gamma }^{(2)}_i$4 given $\\mathbf {\\gamma }^{(2)}_i$5 as $\\mathbf {\\gamma }^{(2)}_i$6 . Intuitively, the proposed method should benefit from hierarchical training since the second layer is fitting the residues from the first layer of matching, so the two layers of representations are more likely to be complementary to each other.",
+      "This also ensures the vector spaces of two layers are comparable and makes the second-layer training easier. During training we adopt a ranking loss to maximizing the margin between the gold relation $\\mathbf {r}^+$ and other relations $\\mathbf {r}^-$ in the candidate pool $R$ . $$l_{\\mathrm {rel}} = \\max \\lbrace 0, \\gamma - s_{\\mathrm {rel}}(\\mathbf {r}^+; \\mathbf {q}) + s_{\\mathrm {rel}}(\\mathbf {r}^-; \\mathbf {q})\\rbrace  \\nonumber $$   (Eq. 12) where $\\gamma $ is a constant parameter. Fig 2 summarizes the above Hierarchical Residual BiLSTM (HR-BiLSTM) model. Another way of hierarchical matching consists in relying on attention mechanism, e.g. BIBREF24 , to find the correspondence between different levels of representations. This performs below the HR-BiLSTM (see Table 2 )."
     ],
-    "nav_thinking": "The proposed framework is built upon the HR-BiLSTM model, which is detailed in the sections describing the model architecture, specifically the hierarchical sequence matching and representation construction.",
+    "nav_thinking": "The question asks about the components used in the proposed framework. Section 3 provides an overview of the framework, while Section 6 details the specific 'Hierarchical Residual Matching' technique which is the core of their proposed method.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 4,
-      "matched_spans": 4,
+      "total_spans": 6,
+      "matched_spans": 6,
       "matched_list": [
-        "word-level and relation-level representations",
-        "word embeddings",
-        "two BiLSTMs with shared parameters",
-        "max-pooling"
+        "Hierarchical Residual BiLSTM (HR-BiLSTM) model",
+        "Two BiLSTM layers",
+        "shortcut connections (residual learning)",
+        "Hierarchical sequence matching",
+        "Max-pooling",
+        "Ranking loss"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "word-level",
-        "relation-level",
-        "word embedding",
-        "two BiLSTMs",
-        "shared parameters",
-        "max-pooling"
+        "hierarchical sequence matching with residual learning",
+        "two layers of question representations",
+        "shortcut connections between two BiLSTM layers",
+        "Hierarchical Residual Matching",
+        "max-pooling",
+        "ranking loss",
+        "Hierarchical Residual BiLSTM (HR-BiLSTM) model",
+        "relation detection",
+        "gold relation",
+        "candidate pool"
       ],
-      "explanation": "All components mentioned in the generated answer are explicitly described in the provided context passages.",
+      "explanation": "The answer is fully supported by the context, accurately identifying the model name, architecture components, and training objective.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.4549,
-      "most_influential_idx": 1,
-      "baseline_f1": 0.3871,
+      "avg_sensitivity": 0.0871,
+      "most_influential_idx": 4,
+      "baseline_f1": 0.1875,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.0512,
-          "similarity": 0.9488,
-          "answer_without": "They use word-level and relation-level representations, two BiLSTMs with shared parameters, and max-pooling.",
+          "sensitivity": 0.0696,
+          "similarity": 0.9304,
+          "answer_without": "The proposed framework, called **Hierarchical Residual BiLSTM (HR-BiLSTM)**, uses the following:\n\n*   **Two layers of BiLSTMs** to encode question contexts.\n*   **Shortcut connections** between the BiLSTM layers (inspired by Residual Networks) for hierarchical matching.\n*   **Max-pooling** over the representations to determine the final question representation.\n*   **Ranking loss** to maximize the margin between gold and candidate relations during training.",
           "chunk_preview": "This section describes our hierarchical sequence matching with residual learning approach for relati..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.8585,
-          "similarity": 0.1415,
-          "answer_without": "Not found in context.",
-          "chunk_preview": "We provide our model with both types of relation representation: word-level and relation-level. Ther..."
+          "sensitivity": 0.0719,
+          "similarity": 0.9281,
+          "answer_without": "The proposed framework, called **Hierarchical Residual BiLSTM (HR-BiLSTM)**, uses the following:\n\n*   **Hierarchical sequence matching** with **residual learning**.\n*   **Two BiLSTM layers** with **shortcut connections** (inspired by Residual Networks).\n*   **Max-pooling** to generate question representations.\n*   A **ranking loss** function to maximize the margin between gold and candidate relations.",
+          "chunk_preview": "Now we have question contexts of different lengths encoded in $\\mathbf {\\Gamma }^{(1)}_{1:N}$ and $\\..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0606,
+          "similarity": 0.9394,
+          "answer_without": "In their proposed framework, they use a **Hierarchical Residual BiLSTM (HR-BiLSTM)** model. Key components include:\n\n*   **Hierarchical sequence matching** with residual learning.\n*   **Two layers of question representations** ($\\mathbf{\\Gamma}^{(1)}$ and $\\mathbf{\\Gamma}^{(2)}$) that are complementary to each other.\n*   **Max-pooling** to obtain final question representations.\n*   **Residual learning**, where the second layer fits the residues from the first layer.\n*   **Ranking loss** to maximize the margin between gold and candidate relations.",
+          "chunk_preview": "However this does not give significant improvement (see Table 2 ). Our analysis in Section \"Relation..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0771,
+          "similarity": 0.9229,
+          "answer_without": "The proposed framework, called **Hierarchical Residual BiLSTM (HR-BiLSTM)**, uses:\n*   **Two BiLSTM layers** to encode question representations.\n*   **Shortcut connections** between the BiLSTM layers (residual learning) for hierarchical matching.\n*   A **ranking loss** to maximize the margin between gold and candidate relations.",
+          "chunk_preview": "We proposed two ways of such Hierarchical Residual Matching: (1) Connecting each $\\mathbf {\\gamma }^..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.1565,
+          "similarity": 0.8435,
+          "answer_without": "The proposed framework uses a **hierarchical sequence matching with residual learning** approach. Specifically, it employs:\n\n*   **Deep BiLSTMs:** Two layers of question representations.\n*   **Shortcut connections:** Adopted from Residual Networks to connect the two BiLSTM layers.\n*   **Max-pooling:** Used over the hidden representations to determine the final question representation.\n*   **Hierarchical Residual Matching:** Two methods of combining layer representations (either by summing position-wise hidden states before max-pooling or by combining max-pooled outputs from each layer).",
+          "chunk_preview": "This also ensures the vector spaces of two layers are comparable and makes the second-layer training..."
         }
       ]
     },
-    "f1": 0.3871,
+    "f1": 0.1875,
     "exact_match": 0.0,
-    "gemini_calls": 4,
+    "gemini_calls": 7,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
           "This section describes our hierarchical sequence matching with residual learning approach for relation detection. In order to match the question to different aspects of a relation (with different abstraction levels), we deal with three problems as follows on learning question/relation representations.",
-          "We provide our model with both types of relation representation: word-level and relation-level. Therefore, the input relation becomes $\\mathbf {r}=\\lbrace r^{word}_1,\\cdots ,r^{word}_{M_1}\\rbrace  \\cup \\lbrace r^{rel}_1,\\cdots ,r^{rel}_{M_2}\\rbrace $ , where the first $M_1$ tokens are words (e.g. {episode, written}), and the last $M_2$ tokens are relation names, e.g., {episode_written} or {starring_roles, series} (when the target is a chain like in Figure 1 (b)). We transform each token above to its word embedding then use two BiLSTMs (with shared parameters) to get their hidden representations $[\\mathbf {B}^{word}_{1:M_1}:\\mathbf {B}^{rel}_{1:M_2}]$ (each row vector $\\mathbf {\\beta }_i$ is the concatenation between forward/backward representations at $i$ ). We initialize the relation sequence LSTMs with the final state representations of the word sequence, as a back-off for unseen relations. We apply one max-pooling on these two sets of vectors and get the final relation representation $\\mathbf {h}^r$ ."
+          "Now we have question contexts of different lengths encoded in $\\mathbf {\\Gamma }^{(1)}_{1:N}$ and $\\mathbf {\\Gamma }^{(2)}_{1:N}$ . Unlike the standard usage of deep BiLSTMs that employs the representations in the final layer for prediction, here we expect that two layers of question representations can be complementary to each other and both should be compared to the relation representation space (Hierarchical Matching). This is important for our task since each relation token can correspond to phrases of different lengths, mainly because of syntactic variations. For example in Table 1 , the relation word written could be matched to either the same single word in the question or a much longer phrase be the writer of. We could perform the above hierarchical matching by computing the similarity between each layer of $\\mathbf {\\Gamma }$ and $\\mathbf {h}^r$ separately and doing the (weighted) sum between the two scores.",
+          "However this does not give significant improvement (see Table 2 ). Our analysis in Section \"Relation Detection Results\" shows that this naive method suffers from the training difficulty, evidenced by that the converged training loss of this model is much higher than that of a single-layer baseline model. This is mainly because (1) Deep BiLSTMs do not guarantee that the two-levels of question hidden representations are comparable, the training usually falls to local optima where one layer has good matching scores and the other always has weight close to 0. (2) The training of deeper architectures itself is more difficult. To overcome the above difficulties, we adopt the idea from Residual Networks BIBREF23 for hierarchical matching by adding shortcut connections between two BiLSTM layers.",
+          "We proposed two ways of such Hierarchical Residual Matching: (1) Connecting each $\\mathbf {\\gamma }^{(1)}_i$ and $\\mathbf {\\gamma }^{(2)}_i$ , resulting in a $\\mathbf {\\gamma }^{^{\\prime }}_i=\\mathbf {\\gamma }^{(1)}_i + \\mathbf {\\gamma }^{(2)}_i$ for each position $i$ . Then the final question representation $\\mathbf {h}^q$ becomes a max-pooling over all $\\mathbf {\\gamma }^{^{\\prime }}_i$ s, 1 $\\le $ i $\\le $ $N$ . (2) Applying max-pooling on $\\mathbf {\\Gamma }^{(1)}_{1:N}$ and $\\mathbf {\\gamma }^{(2)}_i$0 to get $\\mathbf {\\gamma }^{(2)}_i$1 and $\\mathbf {\\gamma }^{(2)}_i$2 , respectively, then setting $\\mathbf {\\gamma }^{(2)}_i$3 . Finally we compute the matching score of $\\mathbf {\\gamma }^{(2)}_i$4 given $\\mathbf {\\gamma }^{(2)}_i$5 as $\\mathbf {\\gamma }^{(2)}_i$6 . Intuitively, the proposed method should benefit from hierarchical training since the second layer is fitting the residues from the first layer of matching, so the two layers of representations are more likely to be complementary to each other.",
+          "This also ensures the vector spaces of two layers are comparable and makes the second-layer training easier. During training we adopt a ranking loss to maximizing the margin between the gold relation $\\mathbf {r}^+$ and other relations $\\mathbf {r}^-$ in the candidate pool $R$ . $$l_{\\mathrm {rel}} = \\max \\lbrace 0, \\gamma - s_{\\mathrm {rel}}(\\mathbf {r}^+; \\mathbf {q}) + s_{\\mathrm {rel}}(\\mathbf {r}^-; \\mathbf {q})\\rbrace  \\nonumber $$   (Eq. 12) where $\\gamma $ is a constant parameter. Fig 2 summarizes the above Hierarchical Residual BiLSTM (HR-BiLSTM) model. Another way of hierarchical matching consists in relying on attention mechanism, e.g. BIBREF24 , to find the correspondence between different levels of representations. This performs below the HR-BiLSTM (see Table 2 )."
         ],
-        "answer": "They use word-level and relation-level representations, word embeddings, two BiLSTMs with shared parameters, and max-pooling.",
+        "answer": "In their proposed framework, they use a **Hierarchical Residual BiLSTM (HR-BiLSTM)** model. This includes:\n\n*   **Two BiLSTM layers** with shortcut connections (residual learning) between them.\n*   **Hierarchical sequence matching** to compare question representations from different layers to the relation representation space.\n*   **Max-pooling** to generate final question representations.\n*   **Ranking loss** to maximize the margin between gold relations and candidate relations during training.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 4,
-          "matched_spans": 4,
+          "total_spans": 6,
+          "matched_spans": 6,
           "matched_list": [
-            "word-level and relation-level representations",
-            "word embeddings",
-            "two BiLSTMs with shared parameters",
-            "max-pooling"
+            "Hierarchical Residual BiLSTM (HR-BiLSTM) model",
+            "Two BiLSTM layers",
+            "shortcut connections (residual learning)",
+            "Hierarchical sequence matching",
+            "Max-pooling",
+            "Ranking loss"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "word-level",
-            "relation-level",
-            "word embedding",
-            "two BiLSTMs",
-            "shared parameters",
-            "max-pooling"
+            "hierarchical sequence matching with residual learning",
+            "two layers of question representations",
+            "shortcut connections between two BiLSTM layers",
+            "Hierarchical Residual Matching",
+            "max-pooling",
+            "ranking loss",
+            "Hierarchical Residual BiLSTM (HR-BiLSTM) model",
+            "relation detection",
+            "gold relation",
+            "candidate pool"
           ],
-          "explanation": "All components mentioned in the generated answer are explicitly described in the provided context passages.",
+          "explanation": "The answer is fully supported by the context, accurately identifying the model name, architecture components, and training objective.",
           "passes": true,
           "uncertain": false
         },
@@ -182,7 +293,7 @@
       "Third, we use deep bidirectional LSTMs (BiLSTMs) to learn different levels of question representations in order to match the different levels of relation information. Finally, we propose a residual learning method for sequence matching, which makes the model training easier and results in more abstract (deeper) question representations, thus improves hierarchical matching. In order to assess how the proposed improved relation detection could benefit the KBQA end task, we also propose a simple KBQA implementation composed of two-step relation detection. Given an input question and a set of candidate entities retrieved by an entity linker based on the question, our proposed relation detection model plays a key role in the KBQA process: (1) Re-ranking the entity candidates according to whether they connect to high confident relations detected from the raw question text by the relation detection model.",
       "This step is important to deal with the ambiguities normally present in entity linking results. (2) Finding the core relation (chains) for each topic entity selection from a much smaller candidate entity set after re-ranking. The above steps are followed by an optional constraint detection step, when the question cannot be answered by single relations (e.g., multiple entities in the question). Finally the highest scored query from the above steps is used to query the KB for answers. Our main contributions include: (i) An improved relation detection model by hierarchical matching between questions and relations with residual learning; (ii) We demonstrate that the improved relation detector enables our simple KBQA system to achieve state-of-the-art results on both single-relation and multi-relation KBQA tasks."
     ],
-    "nav_thinking": "The term KBQA is introduced and used throughout the paper, but the Abstract and Introduction are the most likely places where the abbreviation is explicitly defined in the context of the research topic.",
+    "nav_thinking": "The abstract and introduction of a research paper typically define the core acronyms used throughout the text. The abstract explicitly mentions 'Knowledge Base Question Answering (KBQA)' in its first sentence.",
     "groundedness": {
       "score": 1.0,
       "total_spans": 1,
@@ -192,15 +303,28 @@
       ],
       "unmatched_list": [],
       "context_spans": [
-        "Knowledge Base Question Answering (KBQA)"
+        "Knowledge Base Question Answering (KBQA)",
+        "Relation detection",
+        "NLP applications",
+        "hierarchical recurrent neural network",
+        "residual learning",
+        "deep residual bidirectional LSTMs",
+        "entity linking",
+        "SimpleQuestions",
+        "WebQSP",
+        "KB tuples",
+        "Freebase2M",
+        "WebQuestions",
+        "BiLSTMs",
+        "zero-shot learning"
       ],
-      "explanation": "The context explicitly defines KBQA as an abbreviation for Knowledge Base Question Answering.",
+      "explanation": "The answer correctly identifies the abbreviation KBQA as Knowledge Base Question Answering, which is explicitly stated in multiple places within the context.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.0,
-      "most_influential_idx": 0,
+      "avg_sensitivity": 0.0037,
+      "most_influential_idx": 1,
       "baseline_f1": 1.0,
       "baseline_em": 1.0,
       "chunk_sensitivities": [
@@ -213,9 +337,9 @@
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "Knowledge Base Question Answering",
+          "sensitivity": 0.0223,
+          "similarity": 0.9777,
+          "answer_without": "Knowledge Base Question Answering.",
           "chunk_preview": "Knowledge Base Question Answering (KBQA) systems answer questions by obtaining information from KB t..."
         },
         {
@@ -272,9 +396,22 @@
           ],
           "unmatched_list": [],
           "context_spans": [
-            "Knowledge Base Question Answering (KBQA)"
+            "Knowledge Base Question Answering (KBQA)",
+            "Relation detection",
+            "NLP applications",
+            "hierarchical recurrent neural network",
+            "residual learning",
+            "deep residual bidirectional LSTMs",
+            "entity linking",
+            "SimpleQuestions",
+            "WebQSP",
+            "KB tuples",
+            "Freebase2M",
+            "WebQuestions",
+            "BiLSTMs",
+            "zero-shot learning"
           ],
-          "explanation": "The context explicitly defines KBQA as an abbreviation for Knowledge Base Question Answering.",
+          "explanation": "The answer correctly identifies the abbreviation KBQA as Knowledge Base Question Answering, which is explicitly stated in multiple places within the context.",
           "passes": true,
           "uncertain": false
         },

@@ -1,7 +1,7 @@
 [
   {
     "question": "What is the baseline?",
-    "answer": "The baseline models include:\n*   **Learning-based:** QA PGNet and Multi-decoder QA PGNet with lookup table embedding.\n*   **Dosage extraction:** \"Nearest Number\" (the number nearest to the Medication Name).\n*   **Frequency extraction:** \"Random Top-3\" (a random tag from the top-3 most frequent: 'none', 'daily', 'twice a day').",
+    "answer": "The baselines include:\n*   **Learning-based baselines:** QA PGNet and Multi-decoder QA PGNet with lookup table embedding.\n*   **Dosage extraction baseline:** \u2018Nearest Number\u2019, which selects the number nearest to the Medication Name.\n*   **Frequency extraction baseline:** \u2018Random Top-3\u2019, which predicts a random tag from the three most frequent tags ({\u2018none\u2019, \u2018daily\u2019, \u2018twice a day\u2019}).",
     "ground_truth": "QA PGNet Multi-decoder QA PGNet with lookup table embedding",
     "tier_used": "primary",
     "retrieved_chunks": [
@@ -9,61 +9,66 @@
       "Embedding: We developed different variations of our models with a simple lookup table embeddings learned from scratch and using high-performance contextual embeddings, which are ELMo BIBREF11, BERT BIBREF16 and ClinicalBERT BIBREF13 (trained and provided by the authors). Refer to Table TABREF5 for the performance comparisons. We derive embeddings from ELMo by learning a linear combination of its last three layer's hidden states (task-specific fine-tuning BIBREF11). Similarly, for BERT-based embeddings, we take a linear combination of the hidden states from its last four layers, as this combination performs best without increasing the size of the embeddings BIBREF16. Since BERT and ClinicalBERT use word-piece vocabulary and computes sub-word embeddings, we compute word-level embedding by averaging the corresponding sub-word tokens. ELMo and BERT embeddings both have 1024 dimensions, ClinicalBERT have 768 as it is based on BERT base model, and the lookup table have 128 \u2013 higher dimension models leads to overfitting.",
       "Pertaining Encoder: We trained the PGNet as a summarization task using the clinical summaries and used the trained model to initialize the encoders (and the embeddings) of the corresponding QA models. We use a vocab size of 4073 words, derived from the training dataset with a frequency threshold of 30 for the task. We trained the models using Adagrad optimizer with a learning rate of 0.015, normal gradient clipping set at 2 and trained for around 150000 iterations (stopped using validation dataset). On the summarization task PGNet obtained ROUGE-1 F1 scores of 41.42 with ELMo and 39.15 with BERT embeddings. We compare the effects of pretraining the model in Table: TABREF5, models with `pretrained encoder' had their encoders and embeddings pretrained with the summarization task."
     ],
-    "nav_thinking": "The section titled 'Experiments ::: Model variations' explicitly mentions describing baseline models, making it the most direct source for the answer.",
+    "nav_thinking": "The question asks for the baseline used in the study. Section 10 explicitly mentions 'naive baselines' like 'Nearest Number' and 'Random Top-3', as well as comparing baseline lookup table embeddings against contextual embeddings.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 3,
-      "matched_spans": 3,
+      "total_spans": 5,
+      "matched_spans": 5,
       "matched_list": [
-        "QA PGNet and Multi-decoder QA PGNet with lookup table embedding",
-        "Nearest Number (the number nearest to the Medication Name)",
-        "Random Top-3 (a random tag from the top-3 most frequent: 'none', 'daily', 'twice a day')"
+        "Learning-based baselines: QA PGNet and Multi-decoder QA PGNet with lookup table embedding",
+        "Dosage extraction baseline: \u2018Nearest Number\u2019",
+        "selects the number nearest to the Medication Name",
+        "Frequency extraction baseline: \u2018Random Top-3\u2019",
+        "predicts a random tag from the three most frequent tags ({\u2018none\u2019, \u2018daily\u2019, \u2018twice a day\u2019})"
       ],
       "unmatched_list": [],
       "context_spans": [
         "QA PGNet",
         "Multi-decoder QA PGNet",
         "lookup table embedding",
+        "learning-based baselines",
+        "naive baselines",
+        "Dosage extraction",
         "Nearest Number",
+        "number nearest to the Medication Name",
+        "Frequency extraction",
         "Random Top-3",
-        "none",
-        "daily",
-        "twice a day"
+        "{`none', `daily', `twice a day'}"
       ],
-      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "explanation": "The answer is fully grounded as it correctly identifies the learning-based and naive baselines for dosage and frequency extraction as described in the context.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.3313,
+      "avg_sensitivity": 0.2942,
       "most_influential_idx": 0,
-      "baseline_f1": 0.3721,
+      "baseline_f1": 0.3333,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.9189,
-          "similarity": 0.0811,
+          "sensitivity": 0.8546,
+          "similarity": 0.1454,
           "answer_without": "Not found in context.",
           "chunk_preview": "We consider QA PGNet and Multi-decoder QA PGNet with lookup table embedding as baseline models and i..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.0392,
-          "similarity": 0.9608,
-          "answer_without": "The baselines are:\n1. **Learning-based:** QA PGNet and Multi-decoder QA PGNet with lookup table embedding.\n2. **Dosage extraction:** \"Nearest Number\" (the number nearest to the Medication Name).\n3. **Frequency extraction:** \"Random Top-3\" (a random tag from the top-3 most frequent: 'none', 'daily', 'twice a day').",
+          "sensitivity": 0.0061,
+          "similarity": 0.9939,
+          "answer_without": "The baselines include:\n*   **Learning-based baselines:** QA PGNet and Multi-decoder QA PGNet with lookup table embedding.\n*   **Dosage extraction baseline:** \"Nearest Number,\" which takes the number nearest to the Medication Name.\n*   **Frequency extraction baseline:** \"Random Top-3,\" which predicts a random tag from the three most frequent tags (none, daily, twice a day).",
           "chunk_preview": "Embedding: We developed different variations of our models with a simple lookup table embeddings lea..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.0357,
-          "similarity": 0.9643,
-          "answer_without": "The baselines are:\n*   **Learning-based:** QA PGNet and Multi-decoder QA PGNet with lookup table embedding.\n*   **Dosage extraction:** \"Nearest Number\" (the number nearest to the Medication Name).\n*   **Frequency extraction:** \"Random Top-3\" (a random tag from the top-3 most frequent: 'none', 'daily', 'twice a day').",
+          "sensitivity": 0.022,
+          "similarity": 0.978,
+          "answer_without": "The baselines include:\n*   **Learning-based baselines:** QA PGNet and Multi-decoder QA PGNet with lookup table embedding.\n*   **Naive baselines:** \n    *   **Dosage extraction:** \"Nearest Number\" (the number nearest to the Medication Name).\n    *   **Frequency extraction:** \"Random Top-3\" (a random tag from the three most frequent: \u2018none\u2019, \u2018daily\u2019, or \u2018twice a day\u2019).",
           "chunk_preview": "Pertaining Encoder: We trained the PGNet as a summarization task using the clinical summaries and us..."
         }
       ]
     },
-    "f1": 0.3721,
+    "f1": 0.3333,
     "exact_match": 0.0,
     "gemini_calls": 5,
     "trial_history": [
@@ -74,28 +79,33 @@
           "Embedding: We developed different variations of our models with a simple lookup table embeddings learned from scratch and using high-performance contextual embeddings, which are ELMo BIBREF11, BERT BIBREF16 and ClinicalBERT BIBREF13 (trained and provided by the authors). Refer to Table TABREF5 for the performance comparisons. We derive embeddings from ELMo by learning a linear combination of its last three layer's hidden states (task-specific fine-tuning BIBREF11). Similarly, for BERT-based embeddings, we take a linear combination of the hidden states from its last four layers, as this combination performs best without increasing the size of the embeddings BIBREF16. Since BERT and ClinicalBERT use word-piece vocabulary and computes sub-word embeddings, we compute word-level embedding by averaging the corresponding sub-word tokens. ELMo and BERT embeddings both have 1024 dimensions, ClinicalBERT have 768 as it is based on BERT base model, and the lookup table have 128 \u2013 higher dimension models leads to overfitting.",
           "Pertaining Encoder: We trained the PGNet as a summarization task using the clinical summaries and used the trained model to initialize the encoders (and the embeddings) of the corresponding QA models. We use a vocab size of 4073 words, derived from the training dataset with a frequency threshold of 30 for the task. We trained the models using Adagrad optimizer with a learning rate of 0.015, normal gradient clipping set at 2 and trained for around 150000 iterations (stopped using validation dataset). On the summarization task PGNet obtained ROUGE-1 F1 scores of 41.42 with ELMo and 39.15 with BERT embeddings. We compare the effects of pretraining the model in Table: TABREF5, models with `pretrained encoder' had their encoders and embeddings pretrained with the summarization task."
         ],
-        "answer": "The baseline models include:\n*   **Learning-based:** QA PGNet and Multi-decoder QA PGNet with lookup table embedding.\n*   **Dosage extraction:** \"Nearest Number\" (the number nearest to the Medication Name).\n*   **Frequency extraction:** \"Random Top-3\" (a random tag from the top-3 most frequent: 'none', 'daily', 'twice a day').",
+        "answer": "The baselines include:\n*   **Learning-based baselines:** QA PGNet and Multi-decoder QA PGNet with lookup table embedding.\n*   **Dosage extraction baseline:** \u2018Nearest Number\u2019, which selects the number nearest to the Medication Name.\n*   **Frequency extraction baseline:** \u2018Random Top-3\u2019, which predicts a random tag from the three most frequent tags ({\u2018none\u2019, \u2018daily\u2019, \u2018twice a day\u2019}).",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 3,
-          "matched_spans": 3,
+          "total_spans": 5,
+          "matched_spans": 5,
           "matched_list": [
-            "QA PGNet and Multi-decoder QA PGNet with lookup table embedding",
-            "Nearest Number (the number nearest to the Medication Name)",
-            "Random Top-3 (a random tag from the top-3 most frequent: 'none', 'daily', 'twice a day')"
+            "Learning-based baselines: QA PGNet and Multi-decoder QA PGNet with lookup table embedding",
+            "Dosage extraction baseline: \u2018Nearest Number\u2019",
+            "selects the number nearest to the Medication Name",
+            "Frequency extraction baseline: \u2018Random Top-3\u2019",
+            "predicts a random tag from the three most frequent tags ({\u2018none\u2019, \u2018daily\u2019, \u2018twice a day\u2019})"
           ],
           "unmatched_list": [],
           "context_spans": [
             "QA PGNet",
             "Multi-decoder QA PGNet",
             "lookup table embedding",
+            "learning-based baselines",
+            "naive baselines",
+            "Dosage extraction",
             "Nearest Number",
+            "number nearest to the Medication Name",
+            "Frequency extraction",
             "Random Top-3",
-            "none",
-            "daily",
-            "twice a day"
+            "{`none', `daily', `twice a day'}"
           ],
-          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "explanation": "The answer is fully grounded as it correctly identifies the learning-based and naive baselines for dosage and frequency extraction as described in the context.",
           "passes": true,
           "uncertain": false
         },
@@ -105,104 +115,121 @@
   },
   {
     "question": "What embeddings are used?",
-    "answer": "The embeddings used are ELMo, BERT, ClinicalBERT, and lookup table embeddings.",
+    "answer": "The embeddings used include:\n*   **Simple lookup table embeddings** (learned from scratch, 128 dimensions)\n*   **ELMo** (1024 dimensions)\n*   **BERT** (1024 dimensions)\n*   **ClinicalBERT** (768 dimensions)",
     "ground_truth": "simple lookup table embeddings learned from scratch using high-performance contextual embeddings, which are ELMo BIBREF11, BERT BIBREF16 and ClinicalBERT BIBREF13",
     "tier_used": "primary",
     "retrieved_chunks": [
-      "Embeddings: On Dosage extraction, in general, ELMo obtains better performance than BERT, refer to Table TABREF5. This could be because we concatenated the numbers with a hyphen, and as ELMo uses character-level tokens it can learn the tagging better than BERT, a similar observation is also noted in BIBREF17. On the other hand, on Frequency extraction, without pretraining, ELMo's performance is lagging by a big margin of $\\sim $8.5 ROUGE-1 F1 compared to BERT-based embeddings. Although in cases without encoder pretraining, ClinicalBERT performed the best in the Frequency extraction task (by a small margin), in general, it does not perform as well as BERT. This could also be a reflection of the fact that the language and style of writing used in clinical notes is very different from the way doctors converse with patients and the embedding dimension difference.",
-      "Lookup table embedding performed decently in the frequency extraction task but lags behind in the Dosage extraction task. From the metrics and qualitative inspection, we find that the Frequency extraction is an easier task than the Dosage extraction. This is because, in the conversations, frequency information usually occurs in isolation and near the medications, but a medication's dosage can occur 1) near other medication's dosages, 2) with previous dosages (when a dosage for a medication is revised), and 3) after a large number of words from the medication. Other Variations: Considering various models' performance (without pretraining) and the resource constraint, we choose ELMo and BERT embeddings to analyze the effects of pretraining the encoder.",
-      "When the network's encoder (and embedding) is pretrained with the summarization task, we 1) see a small decrease in the average number of iterations required for training, 2) improvement in individual performances of all models for both the sub-tasks, and 3) get best performance metrics across all variations, refer to Table TABREF5. Both in terms of performance and the training speed, there is no clear winner between shared and multi-decoder approaches. Medication tagging and data augmentation increase the best-performing model's ROUGE-1 F1 score by $\\sim $1.5 for the Dosage extraction task. We also measure the performance of Multitask Question Answering Network (MQAN) BIBREF18 a QA model trained by the authors on the Decathlon multitask challenge. Since MQAN was not trained to produce the output sequence in our MR tags, it would not be fair to compute ROUGE scores.",
-      "Instead, we randomly sample the MQAN's predictions from the 10% test dataset and qualitatively evaluate it. From the evaluations, we find that MQAN can not distinguish between frequency and dosage, and mixed the answers. MQAN correctly predicted the dosage for 29.73% and frequency for 24.24% percent of the medications compared to 84.12% and 76.34% for the encoder pretrained BERT QA PGNet model trained on our dataset. This could be because of the difference in the training dataset, domain and the tasks in the Decathlon challenge compared to ours. Almost all our models perform better than the naive baselines and the ones using lookup table embeddings, and our best performing models outperform them significantly. Among all the variations, the best performing models are ELMo with Multi-decoder (Dosage extraction) and BERT with shared-decoder QA PGNet architecture with pretrained encoder (Frequency extraction). We choose these two models for our subsequent analysis."
+      "Extracting relevant information from clinical conversations and providing it to doctors and patients might help in addressing doctor burnout and patient forgetfulness. In this paper, we focus on extracting the Medication Regimen (dosage and frequency for medications) discussed in a clinical conversation. We frame the problem as a Question Answering (QA) task and perform comparative analysis over: a QA approach, a new combined QA and Information Extraction approach and other baselines. We use a small corpus of 6,692 annotated doctor-patient conversations for the task. Clinical conversation corpora are costly to create, difficult to handle (because of data privacy concerns), and thus `scarce'. We address this data scarcity challenge through data augmentation methods, using publicly available embeddings and pretrain part of the network on a related task of summarization to improve the model's performance.",
+      "Compared to the baseline, our best-performing models improve the dosage and frequency extractions' ROUGE-1 F1 scores from 54.28 and 37.13 to 89.57 and 45.94, respectively. Using our best-performing model, we present the first fully automated system that can extract Medication Regimen (MR) tags from spontaneous doctor-patient conversations with about ~71% accuracy.",
+      "We consider QA PGNet and Multi-decoder QA PGNet with lookup table embedding as baseline models and improve on the baselines with other variations described below. Apart from learning-based baselines, we also create two naive baselines, one each for the Dosage and Frequency extraction tasks. For Dosage extraction, the baseline we consider is `Nearest Number', where we take the number nearest to the Medication Name as the prediction, and `none' if no number is mentioned or if the Medication Name is not detected in the input. For Frequency extraction, the baseline we consider is `Random Top-3' where we predict a random Frequency tag, from top-3 most frequent ones from our dataset - {`none', `daily', `twice a day'}.",
+      "Embedding: We developed different variations of our models with a simple lookup table embeddings learned from scratch and using high-performance contextual embeddings, which are ELMo BIBREF11, BERT BIBREF16 and ClinicalBERT BIBREF13 (trained and provided by the authors). Refer to Table TABREF5 for the performance comparisons. We derive embeddings from ELMo by learning a linear combination of its last three layer's hidden states (task-specific fine-tuning BIBREF11). Similarly, for BERT-based embeddings, we take a linear combination of the hidden states from its last four layers, as this combination performs best without increasing the size of the embeddings BIBREF16. Since BERT and ClinicalBERT use word-piece vocabulary and computes sub-word embeddings, we compute word-level embedding by averaging the corresponding sub-word tokens. ELMo and BERT embeddings both have 1024 dimensions, ClinicalBERT have 768 as it is based on BERT base model, and the lookup table have 128 \u2013 higher dimension models leads to overfitting.",
+      "Pertaining Encoder: We trained the PGNet as a summarization task using the clinical summaries and used the trained model to initialize the encoders (and the embeddings) of the corresponding QA models. We use a vocab size of 4073 words, derived from the training dataset with a frequency threshold of 30 for the task. We trained the models using Adagrad optimizer with a learning rate of 0.015, normal gradient clipping set at 2 and trained for around 150000 iterations (stopped using validation dataset). On the summarization task PGNet obtained ROUGE-1 F1 scores of 41.42 with ELMo and 39.15 with BERT embeddings. We compare the effects of pretraining the model in Table: TABREF5, models with `pretrained encoder' had their encoders and embeddings pretrained with the summarization task."
     ],
-    "nav_thinking": "Section 11 explicitly discusses the impact and comparison of ELMo, BERT, and ClinicalBERT embeddings on the extraction tasks. Section 10 is a useful fallback as it mentions that the model variations specifically compare different embedding strategies.",
+    "nav_thinking": "The question asks about the embeddings used in the research. The Abstract mentions 'publicly available embeddings', while the 'Model variations' section explicitly lists and compares specific embeddings like ELMo, BERT, and ClinicalBERT.",
     "groundedness": {
       "score": 1.0,
       "total_spans": 4,
       "matched_spans": 4,
       "matched_list": [
-        "ELMo",
-        "BERT",
-        "ClinicalBERT",
-        "lookup table embeddings"
+        "Simple lookup table embeddings (learned from scratch, 128 dimensions)",
+        "ELMo (1024 dimensions)",
+        "BERT (1024 dimensions)",
+        "ClinicalBERT (768 dimensions)"
       ],
       "unmatched_list": [],
       "context_spans": [
+        "simple lookup table embeddings learned from scratch",
         "ELMo",
         "BERT",
         "ClinicalBERT",
-        "lookup table embedding"
+        "ELMo and BERT embeddings both have 1024 dimensions",
+        "ClinicalBERT have 768",
+        "lookup table have 128",
+        "publicly available embeddings"
       ],
-      "explanation": "All mentioned embeddings are explicitly listed in the provided context passages.",
+      "explanation": "The answer accurately identifies all embeddings and their respective dimensions as explicitly stated in the context passages.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.0216,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.5926,
+      "avg_sensitivity": 0.1258,
+      "most_influential_idx": 3,
+      "baseline_f1": 0.5882,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.0865,
-          "similarity": 0.9135,
-          "answer_without": "The embeddings used are lookup table, ELMo, and BERT embeddings.",
-          "chunk_preview": "Embeddings: On Dosage extraction, in general, ELMo obtains better performance than BERT, refer to Ta..."
+          "sensitivity": 0.1822,
+          "similarity": 0.8178,
+          "answer_without": "The models use the following embeddings:\n*   **Lookup table embeddings** (learned from scratch)\n*   **ELMo** (linear combination of the last three layers)\n*   **BERT** (linear combination of the last four layers)\n*   **ClinicalBERT** (based on the BERT base model)",
+          "chunk_preview": "Extracting relevant information from clinical conversations and providing it to doctors and patients..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "The embeddings used are ELMo, BERT, ClinicalBERT, and lookup table embeddings.",
-          "chunk_preview": "Lookup table embedding performed decently in the frequency extraction task but lags behind in the Do..."
+          "sensitivity": 0.0725,
+          "similarity": 0.9275,
+          "answer_without": "The context mentions the use of the following embeddings:\n*   **Simple lookup table embeddings** (learned from scratch, 128 dimensions)\n*   **ELMo** (1024 dimensions)\n*   **BERT** (1024 dimensions)\n*   **ClinicalBERT** (768 dimensions)",
+          "chunk_preview": "Compared to the baseline, our best-performing models improve the dosage and frequency extractions' R..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "The embeddings used are ELMo, BERT, ClinicalBERT, and lookup table embeddings.",
-          "chunk_preview": "When the network's encoder (and embedding) is pretrained with the summarization task, we 1) see a sm..."
+          "sensitivity": 0.0878,
+          "similarity": 0.9122,
+          "answer_without": "The models use the following embeddings:\n*   **Simple lookup table embeddings** (learned from scratch, 128 dimensions).\n*   **ELMo** (linear combination of the last three layers, 1024 dimensions).\n*   **BERT** (linear combination of the last four layers, 1024 dimensions).\n*   **ClinicalBERT** (based on the BERT base model, 768 dimensions).",
+          "chunk_preview": "We consider QA PGNet and Multi-decoder QA PGNet with lookup table embedding as baseline models and i..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "The embeddings used are ELMo, BERT, ClinicalBERT, and lookup table embeddings.",
-          "chunk_preview": "Instead, we randomly sample the MQAN's predictions from the 10% test dataset and qualitatively evalu..."
+          "sensitivity": 0.2096,
+          "similarity": 0.7904,
+          "answer_without": "The context mentions the use of **publicly available embeddings**, specifically **ELMo** and **BERT**, as well as **lookup table embeddings** for baseline models.",
+          "chunk_preview": "Embedding: We developed different variations of our models with a simple lookup table embeddings lea..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.077,
+          "similarity": 0.923,
+          "answer_without": "The embeddings used are:\n*   **Simple lookup table embeddings** (learned from scratch)\n*   **ELMo**\n*   **BERT**\n*   **ClinicalBERT**",
+          "chunk_preview": "Pertaining Encoder: We trained the PGNet as a summarization task using the clinical summaries and us..."
         }
       ]
     },
-    "f1": 0.5926,
+    "f1": 0.5882,
     "exact_match": 0.0,
-    "gemini_calls": 6,
+    "gemini_calls": 7,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "Embeddings: On Dosage extraction, in general, ELMo obtains better performance than BERT, refer to Table TABREF5. This could be because we concatenated the numbers with a hyphen, and as ELMo uses character-level tokens it can learn the tagging better than BERT, a similar observation is also noted in BIBREF17. On the other hand, on Frequency extraction, without pretraining, ELMo's performance is lagging by a big margin of $\\sim $8.5 ROUGE-1 F1 compared to BERT-based embeddings. Although in cases without encoder pretraining, ClinicalBERT performed the best in the Frequency extraction task (by a small margin), in general, it does not perform as well as BERT. This could also be a reflection of the fact that the language and style of writing used in clinical notes is very different from the way doctors converse with patients and the embedding dimension difference.",
-          "Lookup table embedding performed decently in the frequency extraction task but lags behind in the Dosage extraction task. From the metrics and qualitative inspection, we find that the Frequency extraction is an easier task than the Dosage extraction. This is because, in the conversations, frequency information usually occurs in isolation and near the medications, but a medication's dosage can occur 1) near other medication's dosages, 2) with previous dosages (when a dosage for a medication is revised), and 3) after a large number of words from the medication. Other Variations: Considering various models' performance (without pretraining) and the resource constraint, we choose ELMo and BERT embeddings to analyze the effects of pretraining the encoder.",
-          "When the network's encoder (and embedding) is pretrained with the summarization task, we 1) see a small decrease in the average number of iterations required for training, 2) improvement in individual performances of all models for both the sub-tasks, and 3) get best performance metrics across all variations, refer to Table TABREF5. Both in terms of performance and the training speed, there is no clear winner between shared and multi-decoder approaches. Medication tagging and data augmentation increase the best-performing model's ROUGE-1 F1 score by $\\sim $1.5 for the Dosage extraction task. We also measure the performance of Multitask Question Answering Network (MQAN) BIBREF18 a QA model trained by the authors on the Decathlon multitask challenge. Since MQAN was not trained to produce the output sequence in our MR tags, it would not be fair to compute ROUGE scores.",
-          "Instead, we randomly sample the MQAN's predictions from the 10% test dataset and qualitatively evaluate it. From the evaluations, we find that MQAN can not distinguish between frequency and dosage, and mixed the answers. MQAN correctly predicted the dosage for 29.73% and frequency for 24.24% percent of the medications compared to 84.12% and 76.34% for the encoder pretrained BERT QA PGNet model trained on our dataset. This could be because of the difference in the training dataset, domain and the tasks in the Decathlon challenge compared to ours. Almost all our models perform better than the naive baselines and the ones using lookup table embeddings, and our best performing models outperform them significantly. Among all the variations, the best performing models are ELMo with Multi-decoder (Dosage extraction) and BERT with shared-decoder QA PGNet architecture with pretrained encoder (Frequency extraction). We choose these two models for our subsequent analysis."
+          "Extracting relevant information from clinical conversations and providing it to doctors and patients might help in addressing doctor burnout and patient forgetfulness. In this paper, we focus on extracting the Medication Regimen (dosage and frequency for medications) discussed in a clinical conversation. We frame the problem as a Question Answering (QA) task and perform comparative analysis over: a QA approach, a new combined QA and Information Extraction approach and other baselines. We use a small corpus of 6,692 annotated doctor-patient conversations for the task. Clinical conversation corpora are costly to create, difficult to handle (because of data privacy concerns), and thus `scarce'. We address this data scarcity challenge through data augmentation methods, using publicly available embeddings and pretrain part of the network on a related task of summarization to improve the model's performance.",
+          "Compared to the baseline, our best-performing models improve the dosage and frequency extractions' ROUGE-1 F1 scores from 54.28 and 37.13 to 89.57 and 45.94, respectively. Using our best-performing model, we present the first fully automated system that can extract Medication Regimen (MR) tags from spontaneous doctor-patient conversations with about ~71% accuracy.",
+          "We consider QA PGNet and Multi-decoder QA PGNet with lookup table embedding as baseline models and improve on the baselines with other variations described below. Apart from learning-based baselines, we also create two naive baselines, one each for the Dosage and Frequency extraction tasks. For Dosage extraction, the baseline we consider is `Nearest Number', where we take the number nearest to the Medication Name as the prediction, and `none' if no number is mentioned or if the Medication Name is not detected in the input. For Frequency extraction, the baseline we consider is `Random Top-3' where we predict a random Frequency tag, from top-3 most frequent ones from our dataset - {`none', `daily', `twice a day'}.",
+          "Embedding: We developed different variations of our models with a simple lookup table embeddings learned from scratch and using high-performance contextual embeddings, which are ELMo BIBREF11, BERT BIBREF16 and ClinicalBERT BIBREF13 (trained and provided by the authors). Refer to Table TABREF5 for the performance comparisons. We derive embeddings from ELMo by learning a linear combination of its last three layer's hidden states (task-specific fine-tuning BIBREF11). Similarly, for BERT-based embeddings, we take a linear combination of the hidden states from its last four layers, as this combination performs best without increasing the size of the embeddings BIBREF16. Since BERT and ClinicalBERT use word-piece vocabulary and computes sub-word embeddings, we compute word-level embedding by averaging the corresponding sub-word tokens. ELMo and BERT embeddings both have 1024 dimensions, ClinicalBERT have 768 as it is based on BERT base model, and the lookup table have 128 \u2013 higher dimension models leads to overfitting.",
+          "Pertaining Encoder: We trained the PGNet as a summarization task using the clinical summaries and used the trained model to initialize the encoders (and the embeddings) of the corresponding QA models. We use a vocab size of 4073 words, derived from the training dataset with a frequency threshold of 30 for the task. We trained the models using Adagrad optimizer with a learning rate of 0.015, normal gradient clipping set at 2 and trained for around 150000 iterations (stopped using validation dataset). On the summarization task PGNet obtained ROUGE-1 F1 scores of 41.42 with ELMo and 39.15 with BERT embeddings. We compare the effects of pretraining the model in Table: TABREF5, models with `pretrained encoder' had their encoders and embeddings pretrained with the summarization task."
         ],
-        "answer": "The embeddings used are ELMo, BERT, ClinicalBERT, and lookup table embeddings.",
+        "answer": "The embeddings used include:\n*   **Simple lookup table embeddings** (learned from scratch, 128 dimensions)\n*   **ELMo** (1024 dimensions)\n*   **BERT** (1024 dimensions)\n*   **ClinicalBERT** (768 dimensions)",
         "groundedness": {
           "score": 1.0,
           "total_spans": 4,
           "matched_spans": 4,
           "matched_list": [
-            "ELMo",
-            "BERT",
-            "ClinicalBERT",
-            "lookup table embeddings"
+            "Simple lookup table embeddings (learned from scratch, 128 dimensions)",
+            "ELMo (1024 dimensions)",
+            "BERT (1024 dimensions)",
+            "ClinicalBERT (768 dimensions)"
           ],
           "unmatched_list": [],
           "context_spans": [
+            "simple lookup table embeddings learned from scratch",
             "ELMo",
             "BERT",
             "ClinicalBERT",
-            "lookup table embedding"
+            "ELMo and BERT embeddings both have 1024 dimensions",
+            "ClinicalBERT have 768",
+            "lookup table have 128",
+            "publicly available embeddings"
           ],
-          "explanation": "All mentioned embeddings are explicitly listed in the provided context passages.",
+          "explanation": "The answer accurately identifies all embeddings and their respective dimensions as explicitly stated in the context passages.",
           "passes": true,
           "uncertain": false
         },

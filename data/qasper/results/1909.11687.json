@@ -1,114 +1,133 @@
 [
   {
     "question": "Why are prior knowledge distillation techniques models are ineffective in producing student models with vocabularies different from the original teacher models?",
-    "answer": "Prior knowledge distillation techniques are ineffective because they require the student and teacher models to share the same vocabulary and output space.",
+    "answer": "Prior knowledge distillation techniques are ineffective because they require the student and teacher models to share the same vocabulary and output space. When vocabularies differ, the models tokenize the same words differently, which prevents their outputs from aligning.",
     "ground_truth": "While there has been existing work on reducing NLP model vocabulary sizes BIBREF15, distillation techniques cannot utilize these, since they require the student and teacher models to share the same vocabulary and output space. This profoundly limits their potential to further reduce model sizes.",
-    "tier_used": "fallback",
+    "tier_used": "primary",
     "retrieved_chunks": [
       "Recently, contextual-aware language models such as ELMo BIBREF0, GPT BIBREF1, BERT BIBREF2 and XLNet BIBREF3 have shown to greatly outperform traditional word embedding models including Word2Vec BIBREF4 and GloVe BIBREF5 in a variety of NLP tasks. These pre-trained language models, when fine-tuned on downstream language understanding tasks such as sentiment classification BIBREF6, natural language inference BIBREF7 and reading comprehension BIBREF8, BIBREF9, have achieved state-of-the-art performance. However, the large number of parameters in these models, often above hundreds of millions, makes it impossible to host them on resource-constrained tasks such as doing real-time inference on mobile and edge devices. Besides utilizing model quantization techniques BIBREF10, BIBREF11 which aim to reduce the floating-point accuracy of the parameters, significant recent research has focused on knowledge distillation BIBREF12, BIBREF13 techniques.",
       "Here, the goal is to train a small-footprint student model by borrowing knowledge, such as through a soft predicted label distribution, from a larger pre-trained teacher model. However, a significant bottleneck that has been overlooked by previous efforts is the input vocabulary size and its corresponding word embedding matrix, often accounting for a significant proportion of all model parameters. For instance, the embedding table of the BERTBASE model, comprising over 30K WordPiece tokens BIBREF14, accounts for over $21\\%$ of the model size. While there has been existing work on reducing NLP model vocabulary sizes BIBREF15, distillation techniques cannot utilize these, since they require the student and teacher models to share the same vocabulary and output space. This profoundly limits their potential to further reduce model sizes.",
       "We present two novel ideas to improve the effectiveness of knowledge distillation, in particular for BERT, with the focus on bringing down model sizes to as much as a few mega-bytes. Our model is among the first to propose to use a significantly smaller vocabulary for the student model learned during distillation. In addition, instead of distilling solely on the teacher model's final-layer outputs, our model leverages layer-wise teacher model parameters to directly optimize the parameters of the corresponding layers in the student model. Specifically, our contributions are: Dual Training: Our teacher and student models have different vocabularies and incompatible tokenizations for the same sequence. To address this during distillation, we feed the teacher model a mix of teacher vocabulary-tokenized and student vocabulary-tokenized words within a single sequence.",
-      "Coupled with the masked language modeling task, this encourages an implicit alignment of the teacher and student WordPiece embeddings, since the student vocabulary embedding may be used as context to predict a word tokenized by the teacher vocabulary and vice versa. Shared Variable Projections: To minimize the loss of information from reducing the hidden state dimension, we introduce a separate loss to align the teacher and student models' trainable variables. This allows for more direct layer-wise transfer of knowledge to the student model. Using the combination of dual training and shared variable projections, we train a 12-layer highly-compressed student BERT model, achieving a maximum compression ratio of $\\sim $61.94x (with 48 dimension size) compared to the teacher BERTBASE model. We conduct experiments for measuring both generalized language modeling perspective and for downstream tasks, demonstrating competitive performance with high compression ratios for both families of tasks."
+      "Coupled with the masked language modeling task, this encourages an implicit alignment of the teacher and student WordPiece embeddings, since the student vocabulary embedding may be used as context to predict a word tokenized by the teacher vocabulary and vice versa. Shared Variable Projections: To minimize the loss of information from reducing the hidden state dimension, we introduce a separate loss to align the teacher and student models' trainable variables. This allows for more direct layer-wise transfer of knowledge to the student model. Using the combination of dual training and shared variable projections, we train a 12-layer highly-compressed student BERT model, achieving a maximum compression ratio of $\\sim $61.94x (with 48 dimension size) compared to the teacher BERTBASE model. We conduct experiments for measuring both generalized language modeling perspective and for downstream tasks, demonstrating competitive performance with high compression ratios for both families of tasks.",
+      "We follow the general knowledge distillation paradigm of training a small student model from a large teacher model. Our teacher model is a 12-layer uncased BERTBASE, trained with 30522 WordPiece tokens and 768-dimensional embeddings and hidden states. We denote the teacher model parameters by $\\theta _{t}$. Our student model consists of an equal number of transformer layers with parameters denoted by $\\theta _{s}$, but with a smaller vocabulary as well as embedding/hidden dimensions, illustrated in Figure FIGREF4. Using the same WordPiece algorithm and training corpus as BERT, we obtain a vocabulary of 4928 WordPieces, which we use for the student model. WordPiece tokens BIBREF14 are sub-word units obtained by applying a greedy segmentation algorithm to the training corpus: a desired number (say, $D$) of WordPieces are chosen such that the segmented corpus is minimal in the number of WordPieces used.",
+      "A cursory look at both vocabularies reveals that $93.9\\%$ of the WordPieces in the student vocabulary also exist in the teacher vocabulary, suggesting room for a reduction in the WordPiece vocabulary size from 30K tokens. Since we seek to train a general-purpose student language model, we elect to reuse the teacher model's original training objective to optimize the student model, i.e., masked language modeling and next sentence prediction, before any fine-tuning. In the former task, words in context are randomly masked, and the language model needs to predict those words given the masked context. In the latter task, given a pair of sentences, the language model predicts whether the pair is consistent. However, since the student vocabulary is not a complete subset of the teacher vocabulary, the two vocabularies may tokenize the same words differently.",
+      "As a result, the outputs of the teacher and student model for the masked language modeling task may not align. Even with the high overlap between the two vocabularies, the need to train the student embedding from scratch, and the change in embedding dimension precludes existing knowledge distillation techniques, which rely on the alignment of both models' output spaces. As a result, we explore two alternative approaches that enable implicit transfer of knowledge to the student model, which we describe below."
     ],
-    "nav_thinking": "The abstract explicitly mentions that the paper identifies the limitation of standard knowledge distillation in handling student models with different vocabularies than their teachers. The introduction provides the context for why this is a problem in the field of model compression.",
+    "nav_thinking": "The introduction explicitly mentions the limitation of existing distillation methods regarding shared vocabulary and output space, while the methodology sections (3 and 4) elaborate on the technical challenges of incompatible tokenizations.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 1,
-      "matched_spans": 1,
+      "total_spans": 3,
+      "matched_spans": 3,
       "matched_list": [
-        "Prior knowledge distillation techniques are ineffective because they require the student and teacher models to share the same vocabulary and output space."
+        "require the student and teacher models to share the same vocabulary and output space",
+        "the models tokenize the same words differently",
+        "prevents their outputs from aligning"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "distillation techniques cannot utilize these",
-        "require the student and teacher models to share the same vocabulary and output space"
+        "knowledge distillation",
+        "share the same vocabulary and output space",
+        "different vocabularies and incompatible tokenizations",
+        "tokenize the same words differently",
+        "outputs of the teacher and student model for the masked language modeling task may not align",
+        "alignment of both models' output spaces"
       ],
-      "explanation": "The answer accurately reflects the statement in the second context passage that distillation techniques are limited because they require the student and teacher models to share the same vocabulary and output space.",
+      "explanation": "The answer is fully supported by the context, which explicitly states that distillation requires shared vocabularies and that differing vocabularies lead to misaligned outputs.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.2523,
+      "avg_sensitivity": 0.0601,
       "most_influential_idx": 1,
-      "baseline_f1": 0.5263,
+      "baseline_f1": 0.4638,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.0546,
-          "similarity": 0.9454,
-          "answer_without": "Prior knowledge distillation techniques are ineffective in producing student models with different vocabularies because they require the student and teacher models to share the same vocabulary and output space.",
+          "sensitivity": 0.0611,
+          "similarity": 0.9389,
+          "answer_without": "Prior knowledge distillation techniques are ineffective because they require the student and teacher models to share the same vocabulary and output space. When vocabularies differ, the models may tokenize the same words differently, causing their outputs (such as for masked language modeling) to not align. This lack of alignment in output spaces, along with the need to train student embeddings from scratch, precludes existing techniques.",
           "chunk_preview": "Recently, contextual-aware language models such as ELMo BIBREF0, GPT BIBREF1, BERT BIBREF2 and XLNet..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.9545,
-          "similarity": 0.0455,
-          "answer_without": "Not found in context.",
+          "sensitivity": 0.0981,
+          "similarity": 0.9019,
+          "answer_without": "Prior knowledge distillation techniques are ineffective because they rely on the alignment of both models' output spaces. When vocabularies differ, the models may tokenize the same words differently, causing their outputs (such as for masked language modeling) to not align. Additionally, the need to train student embeddings from scratch and changes in embedding dimensions preclude these existing techniques.",
           "chunk_preview": "Here, the goal is to train a small-footprint student model by borrowing knowledge, such as through a..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "Prior knowledge distillation techniques are ineffective because they require the student and teacher models to share the same vocabulary and output space.",
+          "sensitivity": 0.0352,
+          "similarity": 0.9648,
+          "answer_without": "Prior knowledge distillation techniques are ineffective because they require the student and teacher models to share the same vocabulary and output space. When vocabularies differ, the models' outputs for tasks like masked language modeling may not align, precluding these techniques which rely on the alignment of both models' output spaces.",
           "chunk_preview": "We present two novel ideas to improve the effectiveness of knowledge distillation, in particular for..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "Prior knowledge distillation techniques are ineffective because they require the student and teacher models to share the same vocabulary and output space.",
+          "sensitivity": 0.0366,
+          "similarity": 0.9634,
+          "answer_without": "Prior knowledge distillation techniques are ineffective because they require the student and teacher models to share the same vocabulary and output space. When vocabularies differ, the models may tokenize the same words differently, causing their outputs (such as for masked language modeling) to not align. This lack of alignment in output spaces precludes existing distillation methods.",
           "chunk_preview": "Coupled with the masked language modeling task, this encourages an implicit alignment of the teacher..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.0648,
+          "similarity": 0.9352,
+          "answer_without": "Prior knowledge distillation techniques are ineffective because they require the student and teacher models to share the same vocabulary and output space. When vocabularies differ, the models may tokenize the same words differently, causing their outputs to misalign. Additionally, these techniques rely on the alignment of output spaces, which is precluded by the need to train student embeddings from scratch and changes in embedding dimensions.",
+          "chunk_preview": "We follow the general knowledge distillation paradigm of training a small student model from a large..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.0387,
+          "similarity": 0.9613,
+          "answer_without": "Prior knowledge distillation techniques are ineffective because they require the student and teacher models to share the same vocabulary and output space. They rely on the alignment of both models' output spaces, which is precluded when vocabularies or embedding dimensions differ.",
+          "chunk_preview": "A cursory look at both vocabularies reveals that $93.9\\%$ of the WordPieces in the student vocabular..."
+        },
+        {
+          "chunk_idx": 6,
+          "sensitivity": 0.0862,
+          "similarity": 0.9138,
+          "answer_without": "Prior knowledge distillation techniques are ineffective in this regard because they require the student and teacher models to share the same vocabulary and output space.",
+          "chunk_preview": "As a result, the outputs of the teacher and student model for the masked language modeling task may ..."
         }
       ]
     },
-    "f1": 0.5263,
+    "f1": 0.4638,
     "exact_match": 0.0,
-    "gemini_calls": 7,
+    "gemini_calls": 9,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "Pre-trained deep neural network language models such as ELMo, GPT, BERT and XLNet have recently achieved state-of-the-art performance on a variety of language understanding tasks. However, their size makes them impractical for a number of scenarios, especially on mobile and edge devices. In particular, the input word embedding matrix accounts for a significant proportion of the model's memory footprint, due to the large input vocabulary and embedding dimensions. Knowledge distillation techniques have had success at compressing large neural network models, but they are ineffective at yielding student models with vocabularies different from the original teacher models. We introduce a novel knowledge distillation technique for training a student model with a significantly smaller vocabulary as well as lower embedding and hidden state dimensions. Specifically, we employ a dual-training mechanism that trains the teacher and student models simultaneously to obtain optimal word embeddings for the student vocabulary.",
-          "We combine this approach with learning shared projection matrices that transfer layer-wise knowledge from the teacher model to the student model. Our method is able to compress the BERT_BASE model by more than 60x, with only a minor drop in downstream task metrics, resulting in a language model with a footprint of under 7MB. Experimental results also demonstrate higher compression efficiency and accuracy when compared with other state-of-the-art compression techniques."
-        ],
-        "answer": "Not found in context.",
-        "groundedness": {
-          "score": 0.0,
-          "total_spans": 0,
-          "matched_spans": 0,
-          "matched_list": [],
-          "unmatched_list": [],
-          "context_spans": [],
-          "explanation": "Answer explicitly states the context contains no answer.",
-          "passes": false,
-          "uncertain": false
-        },
-        "passed": false
-      },
-      {
-        "tier": "fallback",
-        "chunks": [
           "Recently, contextual-aware language models such as ELMo BIBREF0, GPT BIBREF1, BERT BIBREF2 and XLNet BIBREF3 have shown to greatly outperform traditional word embedding models including Word2Vec BIBREF4 and GloVe BIBREF5 in a variety of NLP tasks. These pre-trained language models, when fine-tuned on downstream language understanding tasks such as sentiment classification BIBREF6, natural language inference BIBREF7 and reading comprehension BIBREF8, BIBREF9, have achieved state-of-the-art performance. However, the large number of parameters in these models, often above hundreds of millions, makes it impossible to host them on resource-constrained tasks such as doing real-time inference on mobile and edge devices. Besides utilizing model quantization techniques BIBREF10, BIBREF11 which aim to reduce the floating-point accuracy of the parameters, significant recent research has focused on knowledge distillation BIBREF12, BIBREF13 techniques.",
           "Here, the goal is to train a small-footprint student model by borrowing knowledge, such as through a soft predicted label distribution, from a larger pre-trained teacher model. However, a significant bottleneck that has been overlooked by previous efforts is the input vocabulary size and its corresponding word embedding matrix, often accounting for a significant proportion of all model parameters. For instance, the embedding table of the BERTBASE model, comprising over 30K WordPiece tokens BIBREF14, accounts for over $21\\%$ of the model size. While there has been existing work on reducing NLP model vocabulary sizes BIBREF15, distillation techniques cannot utilize these, since they require the student and teacher models to share the same vocabulary and output space. This profoundly limits their potential to further reduce model sizes.",
           "We present two novel ideas to improve the effectiveness of knowledge distillation, in particular for BERT, with the focus on bringing down model sizes to as much as a few mega-bytes. Our model is among the first to propose to use a significantly smaller vocabulary for the student model learned during distillation. In addition, instead of distilling solely on the teacher model's final-layer outputs, our model leverages layer-wise teacher model parameters to directly optimize the parameters of the corresponding layers in the student model. Specifically, our contributions are: Dual Training: Our teacher and student models have different vocabularies and incompatible tokenizations for the same sequence. To address this during distillation, we feed the teacher model a mix of teacher vocabulary-tokenized and student vocabulary-tokenized words within a single sequence.",
-          "Coupled with the masked language modeling task, this encourages an implicit alignment of the teacher and student WordPiece embeddings, since the student vocabulary embedding may be used as context to predict a word tokenized by the teacher vocabulary and vice versa. Shared Variable Projections: To minimize the loss of information from reducing the hidden state dimension, we introduce a separate loss to align the teacher and student models' trainable variables. This allows for more direct layer-wise transfer of knowledge to the student model. Using the combination of dual training and shared variable projections, we train a 12-layer highly-compressed student BERT model, achieving a maximum compression ratio of $\\sim $61.94x (with 48 dimension size) compared to the teacher BERTBASE model. We conduct experiments for measuring both generalized language modeling perspective and for downstream tasks, demonstrating competitive performance with high compression ratios for both families of tasks."
+          "Coupled with the masked language modeling task, this encourages an implicit alignment of the teacher and student WordPiece embeddings, since the student vocabulary embedding may be used as context to predict a word tokenized by the teacher vocabulary and vice versa. Shared Variable Projections: To minimize the loss of information from reducing the hidden state dimension, we introduce a separate loss to align the teacher and student models' trainable variables. This allows for more direct layer-wise transfer of knowledge to the student model. Using the combination of dual training and shared variable projections, we train a 12-layer highly-compressed student BERT model, achieving a maximum compression ratio of $\\sim $61.94x (with 48 dimension size) compared to the teacher BERTBASE model. We conduct experiments for measuring both generalized language modeling perspective and for downstream tasks, demonstrating competitive performance with high compression ratios for both families of tasks.",
+          "We follow the general knowledge distillation paradigm of training a small student model from a large teacher model. Our teacher model is a 12-layer uncased BERTBASE, trained with 30522 WordPiece tokens and 768-dimensional embeddings and hidden states. We denote the teacher model parameters by $\\theta _{t}$. Our student model consists of an equal number of transformer layers with parameters denoted by $\\theta _{s}$, but with a smaller vocabulary as well as embedding/hidden dimensions, illustrated in Figure FIGREF4. Using the same WordPiece algorithm and training corpus as BERT, we obtain a vocabulary of 4928 WordPieces, which we use for the student model. WordPiece tokens BIBREF14 are sub-word units obtained by applying a greedy segmentation algorithm to the training corpus: a desired number (say, $D$) of WordPieces are chosen such that the segmented corpus is minimal in the number of WordPieces used.",
+          "A cursory look at both vocabularies reveals that $93.9\\%$ of the WordPieces in the student vocabulary also exist in the teacher vocabulary, suggesting room for a reduction in the WordPiece vocabulary size from 30K tokens. Since we seek to train a general-purpose student language model, we elect to reuse the teacher model's original training objective to optimize the student model, i.e., masked language modeling and next sentence prediction, before any fine-tuning. In the former task, words in context are randomly masked, and the language model needs to predict those words given the masked context. In the latter task, given a pair of sentences, the language model predicts whether the pair is consistent. However, since the student vocabulary is not a complete subset of the teacher vocabulary, the two vocabularies may tokenize the same words differently.",
+          "As a result, the outputs of the teacher and student model for the masked language modeling task may not align. Even with the high overlap between the two vocabularies, the need to train the student embedding from scratch, and the change in embedding dimension precludes existing knowledge distillation techniques, which rely on the alignment of both models' output spaces. As a result, we explore two alternative approaches that enable implicit transfer of knowledge to the student model, which we describe below."
         ],
-        "answer": "Prior knowledge distillation techniques are ineffective because they require the student and teacher models to share the same vocabulary and output space.",
+        "answer": "Prior knowledge distillation techniques are ineffective because they require the student and teacher models to share the same vocabulary and output space. When vocabularies differ, the models tokenize the same words differently, which prevents their outputs from aligning.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 1,
-          "matched_spans": 1,
+          "total_spans": 3,
+          "matched_spans": 3,
           "matched_list": [
-            "Prior knowledge distillation techniques are ineffective because they require the student and teacher models to share the same vocabulary and output space."
+            "require the student and teacher models to share the same vocabulary and output space",
+            "the models tokenize the same words differently",
+            "prevents their outputs from aligning"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "distillation techniques cannot utilize these",
-            "require the student and teacher models to share the same vocabulary and output space"
+            "knowledge distillation",
+            "share the same vocabulary and output space",
+            "different vocabularies and incompatible tokenizations",
+            "tokenize the same words differently",
+            "outputs of the teacher and student model for the masked language modeling task may not align",
+            "alignment of both models' output spaces"
           ],
-          "explanation": "The answer accurately reflects the statement in the second context passage that distillation techniques are limited because they require the student and teacher models to share the same vocabulary and output space.",
+          "explanation": "The answer is fully supported by the context, which explicitly states that distillation requires shared vocabularies and that differing vocabularies lead to misaligned outputs.",
           "passes": true,
           "uncertain": false
         },
@@ -118,70 +137,97 @@
   },
   {
     "question": "What state-of-the-art compression techniques were used in the comparison?",
-    "answer": "The state-of-the-art compression techniques mentioned are model quantization and knowledge distillation.",
+    "answer": "The state-of-the-art compression techniques used in the comparison include:\n\n*   **Patient Knowledge Distillation (PKD):** Distilling a 12-layer BERTBASE model into 3 and 6-layer models using hidden states.\n*   **NoKD:** A baseline model trained from scratch without knowledge distillation.\n*   **DualTrain:** Dual training of teacher and student vocabularies.\n*   **DualTrain + SharedProjDown:** Dual training with down-projection of teacher model parameters.\n*   **DualTrain + SharedProjUp:** Dual training with up-projection of teacher model parameters.",
     "ground_truth": "baseline without knowledge distillation (termed NoKD) Patient Knowledge Distillation (PKD)",
-    "tier_used": "fallback",
+    "tier_used": "primary",
     "retrieved_chunks": [
-      "Recently, contextual-aware language models such as ELMo BIBREF0, GPT BIBREF1, BERT BIBREF2 and XLNet BIBREF3 have shown to greatly outperform traditional word embedding models including Word2Vec BIBREF4 and GloVe BIBREF5 in a variety of NLP tasks. These pre-trained language models, when fine-tuned on downstream language understanding tasks such as sentiment classification BIBREF6, natural language inference BIBREF7 and reading comprehension BIBREF8, BIBREF9, have achieved state-of-the-art performance. However, the large number of parameters in these models, often above hundreds of millions, makes it impossible to host them on resource-constrained tasks such as doing real-time inference on mobile and edge devices. Besides utilizing model quantization techniques BIBREF10, BIBREF11 which aim to reduce the floating-point accuracy of the parameters, significant recent research has focused on knowledge distillation BIBREF12, BIBREF13 techniques.",
-      "Here, the goal is to train a small-footprint student model by borrowing knowledge, such as through a soft predicted label distribution, from a larger pre-trained teacher model. However, a significant bottleneck that has been overlooked by previous efforts is the input vocabulary size and its corresponding word embedding matrix, often accounting for a significant proportion of all model parameters. For instance, the embedding table of the BERTBASE model, comprising over 30K WordPiece tokens BIBREF14, accounts for over $21\\%$ of the model size. While there has been existing work on reducing NLP model vocabulary sizes BIBREF15, distillation techniques cannot utilize these, since they require the student and teacher models to share the same vocabulary and output space. This profoundly limits their potential to further reduce model sizes.",
-      "We present two novel ideas to improve the effectiveness of knowledge distillation, in particular for BERT, with the focus on bringing down model sizes to as much as a few mega-bytes. Our model is among the first to propose to use a significantly smaller vocabulary for the student model learned during distillation. In addition, instead of distilling solely on the teacher model's final-layer outputs, our model leverages layer-wise teacher model parameters to directly optimize the parameters of the corresponding layers in the student model. Specifically, our contributions are: Dual Training: Our teacher and student models have different vocabularies and incompatible tokenizations for the same sequence. To address this during distillation, we feed the teacher model a mix of teacher vocabulary-tokenized and student vocabulary-tokenized words within a single sequence.",
-      "Coupled with the masked language modeling task, this encourages an implicit alignment of the teacher and student WordPiece embeddings, since the student vocabulary embedding may be used as context to predict a word tokenized by the teacher vocabulary and vice versa. Shared Variable Projections: To minimize the loss of information from reducing the hidden state dimension, we introduce a separate loss to align the teacher and student models' trainable variables. This allows for more direct layer-wise transfer of knowledge to the student model. Using the combination of dual training and shared variable projections, we train a 12-layer highly-compressed student BERT model, achieving a maximum compression ratio of $\\sim $61.94x (with 48 dimension size) compared to the teacher BERTBASE model. We conduct experiments for measuring both generalized language modeling perspective and for downstream tasks, demonstrating competitive performance with high compression ratios for both families of tasks."
+      "Research in neural network model compression has been concomitant with the rise in popularity of neural networks themselves, since these models have often been memory-intensive for the hardware of their time. Work in model compression for NLP applications falls broadly into four categories: matrix approximation, parameter pruning/sharing, weight quantization and knowledge distillation. A family of approaches BIBREF16, BIBREF17 seeks to compress the matrix parameters of the models by low-rank approximation i.e. the full-rank matrix parameter is approximated using multiple low-rank matrices, thereby reducing the effective number of model parameters. Another line of work explores parameter pruning and sharing-based methods BIBREF18, BIBREF19, BIBREF20, BIBREF21, which explore the redundancy in model parameters and try to remove redundant weights as well as neurons, for a variety of neural network architectures. Model weight quantization techniques BIBREF22, BIBREF23, BIBREF24, BIBREF25 focus on mapping model weights to lower-precision integers and floating-point numbers.",
+      "These can be especially effective with hardware supporting efficient low-precision calculations. More recently, BIBREF26 apply quantization to BERT-based transformer models. Knowledge distillation BIBREF12, BIBREF13 differs from the other discussed approaches: the smaller student model may be parametrized differently from the bigger teacher model, affording more modeling freedom. Teaching a student model to match the soft output label distributions from a larger model alongside the hard ground-truth distribution works well for many tasks, such as machine translation BIBREF27 and language modeling BIBREF28. Not limited to the teacher model outputs, some approaches perform knowledge distillation via attention transfer BIBREF29, or via feature maps or intermediate model outputs BIBREF30, BIBREF31, BIBREF32. More relevant to current work, BIBREF33 and BIBREF34 employ variants of these techniques to BERT model compression by reducing the number of transformer layers.",
+      "However, as explained before, these approaches are not immediately applicable to our setting due to incompatible teacher and student model vocabularies, and do not focus sufficiently on the embedding matrix size BIBREF35.",
+      "We evaluate three variants of our distilled student models: with only dual training of the teacher and student vocabularies (DualTrain) and with dual training along with down-projection (DualTrain + SharedProjDown) or up-projection (DualTrain + SharedProjUp) of the teacher model parameters. For each of these configurations, we train student models with embedding and hidden dimensions 48, 96 and 192, for 9 total variants, each using a compact 5K-WordPiece vocabulary. Table TABREF14 presents some statistics on these models' sizes: our smallest model contains two orders of magnitude fewer parameters, and requires only 1% floating-point operations when compared to the BERTBASE model. For the language modeling evaluation, we also evaluate a baseline without knowledge distillation (termed NoKD), with a model parameterized identically to the distilled student models but trained directly on the teacher model objective from scratch.",
+      "For downstream tasks, we compare with NoKD as well as Patient Knowledge Distillation (PKD) from BIBREF34, who distill the 12-layer BERTBASE model into 3 and 6-layer BERT models by using the teacher model's hidden states."
     ],
-    "nav_thinking": "The 'Related Work' section categorizes existing compression techniques, while the 'Experiments ::: Models and Baselines' section describes the specific baselines used for comparison in this study.",
+    "nav_thinking": "The question asks for state-of-the-art compression techniques used in the comparison. Section 10 (Models and Baselines) explicitly lists the baselines used for comparison, and Section 2 (Related Work) provides context on existing compression categories like Q-BERT and PKD.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 2,
-      "matched_spans": 2,
+      "total_spans": 10,
+      "matched_spans": 10,
       "matched_list": [
-        "model quantization",
-        "knowledge distillation"
+        "Patient Knowledge Distillation (PKD)",
+        "Distilling a 12-layer BERTBASE model into 3 and 6-layer models using hidden states",
+        "NoKD",
+        "baseline model trained from scratch without knowledge distillation",
+        "DualTrain",
+        "DualTrain + SharedProjDown",
+        "DualTrain + SharedProjUp",
+        "Dual training of teacher and student vocabularies",
+        "Dual training with down-projection of teacher model parameters",
+        "Dual training with up-projection of teacher model parameters"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "model quantization techniques",
-        "knowledge distillation"
+        "Patient Knowledge Distillation (PKD)",
+        "12-layer BERTBASE model",
+        "3 and 6-layer BERT models",
+        "hidden states",
+        "NoKD",
+        "baseline without knowledge distillation",
+        "trained directly on the teacher model objective from scratch",
+        "DualTrain",
+        "DualTrain + SharedProjDown",
+        "DualTrain + SharedProjUp",
+        "dual training of the teacher and student vocabularies",
+        "down-projection of the teacher model parameters",
+        "up-projection of the teacher model parameters"
       ],
-      "explanation": "The answer correctly identifies the two compression techniques explicitly mentioned in the context as the focus of recent research.",
+      "explanation": "All claims in the answer regarding the compression techniques and their descriptions are directly supported by the provided context passages.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.4538,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.1905,
+      "avg_sensitivity": 0.2083,
+      "most_influential_idx": 3,
+      "baseline_f1": 0.2545,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 1.0,
-          "similarity": 0.0,
-          "answer_without": "Not found in context.",
-          "chunk_preview": "Recently, contextual-aware language models such as ELMo BIBREF0, GPT BIBREF1, BERT BIBREF2 and XLNet..."
+          "sensitivity": 0.1066,
+          "similarity": 0.8934,
+          "answer_without": "The state-of-the-art compression techniques used in the comparison include:\n\n*   **Patient Knowledge Distillation (PKD)**\n*   **Dual training** of teacher and student vocabularies (**DualTrain**)\n*   **Dual training with down-projection** of teacher model parameters (**DualTrain + SharedProjDown**)\n*   **Dual training with up-projection** of teacher model parameters (**DualTrain + SharedProjUp**)\n*   **NoKD** (a baseline without knowledge distillation)",
+          "chunk_preview": "Research in neural network model compression has been concomitant with the rise in popularity of neu..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.4076,
-          "similarity": 0.5924,
-          "answer_without": "Model quantization and knowledge distillation.",
-          "chunk_preview": "Here, the goal is to train a small-footprint student model by borrowing knowledge, such as through a..."
+          "sensitivity": 0.2752,
+          "similarity": 0.7248,
+          "answer_without": "The state-of-the-art compression techniques used in the comparison are **Patient Knowledge Distillation (PKD)** and a baseline without knowledge distillation termed **NoKD**.",
+          "chunk_preview": "These can be especially effective with hardware supporting efficient low-precision calculations. Mor..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "The state-of-the-art compression techniques mentioned are model quantization and knowledge distillation.",
-          "chunk_preview": "We present two novel ideas to improve the effectiveness of knowledge distillation, in particular for..."
+          "sensitivity": 0.1327,
+          "similarity": 0.8673,
+          "answer_without": "The state-of-the-art compression techniques used in the comparison include:\n\n*   **Dual training** of teacher and student vocabularies (**DualTrain**)\n*   **Dual training with down-projection** of teacher model parameters (**DualTrain + SharedProjDown**)\n*   **Dual training with up-projection** of teacher model parameters (**DualTrain + SharedProjUp**)\n*   **Patient Knowledge Distillation (PKD)**\n*   **No knowledge distillation (NoKD)** (used as a baseline)",
+          "chunk_preview": "However, as explained before, these approaches are not immediately applicable to our setting due to ..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.4076,
-          "similarity": 0.5924,
-          "answer_without": "Model quantization and knowledge distillation.",
-          "chunk_preview": "Coupled with the masked language modeling task, this encourages an implicit alignment of the teacher..."
+          "sensitivity": 0.3304,
+          "similarity": 0.6696,
+          "answer_without": "The state-of-the-art compression techniques used in the comparison are NoKD and Patient Knowledge Distillation (PKD).",
+          "chunk_preview": "We evaluate three variants of our distilled student models: with only dual training of the teacher a..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.1964,
+          "similarity": 0.8036,
+          "answer_without": "The comparison used variants of **knowledge distillation**, specifically:\n\n*   **Dual training** of teacher and student vocabularies (**DualTrain**).\n*   Dual training with **down-projection** of teacher model parameters (**DualTrain + SharedProjDown**).\n*   Dual training with **up-projection** of teacher model parameters (**DualTrain + SharedProjUp**).\n*   A baseline without knowledge distillation (**NoKD**).\n\nThe context also mentions broad categories of state-of-the-art compression including matrix approximation, parameter pruning/sharing, and weight quantization, but notes these were not immediately applicable to the specific setting.",
+          "chunk_preview": "For downstream tasks, we compare with NoKD as well as Patient Knowledge Distillation (PKD) from BIBR..."
         }
       ]
     },
-    "f1": 0.1905,
+    "f1": 0.2545,
     "exact_match": 0.0,
     "gemini_calls": 7,
     "trial_history": [
@@ -194,43 +240,40 @@
           "We evaluate three variants of our distilled student models: with only dual training of the teacher and student vocabularies (DualTrain) and with dual training along with down-projection (DualTrain + SharedProjDown) or up-projection (DualTrain + SharedProjUp) of the teacher model parameters. For each of these configurations, we train student models with embedding and hidden dimensions 48, 96 and 192, for 9 total variants, each using a compact 5K-WordPiece vocabulary. Table TABREF14 presents some statistics on these models' sizes: our smallest model contains two orders of magnitude fewer parameters, and requires only 1% floating-point operations when compared to the BERTBASE model. For the language modeling evaluation, we also evaluate a baseline without knowledge distillation (termed NoKD), with a model parameterized identically to the distilled student models but trained directly on the teacher model objective from scratch.",
           "For downstream tasks, we compare with NoKD as well as Patient Knowledge Distillation (PKD) from BIBREF34, who distill the 12-layer BERTBASE model into 3 and 6-layer BERT models by using the teacher model's hidden states."
         ],
-        "answer": "Not found in context.",
-        "groundedness": {
-          "score": 0.0,
-          "total_spans": 0,
-          "matched_spans": 0,
-          "matched_list": [],
-          "unmatched_list": [],
-          "context_spans": [],
-          "explanation": "Answer explicitly states the context contains no answer.",
-          "passes": false,
-          "uncertain": false
-        },
-        "passed": false
-      },
-      {
-        "tier": "fallback",
-        "chunks": [
-          "Recently, contextual-aware language models such as ELMo BIBREF0, GPT BIBREF1, BERT BIBREF2 and XLNet BIBREF3 have shown to greatly outperform traditional word embedding models including Word2Vec BIBREF4 and GloVe BIBREF5 in a variety of NLP tasks. These pre-trained language models, when fine-tuned on downstream language understanding tasks such as sentiment classification BIBREF6, natural language inference BIBREF7 and reading comprehension BIBREF8, BIBREF9, have achieved state-of-the-art performance. However, the large number of parameters in these models, often above hundreds of millions, makes it impossible to host them on resource-constrained tasks such as doing real-time inference on mobile and edge devices. Besides utilizing model quantization techniques BIBREF10, BIBREF11 which aim to reduce the floating-point accuracy of the parameters, significant recent research has focused on knowledge distillation BIBREF12, BIBREF13 techniques.",
-          "Here, the goal is to train a small-footprint student model by borrowing knowledge, such as through a soft predicted label distribution, from a larger pre-trained teacher model. However, a significant bottleneck that has been overlooked by previous efforts is the input vocabulary size and its corresponding word embedding matrix, often accounting for a significant proportion of all model parameters. For instance, the embedding table of the BERTBASE model, comprising over 30K WordPiece tokens BIBREF14, accounts for over $21\\%$ of the model size. While there has been existing work on reducing NLP model vocabulary sizes BIBREF15, distillation techniques cannot utilize these, since they require the student and teacher models to share the same vocabulary and output space. This profoundly limits their potential to further reduce model sizes.",
-          "We present two novel ideas to improve the effectiveness of knowledge distillation, in particular for BERT, with the focus on bringing down model sizes to as much as a few mega-bytes. Our model is among the first to propose to use a significantly smaller vocabulary for the student model learned during distillation. In addition, instead of distilling solely on the teacher model's final-layer outputs, our model leverages layer-wise teacher model parameters to directly optimize the parameters of the corresponding layers in the student model. Specifically, our contributions are: Dual Training: Our teacher and student models have different vocabularies and incompatible tokenizations for the same sequence. To address this during distillation, we feed the teacher model a mix of teacher vocabulary-tokenized and student vocabulary-tokenized words within a single sequence.",
-          "Coupled with the masked language modeling task, this encourages an implicit alignment of the teacher and student WordPiece embeddings, since the student vocabulary embedding may be used as context to predict a word tokenized by the teacher vocabulary and vice versa. Shared Variable Projections: To minimize the loss of information from reducing the hidden state dimension, we introduce a separate loss to align the teacher and student models' trainable variables. This allows for more direct layer-wise transfer of knowledge to the student model. Using the combination of dual training and shared variable projections, we train a 12-layer highly-compressed student BERT model, achieving a maximum compression ratio of $\\sim $61.94x (with 48 dimension size) compared to the teacher BERTBASE model. We conduct experiments for measuring both generalized language modeling perspective and for downstream tasks, demonstrating competitive performance with high compression ratios for both families of tasks."
-        ],
-        "answer": "The state-of-the-art compression techniques mentioned are model quantization and knowledge distillation.",
+        "answer": "The state-of-the-art compression techniques used in the comparison include:\n\n*   **Patient Knowledge Distillation (PKD):** Distilling a 12-layer BERTBASE model into 3 and 6-layer models using hidden states.\n*   **NoKD:** A baseline model trained from scratch without knowledge distillation.\n*   **DualTrain:** Dual training of teacher and student vocabularies.\n*   **DualTrain + SharedProjDown:** Dual training with down-projection of teacher model parameters.\n*   **DualTrain + SharedProjUp:** Dual training with up-projection of teacher model parameters.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 2,
-          "matched_spans": 2,
+          "total_spans": 10,
+          "matched_spans": 10,
           "matched_list": [
-            "model quantization",
-            "knowledge distillation"
+            "Patient Knowledge Distillation (PKD)",
+            "Distilling a 12-layer BERTBASE model into 3 and 6-layer models using hidden states",
+            "NoKD",
+            "baseline model trained from scratch without knowledge distillation",
+            "DualTrain",
+            "DualTrain + SharedProjDown",
+            "DualTrain + SharedProjUp",
+            "Dual training of teacher and student vocabularies",
+            "Dual training with down-projection of teacher model parameters",
+            "Dual training with up-projection of teacher model parameters"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "model quantization techniques",
-            "knowledge distillation"
+            "Patient Knowledge Distillation (PKD)",
+            "12-layer BERTBASE model",
+            "3 and 6-layer BERT models",
+            "hidden states",
+            "NoKD",
+            "baseline without knowledge distillation",
+            "trained directly on the teacher model objective from scratch",
+            "DualTrain",
+            "DualTrain + SharedProjDown",
+            "DualTrain + SharedProjUp",
+            "dual training of the teacher and student vocabularies",
+            "down-projection of the teacher model parameters",
+            "up-projection of the teacher model parameters"
           ],
-          "explanation": "The answer correctly identifies the two compression techniques explicitly mentioned in the context as the focus of recent research.",
+          "explanation": "All claims in the answer regarding the compression techniques and their descriptions are directly supported by the provided context passages.",
           "passes": true,
           "uncertain": false
         },

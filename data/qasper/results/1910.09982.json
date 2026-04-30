@@ -51,7 +51,7 @@
       "It features two complimentary tasks: Given a free-text article, identify the propagandist text spans. Given a text span already flagged as propagandist and its context, identify the specific propaganda technique it contains. This setting would allow participants to focus their efforts on binary sequence labeling for Task 1 and on multi-class classification for Task 2.",
       "This research is part of the Propaganda Analysis Project, which is framed within the Tanbih project. The Tanbih project aims to limit the effect of \u201cfake news\u201d, propaganda, and media bias by making users aware of what they are reading, thus promoting media literacy and critical thinking, which is arguably the best way to address disinformation and \u201cfake news.\u201d The project is developed in collaboration between the Qatar Computing Research Institute (QCRI), HBKU and the MIT Computer Science and Artificial Intelligence Laboratory (CSAIL). The corpus for the task was annotated by A Data Pro, a company that performs high-quality manual annotations."
     ],
-    "nav_thinking": "The paper map explicitly lists 18 sections (1910.09982_sec_4 through 1910.09982_sec_21) that define each of the 18 propaganda techniques individually. Section 3 serves as the introductory overview for these techniques.",
+    "nav_thinking": "The question asks for the 18 propaganda techniques. Sections 4 through 21 are explicitly titled with the names of these 18 techniques, and Section 3 introduces them as a group.",
     "groundedness": {
       "score": 0.0,
       "total_spans": 0,
@@ -81,24 +81,9 @@
       {
         "tier": "primary",
         "chunks": [
-          "Using words/phrases with strong emotional implications (positive or negative) to influence an audience BIBREF11.",
-          "Labeling the object of the propaganda as something the target audience fears, hates, finds undesirable or otherwise loves or praises BIBREF12.",
-          "Repeating the same message over and over again, so that the audience will eventually accept it BIBREF13, BIBREF12.",
-          "Either representing something in an excessive manner: making things larger, better, worse, or making something seem less important or smaller than it actually is BIBREF14, e.g., saying that an insult was just a joke.",
-          "Questioning the credibility of someone or something.",
-          "Seeking to build support for an idea by instilling anxiety and/or panic in the population towards an alternative, possibly based on preconceived judgments.",
-          "Playing on strong national feeling (or with respect to a group, e.g., race, gender, political preference) to justify or promote an action or idea BIBREF15.",
-          "Assuming one cause when there are multiple causes behind an issue. We include scapegoating as well: the transfer of the blame to one person or group of people without investigating the complexities of an issue.",
-          "A brief and striking phrase that may include labeling and stereotyping. Slogans tend to act as emotional appeals BIBREF16.",
-          "Stating that a claim is true simply because a valid authority/expert on the issue supports it, without any other supporting evidence BIBREF17. We include the special case where the reference is not an authority/expert, although it is referred to as testimonial in the literature BIBREF14.",
-          "Presenting two alternative options as the only possibilities, when in fact more possibilities exist BIBREF13. As an extreme case, telling the audience exactly what actions to take, eliminating any other possible choice (dictatorship).",
-          "Words or phrases that discourage critical thought and meaningful discussion about a given topic. They are typically short and generic sentences that offer seemingly simple answers to complex questions or that distract attention away from other lines of thought BIBREF18.",
-          "Discredit an opponent's position by charging them with hypocrisy without directly disproving their argument BIBREF19.",
-          "Persuading an audience to disapprove an action or idea by suggesting that the idea is popular with groups hated in contempt by the target audience. It can refer to any person or concept with a negative connotation BIBREF20.",
-          "Introducing irrelevant material to the issue being discussed, so that everyone's attention is diverted away from the points made BIBREF11. Those subjected to a red herring argument are led away from the issue that had been the focus of the discussion and urged to follow an observation or claim that may be associated with the original claim, but is not highly relevant to the issue in dispute BIBREF20.",
-          "Attempting to persuade the target audience to join in and take the course of action because \u201ceveryone else is taking the same action\u201d BIBREF15.",
-          "Using deliberately unclear words, to let the audience have its own interpretation BIBREF21, BIBREF11. For instance, when an unclear phrase with multiple possible meanings is used within the argument and, therefore, it does not really support the conclusion.",
-          "When an opponent's proposition is substituted with a similar one which is then refuted in place of the original BIBREF22."
+          "Propaganda uses psychological and rhetorical techniques to achieve its objective. Such techniques include the use of logical fallacies and appeal to emotions. For the shared task, we use 18 techniques that can be found in news articles and can be judged intrinsically, without the need to retrieve supporting information from external resources. We refer the reader to BIBREF10 for more details on the propaganda techniques; below we report the list of techniques:",
+          "The input for both tasks consists of news articles in free-text format, collected from 36 propagandist and 12 non-propagandist news outlets and then annotated by professional annotators. More details about the data collection and the annotation, as well as statistics about the corpus can be found in BIBREF10, where an earlier version of the corpus is described, which includes 450 news articles. We further annotated 47 additional articles for the purpose of the shared task using the same protocol and the same annotators. The training, the development, and the test partitions of the corpus used for the shared task consist of 350, 61, and 86 articles and of 16,965, 2,235, and 3,526 sentences, respectively. Figure FIGREF15 shows an annotated example, which contains several propaganda techniques. For example, the fragment babies on line 1 is an instance of both Name_Calling and Labeling.",
+          "Note that the fragment not looking as though Trump killed his grandma on line 4 is an instance of Exaggeration_or_Minimisation and it overlaps with the fragment killed his grandma, which is an instance of Loaded_Language. Table TABREF23 reports the total number of instances per technique and the percentage with respect to the total number of annotations, for the training and for the development sets."
         ],
         "answer": "Not found in context.",
         "groundedness": {
@@ -117,7 +102,7 @@
       {
         "tier": "fallback",
         "chunks": [
-          "Propaganda uses psychological and rhetorical techniques to achieve its objective. Such techniques include the use of logical fallacies and appeal to emotions. For the shared task, we use 18 techniques that can be found in news articles and can be judged intrinsically, without the need to retrieve supporting information from external resources. We refer the reader to BIBREF10 for more details on the propaganda techniques; below we report the list of techniques:"
+          "We present the shared task on Fine-Grained Propaganda Detection, which was organized as part of the NLP4IF workshop at EMNLP-IJCNLP 2019. There were two subtasks. FLC is a fragment-level task that asks for the identification of propagandist text fragments in a news article and also for the prediction of the specific propaganda technique used in each such fragment (18-way classification task). SLC is a sentence-level binary classification task asking to detect the sentences that contain propaganda. A total of 12 teams submitted systems for the FLC task, 25 teams did so for the SLC task, and 14 teams eventually submitted a system description paper. For both subtasks, most systems managed to beat the baseline by a sizable margin. The leaderboard and the data from the competition are available at this http URL."
         ],
         "answer": "Not found in context.",
         "groundedness": {
@@ -200,57 +185,64 @@
   },
   {
     "question": "What dataset was used?",
-    "answer": "A corpus of news articles collected from 36 propagandist and 12 non-propagandist news outlets, consisting of 497 articles in total (450 from an earlier version plus 47 additional articles).",
+    "answer": "A corpus of news articles from 36 propagandist and 12 non-propagandist news outlets, annotated for propaganda techniques (an earlier version is described in BIBREF10).",
     "ground_truth": "news articles in free-text format",
     "tier_used": "primary",
     "retrieved_chunks": [
       "The input for both tasks consists of news articles in free-text format, collected from 36 propagandist and 12 non-propagandist news outlets and then annotated by professional annotators. More details about the data collection and the annotation, as well as statistics about the corpus can be found in BIBREF10, where an earlier version of the corpus is described, which includes 450 news articles. We further annotated 47 additional articles for the purpose of the shared task using the same protocol and the same annotators. The training, the development, and the test partitions of the corpus used for the shared task consist of 350, 61, and 86 articles and of 16,965, 2,235, and 3,526 sentences, respectively. Figure FIGREF15 shows an annotated example, which contains several propaganda techniques. For example, the fragment babies on line 1 is an instance of both Name_Calling and Labeling.",
       "Note that the fragment not looking as though Trump killed his grandma on line 4 is an instance of Exaggeration_or_Minimisation and it overlaps with the fragment killed his grandma, which is an instance of Loaded_Language. Table TABREF23 reports the total number of instances per technique and the percentage with respect to the total number of annotations, for the training and for the development sets."
     ],
-    "nav_thinking": "The 'Data' section explicitly describes the composition of the dataset, including the number of articles and sentences used for training, development, and testing.",
+    "nav_thinking": "Section 25 is explicitly titled 'Data' and provides detailed statistics and sources for the dataset used in the shared task. Section 2 (Related Work) provides additional context by identifying the dataset as an extension of a specific previously published corpus.",
     "groundedness": {
-      "score": 0.6667,
-      "total_spans": 3,
-      "matched_spans": 2,
+      "score": 1.0,
+      "total_spans": 4,
+      "matched_spans": 4,
       "matched_list": [
-        "collected from 36 propagandist and 12 non-propagandist news outlets",
-        "450 from an earlier version plus 47 additional articles"
-      ],
-      "unmatched_list": [
-        "consisting of 497 articles in total"
-      ],
-      "context_spans": [
+        "corpus of news articles",
         "36 propagandist and 12 non-propagandist news outlets",
-        "earlier version of the corpus... includes 450 news articles",
-        "annotated 47 additional articles"
+        "annotated for propaganda techniques",
+        "earlier version is described in BIBREF10"
       ],
-      "explanation": "The answer correctly identifies the source and the components of the corpus, but the total count of 497 is an external calculation not explicitly stated in the provided text.",
+      "unmatched_list": [],
+      "context_spans": [
+        "news articles",
+        "36 propagandist",
+        "12 non-propagandist",
+        "news outlets",
+        "annotated",
+        "BIBREF10",
+        "450 news articles",
+        "propaganda techniques",
+        "350, 61, and 86 articles",
+        "16,965, 2,235, and 3,526 sentences"
+      ],
+      "explanation": "The answer is fully supported by the context, which describes the corpus source, the annotation for propaganda techniques, and the reference to the earlier version in BIBREF10.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.4751,
+      "avg_sensitivity": 0.5217,
       "most_influential_idx": 0,
-      "baseline_f1": 0.2,
+      "baseline_f1": 0.2143,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.8336,
-          "similarity": 0.1664,
+          "sensitivity": 0.82,
+          "similarity": 0.18,
           "answer_without": "Not found in context.",
           "chunk_preview": "The input for both tasks consists of news articles in free-text format, collected from 36 propagandi..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.1165,
-          "similarity": 0.8835,
-          "answer_without": "The dataset consists of 497 news articles (450 from an earlier version plus 47 additional articles) collected from 36 propagandist and 12 non-propagandist news outlets.",
+          "sensitivity": 0.2235,
+          "similarity": 0.7765,
+          "answer_without": "A corpus of news articles from 36 propagandist and 12 non-propagandist outlets, totaling 497 articles (350 training, 61 development, and 86 test).",
           "chunk_preview": "Note that the fragment not looking as though Trump killed his grandma on line 4 is an instance of Ex..."
         }
       ]
     },
-    "f1": 0.2,
+    "f1": 0.2143,
     "exact_match": 0.0,
     "gemini_calls": 4,
     "trial_history": [
@@ -260,24 +252,31 @@
           "The input for both tasks consists of news articles in free-text format, collected from 36 propagandist and 12 non-propagandist news outlets and then annotated by professional annotators. More details about the data collection and the annotation, as well as statistics about the corpus can be found in BIBREF10, where an earlier version of the corpus is described, which includes 450 news articles. We further annotated 47 additional articles for the purpose of the shared task using the same protocol and the same annotators. The training, the development, and the test partitions of the corpus used for the shared task consist of 350, 61, and 86 articles and of 16,965, 2,235, and 3,526 sentences, respectively. Figure FIGREF15 shows an annotated example, which contains several propaganda techniques. For example, the fragment babies on line 1 is an instance of both Name_Calling and Labeling.",
           "Note that the fragment not looking as though Trump killed his grandma on line 4 is an instance of Exaggeration_or_Minimisation and it overlaps with the fragment killed his grandma, which is an instance of Loaded_Language. Table TABREF23 reports the total number of instances per technique and the percentage with respect to the total number of annotations, for the training and for the development sets."
         ],
-        "answer": "A corpus of news articles collected from 36 propagandist and 12 non-propagandist news outlets, consisting of 497 articles in total (450 from an earlier version plus 47 additional articles).",
+        "answer": "A corpus of news articles from 36 propagandist and 12 non-propagandist news outlets, annotated for propaganda techniques (an earlier version is described in BIBREF10).",
         "groundedness": {
-          "score": 0.6667,
-          "total_spans": 3,
-          "matched_spans": 2,
+          "score": 1.0,
+          "total_spans": 4,
+          "matched_spans": 4,
           "matched_list": [
-            "collected from 36 propagandist and 12 non-propagandist news outlets",
-            "450 from an earlier version plus 47 additional articles"
-          ],
-          "unmatched_list": [
-            "consisting of 497 articles in total"
-          ],
-          "context_spans": [
+            "corpus of news articles",
             "36 propagandist and 12 non-propagandist news outlets",
-            "earlier version of the corpus... includes 450 news articles",
-            "annotated 47 additional articles"
+            "annotated for propaganda techniques",
+            "earlier version is described in BIBREF10"
           ],
-          "explanation": "The answer correctly identifies the source and the components of the corpus, but the total count of 497 is an external calculation not explicitly stated in the provided text.",
+          "unmatched_list": [],
+          "context_spans": [
+            "news articles",
+            "36 propagandist",
+            "12 non-propagandist",
+            "news outlets",
+            "annotated",
+            "BIBREF10",
+            "450 news articles",
+            "propaganda techniques",
+            "350, 61, and 86 articles",
+            "16,965, 2,235, and 3,526 sentences"
+          ],
+          "explanation": "The answer is fully supported by the context, which describes the corpus source, the annotation for propaganda techniques, and the reference to the earlier version in BIBREF10.",
           "passes": true,
           "uncertain": false
         },
@@ -287,38 +286,42 @@
   },
   {
     "question": "What was the baseline for this task?",
-    "answer": "The baseline for the SLC task is a simple logistic regression classifier with default parameters, using the length of the sentence as the single feature.",
+    "answer": "For the SLC task, the baseline was a logistic regression classifier using sentence length as the single feature. For the FLC task, the baseline generated spans and randomly selected one of 18 techniques.",
     "ground_truth": "The baseline system for the SLC task is a very simple logistic regression classifier with default parameters. The baseline for the FLC task generates spans and selects one of the 18 techniques randomly.",
     "tier_used": "primary",
     "retrieved_chunks": [
       "The baseline system for the SLC task is a very simple logistic regression classifier with default parameters, where we represent the input instances with a single feature: the length of the sentence. The performance of this baseline on the SLC task is shown in Tables TABREF33 and TABREF34. The baseline for the FLC task generates spans and selects one of the 18 techniques randomly. The inefficacy of such a simple random baseline is illustrated in Tables TABREF36 and TABREF41."
     ],
-    "nav_thinking": "The section titled 'Baselines' explicitly describes the baseline models used for both the SLC and FLC tasks.",
+    "nav_thinking": "The question asks for the baseline used in the task. Section 1910.09982_sec_29 is explicitly titled 'Baselines' and describes the specific models used as baselines for both the SLC and FLC tasks.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 3,
-      "matched_spans": 3,
+      "total_spans": 4,
+      "matched_spans": 4,
       "matched_list": [
-        "baseline for the SLC task is a simple logistic regression classifier",
-        "default parameters",
-        "using the length of the sentence as the single feature"
+        "SLC task baseline was a logistic regression classifier",
+        "using sentence length as the single feature",
+        "FLC task baseline generated spans",
+        "randomly selected one of 18 techniques"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "baseline system for the SLC task",
-        "simple logistic regression classifier",
+        "SLC task",
+        "logistic regression classifier",
         "default parameters",
-        "single feature",
-        "length of the sentence"
+        "length of the sentence",
+        "FLC task",
+        "generates spans",
+        "18 techniques",
+        "randomly"
       ],
-      "explanation": "All claims in the generated answer are directly supported by the provided context passage regarding the SLC task baseline.",
+      "explanation": "The answer accurately reflects the baseline descriptions for both the SLC and FLC tasks as provided in the context.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
       "avg_sensitivity": 1.0,
       "most_influential_idx": 0,
-      "baseline_f1": 0.6383,
+      "baseline_f1": 0.6538,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
@@ -331,7 +334,7 @@
         }
       ]
     },
-    "f1": 0.6383,
+    "f1": 0.6538,
     "exact_match": 0.0,
     "gemini_calls": 3,
     "trial_history": [
@@ -340,25 +343,29 @@
         "chunks": [
           "The baseline system for the SLC task is a very simple logistic regression classifier with default parameters, where we represent the input instances with a single feature: the length of the sentence. The performance of this baseline on the SLC task is shown in Tables TABREF33 and TABREF34. The baseline for the FLC task generates spans and selects one of the 18 techniques randomly. The inefficacy of such a simple random baseline is illustrated in Tables TABREF36 and TABREF41."
         ],
-        "answer": "The baseline for the SLC task is a simple logistic regression classifier with default parameters, using the length of the sentence as the single feature.",
+        "answer": "For the SLC task, the baseline was a logistic regression classifier using sentence length as the single feature. For the FLC task, the baseline generated spans and randomly selected one of 18 techniques.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 3,
-          "matched_spans": 3,
+          "total_spans": 4,
+          "matched_spans": 4,
           "matched_list": [
-            "baseline for the SLC task is a simple logistic regression classifier",
-            "default parameters",
-            "using the length of the sentence as the single feature"
+            "SLC task baseline was a logistic regression classifier",
+            "using sentence length as the single feature",
+            "FLC task baseline generated spans",
+            "randomly selected one of 18 techniques"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "baseline system for the SLC task",
-            "simple logistic regression classifier",
+            "SLC task",
+            "logistic regression classifier",
             "default parameters",
-            "single feature",
-            "length of the sentence"
+            "length of the sentence",
+            "FLC task",
+            "generates spans",
+            "18 techniques",
+            "randomly"
           ],
-          "explanation": "All claims in the generated answer are directly supported by the provided context passage regarding the SLC task baseline.",
+          "explanation": "The answer accurately reflects the baseline descriptions for both the SLC and FLC tasks as provided in the context.",
           "passes": true,
           "uncertain": false
         },

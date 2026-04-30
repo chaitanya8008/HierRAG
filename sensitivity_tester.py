@@ -2,25 +2,28 @@
 sensitivity_tester.py
 Context-removal sensitivity testing for HierRAG.
 
-Formula:
-    S(chunk_i) = 1 - cosine_similarity(answer_full, answer_without_chunk_i)
+Measures how much each retrieved chunk actually matters to the generated answer.
+For each chunk, we re-generate the answer without it and compare to the baseline.
 
-    High S  → removing chunk i produced a very different answer → load-bearing
-    Low S   → answer barely changed → chunk was noise or redundant
+Sensitivity formula:
+    S(chunk_i) = 1 - cosine_similarity(baseline_answer, answer_without_chunk_i)
+
+    High S → removing that chunk changed the answer a lot → chunk is load-bearing
+    Low S  → answer barely changed → chunk was noise or redundant
 
 Why cosine similarity instead of F1-delta against ground truth:
-    F1-delta measures answer quality change, not chunk influence.
-    Two answers can be equally correct but phrased differently — F1 stays
-    the same even though the chunk changed the output completely.
-    Cosine similarity between sentence embeddings measures whether the
-    answer CONTENT shifted, independent of ground truth labels.
-    This makes sensitivity an unsupervised signal — no labels needed.
+    F1-delta measures answer quality, not chunk influence. Two answers can be
+    equally correct but phrased differently — F1 stays the same even though
+    the chunk changed the output completely. Cosine similarity between sentence
+    embeddings captures whether the answer CONTENT shifted, regardless of labels.
+    This makes sensitivity an unsupervised signal that doesn't need ground truth.
 
-    temperature=0 on all re-generation calls removes LLM randomness
-    from the measurement entirely.
+    temperature=0 on all re-generation calls removes LLM randomness from the
+    measurement entirely, so any change in output is attributable to the
+    missing chunk, not sampling variance.
 
-NOTE: ground_truth is still accepted for F1/EM reporting but is NOT used
-      in the sensitivity calculation itself.
+Note: ground_truth is still accepted for F1/EM reporting but is NOT used in the
+      sensitivity calculation itself.
 """
 
 import re
@@ -31,14 +34,14 @@ from gemini_client import call_gemini, sleep_between_calls
 
 
 # ── embedding model ─────────────────────────────────────────────────────────────
-# default: all-MiniLM-L6-v2  (fast, well-cited in RAG literature)
-# swap via set_embed_model() before first test() call if you want another
+# default: all-MiniLM-L6-v2 — fast, well-cited in RAG literature, ~80MB
+# swap via set_embed_model() before the first test() call if you need another
 _EMBED_MODEL_NAME = "all-MiniLM-L6-v2"
 _embed_model: SentenceTransformer | None = None
 
 
 def get_embed_model() -> SentenceTransformer:
-    """Lazy-load the embedding model once."""
+    """Lazy-load the sentence embedding model. Only loaded once per process."""
     global _embed_model
     if _embed_model is None:
         print(f"  [sensitivity] loading embedding model: {_EMBED_MODEL_NAME}")
@@ -47,13 +50,17 @@ def get_embed_model() -> SentenceTransformer:
 
 
 def set_embed_model(model_name: str):
-    """Call this before the first test() to use a different embedding model."""
+    """Switch the embedding model. Must be called before the first test() call.
+
+    Resets the cached model so the next get_embed_model() loads the new one.
+    """
     global _EMBED_MODEL_NAME, _embed_model
     _EMBED_MODEL_NAME = model_name
-    _embed_model      = None   # force reload on next get_embed_model()
+    _embed_model      = None   # force reload on next access
 
 
 # ── generation prompt ────────────────────────────────────────────────────────────
+# same prompt as hierrag_pipeline uses — keeps answer format consistent
 _GEN_PROMPT = """Answer the following question using only the provided context passages.
 Be concise and specific. If the context does not contain the answer, say "Not found in context".
 
@@ -65,16 +72,26 @@ Context:
 Answer:"""
 
 
-# ── normalization — kept for F1 / EM, NOT used in sensitivity ───────────────────
+# ── text normalization for F1 / EM ─────────────────────────────────────────────
 def _normalize(text: str) -> str:
+    """Normalize text for token-level F1 and exact match computation.
+
+    Strips LaTeX commands, BIBREF tokens, and punctuation. Lowercases everything.
+    Only used for F1/EM metrics — NOT used in the sensitivity calculation.
+    """
+    # flatten LaTeX math: $x_{\\rm foo}$ → just the letters/numbers inside
     text = re.sub(r'\$[^\$]*\$', lambda m: re.sub(r'[\\{}]', ' ', m.group()), text)
+    # remove remaining LaTeX commands like \\textbf
     text = re.sub(r'\\[a-zA-Z]+', ' ', text)
+    # strip BIBREF tokens — they're citation markers, not content
     text = re.sub(r'BIBREF\d+', ' ', text)
+    # lowercase + strip non-alphanumeric
     text = re.sub(r'[^a-z0-9 ]', ' ', text.lower())
     return re.sub(r'\s+', ' ', text).strip()
 
 
 def compute_f1(prediction: str, ground_truth: str) -> float:
+    """Token-level F1 between prediction and ground truth (after normalization)."""
     pred_tokens  = set(_normalize(prediction).split())
     truth_tokens = set(_normalize(ground_truth).split())
     if not pred_tokens or not truth_tokens:
@@ -88,24 +105,30 @@ def compute_f1(prediction: str, ground_truth: str) -> float:
 
 
 def compute_exact_match(prediction: str, ground_truth: str) -> float:
+    """1.0 if normalized prediction exactly matches normalized ground truth, else 0.0."""
     return float(_normalize(prediction) == _normalize(ground_truth))
 
 
 # ── cosine similarity via sentence embeddings ────────────────────────────────────
 def _cosine_similarity(text_a: str, text_b: str) -> float:
-    """
-    Embed both strings and return cosine similarity in [0, 1].
-    normalize_embeddings=True means dot product == cosine similarity.
+    """Embed both strings and return cosine similarity in [0, 1].
+
+    Uses normalized embeddings so dot product == cosine similarity (no extra math).
     """
     model = get_embed_model()
     embs  = model.encode([text_a, text_b], convert_to_numpy=True, normalize_embeddings=True)
     sim   = float(np.dot(embs[0], embs[1]))
-    return round(max(0.0, min(1.0, sim)), 4)
+    return round(max(0.0, min(1.0, sim)), 4)   # clamp to [0, 1] for safety
 
 
 # ── result dataclass ─────────────────────────────────────────────────────────────
 @dataclass
 class SensitivityResult:
+    """Holds the outcome of a sensitivity test.
+
+    avg_sensitivity = -1.0 means the test was skipped (e.g. flat retrieval).
+    most_influential_idx points to the chunk whose removal changed the answer most.
+    """
     avg_sensitivity      : float
     most_influential_idx : int
     chunk_sensitivities  : list  = field(default_factory=list)
@@ -113,6 +136,7 @@ class SensitivityResult:
     baseline_em          : float = 0.0
 
     def to_dict(self) -> dict:
+        """Serialise to a plain dict for JSON output."""
         return {
             "avg_sensitivity"      : round(self.avg_sensitivity, 4),
             "most_influential_idx" : self.most_influential_idx,
@@ -124,6 +148,12 @@ class SensitivityResult:
 
 # ── main tester ──────────────────────────────────────────────────────────────────
 class SensitivityTester:
+    """Runs leave-one-out sensitivity analysis on retrieved chunks.
+
+    For each chunk, removes it from the context, re-generates the answer
+    with Gemini (temperature=0), and measures how much the answer changed
+    using cosine similarity of sentence embeddings.
+    """
 
     def skip(
         self,
@@ -131,7 +161,12 @@ class SensitivityTester:
         ground_truth : str = "",
         reason       : str = "skipped",
     ) -> "SensitivityResult":
-        """Return a placeholder result without any Gemini calls. avg_sensitivity=-1 means skipped."""
+        """Return a placeholder result without making any Gemini calls.
+
+        Used when sensitivity testing is too expensive (e.g. flat retrieval
+        with dozens of chunks would mean dozens of extra Gemini calls).
+        avg_sensitivity = -1 signals "not tested".
+        """
         baseline_f1 = compute_f1(baseline_ans, ground_truth) if ground_truth else 0.0
         baseline_em = compute_exact_match(baseline_ans, ground_truth) if ground_truth else 0.0
         return SensitivityResult(
@@ -149,17 +184,21 @@ class SensitivityTester:
         baseline_ans : str,
         ground_truth : str = "",
     ) -> SensitivityResult:
-        """
+        """Run leave-one-out sensitivity test.
+
         For each chunk i:
-            1. Re-generate answer WITHOUT chunk i  (temperature=0)
+            1. Re-generate the answer WITHOUT chunk i (temperature=0)
             2. sensitivity(i) = 1 - cosine_sim(baseline_ans, answer_without_i)
 
-        ground_truth is used only for F1/EM in the result dict — not for sensitivity.
+        This costs len(chunks) Gemini calls — one per chunk removal.
+
+        ground_truth is used only for F1/EM reporting in the result dict,
+        not for the sensitivity calculation itself.
         """
         baseline_f1 = compute_f1(baseline_ans, ground_truth)          if ground_truth else 0.0
         baseline_em = compute_exact_match(baseline_ans, ground_truth)  if ground_truth else 0.0
 
-        # edge case — single chunk
+        # edge case — only one chunk, so removing it leaves nothing
         if len(chunks) <= 1:
             return SensitivityResult(
                 avg_sensitivity      = 1.0,
@@ -179,12 +218,13 @@ class SensitivityTester:
         chunk_sensitivities = []
 
         for i, chunk in enumerate(chunks):
+            # build context without chunk i
             remaining = [c for j, c in enumerate(chunks) if j != i]
             context   = "\n\n".join(remaining)
             prompt    = _GEN_PROMPT.format(query=question, context=context)
 
             try:
-                # temperature=0 — deterministic, removes LLM variance from measurement
+                # temperature=0 — deterministic, so any output change is from the missing chunk
                 ans_without = call_gemini(prompt, temperature=0.0)
             except Exception as e:
                 print(f"  [sensitivity] call failed for chunk {i}: {e}")
@@ -192,6 +232,7 @@ class SensitivityTester:
 
             sleep_between_calls(5.0)
 
+            # compare the baseline answer to the answer-without-chunk-i
             similarity  = _cosine_similarity(baseline_ans, ans_without)
             sensitivity = round(1.0 - similarity, 4)
 
@@ -203,6 +244,7 @@ class SensitivityTester:
                 "chunk_preview"  : chunk[:100] + "...",
             })
 
+        # aggregate: mean sensitivity and which chunk mattered most
         sensitivities        = [c["sensitivity"] for c in chunk_sensitivities]
         avg_sensitivity      = round(float(np.mean(sensitivities)), 4)
         most_influential_idx = int(np.argmax(sensitivities))

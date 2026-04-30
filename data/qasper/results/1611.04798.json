@@ -1,89 +1,128 @@
 [
   {
     "question": "Which languages do they test on for the under-resourced scenario?",
-    "answer": "English and German.",
+    "answer": "English and German (with French also used in the mix-multi-source system).",
     "ground_truth": "English German",
     "tier_used": "primary",
     "retrieved_chunks": [
+      "We choose WIT3's TED corpus BIBREF12 as the basis of our experiments since it might be the only high-quality parallel data of many low-resourced language pairs. TED is also multilingual in a sense that it includes numbers of talks which are commonly translated into many languages. In addition, we use a much larger corpus provided freely by WMT organizers when we evaluate the impact of our approach in a real machine translation campaign. It includes the paralled corpus extracted from the digital corpus of European Parliament (EPPS), the News Commentary (NC) and the web-crawled parallel data (CommonCrawl). While the number of sentences in popular TED corpora varies from 13 thousands to 17 thousands, the total number of sentences in those larger corpus is approximately 3 million sentences. Neural Machine Translation Setup.",
+      "All experiments have been conducted using NMT framework Nematus, Following the work of Sennrich2016a, subword segmentation is handled in the prepocessing phase using Byte-Pair Encoding (BPE). Excepts stated clearly in some experiments, we set the number of BPE merging operations at 39500 on the joint of source and target data. When training all NMT systems, we take out the sentence pairs exceeding 50-word length and shuffle them inside every minibatch. Our short-list vocabularies contain 40,000 most frequent words while the others are considered as rare words and applied the subword translation. We use an 1024-cell GRU layer and 1000-dimensional embeddings with dropout at every layer with the probability of 0.2 in the embedding and hidden layers and 0.1 in the input and ourput layers. We trained our systems using gradient descent optimization with Adadelta BIBREF13 on minibatches of size 80 and the gradient is rescaled whenever its norm exceed 1.0.",
+      "All the trainings last approximately seven days if the early-stopping condition could not be reached. At a certain time, an external evaluation script on BLEU BIBREF14 is conducted on a development set to decide the early-stopping condition. This evaluation script has also being used to choose the model archiving the best BLEU on the development set instead of the maximal loglikelihood between the translations and target sentences while training. In translation, the framework produces INLINEFORM0 -best candidates and we then use a beam search with the beam size of 12 to get the best translation.",
       "First, we consider the translation for an under-resourced pair of languages. Here a small portion of the large parallel corpus for English-German is used as a simulation for the scenario where we do not have much parallel data: Translating texts in English to German. We perform language-specific coding in both source and target sides. By accommodating the German monolingual data as an additional input (German INLINEFORM0 German), which we called the mix-source approach, we could enrich the training data in a simple, natural way. Given this under-resourced situation, it could help our NMT obtain a better representation of the source side, hence, able to learn the translation relationship better. Including monolingual data in this way might also improve the translation of some rare word types such as named entities. Furthermore, as the ultimate goal of our work, we would like to investigate the advantages of multilinguality in NMT.",
       "We incorporate a similar portion of French-German parallel corpus into the English-German one. As discussed in Section SECREF5 , it is expected to help reducing the ambiguity in translation between one language pair since it utilizes the semantic context provided by the other source language. We name this mix-multi-source. Table TABREF16 summarizes the performance of our systems measured in BLEU on two test sets, tst2013 and tst2014. Compared to the baseline NMT system which is solely trained on TED English-German data, our mix-source system achieves a considerable improvement of 2.6 BLEU points on tst2013 and 2.1 BLEU points on and tst2014 . Adding French data to the source side and their corresponding German data to the target side in our mix-multi-source system also help to gain 2.2 and 1.6 BLEU points more on tst2013 tst2014, respectively. We observe a better improvement from our mix-source system compared to our mix-multi-source system.",
       "We speculate the reason that the mix-source encoder utilize the same information shared in two languages while the mix-multi-source receives and processes similar information in the other language but not necessarily the same. We might validate this hypothesis by comparing two systems trained on a common English-German-French corpus of TED. We put it in our future work's plan. As we expected Figure FIGREF19 shows how different words in different languages can be close in the shared space after being learned to translate into a common language. We extract the word embeddings from the encoder of the mix-multi-source (En,Fr INLINEFORM0 De,De) after training, remove the language-specific codes (@en@ and @fr@)and project the word vectors to the 2D space using t-SNE BIBREF15 ."
     ],
-    "nav_thinking": "Section 8 is explicitly titled 'Under-resourced Translation' and discusses the specific task, while Section 7 provides the experimental settings and datasets used for these evaluations.",
+    "nav_thinking": "Section 8 specifically discusses 'Under-resourced Translation' experiments and mentions English, German, and French. Section 7 describes the 'Experimental Settings', including the specific datasets (TED corpus, WMT) used for these low-resourced pairs.",
     "groundedness": {
       "score": 1.0,
       "total_spans": 2,
       "matched_spans": 2,
       "matched_list": [
-        "English",
-        "German"
+        "English and German",
+        "French also used in the mix-multi-source system"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "under-resourced pair of languages",
+        "WIT3's TED corpus",
         "English-German",
-        "small portion of the large parallel corpus for English-German"
+        "English to German",
+        "French-German",
+        "mix-multi-source",
+        "under-resourced pair of languages",
+        "English-German-French corpus",
+        "tst2013",
+        "tst2014"
       ],
-      "explanation": "The context explicitly states that the under-resourced scenario is simulated using an English-German parallel corpus.",
+      "explanation": "The answer accurately identifies the languages used in the under-resourced scenario and the mix-multi-source system as described in the context.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.2768,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.8,
+      "avg_sensitivity": 0.2815,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.2667,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.8303,
-          "similarity": 0.1697,
-          "answer_without": "Not found in context.",
-          "chunk_preview": "First, we consider the translation for an under-resourced pair of languages. Here a small portion of..."
+          "sensitivity": 0.2133,
+          "similarity": 0.7867,
+          "answer_without": "English, German, and French. (Specifically, English to German is used to simulate the under-resourced scenario, with French added in a multi-source approach).",
+          "chunk_preview": "We choose WIT3's TED corpus BIBREF12 as the basis of our experiments since it might be the only high..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
+          "sensitivity": 0.3387,
+          "similarity": 0.6613,
+          "answer_without": "English, German, and French.",
+          "chunk_preview": "All experiments have been conducted using NMT framework Nematus, Following the work of Sennrich2016a..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.2711,
+          "similarity": 0.7289,
+          "answer_without": "English and German (specifically English to German) and French.",
+          "chunk_preview": "All the trainings last approximately seven days if the early-stopping condition could not be reached..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.3387,
+          "similarity": 0.6613,
+          "answer_without": "English, German, and French.",
+          "chunk_preview": "First, we consider the translation for an under-resourced pair of languages. Here a small portion of..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.3365,
+          "similarity": 0.6635,
           "answer_without": "English and German.",
           "chunk_preview": "We incorporate a similar portion of French-German parallel corpus into the English-German one. As di..."
         },
         {
-          "chunk_idx": 2,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "English and German.",
+          "chunk_idx": 5,
+          "sensitivity": 0.1907,
+          "similarity": 0.8093,
+          "answer_without": "English and German (specifically English to German), with French added in the multi-source experiments.",
           "chunk_preview": "We speculate the reason that the mix-source encoder utilize the same information shared in two langu..."
         }
       ]
     },
-    "f1": 0.8,
+    "f1": 0.2667,
     "exact_match": 0.0,
-    "gemini_calls": 5,
+    "gemini_calls": 8,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
+          "We choose WIT3's TED corpus BIBREF12 as the basis of our experiments since it might be the only high-quality parallel data of many low-resourced language pairs. TED is also multilingual in a sense that it includes numbers of talks which are commonly translated into many languages. In addition, we use a much larger corpus provided freely by WMT organizers when we evaluate the impact of our approach in a real machine translation campaign. It includes the paralled corpus extracted from the digital corpus of European Parliament (EPPS), the News Commentary (NC) and the web-crawled parallel data (CommonCrawl). While the number of sentences in popular TED corpora varies from 13 thousands to 17 thousands, the total number of sentences in those larger corpus is approximately 3 million sentences. Neural Machine Translation Setup.",
+          "All experiments have been conducted using NMT framework Nematus, Following the work of Sennrich2016a, subword segmentation is handled in the prepocessing phase using Byte-Pair Encoding (BPE). Excepts stated clearly in some experiments, we set the number of BPE merging operations at 39500 on the joint of source and target data. When training all NMT systems, we take out the sentence pairs exceeding 50-word length and shuffle them inside every minibatch. Our short-list vocabularies contain 40,000 most frequent words while the others are considered as rare words and applied the subword translation. We use an 1024-cell GRU layer and 1000-dimensional embeddings with dropout at every layer with the probability of 0.2 in the embedding and hidden layers and 0.1 in the input and ourput layers. We trained our systems using gradient descent optimization with Adadelta BIBREF13 on minibatches of size 80 and the gradient is rescaled whenever its norm exceed 1.0.",
+          "All the trainings last approximately seven days if the early-stopping condition could not be reached. At a certain time, an external evaluation script on BLEU BIBREF14 is conducted on a development set to decide the early-stopping condition. This evaluation script has also being used to choose the model archiving the best BLEU on the development set instead of the maximal loglikelihood between the translations and target sentences while training. In translation, the framework produces INLINEFORM0 -best candidates and we then use a beam search with the beam size of 12 to get the best translation.",
           "First, we consider the translation for an under-resourced pair of languages. Here a small portion of the large parallel corpus for English-German is used as a simulation for the scenario where we do not have much parallel data: Translating texts in English to German. We perform language-specific coding in both source and target sides. By accommodating the German monolingual data as an additional input (German INLINEFORM0 German), which we called the mix-source approach, we could enrich the training data in a simple, natural way. Given this under-resourced situation, it could help our NMT obtain a better representation of the source side, hence, able to learn the translation relationship better. Including monolingual data in this way might also improve the translation of some rare word types such as named entities. Furthermore, as the ultimate goal of our work, we would like to investigate the advantages of multilinguality in NMT.",
           "We incorporate a similar portion of French-German parallel corpus into the English-German one. As discussed in Section SECREF5 , it is expected to help reducing the ambiguity in translation between one language pair since it utilizes the semantic context provided by the other source language. We name this mix-multi-source. Table TABREF16 summarizes the performance of our systems measured in BLEU on two test sets, tst2013 and tst2014. Compared to the baseline NMT system which is solely trained on TED English-German data, our mix-source system achieves a considerable improvement of 2.6 BLEU points on tst2013 and 2.1 BLEU points on and tst2014 . Adding French data to the source side and their corresponding German data to the target side in our mix-multi-source system also help to gain 2.2 and 1.6 BLEU points more on tst2013 tst2014, respectively. We observe a better improvement from our mix-source system compared to our mix-multi-source system.",
           "We speculate the reason that the mix-source encoder utilize the same information shared in two languages while the mix-multi-source receives and processes similar information in the other language but not necessarily the same. We might validate this hypothesis by comparing two systems trained on a common English-German-French corpus of TED. We put it in our future work's plan. As we expected Figure FIGREF19 shows how different words in different languages can be close in the shared space after being learned to translate into a common language. We extract the word embeddings from the encoder of the mix-multi-source (En,Fr INLINEFORM0 De,De) after training, remove the language-specific codes (@en@ and @fr@)and project the word vectors to the 2D space using t-SNE BIBREF15 ."
         ],
-        "answer": "English and German.",
+        "answer": "English and German (with French also used in the mix-multi-source system).",
         "groundedness": {
           "score": 1.0,
           "total_spans": 2,
           "matched_spans": 2,
           "matched_list": [
-            "English",
-            "German"
+            "English and German",
+            "French also used in the mix-multi-source system"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "under-resourced pair of languages",
+            "WIT3's TED corpus",
             "English-German",
-            "small portion of the large parallel corpus for English-German"
+            "English to German",
+            "French-German",
+            "mix-multi-source",
+            "under-resourced pair of languages",
+            "English-German-French corpus",
+            "tst2013",
+            "tst2014"
           ],
-          "explanation": "The context explicitly states that the under-resourced scenario is simulated using an English-German parallel corpus.",
+          "explanation": "The answer accurately identifies the languages used in the under-resourced scenario and the mix-multi-source system as described in the context.",
           "passes": true,
           "uncertain": false
         },

@@ -1,131 +1,147 @@
 [
   {
     "question": "What hyperparameters are explored?",
-    "answer": "The hyperparameters explored include dimension sizes, window sizes, skipgram (s), and hierarchical softmax (h). Specific values mentioned include window sizes of 4 and 8, skipgram settings (s0, s1), hierarchical softmax settings (h0), and dimension sizes ranging from 100 to over 400.",
+    "answer": "The hyperparameters explored include:\n*   **Dimension size**\n*   **Training epochs**\n*   **Window size**\n*   **Vocabulary size**\n*   **Training algorithms:** Hierarchical softmax and negative sampling\n*   **Architectures:** Skipgram and CBoW\n*   **Batch size** (specifically for downstream tasks)",
     "ground_truth": "Dimension size, window size, architecture, algorithm, epochs, hidden dimension size, learning rate, loss function, optimizer algorithm.",
     "tier_used": "primary",
     "retrieved_chunks": [
-      "Table TABREF5 summarizes key results from the intrinsic evaluations for 300 dimensions. Table TABREF6 reveals the training time (in hours) and average embedding loading time (in seconds) representative of the various models used. Tables TABREF11 and TABREF12 summarize key results for the extrinsic evaluations. Figures FIGREF7, FIGREF9, FIGREF10, FIGREF13 and FIGREF14 present line graph of the eight combinations for different dimension sizes for Simple Wiki, trend of Simple Wiki and Billion Word corpora over several dimension sizes, analogy score comparison for models across datasets, NER mean F1 scores on the GMB dataset and SA mean F1 scores on the IMDb dataset, respectively. Combination of the skipgram using hierarchical softmax and window size of 8 for 300 dimensions outperformed others in analogy scores for the Wiki Abstract. However, its results are so poor, because of the tiny file size, they're not worth reporting here.",
-      "Hence, we'll focus on results from the Simple Wiki and Billion Word corpora. Best combination changes when corpus size increases, as will be noticed from table TABREF5. In terms of analogy score, for 10 epochs, w8s0h0 performs best while w8s1h0 performs best in terms of WordSim and corresponding Spearman correlation. Meanwhile, increasing the corpus size to BW, w4s1h0 performs best in terms of analogy score while w8s1h0 maintains its position as the best in terms of WordSim and Spearman correlation. Besides considering quality metrics, it can be observed from table TABREF6 that comparative ratio of values between the models is not commensurate with the results in intrinsic or extrinsic values, especially when we consider the amount of time and energy spent, since more training time results in more energy consumption (BIBREF23). Information on the length of training time for the released Mikolov model is not readily available.",
-      "However, it's interesting to note that their presumed best model, which was released is also s1h0. Its analogy score, which we tested and report, is confirmed in their paper. It beats our best models in only analogy score (even for Simple Wiki), performing worse in others. This is inspite of using a much bigger corpus of 3,000,000 vocabulary size and 100 billion words while Simple Wiki had vocabulary size of 367,811 and is 711MB. It is very likely our analogy scores will improve when we use a much larger corpus, as can be observed from table TABREF5, which involves just one billion words. Although the two best combinations in analogy (w8s0h0 & w4s0h0) for SW, as shown in fig. FIGREF7, decreased only slightly compared to others with increasing dimensions, the increased training time and much larger serialized model size render any possible minimal score advantage over higher dimensions undesirable.",
-      "As can be observed in fig. FIGREF9, from 100 dimensions, scores improve but start to drop after over 300 dimensions for SW and after over 400 dimensions for BW. More becomes worse! This trend is true for all combinations for all tests. Polynomial interpolation may be used to determine the optimal dimension in both corpora. Our models are available for confirmation and source codes are available on github. With regards to NER, most pretrained embeddings outperformed the default pytorch embedding, with our BW w4s1h0 model (which is best in BW analogy score) performing best in F1 score and closely followed by BIBREF0 model. On the other hand, with regards to SA, pytorch embedding outperformed the pretrained embeddings but was closely followed by our SW w8s0h0 model (which also had the best SW analogy score). BIBREF0 performed second worst of all, despite originating from a very huge corpus.",
-      "The combinations w8s0h0 & w4s0h0 of SW performed reasonably well in both extrinsic tasks, just as the default pytorch embedding did."
+      "There have been many implementations of the word2vec model in either of the two architectures it provides: continuous skipgram and CBoW (BIBREF0). Similar distributed models of word or subword embeddings (or vector representations) find usage in sota, deep neural networks like BERT and its successors (BIBREF1, BIBREF2, BIBREF3). These deep networks generate contextual representations of words after been trained for extended periods on large corpora, unsupervised, using the attention mechanisms (BIBREF4). It has been observed that various hyper-parameter combinations have been used in different research involving word2vec with the possibility of many of them being sub-optimal (BIBREF5, BIBREF6, BIBREF7). Therefore, the authors seek to address the research question: what is the optimal combination of word2vec hyper-parameters for intrinsic and extrinsic NLP purposes? There are astronomically high numbers of combinations of hyper-parameters possible for neural networks, even with just a few layers.",
+      "Hence, the scope of our extensive work over three corpora is on dimension size, training epochs, window size and vocabulary size for the training algorithms (hierarchical softmax and negative sampling) of both skipgram and CBoW. The corpora used for word embeddings are English Wiki News Abstract by BIBREF8 of about 15MB, English Wiki Simple (SW) Articles by BIBREF9 of about 711MB and the Billion Word (BW) of 3.9GB by BIBREF10. The corpus used for sentiment analysis is the IMDb dataset of movie reviews by BIBREF11 while that for NER is Groningen Meaning Bank (GMB) by BIBREF12, containing 47,959 sentence samples. The IMDb dataset used has a total of 25,000 sentences with half being positive sentiments and the other half being negative sentiments. The GMB dataset has 17 labels, with 9 main labels and 2 context tags.",
+      "It is however unbalanced due to the high percentage of tokens with the label 'O'. This skew in the GMB dataset is typical with NER datasets. The objective of this work is to determine the optimal combinations of word2vec hyper-parameters for intrinsic evaluation (semantic and syntactic analogies) and extrinsic evaluation tasks (BIBREF13, BIBREF14), like SA and NER. It is not our objective in this work to record sota results. Some of the main contributions of this research are the empirical establishment of optimal combinations of word2vec hyper-parameters for NLP tasks, discovering the behaviour of quality of vectors viz-a-viz increasing dimensions and the confirmation of embeddings being task-specific for the downstream. The rest of this paper is organised as follows: the literature review that briefly surveys distributed representation of words, particularly word2vec; the methodology employed in this research work; the results obtained and the conclusion.",
+      "The models were generated in a shared cluster running Ubuntu 16 with 32 CPUs of 32x Intel Xeon 4110 at 2.1GHz. Gensim (BIBREF17) python library implementation of word2vec was used with parallelization to utilize all 32 CPUs. The downstream experiments were run on a Tesla GPU on a shared DGX cluster running Ubuntu 18. Pytorch deep learning framework was used. Gensim was chosen because of its relative stability, popular support and to minimize the time required in writing and testing a new implementation in python from scratch. To form the vocabulary, words occurring less than 5 times in the corpora were dropped, stop words removed using the natural language toolkit (NLTK) (BIBREF22) and data pre-processing carried out. Table TABREF2 describes most hyper-parameters explored for each dataset.",
+      "In all, 80 runs (of about 160 minutes) were conducted for the 15MB Wiki Abstract dataset with 80 serialized models totaling 15.136GB while 80 runs (for over 320 hours) were conducted for the 711MB SW dataset, with 80 serialized models totaling over 145GB. Experiments for all combinations for 300 dimensions were conducted on the 3.9GB training set of the BW corpus and additional runs for other dimensions for the window 8 + skipgram + heirarchical softmax combination to verify the trend of quality of word vectors as dimensions are increased. Google (semantic and syntactic) analogy tests and WordSimilarity-353 (with Spearman correlation) by BIBREF20 were chosen for intrinsic evaluations. They measure the quality of word vectors. The analogy scores are averages of both semantic and syntactic tests. NER and SA were chosen for extrinsic evaluations.",
+      "The GMB dataset for NER was trained in an LSTM network, which had an embedding layer for input. The network diagram is shown in fig. The IMDb dataset for SA was trained in a BiLSTM network, which also used an embedding layer for input. Its network diagram is given in fig. It includes an additional hidden linear layer. Hyper-parameter details of the two networks for the downstream tasks are given in table TABREF3. The metrics for extrinsic evaluation include F1, precision, recall and accuracy scores. In both tasks, the default pytorch embedding was tested before being replaced by pre-trained embeddings released by BIBREF0 and ours. In each case, the dataset was shuffled before training and split in the ratio 70:15:15 for training, validation (dev) and test sets. Batch size of 64 was used.",
+      "For each task, experiments for each embedding was conducted four times and an average value calculated and reported in the next section"
     ],
-    "nav_thinking": "The Methodology section typically defines the experimental setup and parameters, while the Results and Discussion section explicitly lists the specific hyper-parameter values (like window size and dimensions) that were tested and found to be optimal.",
+    "nav_thinking": "The Introduction explicitly lists the hyperparameters being investigated (dimension size, training epochs, window size, and training algorithms), while the Methodology describes the experimental setup and the number of models generated using these parameters.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 8,
-      "matched_spans": 8,
+      "total_spans": 7,
+      "matched_spans": 7,
       "matched_list": [
-        "dimension sizes",
-        "window sizes",
-        "skipgram (s)",
-        "hierarchical softmax (h)",
-        "window sizes of 4 and 8",
-        "skipgram settings (s0, s1)",
-        "hierarchical softmax settings (h0)",
-        "dimension sizes ranging from 100 to over 400"
+        "Dimension size",
+        "Training epochs",
+        "Window size",
+        "Vocabulary size",
+        "Training algorithms: Hierarchical softmax and negative sampling",
+        "Architectures: Skipgram and CBoW",
+        "Batch size (specifically for downstream tasks)"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "dimension sizes",
-        "window size of 8",
-        "w8s0h0",
-        "w8s1h0",
-        "w4s1h0",
-        "w4s0h0",
-        "100 dimensions",
-        "300 dimensions",
-        "400 dimensions"
+        "dimension size",
+        "training epochs",
+        "window size",
+        "vocabulary size",
+        "hierarchical softmax and negative sampling",
+        "skipgram and CBoW",
+        "Batch size of 64",
+        "Table TABREF2 describes most hyper-parameters explored",
+        "Hyper-parameter details of the two networks for the downstream tasks are given in table TABREF3"
       ],
-      "explanation": "All hyperparameters and specific values mentioned in the answer are directly supported by the provided context passages.",
+      "explanation": "The answer is fully supported by the context, which explicitly lists dimension size, training epochs, window size, vocabulary size, training algorithms, architectures, and batch size as parameters explored.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.1039,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.0976,
+      "avg_sensitivity": 0.0521,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.2222,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.1481,
-          "similarity": 0.8519,
-          "answer_without": "The hyperparameters explored are window size (w), subsampling (s), hierarchical softmax (h), and dimensions.",
-          "chunk_preview": "Table TABREF5 summarizes key results from the intrinsic evaluations for 300 dimensions. Table TABREF..."
+          "sensitivity": 0.0066,
+          "similarity": 0.9934,
+          "answer_without": "The hyperparameters explored include:\n*   **Dimension size**\n*   **Training epochs**\n*   **Window size**\n*   **Vocabulary size**\n*   **Training algorithms:** Hierarchical softmax and negative sampling\n*   **Model architectures:** Skipgram and CBoW\n*   **Batch size:** 64 (for downstream tasks)",
+          "chunk_preview": "There have been many implementations of the word2vec model in either of the two architectures it pro..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.1181,
-          "similarity": 0.8819,
-          "answer_without": "The hyperparameters explored include dimension sizes (specifically 100, 300, and 400), window sizes (specifically 4 and 8), and the use of hierarchical softmax (indicated by the 'h' parameter in combinations like w8s0h0).",
-          "chunk_preview": "Hence, we'll focus on results from the Simple Wiki and Billion Word corpora. Best combination change..."
+          "sensitivity": 0.2593,
+          "similarity": 0.7407,
+          "answer_without": "Based on the context provided, the hyperparameters explored include:\n\n*   **Word2vec architectures:** Skipgram and CBoW.\n*   **Training algorithms:** Hierarchical softmax.\n*   **Vector dimensions:** 300 dimensions and other varying dimensions to verify quality trends.\n*   **Window size:** Specifically window 8 (used in combination with skipgram and hierarchical softmax).\n*   **Minimum word frequency:** Words occurring less than 5 times were dropped.\n*   **Downstream task hyperparameters:** Batch size (64).\n\nThe text also notes that specific details for most hyperparameters are contained in **Table TABREF2** and **Table TABREF3**, though the tables themselves are not fully transcribed in the text.",
+          "chunk_preview": "Hence, the scope of our extensive work over three corpora is on dimension size, training epochs, win..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.0627,
-          "similarity": 0.9373,
-          "answer_without": "The hyperparameters explored include dimension sizes (100, 300, 400), window sizes (w4, w8), skipgram/CBOW (s0, s1), and hierarchical softmax (h0).",
-          "chunk_preview": "However, it's interesting to note that their presumed best model, which was released is also s1h0. I..."
+          "sensitivity": 0.0138,
+          "similarity": 0.9862,
+          "answer_without": "The hyperparameters explored include:\n*   **Dimension size**\n*   **Training epochs**\n*   **Window size**\n*   **Vocabulary size**\n*   **Training algorithms** (hierarchical softmax and negative sampling)\n*   **Architectures** (skipgram and CBoW)\n*   **Batch size** (specifically 64 for downstream tasks)",
+          "chunk_preview": "It is however unbalanced due to the high percentage of tokens with the label 'O'. This skew in the G..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.13,
-          "similarity": 0.87,
-          "answer_without": "The hyperparameters explored include dimension sizes, window sizes (specifically 4 and 8), training epochs (10), and the use of hierarchical softmax (indicated by the 'h' parameter).",
-          "chunk_preview": "As can be observed in fig. FIGREF9, from 100 dimensions, scores improve but start to drop after over..."
+          "sensitivity": 0.0096,
+          "similarity": 0.9904,
+          "answer_without": "The hyperparameters explored include:\n*   **Dimension size**\n*   **Training epochs**\n*   **Window size**\n*   **Vocabulary size**\n*   **Training algorithms** (hierarchical softmax and negative sampling)\n*   **Architectures** (skipgram and CBoW)\n*   **Batch size** (64 for downstream tasks)",
+          "chunk_preview": "The models were generated in a shared cluster running Ubuntu 16 with 32 CPUs of 32x Intel Xeon 4110 ..."
         },
         {
           "chunk_idx": 4,
-          "sensitivity": 0.0607,
-          "similarity": 0.9393,
-          "answer_without": "The hyperparameters explored include dimension sizes (specifically 100, 300, and 400), window sizes (w4 and w8), skipgram/hierarchical softmax settings (s0, s1, h0), and training epochs (10).",
-          "chunk_preview": "The combinations w8s0h0 & w4s0h0 of SW performed reasonably well in both extrinsic tasks, just as th..."
+          "sensitivity": 0.0059,
+          "similarity": 0.9941,
+          "answer_without": "The hyperparameters explored include:\n*   **Dimension size**\n*   **Training epochs**\n*   **Window size**\n*   **Vocabulary size**\n*   **Training algorithms** (hierarchical softmax and negative sampling)\n*   **Architectures** (skipgram and CBoW)\n*   **Batch size** (specifically for downstream tasks)",
+          "chunk_preview": "In all, 80 runs (of about 160 minutes) were conducted for the 15MB Wiki Abstract dataset with 80 ser..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.0698,
+          "similarity": 0.9302,
+          "answer_without": "The hyperparameters explored are dimension size, training epochs, window size, vocabulary size, training algorithms (hierarchical softmax and negative sampling), and architectures (skipgram and CBoW).",
+          "chunk_preview": "The GMB dataset for NER was trained in an LSTM network, which had an embedding layer for input. The ..."
+        },
+        {
+          "chunk_idx": 6,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The hyperparameters explored include:\n*   **Dimension size**\n*   **Training epochs**\n*   **Window size**\n*   **Vocabulary size**\n*   **Training algorithms:** Hierarchical softmax and negative sampling\n*   **Architectures:** Skipgram and CBoW\n*   **Batch size** (specifically for downstream tasks)",
+          "chunk_preview": "For each task, experiments for each embedding was conducted four times and an average value calculat..."
         }
       ]
     },
-    "f1": 0.0976,
+    "f1": 0.2222,
     "exact_match": 0.0,
-    "gemini_calls": 7,
+    "gemini_calls": 9,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "Table TABREF5 summarizes key results from the intrinsic evaluations for 300 dimensions. Table TABREF6 reveals the training time (in hours) and average embedding loading time (in seconds) representative of the various models used. Tables TABREF11 and TABREF12 summarize key results for the extrinsic evaluations. Figures FIGREF7, FIGREF9, FIGREF10, FIGREF13 and FIGREF14 present line graph of the eight combinations for different dimension sizes for Simple Wiki, trend of Simple Wiki and Billion Word corpora over several dimension sizes, analogy score comparison for models across datasets, NER mean F1 scores on the GMB dataset and SA mean F1 scores on the IMDb dataset, respectively. Combination of the skipgram using hierarchical softmax and window size of 8 for 300 dimensions outperformed others in analogy scores for the Wiki Abstract. However, its results are so poor, because of the tiny file size, they're not worth reporting here.",
-          "Hence, we'll focus on results from the Simple Wiki and Billion Word corpora. Best combination changes when corpus size increases, as will be noticed from table TABREF5. In terms of analogy score, for 10 epochs, w8s0h0 performs best while w8s1h0 performs best in terms of WordSim and corresponding Spearman correlation. Meanwhile, increasing the corpus size to BW, w4s1h0 performs best in terms of analogy score while w8s1h0 maintains its position as the best in terms of WordSim and Spearman correlation. Besides considering quality metrics, it can be observed from table TABREF6 that comparative ratio of values between the models is not commensurate with the results in intrinsic or extrinsic values, especially when we consider the amount of time and energy spent, since more training time results in more energy consumption (BIBREF23). Information on the length of training time for the released Mikolov model is not readily available.",
-          "However, it's interesting to note that their presumed best model, which was released is also s1h0. Its analogy score, which we tested and report, is confirmed in their paper. It beats our best models in only analogy score (even for Simple Wiki), performing worse in others. This is inspite of using a much bigger corpus of 3,000,000 vocabulary size and 100 billion words while Simple Wiki had vocabulary size of 367,811 and is 711MB. It is very likely our analogy scores will improve when we use a much larger corpus, as can be observed from table TABREF5, which involves just one billion words. Although the two best combinations in analogy (w8s0h0 & w4s0h0) for SW, as shown in fig. FIGREF7, decreased only slightly compared to others with increasing dimensions, the increased training time and much larger serialized model size render any possible minimal score advantage over higher dimensions undesirable.",
-          "As can be observed in fig. FIGREF9, from 100 dimensions, scores improve but start to drop after over 300 dimensions for SW and after over 400 dimensions for BW. More becomes worse! This trend is true for all combinations for all tests. Polynomial interpolation may be used to determine the optimal dimension in both corpora. Our models are available for confirmation and source codes are available on github. With regards to NER, most pretrained embeddings outperformed the default pytorch embedding, with our BW w4s1h0 model (which is best in BW analogy score) performing best in F1 score and closely followed by BIBREF0 model. On the other hand, with regards to SA, pytorch embedding outperformed the pretrained embeddings but was closely followed by our SW w8s0h0 model (which also had the best SW analogy score). BIBREF0 performed second worst of all, despite originating from a very huge corpus.",
-          "The combinations w8s0h0 & w4s0h0 of SW performed reasonably well in both extrinsic tasks, just as the default pytorch embedding did."
+          "There have been many implementations of the word2vec model in either of the two architectures it provides: continuous skipgram and CBoW (BIBREF0). Similar distributed models of word or subword embeddings (or vector representations) find usage in sota, deep neural networks like BERT and its successors (BIBREF1, BIBREF2, BIBREF3). These deep networks generate contextual representations of words after been trained for extended periods on large corpora, unsupervised, using the attention mechanisms (BIBREF4). It has been observed that various hyper-parameter combinations have been used in different research involving word2vec with the possibility of many of them being sub-optimal (BIBREF5, BIBREF6, BIBREF7). Therefore, the authors seek to address the research question: what is the optimal combination of word2vec hyper-parameters for intrinsic and extrinsic NLP purposes? There are astronomically high numbers of combinations of hyper-parameters possible for neural networks, even with just a few layers.",
+          "Hence, the scope of our extensive work over three corpora is on dimension size, training epochs, window size and vocabulary size for the training algorithms (hierarchical softmax and negative sampling) of both skipgram and CBoW. The corpora used for word embeddings are English Wiki News Abstract by BIBREF8 of about 15MB, English Wiki Simple (SW) Articles by BIBREF9 of about 711MB and the Billion Word (BW) of 3.9GB by BIBREF10. The corpus used for sentiment analysis is the IMDb dataset of movie reviews by BIBREF11 while that for NER is Groningen Meaning Bank (GMB) by BIBREF12, containing 47,959 sentence samples. The IMDb dataset used has a total of 25,000 sentences with half being positive sentiments and the other half being negative sentiments. The GMB dataset has 17 labels, with 9 main labels and 2 context tags.",
+          "It is however unbalanced due to the high percentage of tokens with the label 'O'. This skew in the GMB dataset is typical with NER datasets. The objective of this work is to determine the optimal combinations of word2vec hyper-parameters for intrinsic evaluation (semantic and syntactic analogies) and extrinsic evaluation tasks (BIBREF13, BIBREF14), like SA and NER. It is not our objective in this work to record sota results. Some of the main contributions of this research are the empirical establishment of optimal combinations of word2vec hyper-parameters for NLP tasks, discovering the behaviour of quality of vectors viz-a-viz increasing dimensions and the confirmation of embeddings being task-specific for the downstream. The rest of this paper is organised as follows: the literature review that briefly surveys distributed representation of words, particularly word2vec; the methodology employed in this research work; the results obtained and the conclusion.",
+          "The models were generated in a shared cluster running Ubuntu 16 with 32 CPUs of 32x Intel Xeon 4110 at 2.1GHz. Gensim (BIBREF17) python library implementation of word2vec was used with parallelization to utilize all 32 CPUs. The downstream experiments were run on a Tesla GPU on a shared DGX cluster running Ubuntu 18. Pytorch deep learning framework was used. Gensim was chosen because of its relative stability, popular support and to minimize the time required in writing and testing a new implementation in python from scratch. To form the vocabulary, words occurring less than 5 times in the corpora were dropped, stop words removed using the natural language toolkit (NLTK) (BIBREF22) and data pre-processing carried out. Table TABREF2 describes most hyper-parameters explored for each dataset.",
+          "In all, 80 runs (of about 160 minutes) were conducted for the 15MB Wiki Abstract dataset with 80 serialized models totaling 15.136GB while 80 runs (for over 320 hours) were conducted for the 711MB SW dataset, with 80 serialized models totaling over 145GB. Experiments for all combinations for 300 dimensions were conducted on the 3.9GB training set of the BW corpus and additional runs for other dimensions for the window 8 + skipgram + heirarchical softmax combination to verify the trend of quality of word vectors as dimensions are increased. Google (semantic and syntactic) analogy tests and WordSimilarity-353 (with Spearman correlation) by BIBREF20 were chosen for intrinsic evaluations. They measure the quality of word vectors. The analogy scores are averages of both semantic and syntactic tests. NER and SA were chosen for extrinsic evaluations.",
+          "The GMB dataset for NER was trained in an LSTM network, which had an embedding layer for input. The network diagram is shown in fig. The IMDb dataset for SA was trained in a BiLSTM network, which also used an embedding layer for input. Its network diagram is given in fig. It includes an additional hidden linear layer. Hyper-parameter details of the two networks for the downstream tasks are given in table TABREF3. The metrics for extrinsic evaluation include F1, precision, recall and accuracy scores. In both tasks, the default pytorch embedding was tested before being replaced by pre-trained embeddings released by BIBREF0 and ours. In each case, the dataset was shuffled before training and split in the ratio 70:15:15 for training, validation (dev) and test sets. Batch size of 64 was used.",
+          "For each task, experiments for each embedding was conducted four times and an average value calculated and reported in the next section"
         ],
-        "answer": "The hyperparameters explored include dimension sizes, window sizes, skipgram (s), and hierarchical softmax (h). Specific values mentioned include window sizes of 4 and 8, skipgram settings (s0, s1), hierarchical softmax settings (h0), and dimension sizes ranging from 100 to over 400.",
+        "answer": "The hyperparameters explored include:\n*   **Dimension size**\n*   **Training epochs**\n*   **Window size**\n*   **Vocabulary size**\n*   **Training algorithms:** Hierarchical softmax and negative sampling\n*   **Architectures:** Skipgram and CBoW\n*   **Batch size** (specifically for downstream tasks)",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 8,
-          "matched_spans": 8,
+          "total_spans": 7,
+          "matched_spans": 7,
           "matched_list": [
-            "dimension sizes",
-            "window sizes",
-            "skipgram (s)",
-            "hierarchical softmax (h)",
-            "window sizes of 4 and 8",
-            "skipgram settings (s0, s1)",
-            "hierarchical softmax settings (h0)",
-            "dimension sizes ranging from 100 to over 400"
+            "Dimension size",
+            "Training epochs",
+            "Window size",
+            "Vocabulary size",
+            "Training algorithms: Hierarchical softmax and negative sampling",
+            "Architectures: Skipgram and CBoW",
+            "Batch size (specifically for downstream tasks)"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "dimension sizes",
-            "window size of 8",
-            "w8s0h0",
-            "w8s1h0",
-            "w4s1h0",
-            "w4s0h0",
-            "100 dimensions",
-            "300 dimensions",
-            "400 dimensions"
+            "dimension size",
+            "training epochs",
+            "window size",
+            "vocabulary size",
+            "hierarchical softmax and negative sampling",
+            "skipgram and CBoW",
+            "Batch size of 64",
+            "Table TABREF2 describes most hyper-parameters explored",
+            "Hyper-parameter details of the two networks for the downstream tasks are given in table TABREF3"
           ],
-          "explanation": "All hyperparameters and specific values mentioned in the answer are directly supported by the provided context passages.",
+          "explanation": "The answer is fully supported by the context, which explicitly lists dimension size, training epochs, window size, vocabulary size, training algorithms, architectures, and batch size as parameters explored.",
           "passes": true,
           "uncertain": false
         },
@@ -135,109 +151,105 @@
   },
   {
     "question": "What Named Entity Recognition dataset is used?",
-    "answer": "GMB dataset.",
+    "answer": "Groningen Meaning Bank (GMB)",
     "ground_truth": "Groningen Meaning Bank",
     "tier_used": "primary",
     "retrieved_chunks": [
-      "Table TABREF5 summarizes key results from the intrinsic evaluations for 300 dimensions. Table TABREF6 reveals the training time (in hours) and average embedding loading time (in seconds) representative of the various models used. Tables TABREF11 and TABREF12 summarize key results for the extrinsic evaluations. Figures FIGREF7, FIGREF9, FIGREF10, FIGREF13 and FIGREF14 present line graph of the eight combinations for different dimension sizes for Simple Wiki, trend of Simple Wiki and Billion Word corpora over several dimension sizes, analogy score comparison for models across datasets, NER mean F1 scores on the GMB dataset and SA mean F1 scores on the IMDb dataset, respectively. Combination of the skipgram using hierarchical softmax and window size of 8 for 300 dimensions outperformed others in analogy scores for the Wiki Abstract. However, its results are so poor, because of the tiny file size, they're not worth reporting here.",
-      "Hence, we'll focus on results from the Simple Wiki and Billion Word corpora. Best combination changes when corpus size increases, as will be noticed from table TABREF5. In terms of analogy score, for 10 epochs, w8s0h0 performs best while w8s1h0 performs best in terms of WordSim and corresponding Spearman correlation. Meanwhile, increasing the corpus size to BW, w4s1h0 performs best in terms of analogy score while w8s1h0 maintains its position as the best in terms of WordSim and Spearman correlation. Besides considering quality metrics, it can be observed from table TABREF6 that comparative ratio of values between the models is not commensurate with the results in intrinsic or extrinsic values, especially when we consider the amount of time and energy spent, since more training time results in more energy consumption (BIBREF23). Information on the length of training time for the released Mikolov model is not readily available.",
-      "However, it's interesting to note that their presumed best model, which was released is also s1h0. Its analogy score, which we tested and report, is confirmed in their paper. It beats our best models in only analogy score (even for Simple Wiki), performing worse in others. This is inspite of using a much bigger corpus of 3,000,000 vocabulary size and 100 billion words while Simple Wiki had vocabulary size of 367,811 and is 711MB. It is very likely our analogy scores will improve when we use a much larger corpus, as can be observed from table TABREF5, which involves just one billion words. Although the two best combinations in analogy (w8s0h0 & w4s0h0) for SW, as shown in fig. FIGREF7, decreased only slightly compared to others with increasing dimensions, the increased training time and much larger serialized model size render any possible minimal score advantage over higher dimensions undesirable.",
-      "As can be observed in fig. FIGREF9, from 100 dimensions, scores improve but start to drop after over 300 dimensions for SW and after over 400 dimensions for BW. More becomes worse! This trend is true for all combinations for all tests. Polynomial interpolation may be used to determine the optimal dimension in both corpora. Our models are available for confirmation and source codes are available on github. With regards to NER, most pretrained embeddings outperformed the default pytorch embedding, with our BW w4s1h0 model (which is best in BW analogy score) performing best in F1 score and closely followed by BIBREF0 model. On the other hand, with regards to SA, pytorch embedding outperformed the pretrained embeddings but was closely followed by our SW w8s0h0 model (which also had the best SW analogy score). BIBREF0 performed second worst of all, despite originating from a very huge corpus.",
-      "The combinations w8s0h0 & w4s0h0 of SW performed reasonably well in both extrinsic tasks, just as the default pytorch embedding did."
+      "There have been many implementations of the word2vec model in either of the two architectures it provides: continuous skipgram and CBoW (BIBREF0). Similar distributed models of word or subword embeddings (or vector representations) find usage in sota, deep neural networks like BERT and its successors (BIBREF1, BIBREF2, BIBREF3). These deep networks generate contextual representations of words after been trained for extended periods on large corpora, unsupervised, using the attention mechanisms (BIBREF4). It has been observed that various hyper-parameter combinations have been used in different research involving word2vec with the possibility of many of them being sub-optimal (BIBREF5, BIBREF6, BIBREF7). Therefore, the authors seek to address the research question: what is the optimal combination of word2vec hyper-parameters for intrinsic and extrinsic NLP purposes? There are astronomically high numbers of combinations of hyper-parameters possible for neural networks, even with just a few layers.",
+      "Hence, the scope of our extensive work over three corpora is on dimension size, training epochs, window size and vocabulary size for the training algorithms (hierarchical softmax and negative sampling) of both skipgram and CBoW. The corpora used for word embeddings are English Wiki News Abstract by BIBREF8 of about 15MB, English Wiki Simple (SW) Articles by BIBREF9 of about 711MB and the Billion Word (BW) of 3.9GB by BIBREF10. The corpus used for sentiment analysis is the IMDb dataset of movie reviews by BIBREF11 while that for NER is Groningen Meaning Bank (GMB) by BIBREF12, containing 47,959 sentence samples. The IMDb dataset used has a total of 25,000 sentences with half being positive sentiments and the other half being negative sentiments. The GMB dataset has 17 labels, with 9 main labels and 2 context tags.",
+      "It is however unbalanced due to the high percentage of tokens with the label 'O'. This skew in the GMB dataset is typical with NER datasets. The objective of this work is to determine the optimal combinations of word2vec hyper-parameters for intrinsic evaluation (semantic and syntactic analogies) and extrinsic evaluation tasks (BIBREF13, BIBREF14), like SA and NER. It is not our objective in this work to record sota results. Some of the main contributions of this research are the empirical establishment of optimal combinations of word2vec hyper-parameters for NLP tasks, discovering the behaviour of quality of vectors viz-a-viz increasing dimensions and the confirmation of embeddings being task-specific for the downstream. The rest of this paper is organised as follows: the literature review that briefly surveys distributed representation of words, particularly word2vec; the methodology employed in this research work; the results obtained and the conclusion."
     ],
-    "nav_thinking": "The Results and Discussion section explicitly mentions performance metrics for specific datasets, including GMB, which is a common NER dataset. The Methodology section is a logical fallback as it describes the experimental setup and data usage.",
+    "nav_thinking": "The Introduction explicitly names the Groningen Meaning Bank (GMB) as the dataset used for Named Entity Recognition. The Methodology section is also likely to contain details about the experimental setup and data usage.",
     "groundedness": {
       "score": 1.0,
       "total_spans": 1,
       "matched_spans": 1,
       "matched_list": [
-        "GMB dataset"
+        "Groningen Meaning Bank (GMB)"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "Simple Wiki",
-        "Billion Word",
-        "GMB dataset",
+        "word2vec",
+        "continuous skipgram",
+        "CBoW",
+        "English Wiki News Abstract",
+        "English Wiki Simple (SW) Articles",
+        "Billion Word (BW)",
         "IMDb dataset",
-        "Wiki Abstract"
+        "Groningen Meaning Bank (GMB)",
+        "47,959 sentence samples",
+        "17 labels",
+        "sentiment analysis",
+        "NER"
       ],
-      "explanation": "The context explicitly mentions 'NER mean F1 scores on the GMB dataset', which directly supports the answer.",
+      "explanation": "The answer correctly identifies the Groningen Meaning Bank (GMB) as the dataset used for NER as explicitly stated in the context.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.1796,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.0,
+      "avg_sensitivity": 0.3106,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.8571,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.8128,
-          "similarity": 0.1872,
-          "answer_without": "Not found in context.",
-          "chunk_preview": "Table TABREF5 summarizes key results from the intrinsic evaluations for 300 dimensions. Table TABREF..."
+          "sensitivity": 0.1721,
+          "similarity": 0.8279,
+          "answer_without": "The Groningen Meaning Bank (GMB) dataset.",
+          "chunk_preview": "There have been many implementations of the word2vec model in either of the two architectures it pro..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.0329,
-          "similarity": 0.9671,
-          "answer_without": "The GMB dataset.",
-          "chunk_preview": "Hence, we'll focus on results from the Simple Wiki and Billion Word corpora. Best combination change..."
+          "sensitivity": 0.676,
+          "similarity": 0.324,
+          "answer_without": "GMB dataset",
+          "chunk_preview": "Hence, the scope of our extensive work over three corpora is on dimension size, training epochs, win..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "GMB dataset.",
-          "chunk_preview": "However, it's interesting to note that their presumed best model, which was released is also s1h0. I..."
-        },
-        {
-          "chunk_idx": 3,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "GMB dataset.",
-          "chunk_preview": "As can be observed in fig. FIGREF9, from 100 dimensions, scores improve but start to drop after over..."
-        },
-        {
-          "chunk_idx": 4,
-          "sensitivity": 0.0523,
-          "similarity": 0.9477,
-          "answer_without": "GMB dataset",
-          "chunk_preview": "The combinations w8s0h0 & w4s0h0 of SW performed reasonably well in both extrinsic tasks, just as th..."
+          "sensitivity": 0.0836,
+          "similarity": 0.9164,
+          "answer_without": "Groningen Meaning Bank (GMB) by BIBREF12.",
+          "chunk_preview": "It is however unbalanced due to the high percentage of tokens with the label 'O'. This skew in the G..."
         }
       ]
     },
-    "f1": 0.0,
+    "f1": 0.8571,
     "exact_match": 0.0,
-    "gemini_calls": 7,
+    "gemini_calls": 5,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "Table TABREF5 summarizes key results from the intrinsic evaluations for 300 dimensions. Table TABREF6 reveals the training time (in hours) and average embedding loading time (in seconds) representative of the various models used. Tables TABREF11 and TABREF12 summarize key results for the extrinsic evaluations. Figures FIGREF7, FIGREF9, FIGREF10, FIGREF13 and FIGREF14 present line graph of the eight combinations for different dimension sizes for Simple Wiki, trend of Simple Wiki and Billion Word corpora over several dimension sizes, analogy score comparison for models across datasets, NER mean F1 scores on the GMB dataset and SA mean F1 scores on the IMDb dataset, respectively. Combination of the skipgram using hierarchical softmax and window size of 8 for 300 dimensions outperformed others in analogy scores for the Wiki Abstract. However, its results are so poor, because of the tiny file size, they're not worth reporting here.",
-          "Hence, we'll focus on results from the Simple Wiki and Billion Word corpora. Best combination changes when corpus size increases, as will be noticed from table TABREF5. In terms of analogy score, for 10 epochs, w8s0h0 performs best while w8s1h0 performs best in terms of WordSim and corresponding Spearman correlation. Meanwhile, increasing the corpus size to BW, w4s1h0 performs best in terms of analogy score while w8s1h0 maintains its position as the best in terms of WordSim and Spearman correlation. Besides considering quality metrics, it can be observed from table TABREF6 that comparative ratio of values between the models is not commensurate with the results in intrinsic or extrinsic values, especially when we consider the amount of time and energy spent, since more training time results in more energy consumption (BIBREF23). Information on the length of training time for the released Mikolov model is not readily available.",
-          "However, it's interesting to note that their presumed best model, which was released is also s1h0. Its analogy score, which we tested and report, is confirmed in their paper. It beats our best models in only analogy score (even for Simple Wiki), performing worse in others. This is inspite of using a much bigger corpus of 3,000,000 vocabulary size and 100 billion words while Simple Wiki had vocabulary size of 367,811 and is 711MB. It is very likely our analogy scores will improve when we use a much larger corpus, as can be observed from table TABREF5, which involves just one billion words. Although the two best combinations in analogy (w8s0h0 & w4s0h0) for SW, as shown in fig. FIGREF7, decreased only slightly compared to others with increasing dimensions, the increased training time and much larger serialized model size render any possible minimal score advantage over higher dimensions undesirable.",
-          "As can be observed in fig. FIGREF9, from 100 dimensions, scores improve but start to drop after over 300 dimensions for SW and after over 400 dimensions for BW. More becomes worse! This trend is true for all combinations for all tests. Polynomial interpolation may be used to determine the optimal dimension in both corpora. Our models are available for confirmation and source codes are available on github. With regards to NER, most pretrained embeddings outperformed the default pytorch embedding, with our BW w4s1h0 model (which is best in BW analogy score) performing best in F1 score and closely followed by BIBREF0 model. On the other hand, with regards to SA, pytorch embedding outperformed the pretrained embeddings but was closely followed by our SW w8s0h0 model (which also had the best SW analogy score). BIBREF0 performed second worst of all, despite originating from a very huge corpus.",
-          "The combinations w8s0h0 & w4s0h0 of SW performed reasonably well in both extrinsic tasks, just as the default pytorch embedding did."
+          "There have been many implementations of the word2vec model in either of the two architectures it provides: continuous skipgram and CBoW (BIBREF0). Similar distributed models of word or subword embeddings (or vector representations) find usage in sota, deep neural networks like BERT and its successors (BIBREF1, BIBREF2, BIBREF3). These deep networks generate contextual representations of words after been trained for extended periods on large corpora, unsupervised, using the attention mechanisms (BIBREF4). It has been observed that various hyper-parameter combinations have been used in different research involving word2vec with the possibility of many of them being sub-optimal (BIBREF5, BIBREF6, BIBREF7). Therefore, the authors seek to address the research question: what is the optimal combination of word2vec hyper-parameters for intrinsic and extrinsic NLP purposes? There are astronomically high numbers of combinations of hyper-parameters possible for neural networks, even with just a few layers.",
+          "Hence, the scope of our extensive work over three corpora is on dimension size, training epochs, window size and vocabulary size for the training algorithms (hierarchical softmax and negative sampling) of both skipgram and CBoW. The corpora used for word embeddings are English Wiki News Abstract by BIBREF8 of about 15MB, English Wiki Simple (SW) Articles by BIBREF9 of about 711MB and the Billion Word (BW) of 3.9GB by BIBREF10. The corpus used for sentiment analysis is the IMDb dataset of movie reviews by BIBREF11 while that for NER is Groningen Meaning Bank (GMB) by BIBREF12, containing 47,959 sentence samples. The IMDb dataset used has a total of 25,000 sentences with half being positive sentiments and the other half being negative sentiments. The GMB dataset has 17 labels, with 9 main labels and 2 context tags.",
+          "It is however unbalanced due to the high percentage of tokens with the label 'O'. This skew in the GMB dataset is typical with NER datasets. The objective of this work is to determine the optimal combinations of word2vec hyper-parameters for intrinsic evaluation (semantic and syntactic analogies) and extrinsic evaluation tasks (BIBREF13, BIBREF14), like SA and NER. It is not our objective in this work to record sota results. Some of the main contributions of this research are the empirical establishment of optimal combinations of word2vec hyper-parameters for NLP tasks, discovering the behaviour of quality of vectors viz-a-viz increasing dimensions and the confirmation of embeddings being task-specific for the downstream. The rest of this paper is organised as follows: the literature review that briefly surveys distributed representation of words, particularly word2vec; the methodology employed in this research work; the results obtained and the conclusion."
         ],
-        "answer": "GMB dataset.",
+        "answer": "Groningen Meaning Bank (GMB)",
         "groundedness": {
           "score": 1.0,
           "total_spans": 1,
           "matched_spans": 1,
           "matched_list": [
-            "GMB dataset"
+            "Groningen Meaning Bank (GMB)"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "Simple Wiki",
-            "Billion Word",
-            "GMB dataset",
+            "word2vec",
+            "continuous skipgram",
+            "CBoW",
+            "English Wiki News Abstract",
+            "English Wiki Simple (SW) Articles",
+            "Billion Word (BW)",
             "IMDb dataset",
-            "Wiki Abstract"
+            "Groningen Meaning Bank (GMB)",
+            "47,959 sentence samples",
+            "17 labels",
+            "sentiment analysis",
+            "NER"
           ],
-          "explanation": "The context explicitly mentions 'NER mean F1 scores on the GMB dataset', which directly supports the answer.",
+          "explanation": "The answer correctly identifies the Groningen Meaning Bank (GMB) as the dataset used for NER as explicitly stated in the context.",
           "passes": true,
           "uncertain": false
         },
@@ -247,101 +259,109 @@
   },
   {
     "question": "What sentiment analysis dataset is used?",
-    "answer": "IMDb dataset",
+    "answer": "The IMDb dataset of movie reviews.",
     "ground_truth": "IMDb dataset of movie reviews",
     "tier_used": "primary",
     "retrieved_chunks": [
-      "Table TABREF5 summarizes key results from the intrinsic evaluations for 300 dimensions. Table TABREF6 reveals the training time (in hours) and average embedding loading time (in seconds) representative of the various models used. Tables TABREF11 and TABREF12 summarize key results for the extrinsic evaluations. Figures FIGREF7, FIGREF9, FIGREF10, FIGREF13 and FIGREF14 present line graph of the eight combinations for different dimension sizes for Simple Wiki, trend of Simple Wiki and Billion Word corpora over several dimension sizes, analogy score comparison for models across datasets, NER mean F1 scores on the GMB dataset and SA mean F1 scores on the IMDb dataset, respectively. Combination of the skipgram using hierarchical softmax and window size of 8 for 300 dimensions outperformed others in analogy scores for the Wiki Abstract. However, its results are so poor, because of the tiny file size, they're not worth reporting here.",
-      "Hence, we'll focus on results from the Simple Wiki and Billion Word corpora. Best combination changes when corpus size increases, as will be noticed from table TABREF5. In terms of analogy score, for 10 epochs, w8s0h0 performs best while w8s1h0 performs best in terms of WordSim and corresponding Spearman correlation. Meanwhile, increasing the corpus size to BW, w4s1h0 performs best in terms of analogy score while w8s1h0 maintains its position as the best in terms of WordSim and Spearman correlation. Besides considering quality metrics, it can be observed from table TABREF6 that comparative ratio of values between the models is not commensurate with the results in intrinsic or extrinsic values, especially when we consider the amount of time and energy spent, since more training time results in more energy consumption (BIBREF23). Information on the length of training time for the released Mikolov model is not readily available.",
-      "However, it's interesting to note that their presumed best model, which was released is also s1h0. Its analogy score, which we tested and report, is confirmed in their paper. It beats our best models in only analogy score (even for Simple Wiki), performing worse in others. This is inspite of using a much bigger corpus of 3,000,000 vocabulary size and 100 billion words while Simple Wiki had vocabulary size of 367,811 and is 711MB. It is very likely our analogy scores will improve when we use a much larger corpus, as can be observed from table TABREF5, which involves just one billion words. Although the two best combinations in analogy (w8s0h0 & w4s0h0) for SW, as shown in fig. FIGREF7, decreased only slightly compared to others with increasing dimensions, the increased training time and much larger serialized model size render any possible minimal score advantage over higher dimensions undesirable.",
-      "As can be observed in fig. FIGREF9, from 100 dimensions, scores improve but start to drop after over 300 dimensions for SW and after over 400 dimensions for BW. More becomes worse! This trend is true for all combinations for all tests. Polynomial interpolation may be used to determine the optimal dimension in both corpora. Our models are available for confirmation and source codes are available on github. With regards to NER, most pretrained embeddings outperformed the default pytorch embedding, with our BW w4s1h0 model (which is best in BW analogy score) performing best in F1 score and closely followed by BIBREF0 model. On the other hand, with regards to SA, pytorch embedding outperformed the pretrained embeddings but was closely followed by our SW w8s0h0 model (which also had the best SW analogy score). BIBREF0 performed second worst of all, despite originating from a very huge corpus.",
-      "The combinations w8s0h0 & w4s0h0 of SW performed reasonably well in both extrinsic tasks, just as the default pytorch embedding did."
+      "There have been many implementations of the word2vec model in either of the two architectures it provides: continuous skipgram and CBoW (BIBREF0). Similar distributed models of word or subword embeddings (or vector representations) find usage in sota, deep neural networks like BERT and its successors (BIBREF1, BIBREF2, BIBREF3). These deep networks generate contextual representations of words after been trained for extended periods on large corpora, unsupervised, using the attention mechanisms (BIBREF4). It has been observed that various hyper-parameter combinations have been used in different research involving word2vec with the possibility of many of them being sub-optimal (BIBREF5, BIBREF6, BIBREF7). Therefore, the authors seek to address the research question: what is the optimal combination of word2vec hyper-parameters for intrinsic and extrinsic NLP purposes? There are astronomically high numbers of combinations of hyper-parameters possible for neural networks, even with just a few layers.",
+      "Hence, the scope of our extensive work over three corpora is on dimension size, training epochs, window size and vocabulary size for the training algorithms (hierarchical softmax and negative sampling) of both skipgram and CBoW. The corpora used for word embeddings are English Wiki News Abstract by BIBREF8 of about 15MB, English Wiki Simple (SW) Articles by BIBREF9 of about 711MB and the Billion Word (BW) of 3.9GB by BIBREF10. The corpus used for sentiment analysis is the IMDb dataset of movie reviews by BIBREF11 while that for NER is Groningen Meaning Bank (GMB) by BIBREF12, containing 47,959 sentence samples. The IMDb dataset used has a total of 25,000 sentences with half being positive sentiments and the other half being negative sentiments. The GMB dataset has 17 labels, with 9 main labels and 2 context tags.",
+      "It is however unbalanced due to the high percentage of tokens with the label 'O'. This skew in the GMB dataset is typical with NER datasets. The objective of this work is to determine the optimal combinations of word2vec hyper-parameters for intrinsic evaluation (semantic and syntactic analogies) and extrinsic evaluation tasks (BIBREF13, BIBREF14), like SA and NER. It is not our objective in this work to record sota results. Some of the main contributions of this research are the empirical establishment of optimal combinations of word2vec hyper-parameters for NLP tasks, discovering the behaviour of quality of vectors viz-a-viz increasing dimensions and the confirmation of embeddings being task-specific for the downstream. The rest of this paper is organised as follows: the literature review that briefly surveys distributed representation of words, particularly word2vec; the methodology employed in this research work; the results obtained and the conclusion."
     ],
-    "nav_thinking": "The Results and Discussion section explicitly mentions the IMDb dataset in the context of performance metrics for Sentiment Analysis (SA). The Methodology section is a logical fallback as it typically details the specific datasets used for experiments.",
+    "nav_thinking": "The Introduction explicitly mentions the IMDb dataset for Sentiment Analysis, while the Methodology describes the experimental setup for the tasks.",
     "groundedness": {
       "score": 1.0,
       "total_spans": 1,
       "matched_spans": 1,
       "matched_list": [
-        "IMDb dataset"
+        "The IMDb dataset of movie reviews"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "SA mean F1 scores on the IMDb dataset"
+        "word2vec",
+        "continuous skipgram",
+        "CBoW",
+        "English Wiki News Abstract",
+        "English Wiki Simple (SW) Articles",
+        "Billion Word (BW)",
+        "IMDb dataset of movie reviews",
+        "Groningen Meaning Bank (GMB)",
+        "47,959 sentence samples",
+        "25,000 sentences",
+        "SA and NER",
+        "15MB",
+        "711MB",
+        "3.9GB"
       ],
-      "explanation": "The context explicitly mentions that SA (sentiment analysis) mean F1 scores were evaluated on the IMDb dataset.",
+      "explanation": "The answer is directly supported by the context which explicitly states that the IMDb dataset of movie reviews is used for sentiment analysis.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.1779,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.5714,
+      "avg_sensitivity": 0.2796,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.9091,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.8047,
-          "similarity": 0.1953,
-          "answer_without": "Not found in context.",
-          "chunk_preview": "Table TABREF5 summarizes key results from the intrinsic evaluations for 300 dimensions. Table TABREF..."
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The IMDb dataset of movie reviews.",
+          "chunk_preview": "There have been many implementations of the word2vec model in either of the two architectures it pro..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.0532,
-          "similarity": 0.9468,
-          "answer_without": "The IMDb dataset.",
-          "chunk_preview": "Hence, we'll focus on results from the Simple Wiki and Billion Word corpora. Best combination change..."
+          "sensitivity": 0.8387,
+          "similarity": 0.1613,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "Hence, the scope of our extensive work over three corpora is on dimension size, training epochs, win..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.0316,
-          "similarity": 0.9684,
-          "answer_without": "IMDb dataset.",
-          "chunk_preview": "However, it's interesting to note that their presumed best model, which was released is also s1h0. I..."
-        },
-        {
-          "chunk_idx": 3,
           "sensitivity": 0.0,
           "similarity": 1.0,
-          "answer_without": "IMDb dataset",
-          "chunk_preview": "As can be observed in fig. FIGREF9, from 100 dimensions, scores improve but start to drop after over..."
-        },
-        {
-          "chunk_idx": 4,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "IMDb dataset",
-          "chunk_preview": "The combinations w8s0h0 & w4s0h0 of SW performed reasonably well in both extrinsic tasks, just as th..."
+          "answer_without": "The IMDb dataset of movie reviews.",
+          "chunk_preview": "It is however unbalanced due to the high percentage of tokens with the label 'O'. This skew in the G..."
         }
       ]
     },
-    "f1": 0.5714,
+    "f1": 0.9091,
     "exact_match": 0.0,
-    "gemini_calls": 7,
+    "gemini_calls": 5,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "Table TABREF5 summarizes key results from the intrinsic evaluations for 300 dimensions. Table TABREF6 reveals the training time (in hours) and average embedding loading time (in seconds) representative of the various models used. Tables TABREF11 and TABREF12 summarize key results for the extrinsic evaluations. Figures FIGREF7, FIGREF9, FIGREF10, FIGREF13 and FIGREF14 present line graph of the eight combinations for different dimension sizes for Simple Wiki, trend of Simple Wiki and Billion Word corpora over several dimension sizes, analogy score comparison for models across datasets, NER mean F1 scores on the GMB dataset and SA mean F1 scores on the IMDb dataset, respectively. Combination of the skipgram using hierarchical softmax and window size of 8 for 300 dimensions outperformed others in analogy scores for the Wiki Abstract. However, its results are so poor, because of the tiny file size, they're not worth reporting here.",
-          "Hence, we'll focus on results from the Simple Wiki and Billion Word corpora. Best combination changes when corpus size increases, as will be noticed from table TABREF5. In terms of analogy score, for 10 epochs, w8s0h0 performs best while w8s1h0 performs best in terms of WordSim and corresponding Spearman correlation. Meanwhile, increasing the corpus size to BW, w4s1h0 performs best in terms of analogy score while w8s1h0 maintains its position as the best in terms of WordSim and Spearman correlation. Besides considering quality metrics, it can be observed from table TABREF6 that comparative ratio of values between the models is not commensurate with the results in intrinsic or extrinsic values, especially when we consider the amount of time and energy spent, since more training time results in more energy consumption (BIBREF23). Information on the length of training time for the released Mikolov model is not readily available.",
-          "However, it's interesting to note that their presumed best model, which was released is also s1h0. Its analogy score, which we tested and report, is confirmed in their paper. It beats our best models in only analogy score (even for Simple Wiki), performing worse in others. This is inspite of using a much bigger corpus of 3,000,000 vocabulary size and 100 billion words while Simple Wiki had vocabulary size of 367,811 and is 711MB. It is very likely our analogy scores will improve when we use a much larger corpus, as can be observed from table TABREF5, which involves just one billion words. Although the two best combinations in analogy (w8s0h0 & w4s0h0) for SW, as shown in fig. FIGREF7, decreased only slightly compared to others with increasing dimensions, the increased training time and much larger serialized model size render any possible minimal score advantage over higher dimensions undesirable.",
-          "As can be observed in fig. FIGREF9, from 100 dimensions, scores improve but start to drop after over 300 dimensions for SW and after over 400 dimensions for BW. More becomes worse! This trend is true for all combinations for all tests. Polynomial interpolation may be used to determine the optimal dimension in both corpora. Our models are available for confirmation and source codes are available on github. With regards to NER, most pretrained embeddings outperformed the default pytorch embedding, with our BW w4s1h0 model (which is best in BW analogy score) performing best in F1 score and closely followed by BIBREF0 model. On the other hand, with regards to SA, pytorch embedding outperformed the pretrained embeddings but was closely followed by our SW w8s0h0 model (which also had the best SW analogy score). BIBREF0 performed second worst of all, despite originating from a very huge corpus.",
-          "The combinations w8s0h0 & w4s0h0 of SW performed reasonably well in both extrinsic tasks, just as the default pytorch embedding did."
+          "There have been many implementations of the word2vec model in either of the two architectures it provides: continuous skipgram and CBoW (BIBREF0). Similar distributed models of word or subword embeddings (or vector representations) find usage in sota, deep neural networks like BERT and its successors (BIBREF1, BIBREF2, BIBREF3). These deep networks generate contextual representations of words after been trained for extended periods on large corpora, unsupervised, using the attention mechanisms (BIBREF4). It has been observed that various hyper-parameter combinations have been used in different research involving word2vec with the possibility of many of them being sub-optimal (BIBREF5, BIBREF6, BIBREF7). Therefore, the authors seek to address the research question: what is the optimal combination of word2vec hyper-parameters for intrinsic and extrinsic NLP purposes? There are astronomically high numbers of combinations of hyper-parameters possible for neural networks, even with just a few layers.",
+          "Hence, the scope of our extensive work over three corpora is on dimension size, training epochs, window size and vocabulary size for the training algorithms (hierarchical softmax and negative sampling) of both skipgram and CBoW. The corpora used for word embeddings are English Wiki News Abstract by BIBREF8 of about 15MB, English Wiki Simple (SW) Articles by BIBREF9 of about 711MB and the Billion Word (BW) of 3.9GB by BIBREF10. The corpus used for sentiment analysis is the IMDb dataset of movie reviews by BIBREF11 while that for NER is Groningen Meaning Bank (GMB) by BIBREF12, containing 47,959 sentence samples. The IMDb dataset used has a total of 25,000 sentences with half being positive sentiments and the other half being negative sentiments. The GMB dataset has 17 labels, with 9 main labels and 2 context tags.",
+          "It is however unbalanced due to the high percentage of tokens with the label 'O'. This skew in the GMB dataset is typical with NER datasets. The objective of this work is to determine the optimal combinations of word2vec hyper-parameters for intrinsic evaluation (semantic and syntactic analogies) and extrinsic evaluation tasks (BIBREF13, BIBREF14), like SA and NER. It is not our objective in this work to record sota results. Some of the main contributions of this research are the empirical establishment of optimal combinations of word2vec hyper-parameters for NLP tasks, discovering the behaviour of quality of vectors viz-a-viz increasing dimensions and the confirmation of embeddings being task-specific for the downstream. The rest of this paper is organised as follows: the literature review that briefly surveys distributed representation of words, particularly word2vec; the methodology employed in this research work; the results obtained and the conclusion."
         ],
-        "answer": "IMDb dataset",
+        "answer": "The IMDb dataset of movie reviews.",
         "groundedness": {
           "score": 1.0,
           "total_spans": 1,
           "matched_spans": 1,
           "matched_list": [
-            "IMDb dataset"
+            "The IMDb dataset of movie reviews"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "SA mean F1 scores on the IMDb dataset"
+            "word2vec",
+            "continuous skipgram",
+            "CBoW",
+            "English Wiki News Abstract",
+            "English Wiki Simple (SW) Articles",
+            "Billion Word (BW)",
+            "IMDb dataset of movie reviews",
+            "Groningen Meaning Bank (GMB)",
+            "47,959 sentence samples",
+            "25,000 sentences",
+            "SA and NER",
+            "15MB",
+            "711MB",
+            "3.9GB"
           ],
-          "explanation": "The context explicitly mentions that SA (sentiment analysis) mean F1 scores were evaluated on the IMDb dataset.",
+          "explanation": "The answer is directly supported by the context which explicitly states that the IMDb dataset of movie reviews is used for sentiment analysis.",
           "passes": true,
           "uncertain": false
         },

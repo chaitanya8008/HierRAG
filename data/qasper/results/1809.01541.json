@@ -1,78 +1,90 @@
 [
   {
     "question": "How do they perform multilingual training?",
-    "answer": "Multilingual training is performed by randomly alternating between languages for every new minibatch.",
+    "answer": "Multilingual training is performed using the following methods:\n\n*   **Shared Parameters:** Parameters of the MSD (auxiliary-task) decoder are shared across languages.\n*   **Language Grouping:** Models are trained over random groupings of two to three languages.\n*   **Training Process:** Training involves randomly alternating between languages for every new minibatch without passing source language information to the auxiliary decoder.\n*   **Finetuning:** After 20 epochs of multilingual training, the system performs 5 epochs of monolingual finetuning for each language at a reduced learning rate (0.0001).",
     "ground_truth": "Multilingual training is performed by randomly alternating between languages for every new minibatch",
-    "tier_used": "fallback",
+    "tier_used": "flat",
     "retrieved_chunks": [
+      "This paper documents the Team Copenhagen system which placed first in the CoNLL--SIGMORPHON 2018 shared task on universal morphological reinflection, Task 2 with an overall accuracy of 49.87. Task 2 focuses on morphological inflection in context: generating an inflected word form, given the lemma of the word and the context it occurs in. Previous SIGMORPHON shared tasks have focused on context-agnostic inflection---the\"inflection in context\"task was introduced this year. We approach this with an encoder-decoder architecture over character sequences with three core innovations, all contributing to an improvement in performance: (1) a wide context window; (2) a multi-task learning approach with the auxiliary task of MSD prediction; (3) training models in a multilingual fashion.",
+      "This paper describes our approach and results for Task 2 of the CoNLL\u2013SIGMORPHON 2018 shared task on universal morphological reinflection BIBREF0 . The task is to generate an inflected word form given its lemma and the context in which it occurs. Morphological (re)inflection from context is of particular relevance to the field of computational linguistics: it is compelling to estimate how well a machine-learned system can capture the morphosyntactic properties of a word given its context, and map those properties to the correct surface form for a given lemma. There are two tracks of Task 2 of CoNLL\u2013SIGMORPHON 2018: in Track 1 the context is given in terms of word forms, lemmas and morphosyntactic descriptions (MSD); in Track 2 only word forms are available. See Table TABREF1 for an example.",
+      "Task 2 is additionally split in three settings based on data size: high, medium and low, with high-resource datasets consisting of up to 70K instances per language, and low-resource datasets consisting of only about 1K instances. The baseline provided by the shared task organisers is a seq2seq model with attention (similar to the winning system for reinflection in CoNLL\u2013SIGMORPHON 2016, BIBREF1 ), which receives information about context through an embedding of the two words immediately adjacent to the target form.",
+      "We use this baseline implementation as a starting point and achieve the best overall accuracy of 49.87 on Task 2 by introducing three augmentations to the provided baseline system: (1) We use an LSTM to encode the entire available context; (2) We employ a multi-task learning approach with the auxiliary objective of MSD prediction; and (3) We train the auxiliary component in a multilingual fashion, over sets of two to three languages. In analysing the performance of our system, we found that encoding the full context improves performance considerably for all languages: 11.15 percentage points on average, although it also highly increases the variance in results. Multi-task learning, paired with multilingual training and subsequent monolingual finetuning, scored highest for five out of seven languages, improving accuracy by another 9.86% on average.",
+      "Our system is a modification of the provided CoNLL\u2013SIGMORPHON 2018 baseline system, so we begin this section with a reiteration of the baseline system architecture, followed by a description of the three augmentations we introduce.",
+      "The CoNLL\u2013SIGMORPHON 2018 baseline is described as follows: The system is an encoder-decoder on character sequences. It takes a lemma as input and generates a word form. The process is conditioned on the context of the lemma [...] The baseline treats the lemma, word form and MSD of the previous and following word as context in track 1. In track 2, the baseline only considers the word forms of the previous and next word. [...] The baseline system concatenates embeddings for context word forms, lemmas and MSDs into a context vector. The baseline then computes character embeddings for each character in the input lemma. Each of these is concatenated with a copy of the context vector. The resulting sequence of vectors is encoded using an LSTM encoder. Subsequently, an LSTM decoder generates the characters in the output word form using encoder states and an attention mechanism.",
+      "To that we add a few details regarding model size and training schedule: the number of LSTM layers is one; embedding size, LSTM layer size and attention layer size is 100; models are trained for 20 epochs; on every epoch, training data is subsampled at a rate of 0.3; LSTM dropout is applied at a rate 0.3; context word forms are randomly dropped at a rate of 0.1; the Adam optimiser is used, with a default learning rate of 0.001; and trained models are evaluated on the development data (the data for the shared task comes already split in train and dev sets).",
       "Here we compare and contrast our system to the baseline system. A diagram of our system is shown in Figure FIGREF4 . The idea behind this modification is to provide the encoder with access to all morpho-syntactic cues present in the sentence. In contrast to the baseline, which only encodes the immediately adjacent context of a target word, we encode the entire context. All context word forms, lemmas, and MSD tags (in Track 1) are embedded in their respective high-dimensional spaces as before, and their embeddings are concatenated. However, we now reduce the entire past context to a fixed-size vector by encoding it with a forward LSTM, and we similarly represent the future context by encoding it with a backwards LSTM.",
       "We introduce an auxiliary objective that is meant to increase the morpho-syntactic awareness of the encoder and to regularise the learning process\u2014the task is to predict the MSD tag of the target form. MSD tag predictions are conditioned on the context encoding, as described in UID15 . Tags are generated with an LSTM one component at a time, e.g. the tag PRO;NOM;SG;1 is predicted as a sequence of four components, INLINEFORM0 PRO, NOM, SG, 1 INLINEFORM1 . For every training instance, we backpropagate the sum of the main loss and the auxiliary loss without any weighting. As MSD tags are only available in Track 1, this augmentation only applies to this track. The parameters of the entire MSD (auxiliary-task) decoder are shared across languages. Since a grouping of the languages based on language family would have left several languages in single-member groups (e.g.",
       "Russian is the sole representative of the Slavic family), we experiment with random groupings of two to three languages. Multilingual training is performed by randomly alternating between languages for every new minibatch. We do not pass any information to the auxiliary decoder as to the source language of the signal it is receiving, as we assume abstract morpho-syntactic features are shared across languages. After 20 epochs of multilingual training, we perform 5 epochs of monolingual finetuning for each language. For this phase, we reduce the learning rate to a tenth of the original learning rate, i.e. 0.0001, to ensure that the models are indeed being finetuned rather than retrained. We keep all hyperparameters the same as in the baseline. Training data is split 90:10 for training and validation.",
-      "We train our models for 50 epochs, adding early stopping with a tolerance of five epochs of no improvement in the validation loss. We do not subsample from the training data. We train models for 50 different random combinations of two to three languages in Track 1, and 50 monolingual models for each language in Track 2. Instead of picking the single model that performs best on the development set and thus risking to select a model that highly overfits that data, we use an ensemble of the five best models, and make the final prediction for a given target form with a majority vote over the five predictions."
+      "We train our models for 50 epochs, adding early stopping with a tolerance of five epochs of no improvement in the validation loss. We do not subsample from the training data. We train models for 50 different random combinations of two to three languages in Track 1, and 50 monolingual models for each language in Track 2. Instead of picking the single model that performs best on the development set and thus risking to select a model that highly overfits that data, we use an ensemble of the five best models, and make the final prediction for a given target form with a majority vote over the five predictions.",
+      "Test results are listed in Table TABREF17 . Our system outperforms the baseline for all settings and languages in Track 1 and for almost all in Track 2\u2014only in the high resource setting is our system not definitively superior to the baseline. Interestingly, our results in the low resource setting are often higher for Track 2 than for Track 1, even though contextual information is less explicit in the Track 2 data and the multilingual multi-tasking approach does not apply to this track. We interpret this finding as an indicator that a simpler model with fewer parameters works better in a setting of limited training data. Nevertheless, we focus on the low resource setting in the analysis below due to time limitations. As our Track 1 results are still substantially higher than the baseline results, we consider this analysis valid and insightful.",
+      "We analyse the incremental effect of the different features in our system, focusing on the low-resource setting in Track 1 and using development data. Encoding the entire context with an LSTM highly increases the variance of the observed results. So we trained fifty models for each language and each architecture. Figure FIGREF23 visualises the means and standard deviations over the trained models. In addition, we visualise the average accuracy for the five best models for each language and architecture, as these are the models we use in the final ensemble prediction. Below we refer to these numbers only. The results indicate that encoding the full context with an LSTM highly enhances the performance of the model, by 11.15% on average. This observation explains the high results we obtain also for Track 2.",
+      "Adding the auxiliary objective of MSD prediction has a variable effect: for four languages (de, en, es, and sv) the effect is positive, while for the rest it is negative. We consider this to be an issue of insufficient data for the training of the auxiliary component in the low resource setting we are working with. We indeed see results improving drastically with the introduction of multilingual training, with multilingual results being 7.96% higher than monolingual ones on average. We studied the five best models for each language as emerging from the multilingual training (listed in Table TABREF27 ) and found no strong linguistic patterns. The en\u2013sv pairing seems to yield good models for these languages, which could be explained in terms of their common language family and similar morphology.",
+      "The other natural pairings, however, fr\u2013es, and de\u2013sv, are not so frequent among the best models for these pairs of languages. Finally, monolingual finetuning improves accuracy across the board, as one would expect, by 2.72% on average. The final observation to be made based on this breakdown of results is that the multi-tasking approach paired with multilingual training and subsequent monolingual finetuning outperforms the other architectures for five out of seven languages: de, en, fr, ru and sv. For the other two languages in the dataset, es and fi, the difference between this approach and the approach that emerged as best for them is less than 1%. The overall improvement of the multilingual multi-tasking approach over the baseline is 18.30%.",
+      "Here we study the errors produced by our system on the English test set to better understand the remaining shortcomings of the approach. A small portion of the wrong predictions point to an incorrect interpretation of the morpho-syntactic conditioning of the context, e.g. the system predicted plan instead of plans in the context Our _ include raising private capital. The majority of wrong predictions, however, are nonsensical, like bomb for job, fify for fixing, and gnderrate for understand. This observation suggests that generally the system did not learn to copy the characters of lemma into inflected form, which is all it needs to do in a large number of cases. This issue could be alleviated with simple data augmentation techniques that encourage autoencoding BIBREF2 .",
+      "Figure FIGREF32 summarises the average MSD-prediction accuracy for the multi-tasking experiments discussed above. Accuracy here is generally higher than on the main task, with the multilingual finetuned setup for Spanish and the monolingual setup for French scoring best: 66.59% and 65.35%, respectively. This observation illustrates the added difficulty of generating the correct surface form even when the morphosyntactic description has been identified correctly. We observe some correlation between these numbers and accuracy on the main task: for de, en, ru and sv, the brown, pink and blue bars here pattern in the same way as the corresponding INLINEFORM0 's in Figure FIGREF23 . One notable exception to this pattern is fr where inflection gains a lot from multilingual training, while MSD prediction suffers greatly.",
+      "Notice that the magnitude of change is not always the same, however, even when the general direction matches: for ru, for example, multilingual training benefits inflection much more than in benefits MSD prediction, even though the MSD decoder is the only component that is actually shared between languages. This observation illustrates the two-fold effect of multi-task training: an auxiliary task can either inform the main task through the parameters the two tasks share, or it can help the main task learning through its regularising effect.",
+      "Our system is inspired by previous work on multi-task learning and multi-lingual learning, mainly building on two intuitions: (1) jointly learning related tasks tends to be beneficial BIBREF3 , BIBREF4 , BIBREF5 , BIBREF6 , BIBREF7 ; and (2) jointly learning related languages in an MTL-inspired framework tends to be beneficial BIBREF8 , BIBREF9 , BIBREF10 . In the context of computational morphology, multi-lingual approaches have previously been employed for morphological reinflection BIBREF2 and for paradigm completion BIBREF11 . In both of these cases, however, the available datasets covered more languages, 40 and 21, respectively, which allowed for linguistically-motivated language groupings and for parameter sharing directly on the level of characters. BIBREF10 explore parameter sharing between related languages for dependency parsing, and find that sharing is more beneficial in the case of closely related languages.",
+      "In this paper we described our system for the CoNLL\u2013SIGMORPHON 2018 shared task on Universal Morphological Reinflection, Task 2, which achieved the best performance out of all systems submitted, an overall accuracy of 49.87. We showed in an ablation study that this is due to three core innovations, which extend a character-based encoder-decoder model: (1) a wide context window, encoding the entire available context; (2) multi-task learning with the auxiliary task of MSD prediction, which acts as a regulariser; (3) a multilingual approach, exploiting information across languages. In future work we aim to gain better understanding of the increase in variance of the results introduced by each of our modifications and the reasons for the varying effect of multi-task learning for different languages.",
+      "We gratefully acknowledge the support of the NVIDIA Corporation with the donation of the Titan Xp GPU used for this research."
     ],
-    "nav_thinking": "The abstract and conclusion mention multilingual training as a key innovation, but the system description and related work sections are the most likely places where the specific implementation details of this training approach would be explained.",
+    "nav_thinking": "Section 4 ('Our system') explicitly describes the multilingual training process, including language grouping and minibatch strategies. Section 6 ('Ablation Study') provides additional details on the impact and specific language pairings used during this training.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 1,
-      "matched_spans": 1,
+      "total_spans": 7,
+      "matched_spans": 7,
       "matched_list": [
-        "Multilingual training is performed by randomly alternating between languages for every new minibatch"
+        "Parameters of the MSD (auxiliary-task) decoder are shared across languages",
+        "Models are trained over random groupings of two to three languages",
+        "Training involves randomly alternating between languages for every new minibatch",
+        "without passing source language information to the auxiliary decoder",
+        "After 20 epochs of multilingual training",
+        "5 epochs of monolingual finetuning for each language",
+        "reduced learning rate (0.0001)"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "Multilingual training is performed by randomly alternating between languages for every new minibatch"
+        "MSD (auxiliary-task) decoder",
+        "shared across languages",
+        "random groupings of two to three languages",
+        "randomly alternating between languages for every new minibatch",
+        "no information to the auxiliary decoder as to the source language",
+        "20 epochs of multilingual training",
+        "5 epochs of monolingual finetuning",
+        "learning rate to a tenth of the original learning rate, i.e. 0.0001",
+        "CoNLL\u2013SIGMORPHON 2018",
+        "Task 2"
       ],
-      "explanation": "The generated answer is a direct quote from the provided context passages.",
+      "explanation": "The answer is fully supported by the context, accurately describing the parameter sharing, language grouping, training schedule, and finetuning process.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.0655,
-      "most_influential_idx": 2,
-      "baseline_f1": 1.0,
-      "baseline_em": 1.0,
+      "avg_sensitivity": -1.0,
+      "most_influential_idx": -1,
+      "baseline_f1": 0.3429,
+      "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
-          "chunk_idx": 0,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "Multilingual training is performed by randomly alternating between languages for every new minibatch.",
-          "chunk_preview": "Here we compare and contrast our system to the baseline system. A diagram of our system is shown in ..."
-        },
-        {
-          "chunk_idx": 1,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "Multilingual training is performed by randomly alternating between languages for every new minibatch.",
-          "chunk_preview": "We introduce an auxiliary objective that is meant to increase the morpho-syntactic awareness of the ..."
-        },
-        {
-          "chunk_idx": 2,
-          "sensitivity": 0.2619,
-          "similarity": 0.7381,
-          "answer_without": "They perform multilingual training by training models on 50 different random combinations of two to three languages in Track 1, while sharing the parameters of the MSD (auxiliary-task) decoder across languages.",
-          "chunk_preview": "Russian is the sole representative of the Slavic family), we experiment with random groupings of two..."
-        },
-        {
-          "chunk_idx": 3,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "Multilingual training is performed by randomly alternating between languages for every new minibatch.",
-          "chunk_preview": "We train our models for 50 epochs, adding early stopping with a tolerance of five epochs of no impro..."
+          "note": "skipped on flat retrieval \u2014 too many chunks"
         }
       ]
     },
-    "f1": 1.0,
-    "exact_match": 1.0,
-    "gemini_calls": 7,
+    "f1": 0.3429,
+    "exact_match": 0.0,
+    "gemini_calls": 4,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "Our system is a modification of the provided CoNLL\u2013SIGMORPHON 2018 baseline system, so we begin this section with a reiteration of the baseline system architecture, followed by a description of the three augmentations we introduce.",
-          "Our system is inspired by previous work on multi-task learning and multi-lingual learning, mainly building on two intuitions: (1) jointly learning related tasks tends to be beneficial BIBREF3 , BIBREF4 , BIBREF5 , BIBREF6 , BIBREF7 ; and (2) jointly learning related languages in an MTL-inspired framework tends to be beneficial BIBREF8 , BIBREF9 , BIBREF10 . In the context of computational morphology, multi-lingual approaches have previously been employed for morphological reinflection BIBREF2 and for paradigm completion BIBREF11 . In both of these cases, however, the available datasets covered more languages, 40 and 21, respectively, which allowed for linguistically-motivated language groupings and for parameter sharing directly on the level of characters. BIBREF10 explore parameter sharing between related languages for dependency parsing, and find that sharing is more beneficial in the case of closely related languages."
+          "Here we compare and contrast our system to the baseline system. A diagram of our system is shown in Figure FIGREF4 . The idea behind this modification is to provide the encoder with access to all morpho-syntactic cues present in the sentence. In contrast to the baseline, which only encodes the immediately adjacent context of a target word, we encode the entire context. All context word forms, lemmas, and MSD tags (in Track 1) are embedded in their respective high-dimensional spaces as before, and their embeddings are concatenated. However, we now reduce the entire past context to a fixed-size vector by encoding it with a forward LSTM, and we similarly represent the future context by encoding it with a backwards LSTM.",
+          "We introduce an auxiliary objective that is meant to increase the morpho-syntactic awareness of the encoder and to regularise the learning process\u2014the task is to predict the MSD tag of the target form. MSD tag predictions are conditioned on the context encoding, as described in UID15 . Tags are generated with an LSTM one component at a time, e.g. the tag PRO;NOM;SG;1 is predicted as a sequence of four components, INLINEFORM0 PRO, NOM, SG, 1 INLINEFORM1 . For every training instance, we backpropagate the sum of the main loss and the auxiliary loss without any weighting. As MSD tags are only available in Track 1, this augmentation only applies to this track. The parameters of the entire MSD (auxiliary-task) decoder are shared across languages. Since a grouping of the languages based on language family would have left several languages in single-member groups (e.g.",
+          "Russian is the sole representative of the Slavic family), we experiment with random groupings of two to three languages. Multilingual training is performed by randomly alternating between languages for every new minibatch. We do not pass any information to the auxiliary decoder as to the source language of the signal it is receiving, as we assume abstract morpho-syntactic features are shared across languages. After 20 epochs of multilingual training, we perform 5 epochs of monolingual finetuning for each language. For this phase, we reduce the learning rate to a tenth of the original learning rate, i.e. 0.0001, to ensure that the models are indeed being finetuned rather than retrained. We keep all hyperparameters the same as in the baseline. Training data is split 90:10 for training and validation.",
+          "We train our models for 50 epochs, adding early stopping with a tolerance of five epochs of no improvement in the validation loss. We do not subsample from the training data. We train models for 50 different random combinations of two to three languages in Track 1, and 50 monolingual models for each language in Track 2. Instead of picking the single model that performs best on the development set and thus risking to select a model that highly overfits that data, we use an ensemble of the five best models, and make the final prediction for a given target form with a majority vote over the five predictions.",
+          "We analyse the incremental effect of the different features in our system, focusing on the low-resource setting in Track 1 and using development data. Encoding the entire context with an LSTM highly increases the variance of the observed results. So we trained fifty models for each language and each architecture. Figure FIGREF23 visualises the means and standard deviations over the trained models. In addition, we visualise the average accuracy for the five best models for each language and architecture, as these are the models we use in the final ensemble prediction. Below we refer to these numbers only. The results indicate that encoding the full context with an LSTM highly enhances the performance of the model, by 11.15% on average. This observation explains the high results we obtain also for Track 2.",
+          "Adding the auxiliary objective of MSD prediction has a variable effect: for four languages (de, en, es, and sv) the effect is positive, while for the rest it is negative. We consider this to be an issue of insufficient data for the training of the auxiliary component in the low resource setting we are working with. We indeed see results improving drastically with the introduction of multilingual training, with multilingual results being 7.96% higher than monolingual ones on average. We studied the five best models for each language as emerging from the multilingual training (listed in Table TABREF27 ) and found no strong linguistic patterns. The en\u2013sv pairing seems to yield good models for these languages, which could be explained in terms of their common language family and similar morphology.",
+          "The other natural pairings, however, fr\u2013es, and de\u2013sv, are not so frequent among the best models for these pairs of languages. Finally, monolingual finetuning improves accuracy across the board, as one would expect, by 2.72% on average. The final observation to be made based on this breakdown of results is that the multi-tasking approach paired with multilingual training and subsequent monolingual finetuning outperforms the other architectures for five out of seven languages: de, en, fr, ru and sv. For the other two languages in the dataset, es and fi, the difference between this approach and the approach that emerged as best for them is less than 1%. The overall improvement of the multilingual multi-tasking approach over the baseline is 18.30%."
         ],
-        "answer": "Not found in context.",
+        "answer": "Multilingual training is performed by randomly alternating between languages for every new minibatch using random groupings of two to three languages. No information regarding the source language is passed to the auxiliary decoder. This process consists of 20 epochs of multilingual training followed by 5 epochs of monolingual finetuning for each language.",
         "groundedness": {
           "score": 0.0,
           "total_spans": 0,
@@ -89,24 +101,75 @@
       {
         "tier": "fallback",
         "chunks": [
+          "This paper documents the Team Copenhagen system which placed first in the CoNLL--SIGMORPHON 2018 shared task on universal morphological reinflection, Task 2 with an overall accuracy of 49.87. Task 2 focuses on morphological inflection in context: generating an inflected word form, given the lemma of the word and the context it occurs in. Previous SIGMORPHON shared tasks have focused on context-agnostic inflection---the\"inflection in context\"task was introduced this year. We approach this with an encoder-decoder architecture over character sequences with three core innovations, all contributing to an improvement in performance: (1) a wide context window; (2) a multi-task learning approach with the auxiliary task of MSD prediction; (3) training models in a multilingual fashion."
+        ],
+        "answer": "Not found in context.",
+        "groundedness": {
+          "score": 0.0,
+          "total_spans": 0,
+          "matched_spans": 0,
+          "matched_list": [],
+          "unmatched_list": [],
+          "context_spans": [],
+          "explanation": "Answer explicitly states the context contains no answer.",
+          "passes": false,
+          "uncertain": false
+        },
+        "passed": false
+      },
+      {
+        "tier": "flat",
+        "chunks": [
+          "This paper documents the Team Copenhagen system which placed first in the CoNLL--SIGMORPHON 2018 shared task on universal morphological reinflection, Task 2 with an overall accuracy of 49.87. Task 2 focuses on morphological inflection in context: generating an inflected word form, given the lemma of the word and the context it occurs in. Previous SIGMORPHON shared tasks have focused on context-agnostic inflection---the\"inflection in context\"task was introduced this year. We approach this with an encoder-decoder architecture over character sequences with three core innovations, all contributing to an improvement in performance: (1) a wide context window; (2) a multi-task learning approach with the auxiliary task of MSD prediction; (3) training models in a multilingual fashion.",
+          "This paper describes our approach and results for Task 2 of the CoNLL\u2013SIGMORPHON 2018 shared task on universal morphological reinflection BIBREF0 . The task is to generate an inflected word form given its lemma and the context in which it occurs. Morphological (re)inflection from context is of particular relevance to the field of computational linguistics: it is compelling to estimate how well a machine-learned system can capture the morphosyntactic properties of a word given its context, and map those properties to the correct surface form for a given lemma. There are two tracks of Task 2 of CoNLL\u2013SIGMORPHON 2018: in Track 1 the context is given in terms of word forms, lemmas and morphosyntactic descriptions (MSD); in Track 2 only word forms are available. See Table TABREF1 for an example.",
+          "Task 2 is additionally split in three settings based on data size: high, medium and low, with high-resource datasets consisting of up to 70K instances per language, and low-resource datasets consisting of only about 1K instances. The baseline provided by the shared task organisers is a seq2seq model with attention (similar to the winning system for reinflection in CoNLL\u2013SIGMORPHON 2016, BIBREF1 ), which receives information about context through an embedding of the two words immediately adjacent to the target form.",
+          "We use this baseline implementation as a starting point and achieve the best overall accuracy of 49.87 on Task 2 by introducing three augmentations to the provided baseline system: (1) We use an LSTM to encode the entire available context; (2) We employ a multi-task learning approach with the auxiliary objective of MSD prediction; and (3) We train the auxiliary component in a multilingual fashion, over sets of two to three languages. In analysing the performance of our system, we found that encoding the full context improves performance considerably for all languages: 11.15 percentage points on average, although it also highly increases the variance in results. Multi-task learning, paired with multilingual training and subsequent monolingual finetuning, scored highest for five out of seven languages, improving accuracy by another 9.86% on average.",
+          "Our system is a modification of the provided CoNLL\u2013SIGMORPHON 2018 baseline system, so we begin this section with a reiteration of the baseline system architecture, followed by a description of the three augmentations we introduce.",
+          "The CoNLL\u2013SIGMORPHON 2018 baseline is described as follows: The system is an encoder-decoder on character sequences. It takes a lemma as input and generates a word form. The process is conditioned on the context of the lemma [...] The baseline treats the lemma, word form and MSD of the previous and following word as context in track 1. In track 2, the baseline only considers the word forms of the previous and next word. [...] The baseline system concatenates embeddings for context word forms, lemmas and MSDs into a context vector. The baseline then computes character embeddings for each character in the input lemma. Each of these is concatenated with a copy of the context vector. The resulting sequence of vectors is encoded using an LSTM encoder. Subsequently, an LSTM decoder generates the characters in the output word form using encoder states and an attention mechanism.",
+          "To that we add a few details regarding model size and training schedule: the number of LSTM layers is one; embedding size, LSTM layer size and attention layer size is 100; models are trained for 20 epochs; on every epoch, training data is subsampled at a rate of 0.3; LSTM dropout is applied at a rate 0.3; context word forms are randomly dropped at a rate of 0.1; the Adam optimiser is used, with a default learning rate of 0.001; and trained models are evaluated on the development data (the data for the shared task comes already split in train and dev sets).",
           "Here we compare and contrast our system to the baseline system. A diagram of our system is shown in Figure FIGREF4 . The idea behind this modification is to provide the encoder with access to all morpho-syntactic cues present in the sentence. In contrast to the baseline, which only encodes the immediately adjacent context of a target word, we encode the entire context. All context word forms, lemmas, and MSD tags (in Track 1) are embedded in their respective high-dimensional spaces as before, and their embeddings are concatenated. However, we now reduce the entire past context to a fixed-size vector by encoding it with a forward LSTM, and we similarly represent the future context by encoding it with a backwards LSTM.",
           "We introduce an auxiliary objective that is meant to increase the morpho-syntactic awareness of the encoder and to regularise the learning process\u2014the task is to predict the MSD tag of the target form. MSD tag predictions are conditioned on the context encoding, as described in UID15 . Tags are generated with an LSTM one component at a time, e.g. the tag PRO;NOM;SG;1 is predicted as a sequence of four components, INLINEFORM0 PRO, NOM, SG, 1 INLINEFORM1 . For every training instance, we backpropagate the sum of the main loss and the auxiliary loss without any weighting. As MSD tags are only available in Track 1, this augmentation only applies to this track. The parameters of the entire MSD (auxiliary-task) decoder are shared across languages. Since a grouping of the languages based on language family would have left several languages in single-member groups (e.g.",
           "Russian is the sole representative of the Slavic family), we experiment with random groupings of two to three languages. Multilingual training is performed by randomly alternating between languages for every new minibatch. We do not pass any information to the auxiliary decoder as to the source language of the signal it is receiving, as we assume abstract morpho-syntactic features are shared across languages. After 20 epochs of multilingual training, we perform 5 epochs of monolingual finetuning for each language. For this phase, we reduce the learning rate to a tenth of the original learning rate, i.e. 0.0001, to ensure that the models are indeed being finetuned rather than retrained. We keep all hyperparameters the same as in the baseline. Training data is split 90:10 for training and validation.",
-          "We train our models for 50 epochs, adding early stopping with a tolerance of five epochs of no improvement in the validation loss. We do not subsample from the training data. We train models for 50 different random combinations of two to three languages in Track 1, and 50 monolingual models for each language in Track 2. Instead of picking the single model that performs best on the development set and thus risking to select a model that highly overfits that data, we use an ensemble of the five best models, and make the final prediction for a given target form with a majority vote over the five predictions."
+          "We train our models for 50 epochs, adding early stopping with a tolerance of five epochs of no improvement in the validation loss. We do not subsample from the training data. We train models for 50 different random combinations of two to three languages in Track 1, and 50 monolingual models for each language in Track 2. Instead of picking the single model that performs best on the development set and thus risking to select a model that highly overfits that data, we use an ensemble of the five best models, and make the final prediction for a given target form with a majority vote over the five predictions.",
+          "Test results are listed in Table TABREF17 . Our system outperforms the baseline for all settings and languages in Track 1 and for almost all in Track 2\u2014only in the high resource setting is our system not definitively superior to the baseline. Interestingly, our results in the low resource setting are often higher for Track 2 than for Track 1, even though contextual information is less explicit in the Track 2 data and the multilingual multi-tasking approach does not apply to this track. We interpret this finding as an indicator that a simpler model with fewer parameters works better in a setting of limited training data. Nevertheless, we focus on the low resource setting in the analysis below due to time limitations. As our Track 1 results are still substantially higher than the baseline results, we consider this analysis valid and insightful.",
+          "We analyse the incremental effect of the different features in our system, focusing on the low-resource setting in Track 1 and using development data. Encoding the entire context with an LSTM highly increases the variance of the observed results. So we trained fifty models for each language and each architecture. Figure FIGREF23 visualises the means and standard deviations over the trained models. In addition, we visualise the average accuracy for the five best models for each language and architecture, as these are the models we use in the final ensemble prediction. Below we refer to these numbers only. The results indicate that encoding the full context with an LSTM highly enhances the performance of the model, by 11.15% on average. This observation explains the high results we obtain also for Track 2.",
+          "Adding the auxiliary objective of MSD prediction has a variable effect: for four languages (de, en, es, and sv) the effect is positive, while for the rest it is negative. We consider this to be an issue of insufficient data for the training of the auxiliary component in the low resource setting we are working with. We indeed see results improving drastically with the introduction of multilingual training, with multilingual results being 7.96% higher than monolingual ones on average. We studied the five best models for each language as emerging from the multilingual training (listed in Table TABREF27 ) and found no strong linguistic patterns. The en\u2013sv pairing seems to yield good models for these languages, which could be explained in terms of their common language family and similar morphology.",
+          "The other natural pairings, however, fr\u2013es, and de\u2013sv, are not so frequent among the best models for these pairs of languages. Finally, monolingual finetuning improves accuracy across the board, as one would expect, by 2.72% on average. The final observation to be made based on this breakdown of results is that the multi-tasking approach paired with multilingual training and subsequent monolingual finetuning outperforms the other architectures for five out of seven languages: de, en, fr, ru and sv. For the other two languages in the dataset, es and fi, the difference between this approach and the approach that emerged as best for them is less than 1%. The overall improvement of the multilingual multi-tasking approach over the baseline is 18.30%.",
+          "Here we study the errors produced by our system on the English test set to better understand the remaining shortcomings of the approach. A small portion of the wrong predictions point to an incorrect interpretation of the morpho-syntactic conditioning of the context, e.g. the system predicted plan instead of plans in the context Our _ include raising private capital. The majority of wrong predictions, however, are nonsensical, like bomb for job, fify for fixing, and gnderrate for understand. This observation suggests that generally the system did not learn to copy the characters of lemma into inflected form, which is all it needs to do in a large number of cases. This issue could be alleviated with simple data augmentation techniques that encourage autoencoding BIBREF2 .",
+          "Figure FIGREF32 summarises the average MSD-prediction accuracy for the multi-tasking experiments discussed above. Accuracy here is generally higher than on the main task, with the multilingual finetuned setup for Spanish and the monolingual setup for French scoring best: 66.59% and 65.35%, respectively. This observation illustrates the added difficulty of generating the correct surface form even when the morphosyntactic description has been identified correctly. We observe some correlation between these numbers and accuracy on the main task: for de, en, ru and sv, the brown, pink and blue bars here pattern in the same way as the corresponding INLINEFORM0 's in Figure FIGREF23 . One notable exception to this pattern is fr where inflection gains a lot from multilingual training, while MSD prediction suffers greatly.",
+          "Notice that the magnitude of change is not always the same, however, even when the general direction matches: for ru, for example, multilingual training benefits inflection much more than in benefits MSD prediction, even though the MSD decoder is the only component that is actually shared between languages. This observation illustrates the two-fold effect of multi-task training: an auxiliary task can either inform the main task through the parameters the two tasks share, or it can help the main task learning through its regularising effect.",
+          "Our system is inspired by previous work on multi-task learning and multi-lingual learning, mainly building on two intuitions: (1) jointly learning related tasks tends to be beneficial BIBREF3 , BIBREF4 , BIBREF5 , BIBREF6 , BIBREF7 ; and (2) jointly learning related languages in an MTL-inspired framework tends to be beneficial BIBREF8 , BIBREF9 , BIBREF10 . In the context of computational morphology, multi-lingual approaches have previously been employed for morphological reinflection BIBREF2 and for paradigm completion BIBREF11 . In both of these cases, however, the available datasets covered more languages, 40 and 21, respectively, which allowed for linguistically-motivated language groupings and for parameter sharing directly on the level of characters. BIBREF10 explore parameter sharing between related languages for dependency parsing, and find that sharing is more beneficial in the case of closely related languages.",
+          "In this paper we described our system for the CoNLL\u2013SIGMORPHON 2018 shared task on Universal Morphological Reinflection, Task 2, which achieved the best performance out of all systems submitted, an overall accuracy of 49.87. We showed in an ablation study that this is due to three core innovations, which extend a character-based encoder-decoder model: (1) a wide context window, encoding the entire available context; (2) multi-task learning with the auxiliary task of MSD prediction, which acts as a regulariser; (3) a multilingual approach, exploiting information across languages. In future work we aim to gain better understanding of the increase in variance of the results introduced by each of our modifications and the reasons for the varying effect of multi-task learning for different languages.",
+          "We gratefully acknowledge the support of the NVIDIA Corporation with the donation of the Titan Xp GPU used for this research."
         ],
-        "answer": "Multilingual training is performed by randomly alternating between languages for every new minibatch.",
+        "answer": "Multilingual training is performed using the following methods:\n\n*   **Shared Parameters:** Parameters of the MSD (auxiliary-task) decoder are shared across languages.\n*   **Language Grouping:** Models are trained over random groupings of two to three languages.\n*   **Training Process:** Training involves randomly alternating between languages for every new minibatch without passing source language information to the auxiliary decoder.\n*   **Finetuning:** After 20 epochs of multilingual training, the system performs 5 epochs of monolingual finetuning for each language at a reduced learning rate (0.0001).",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 1,
-          "matched_spans": 1,
+          "total_spans": 7,
+          "matched_spans": 7,
           "matched_list": [
-            "Multilingual training is performed by randomly alternating between languages for every new minibatch"
+            "Parameters of the MSD (auxiliary-task) decoder are shared across languages",
+            "Models are trained over random groupings of two to three languages",
+            "Training involves randomly alternating between languages for every new minibatch",
+            "without passing source language information to the auxiliary decoder",
+            "After 20 epochs of multilingual training",
+            "5 epochs of monolingual finetuning for each language",
+            "reduced learning rate (0.0001)"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "Multilingual training is performed by randomly alternating between languages for every new minibatch"
+            "MSD (auxiliary-task) decoder",
+            "shared across languages",
+            "random groupings of two to three languages",
+            "randomly alternating between languages for every new minibatch",
+            "no information to the auxiliary decoder as to the source language",
+            "20 epochs of multilingual training",
+            "5 epochs of monolingual finetuning",
+            "learning rate to a tenth of the original learning rate, i.e. 0.0001",
+            "CoNLL\u2013SIGMORPHON 2018",
+            "Task 2"
           ],
-          "explanation": "The generated answer is a direct quote from the provided context passages.",
+          "explanation": "The answer is fully supported by the context, accurately describing the parameter sharing, language grouping, training schedule, and finetuning process.",
           "passes": true,
           "uncertain": false
         },
@@ -116,103 +179,139 @@
   },
   {
     "question": "What languages are evaluated?",
-    "answer": "Spanish, French, German (de), English (en), Russian (ru), and Swedish (sv).",
+    "answer": "The languages evaluated are de, en, es, sv, fr, ru, and fi.",
     "ground_truth": "German, English, Spanish, Finnish, French, Russian,  Swedish.",
     "tier_used": "primary",
     "retrieved_chunks": [
-      "Test results are listed in Table TABREF17 . Our system outperforms the baseline for all settings and languages in Track 1 and for almost all in Track 2\u2014only in the high resource setting is our system not definitively superior to the baseline. Interestingly, our results in the low resource setting are often higher for Track 2 than for Track 1, even though contextual information is less explicit in the Track 2 data and the multilingual multi-tasking approach does not apply to this track. We interpret this finding as an indicator that a simpler model with fewer parameters works better in a setting of limited training data. Nevertheless, we focus on the low resource setting in the analysis below due to time limitations. As our Track 1 results are still substantially higher than the baseline results, we consider this analysis valid and insightful.",
+      "We analyse the incremental effect of the different features in our system, focusing on the low-resource setting in Track 1 and using development data. Encoding the entire context with an LSTM highly increases the variance of the observed results. So we trained fifty models for each language and each architecture. Figure FIGREF23 visualises the means and standard deviations over the trained models. In addition, we visualise the average accuracy for the five best models for each language and architecture, as these are the models we use in the final ensemble prediction. Below we refer to these numbers only. The results indicate that encoding the full context with an LSTM highly enhances the performance of the model, by 11.15% on average. This observation explains the high results we obtain also for Track 2.",
+      "Adding the auxiliary objective of MSD prediction has a variable effect: for four languages (de, en, es, and sv) the effect is positive, while for the rest it is negative. We consider this to be an issue of insufficient data for the training of the auxiliary component in the low resource setting we are working with. We indeed see results improving drastically with the introduction of multilingual training, with multilingual results being 7.96% higher than monolingual ones on average. We studied the five best models for each language as emerging from the multilingual training (listed in Table TABREF27 ) and found no strong linguistic patterns. The en\u2013sv pairing seems to yield good models for these languages, which could be explained in terms of their common language family and similar morphology.",
+      "The other natural pairings, however, fr\u2013es, and de\u2013sv, are not so frequent among the best models for these pairs of languages. Finally, monolingual finetuning improves accuracy across the board, as one would expect, by 2.72% on average. The final observation to be made based on this breakdown of results is that the multi-tasking approach paired with multilingual training and subsequent monolingual finetuning outperforms the other architectures for five out of seven languages: de, en, fr, ru and sv. For the other two languages in the dataset, es and fi, the difference between this approach and the approach that emerged as best for them is less than 1%. The overall improvement of the multilingual multi-tasking approach over the baseline is 18.30%.",
       "Figure FIGREF32 summarises the average MSD-prediction accuracy for the multi-tasking experiments discussed above. Accuracy here is generally higher than on the main task, with the multilingual finetuned setup for Spanish and the monolingual setup for French scoring best: 66.59% and 65.35%, respectively. This observation illustrates the added difficulty of generating the correct surface form even when the morphosyntactic description has been identified correctly. We observe some correlation between these numbers and accuracy on the main task: for de, en, ru and sv, the brown, pink and blue bars here pattern in the same way as the corresponding INLINEFORM0 's in Figure FIGREF23 . One notable exception to this pattern is fr where inflection gains a lot from multilingual training, while MSD prediction suffers greatly.",
       "Notice that the magnitude of change is not always the same, however, even when the general direction matches: for ru, for example, multilingual training benefits inflection much more than in benefits MSD prediction, even though the MSD decoder is the only component that is actually shared between languages. This observation illustrates the two-fold effect of multi-task training: an auxiliary task can either inform the main task through the parameters the two tasks share, or it can help the main task learning through its regularising effect."
     ],
-    "nav_thinking": "Section 8 explicitly mentions specific languages (de, en, ru, sv) in the context of performance evaluation, and Section 5 likely contains the broader results table or discussion covering the full set of evaluated languages.",
+    "nav_thinking": "The ablation study and MSD prediction sections explicitly mention specific languages like English, Swedish, French, Spanish, German, and Russian, while the results section discusses performance across diverse language resources.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 6,
-      "matched_spans": 6,
+      "total_spans": 7,
+      "matched_spans": 7,
       "matched_list": [
-        "Spanish",
-        "French",
-        "German (de)",
-        "English (en)",
-        "Russian (ru)",
-        "Swedish (sv)"
+        "de",
+        "en",
+        "es",
+        "sv",
+        "fr",
+        "ru",
+        "fi"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "Spanish",
-        "French",
         "de",
         "en",
+        "es",
+        "sv",
+        "fr",
         "ru",
-        "sv"
+        "fi",
+        "five out of seven languages",
+        "other two languages in the dataset",
+        "Spanish",
+        "French",
+        "en\u2013sv pairing",
+        "fr\u2013es",
+        "de\u2013sv"
       ],
-      "explanation": "All languages listed in the answer are explicitly mentioned in the context passages as being evaluated or analyzed.",
+      "explanation": "The answer correctly identifies all seven languages (de, en, es, sv, fr, ru, and fi) that are explicitly mentioned and evaluated in the provided context.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.1791,
-      "most_influential_idx": 1,
-      "baseline_f1": 0.6667,
+      "avg_sensitivity": 0.0381,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.0,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.1665,
-          "similarity": 0.8335,
-          "answer_without": "The languages evaluated are Spanish (es), French (fr), German (de), English (en), Russian (ru), and Swedish (sv).",
-          "chunk_preview": "Test results are listed in Table TABREF17 . Our system outperforms the baseline for all settings and..."
+          "sensitivity": 0.0688,
+          "similarity": 0.9312,
+          "answer_without": "The seven languages evaluated are de, en, es, sv, fr, ru, and fi.",
+          "chunk_preview": "We analyse the incremental effect of the different features in our system, focusing on the low-resou..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.3708,
-          "similarity": 0.6292,
-          "answer_without": "The provided context mentions \"ru\" (Russian), but does not provide a complete list of all languages evaluated.",
-          "chunk_preview": "Figure FIGREF32 summarises the average MSD-prediction accuracy for the multi-tasking experiments dis..."
+          "sensitivity": 0.0121,
+          "similarity": 0.9879,
+          "answer_without": "The languages evaluated are de, en, fr, ru, sv, es (Spanish), and fi.",
+          "chunk_preview": "Adding the auxiliary objective of MSD prediction has a variable effect: for four languages (de, en, ..."
         },
         {
           "chunk_idx": 2,
+          "sensitivity": 0.041,
+          "similarity": 0.959,
+          "answer_without": "The languages evaluated are de, en, es, sv, French (fr), and ru (Russian).",
+          "chunk_preview": "The other natural pairings, however, fr\u2013es, and de\u2013sv, are not so frequent among the best models for..."
+        },
+        {
+          "chunk_idx": 3,
           "sensitivity": 0.0,
           "similarity": 1.0,
-          "answer_without": "Spanish, French, German (de), English (en), Russian (ru), and Swedish (sv).",
+          "answer_without": "The languages evaluated are de, en, es, sv, fr, ru, and fi.",
+          "chunk_preview": "Figure FIGREF32 summarises the average MSD-prediction accuracy for the multi-tasking experiments dis..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.0688,
+          "similarity": 0.9312,
+          "answer_without": "The seven languages evaluated are de, en, es, sv, fr, ru, and fi.",
           "chunk_preview": "Notice that the magnitude of change is not always the same, however, even when the general direction..."
         }
       ]
     },
-    "f1": 0.6667,
+    "f1": 0.0,
     "exact_match": 0.0,
-    "gemini_calls": 5,
+    "gemini_calls": 7,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "Test results are listed in Table TABREF17 . Our system outperforms the baseline for all settings and languages in Track 1 and for almost all in Track 2\u2014only in the high resource setting is our system not definitively superior to the baseline. Interestingly, our results in the low resource setting are often higher for Track 2 than for Track 1, even though contextual information is less explicit in the Track 2 data and the multilingual multi-tasking approach does not apply to this track. We interpret this finding as an indicator that a simpler model with fewer parameters works better in a setting of limited training data. Nevertheless, we focus on the low resource setting in the analysis below due to time limitations. As our Track 1 results are still substantially higher than the baseline results, we consider this analysis valid and insightful.",
+          "We analyse the incremental effect of the different features in our system, focusing on the low-resource setting in Track 1 and using development data. Encoding the entire context with an LSTM highly increases the variance of the observed results. So we trained fifty models for each language and each architecture. Figure FIGREF23 visualises the means and standard deviations over the trained models. In addition, we visualise the average accuracy for the five best models for each language and architecture, as these are the models we use in the final ensemble prediction. Below we refer to these numbers only. The results indicate that encoding the full context with an LSTM highly enhances the performance of the model, by 11.15% on average. This observation explains the high results we obtain also for Track 2.",
+          "Adding the auxiliary objective of MSD prediction has a variable effect: for four languages (de, en, es, and sv) the effect is positive, while for the rest it is negative. We consider this to be an issue of insufficient data for the training of the auxiliary component in the low resource setting we are working with. We indeed see results improving drastically with the introduction of multilingual training, with multilingual results being 7.96% higher than monolingual ones on average. We studied the five best models for each language as emerging from the multilingual training (listed in Table TABREF27 ) and found no strong linguistic patterns. The en\u2013sv pairing seems to yield good models for these languages, which could be explained in terms of their common language family and similar morphology.",
+          "The other natural pairings, however, fr\u2013es, and de\u2013sv, are not so frequent among the best models for these pairs of languages. Finally, monolingual finetuning improves accuracy across the board, as one would expect, by 2.72% on average. The final observation to be made based on this breakdown of results is that the multi-tasking approach paired with multilingual training and subsequent monolingual finetuning outperforms the other architectures for five out of seven languages: de, en, fr, ru and sv. For the other two languages in the dataset, es and fi, the difference between this approach and the approach that emerged as best for them is less than 1%. The overall improvement of the multilingual multi-tasking approach over the baseline is 18.30%.",
           "Figure FIGREF32 summarises the average MSD-prediction accuracy for the multi-tasking experiments discussed above. Accuracy here is generally higher than on the main task, with the multilingual finetuned setup for Spanish and the monolingual setup for French scoring best: 66.59% and 65.35%, respectively. This observation illustrates the added difficulty of generating the correct surface form even when the morphosyntactic description has been identified correctly. We observe some correlation between these numbers and accuracy on the main task: for de, en, ru and sv, the brown, pink and blue bars here pattern in the same way as the corresponding INLINEFORM0 's in Figure FIGREF23 . One notable exception to this pattern is fr where inflection gains a lot from multilingual training, while MSD prediction suffers greatly.",
           "Notice that the magnitude of change is not always the same, however, even when the general direction matches: for ru, for example, multilingual training benefits inflection much more than in benefits MSD prediction, even though the MSD decoder is the only component that is actually shared between languages. This observation illustrates the two-fold effect of multi-task training: an auxiliary task can either inform the main task through the parameters the two tasks share, or it can help the main task learning through its regularising effect."
         ],
-        "answer": "Spanish, French, German (de), English (en), Russian (ru), and Swedish (sv).",
+        "answer": "The languages evaluated are de, en, es, sv, fr, ru, and fi.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 6,
-          "matched_spans": 6,
+          "total_spans": 7,
+          "matched_spans": 7,
           "matched_list": [
-            "Spanish",
-            "French",
-            "German (de)",
-            "English (en)",
-            "Russian (ru)",
-            "Swedish (sv)"
+            "de",
+            "en",
+            "es",
+            "sv",
+            "fr",
+            "ru",
+            "fi"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "Spanish",
-            "French",
             "de",
             "en",
+            "es",
+            "sv",
+            "fr",
             "ru",
-            "sv"
+            "fi",
+            "five out of seven languages",
+            "other two languages in the dataset",
+            "Spanish",
+            "French",
+            "en\u2013sv pairing",
+            "fr\u2013es",
+            "de\u2013sv"
           ],
-          "explanation": "All languages listed in the answer are explicitly mentioned in the context passages as being evaluated or analyzed.",
+          "explanation": "The answer correctly identifies all seven languages (de, en, es, sv, fr, ru, and fi) that are explicitly mentioned and evaluated in the provided context.",
           "passes": true,
           "uncertain": false
         },
@@ -222,88 +321,134 @@
   },
   {
     "question": "What architecture does the decoder have?",
-    "answer": "The decoder is an LSTM decoder that uses encoder states and an attention mechanism. It has one layer with a size of 100.",
+    "answer": "The decoder is a single-layer LSTM with an attention mechanism. Both the LSTM layer and the attention layer have a size of 100. Additionally, the system uses an auxiliary LSTM decoder to predict MSD tags one component at a time.",
     "ground_truth": "LSTM",
     "tier_used": "primary",
     "retrieved_chunks": [
       "The CoNLL\u2013SIGMORPHON 2018 baseline is described as follows: The system is an encoder-decoder on character sequences. It takes a lemma as input and generates a word form. The process is conditioned on the context of the lemma [...] The baseline treats the lemma, word form and MSD of the previous and following word as context in track 1. In track 2, the baseline only considers the word forms of the previous and next word. [...] The baseline system concatenates embeddings for context word forms, lemmas and MSDs into a context vector. The baseline then computes character embeddings for each character in the input lemma. Each of these is concatenated with a copy of the context vector. The resulting sequence of vectors is encoded using an LSTM encoder. Subsequently, an LSTM decoder generates the characters in the output word form using encoder states and an attention mechanism.",
-      "To that we add a few details regarding model size and training schedule: the number of LSTM layers is one; embedding size, LSTM layer size and attention layer size is 100; models are trained for 20 epochs; on every epoch, training data is subsampled at a rate of 0.3; LSTM dropout is applied at a rate 0.3; context word forms are randomly dropped at a rate of 0.1; the Adam optimiser is used, with a default learning rate of 0.001; and trained models are evaluated on the development data (the data for the shared task comes already split in train and dev sets)."
+      "To that we add a few details regarding model size and training schedule: the number of LSTM layers is one; embedding size, LSTM layer size and attention layer size is 100; models are trained for 20 epochs; on every epoch, training data is subsampled at a rate of 0.3; LSTM dropout is applied at a rate 0.3; context word forms are randomly dropped at a rate of 0.1; the Adam optimiser is used, with a default learning rate of 0.001; and trained models are evaluated on the development data (the data for the shared task comes already split in train and dev sets).",
+      "Here we compare and contrast our system to the baseline system. A diagram of our system is shown in Figure FIGREF4 . The idea behind this modification is to provide the encoder with access to all morpho-syntactic cues present in the sentence. In contrast to the baseline, which only encodes the immediately adjacent context of a target word, we encode the entire context. All context word forms, lemmas, and MSD tags (in Track 1) are embedded in their respective high-dimensional spaces as before, and their embeddings are concatenated. However, we now reduce the entire past context to a fixed-size vector by encoding it with a forward LSTM, and we similarly represent the future context by encoding it with a backwards LSTM.",
+      "We introduce an auxiliary objective that is meant to increase the morpho-syntactic awareness of the encoder and to regularise the learning process\u2014the task is to predict the MSD tag of the target form. MSD tag predictions are conditioned on the context encoding, as described in UID15 . Tags are generated with an LSTM one component at a time, e.g. the tag PRO;NOM;SG;1 is predicted as a sequence of four components, INLINEFORM0 PRO, NOM, SG, 1 INLINEFORM1 . For every training instance, we backpropagate the sum of the main loss and the auxiliary loss without any weighting. As MSD tags are only available in Track 1, this augmentation only applies to this track. The parameters of the entire MSD (auxiliary-task) decoder are shared across languages. Since a grouping of the languages based on language family would have left several languages in single-member groups (e.g.",
+      "Russian is the sole representative of the Slavic family), we experiment with random groupings of two to three languages. Multilingual training is performed by randomly alternating between languages for every new minibatch. We do not pass any information to the auxiliary decoder as to the source language of the signal it is receiving, as we assume abstract morpho-syntactic features are shared across languages. After 20 epochs of multilingual training, we perform 5 epochs of monolingual finetuning for each language. For this phase, we reduce the learning rate to a tenth of the original learning rate, i.e. 0.0001, to ensure that the models are indeed being finetuned rather than retrained. We keep all hyperparameters the same as in the baseline. Training data is split 90:10 for training and validation.",
+      "We train our models for 50 epochs, adding early stopping with a tolerance of five epochs of no improvement in the validation loss. We do not subsample from the training data. We train models for 50 different random combinations of two to three languages in Track 1, and 50 monolingual models for each language in Track 2. Instead of picking the single model that performs best on the development set and thus risking to select a model that highly overfits that data, we use an ensemble of the five best models, and make the final prediction for a given target form with a majority vote over the five predictions."
     ],
-    "nav_thinking": "The baseline section explicitly mentions the use of an LSTM decoder, and the system description section outlines the overall architecture, making these the most relevant sections for identifying the decoder's structure.",
+    "nav_thinking": "Section 3 describes the technical specifications of the baseline encoder-decoder architecture, including the LSTM layers, while Section 4 details the specific modifications and the multi-task decoder setup used in the Copenhagen system.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 4,
-      "matched_spans": 4,
+      "total_spans": 6,
+      "matched_spans": 6,
       "matched_list": [
-        "decoder is an LSTM decoder",
-        "uses encoder states and an attention mechanism",
-        "has one layer",
-        "size of 100"
+        "The decoder is a single-layer LSTM",
+        "with an attention mechanism",
+        "the LSTM layer ... size of 100",
+        "the attention layer ... size of 100",
+        "the system uses an auxiliary LSTM decoder",
+        "predict MSD tags one component at a time"
       ],
       "unmatched_list": [],
       "context_spans": [
         "LSTM decoder",
-        "encoder states",
         "attention mechanism",
         "number of LSTM layers is one",
-        "LSTM layer size ... is 100"
+        "LSTM layer size and attention layer size is 100",
+        "auxiliary objective",
+        "predict the MSD tag of the target form",
+        "Tags are generated with an LSTM one component at a time",
+        "MSD (auxiliary-task) decoder"
       ],
-      "explanation": "All claims in the generated answer are directly supported by the provided context passages regarding the architecture and hyperparameters.",
+      "explanation": "The answer is fully grounded as the context explicitly mentions the single-layer LSTM decoder, the attention mechanism, the layer sizes of 100, and the auxiliary LSTM decoder for MSD tag prediction.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.1303,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.0909,
+      "avg_sensitivity": 0.1143,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.0667,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.1452,
-          "similarity": 0.8548,
-          "answer_without": "The decoder has one LSTM layer.",
+          "sensitivity": 0.1356,
+          "similarity": 0.8644,
+          "answer_without": "The decoder is an LSTM that generates tags one component at a time. It consists of one layer with a size of 100.",
           "chunk_preview": "The CoNLL\u2013SIGMORPHON 2018 baseline is described as follows: The system is an encoder-decoder on char..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.1154,
-          "similarity": 0.8846,
-          "answer_without": "The decoder is an LSTM decoder that uses encoder states and an attention mechanism.",
+          "sensitivity": 0.2909,
+          "similarity": 0.7091,
+          "answer_without": "The baseline system uses an **LSTM decoder** with an **attention mechanism**. The auxiliary-task decoder is also an **LSTM** that generates tags one component at a time.",
           "chunk_preview": "To that we add a few details regarding model size and training schedule: the number of LSTM layers i..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0303,
+          "similarity": 0.9697,
+          "answer_without": "The decoder is a single-layer LSTM that uses encoder states and an attention mechanism. Both the LSTM layer and the attention layer have a size of 100. Additionally, an auxiliary decoder for MSD tags also uses an LSTM architecture.",
+          "chunk_preview": "Here we compare and contrast our system to the baseline system. A diagram of our system is shown in ..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.1225,
+          "similarity": 0.8775,
+          "answer_without": "The decoder is a single-layer LSTM that uses an attention mechanism. Both the LSTM layer and the attention layer have a size of 100.",
+          "chunk_preview": "We introduce an auxiliary objective that is meant to increase the morpho-syntactic awareness of the ..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.0168,
+          "similarity": 0.9832,
+          "answer_without": "The decoder is a single-layer LSTM with an attention mechanism. Both the LSTM layer and the attention layer have a size of 100. Additionally, the auxiliary-task decoder (used for predicting MSD tags) also utilizes an LSTM.",
+          "chunk_preview": "Russian is the sole representative of the Slavic family), we experiment with random groupings of two..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.0899,
+          "similarity": 0.9101,
+          "answer_without": "The decoder is a single-layer LSTM with an attention mechanism, where both the LSTM and attention layer sizes are 100. In the auxiliary task, tags are also generated using an LSTM.",
+          "chunk_preview": "We train our models for 50 epochs, adding early stopping with a tolerance of five epochs of no impro..."
         }
       ]
     },
-    "f1": 0.0909,
+    "f1": 0.0667,
     "exact_match": 0.0,
-    "gemini_calls": 4,
+    "gemini_calls": 8,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
           "The CoNLL\u2013SIGMORPHON 2018 baseline is described as follows: The system is an encoder-decoder on character sequences. It takes a lemma as input and generates a word form. The process is conditioned on the context of the lemma [...] The baseline treats the lemma, word form and MSD of the previous and following word as context in track 1. In track 2, the baseline only considers the word forms of the previous and next word. [...] The baseline system concatenates embeddings for context word forms, lemmas and MSDs into a context vector. The baseline then computes character embeddings for each character in the input lemma. Each of these is concatenated with a copy of the context vector. The resulting sequence of vectors is encoded using an LSTM encoder. Subsequently, an LSTM decoder generates the characters in the output word form using encoder states and an attention mechanism.",
-          "To that we add a few details regarding model size and training schedule: the number of LSTM layers is one; embedding size, LSTM layer size and attention layer size is 100; models are trained for 20 epochs; on every epoch, training data is subsampled at a rate of 0.3; LSTM dropout is applied at a rate 0.3; context word forms are randomly dropped at a rate of 0.1; the Adam optimiser is used, with a default learning rate of 0.001; and trained models are evaluated on the development data (the data for the shared task comes already split in train and dev sets)."
+          "To that we add a few details regarding model size and training schedule: the number of LSTM layers is one; embedding size, LSTM layer size and attention layer size is 100; models are trained for 20 epochs; on every epoch, training data is subsampled at a rate of 0.3; LSTM dropout is applied at a rate 0.3; context word forms are randomly dropped at a rate of 0.1; the Adam optimiser is used, with a default learning rate of 0.001; and trained models are evaluated on the development data (the data for the shared task comes already split in train and dev sets).",
+          "Here we compare and contrast our system to the baseline system. A diagram of our system is shown in Figure FIGREF4 . The idea behind this modification is to provide the encoder with access to all morpho-syntactic cues present in the sentence. In contrast to the baseline, which only encodes the immediately adjacent context of a target word, we encode the entire context. All context word forms, lemmas, and MSD tags (in Track 1) are embedded in their respective high-dimensional spaces as before, and their embeddings are concatenated. However, we now reduce the entire past context to a fixed-size vector by encoding it with a forward LSTM, and we similarly represent the future context by encoding it with a backwards LSTM.",
+          "We introduce an auxiliary objective that is meant to increase the morpho-syntactic awareness of the encoder and to regularise the learning process\u2014the task is to predict the MSD tag of the target form. MSD tag predictions are conditioned on the context encoding, as described in UID15 . Tags are generated with an LSTM one component at a time, e.g. the tag PRO;NOM;SG;1 is predicted as a sequence of four components, INLINEFORM0 PRO, NOM, SG, 1 INLINEFORM1 . For every training instance, we backpropagate the sum of the main loss and the auxiliary loss without any weighting. As MSD tags are only available in Track 1, this augmentation only applies to this track. The parameters of the entire MSD (auxiliary-task) decoder are shared across languages. Since a grouping of the languages based on language family would have left several languages in single-member groups (e.g.",
+          "Russian is the sole representative of the Slavic family), we experiment with random groupings of two to three languages. Multilingual training is performed by randomly alternating between languages for every new minibatch. We do not pass any information to the auxiliary decoder as to the source language of the signal it is receiving, as we assume abstract morpho-syntactic features are shared across languages. After 20 epochs of multilingual training, we perform 5 epochs of monolingual finetuning for each language. For this phase, we reduce the learning rate to a tenth of the original learning rate, i.e. 0.0001, to ensure that the models are indeed being finetuned rather than retrained. We keep all hyperparameters the same as in the baseline. Training data is split 90:10 for training and validation.",
+          "We train our models for 50 epochs, adding early stopping with a tolerance of five epochs of no improvement in the validation loss. We do not subsample from the training data. We train models for 50 different random combinations of two to three languages in Track 1, and 50 monolingual models for each language in Track 2. Instead of picking the single model that performs best on the development set and thus risking to select a model that highly overfits that data, we use an ensemble of the five best models, and make the final prediction for a given target form with a majority vote over the five predictions."
         ],
-        "answer": "The decoder is an LSTM decoder that uses encoder states and an attention mechanism. It has one layer with a size of 100.",
+        "answer": "The decoder is a single-layer LSTM with an attention mechanism. Both the LSTM layer and the attention layer have a size of 100. Additionally, the system uses an auxiliary LSTM decoder to predict MSD tags one component at a time.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 4,
-          "matched_spans": 4,
+          "total_spans": 6,
+          "matched_spans": 6,
           "matched_list": [
-            "decoder is an LSTM decoder",
-            "uses encoder states and an attention mechanism",
-            "has one layer",
-            "size of 100"
+            "The decoder is a single-layer LSTM",
+            "with an attention mechanism",
+            "the LSTM layer ... size of 100",
+            "the attention layer ... size of 100",
+            "the system uses an auxiliary LSTM decoder",
+            "predict MSD tags one component at a time"
           ],
           "unmatched_list": [],
           "context_spans": [
             "LSTM decoder",
-            "encoder states",
             "attention mechanism",
             "number of LSTM layers is one",
-            "LSTM layer size ... is 100"
+            "LSTM layer size and attention layer size is 100",
+            "auxiliary objective",
+            "predict the MSD tag of the target form",
+            "Tags are generated with an LSTM one component at a time",
+            "MSD (auxiliary-task) decoder"
           ],
-          "explanation": "All claims in the generated answer are directly supported by the provided context passages regarding the architecture and hyperparameters.",
+          "explanation": "The answer is fully grounded as the context explicitly mentions the single-layer LSTM decoder, the attention mechanism, the layer sizes of 100, and the auxiliary LSTM decoder for MSD tag prediction.",
           "passes": true,
           "uncertain": false
         },

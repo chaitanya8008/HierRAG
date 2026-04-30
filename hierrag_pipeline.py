@@ -2,20 +2,25 @@
 hierrag_pipeline.py
 Full HierRAG pipeline — ties all components together.
 
-process_question() is the single entry point for the entire system.
-It runs the 3-tier retrieval flow and returns the answer + all metrics.
+process_question() is the single entry point for the entire retrieval +
+generation + evaluation flow. It runs a 3-tier retrieval strategy and
+returns the answer along with all metrics.
 
-3-tier flow:
-    Tier 1 — primary : Gemini navigation → generate → groundedness check
-    Tier 2 — fallback: if tier 1 groundedness fails → try fallback sections
-    Tier 3 — flat    : if tier 2 also fails → cosine over all chunks → generate
+3-tier retrieval flow:
+    Tier 1 (primary)  : Gemini navigates the tree → picks sections → generates
+                        answer → groundedness check. If it passes, done.
+    Tier 2 (fallback) : If tier 1 fails groundedness → try the fallback section
+                        that Gemini also picked during navigation.
+    Tier 3 (flat)     : If tier 2 also fails → dump all chunks from the entire
+                        tree into the prompt and let Gemini figure it out.
 
-Changes from original:
-    - temperature=0 on all generation calls (determinism)
-    - Full trial_history saved: every tier attempt stores its context,
+Key design decisions:
+    - temperature=0 on all generation calls for deterministic output
+    - Full trial_history is saved: every tier attempt stores its context,
       answer, and groundedness result — not just the winning tier.
-      This is consumed by tier_analyser.py for post-hoc explanation.
-    - gemini_calls counter is accurate across all tier attempts.
+      tier_analyser.py uses this for post-hoc failure analysis.
+    - gemini_calls counter is accurate across all tier attempts so
+      run_experiment.py can track total API cost.
 """
 
 import json
@@ -40,9 +45,11 @@ Answer:"""
 
 
 class HierRAG:
-    """
-    Complete HierRAG pipeline.
+    """Complete HierRAG pipeline.
+
     Initialise once, then call process_question() for each QA pair.
+    Internally creates and holds a HierarchicalIndex, BranchSelector,
+    GroundednessScorer, and SensitivityTester.
     """
 
     def __init__(self):
@@ -61,24 +68,34 @@ class HierRAG:
         ground_truth : str = "",
         top_k        : int = 3,
     ) -> dict:
-        """
-        Run the full HierRAG pipeline for one question.
+        """Run the full HierRAG pipeline for one question.
 
-        Returns a dict that includes:
-            trial_history : list of every tier attempt with context/answer/groundedness
-                            — used by tier_analyser.py for post-hoc explanation
+        Orchestrates: tree building → navigation → generation → groundedness →
+        optional tier fallback → sensitivity testing → metric computation.
+
+        Args:
+            question:     the question to answer
+            doc:          universal-format document dict
+            ground_truth: expected answer (for F1/EM, not used during retrieval)
+            top_k:        unused legacy param, kept for compat
+
+        Returns:
+            dict containing answer, tier_used, metrics, trial_history, etc.
+            trial_history is a list of every tier attempt — consumed by
+            tier_analyser.py for post-hoc failure explanation.
         """
+        # track Gemini calls per question for cost monitoring
         gemini_calls  = 0
-        trial_history = []   # ← stores every tier attempt, including failures
+        trial_history = []   # stores every tier attempt, including failures
 
         # ── step 1: get or build tree ─────────────────────────────────────────
         root = self.index.get_or_build_tree(doc)
 
-        # ── step 2: Gemini navigation ─────────────────────────────────────────
+        # ── step 2: Gemini navigation — pick sections ─────────────────────────
         nav = self.selector.select_chunks(question, root)
         gemini_calls += 1
 
-        # ── tier 1: primary ───────────────────────────────────────────────────
+        # ── tier 1: primary sections ──────────────────────────────────────────
         primary_chunks = nav["primary_chunks"]
         tier_used      = "primary"
         final_chunks   = primary_chunks
@@ -90,9 +107,10 @@ class HierRAG:
             gemini_calls += 1
             sleep_between_calls(5.0)
 
+            # run groundedness check — separate LLM call acting as auditor
             groundedness = self.grounder.score(answer, [c.content for c in primary_chunks], question=question)
 
-            # save tier 1 attempt — win or fail
+            # record this attempt regardless of pass/fail
             trial_history.append({
                 "tier"         : "primary",
                 "chunks"       : [c.content for c in primary_chunks],
@@ -102,14 +120,14 @@ class HierRAG:
             })
 
             if not groundedness.passes:
-                # tier 1 failed — try tier 2
+                # tier 1 failed groundedness — escalate to tier 2/3
                 answer, final_chunks, tier_used, extra_calls, tier2_history = \
                     self._try_fallback(question, nav["fallback_chunks"], top_k, root)
                 gemini_calls += extra_calls
                 trial_history.extend(tier2_history)
                 groundedness = self.grounder.score(answer, [c.content for c in final_chunks], question=question)
         else:
-            # no primary chunks returned by navigation
+            # navigation returned no primary chunks — skip straight to fallback
             print(f"  [pipeline] no primary chunks — going straight to fallback")
             answer, final_chunks, tier_used, extra_calls, tier2_history = \
                 self._try_fallback(question, nav["fallback_chunks"], top_k, root)
@@ -118,9 +136,10 @@ class HierRAG:
             groundedness = self.grounder.score(answer, [c.content for c in final_chunks], question=question)
 
         # ── step 5: sensitivity testing ───────────────────────────────────────
-        # skip sensitivity on flat retrieval — too many chunks = too many calls
         chunk_texts = [c.content for c in final_chunks]
         if tier_used == "flat":
+            # skip sensitivity on flat retrieval — too many chunks means too
+            # many Gemini calls (one per chunk removed), not worth the cost
             sensitivity = self.sens_tester.skip(
                 baseline_ans = answer,
                 ground_truth = ground_truth,
@@ -133,9 +152,9 @@ class HierRAG:
                 baseline_ans = answer,
                 ground_truth = ground_truth,
             )
-            gemini_calls += len(final_chunks)   # 1 call per chunk removal
+            gemini_calls += len(final_chunks)   # 1 Gemini call per chunk removal
 
-        # ── step 6: standard metrics ──────────────────────────────────────────
+        # ── step 6: compute standard metrics against ground truth ─────────────
         f1          = compute_f1(answer, ground_truth)          if ground_truth else 0.0
         exact_match = compute_exact_match(answer, ground_truth) if ground_truth else 0.0
 
@@ -151,7 +170,7 @@ class HierRAG:
             "f1"              : f1,
             "exact_match"     : exact_match,
             "gemini_calls"    : gemini_calls,
-            # ↓ full attempt log — consumed by tier_analyser.py
+            # full attempt log — consumed by tier_analyser.py
             "trial_history"   : trial_history,
         }
 
@@ -163,9 +182,11 @@ class HierRAG:
         top_k          : int,
         root,
     ) -> tuple:
-        """
-        Try fallback sections (tier 2). If groundedness fails, escalate to
-        flat retrieval (tier 3).
+        """Try fallback sections (tier 2), then flat retrieval (tier 3) if needed.
+
+        This method is called when tier 1 primary chunks fail groundedness.
+        It first tries the fallback section Gemini suggested during navigation.
+        If that also fails, it dumps the entire tree's chunks into the prompt.
 
         Returns:
             (answer, final_chunks, tier_used, gemini_calls_used, history)
@@ -174,6 +195,7 @@ class HierRAG:
         gemini_calls = 0
         history      = []
 
+        # tier 2: try the fallback section
         if fallback_chunks:
             answer        = self._generate(question, fallback_chunks)
             gemini_calls += 1
@@ -192,7 +214,7 @@ class HierRAG:
             if groundedness.passes:
                 return answer, fallback_chunks, "fallback", gemini_calls, history
 
-        # tier 3 — flat retrieval over all chunks
+        # tier 3 — flat retrieval: everything from the tree
         print(f"  [pipeline] fallback failed — escalating to flat retrieval")
         flat_chunks   = self.selector.flat_chunks(root)
         answer        = self._generate(question, flat_chunks)
@@ -212,9 +234,13 @@ class HierRAG:
 
     # ── answer generation ─────────────────────────────────────────────────────
     def _generate(self, question: str, chunks: list) -> str:
-        """Call Gemini to generate an answer. temperature=0 for determinism."""
+        """Build the generation prompt from chunks and call Gemini.
+
+        temperature=0 for deterministic output — important for sensitivity
+        testing, where we need stable baselines.
+        """
         context = "\n\n".join(c.content for c in chunks)
-        prompt  = _GEN_PROMPT.format(query=question, context=context[:3000])
+        prompt  = _GEN_PROMPT.format(query=question, context=context)
         return call_gemini(prompt, temperature=0.0)
 
 

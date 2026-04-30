@@ -1,7 +1,7 @@
 [
   {
     "question": "Do they focus on Reading Comprehension or multiple choice question answering?",
-    "answer": "They focus on multiple-choice question answering.",
+    "answer": "They focus on multiple-choice question answering. The context states that each probing dataset consists of \"multiple-choice questions\" and specifically looks at \"5-way multiple-choice problems.\"",
     "ground_truth": "MULTIPLE CHOICE QUESTION ANSWERING",
     "tier_used": "primary",
     "retrieved_chunks": [
@@ -10,61 +10,71 @@
       "For instance, when the relation in a triple is def, the corresponding edge maps a concept in $\\mathcal {C}$ to a definition in $\\mathcal {D}$. To construct probe datasets, we rely on two heuristic functions, defined below for each individual probe: $\\textsc {gen}_{\\mathcal {Q}}(\\tau )$, which generates gold question-answer pairs $(\\textbf {q},\\textbf {a})$ from a set of triples $\\tau \\subseteq \\mathcal {T}$ and question templates $\\mathcal {Q}$, and $\\textsc {distr}(\\tau ^{\\prime })$, which generates distractor answers choices $\\lbrace a^{\\prime }_{1},...a^{\\prime }_{N-1} \\rbrace $ based on another set of triples $\\tau ^{\\prime }$ (where usually $\\tau \\subset \\tau ^{\\prime }$). For brevity, we will use $\\textsc {gen}(\\tau )$ to denote $\\textsc {gen}_{\\mathcal {Q}}(\\tau )$, leaving question templates $\\mathcal {Q}$ implicit.",
       "Given a dataset $D =\\lbrace (\\textbf {q}^{(d)}, \\lbrace a_{1}^{(d)},..., a_{N}^{(d)}\\rbrace ) \\rbrace _{d}^{\\mid D \\mid }$ consisting of pairs of questions stems $\\textbf {q}$ and answer choices $a_{i}$, the goal is to find the correct answer $a_{i^{*}}$ that correctly answers each $\\textbf {q}$. Throughout this paper, we look at 5-way multiple-choice problems (i.e., where each $N=5$)."
     ],
-    "nav_thinking": "The paper explicitly defines its focus on multiple-choice question answering (MCQA) in sections 3 and 11, where it describes the construction and task definition of its probing datasets.",
+    "nav_thinking": "The abstract and introduction mention open-domain QA, but the methodology sections explicitly define the task as multiple-choice question answering (MCQA) with 5-way choices.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 1,
-      "matched_spans": 1,
+      "total_spans": 3,
+      "matched_spans": 3,
       "matched_list": [
-        "They focus on multiple-choice question answering"
+        "They focus on multiple-choice question answering",
+        "each probing dataset consists of 'multiple-choice questions'",
+        "specifically looks at '5-way multiple-choice problems'"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "Each of our probing datasets consists of multiple-choice questions",
-        "the goal is to find the correct answer a_{i^{*}} that correctly answers each q",
-        "Throughout this paper, we look at 5-way multiple-choice problems"
+        "multiple-choice questions",
+        "question q",
+        "set of answer choices or candidates {a1,...aN}",
+        "WordNet",
+        "GNU Collaborative International Dictionary of English (GCIDE)",
+        "WordNetQA",
+        "DictionaryQA",
+        "5-way multiple-choice problems",
+        "N=5",
+        "question stems q",
+        "answer choices ai"
       ],
-      "explanation": "The context explicitly states that the probing datasets consist of multiple-choice questions and that the goal is to find the correct answer for these problems.",
+      "explanation": "The answer is fully supported by the context, which explicitly mentions multiple-choice questions and 5-way multiple-choice problems.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.0022,
+      "avg_sensitivity": 0.2685,
       "most_influential_idx": 0,
-      "baseline_f1": 0.7273,
+      "baseline_f1": 0.2857,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.0043,
-          "similarity": 0.9957,
-          "answer_without": "They focus on multiple choice question answering.",
+          "sensitivity": 0.3693,
+          "similarity": 0.6307,
+          "answer_without": "They focus on 5-way multiple-choice problems.",
           "chunk_preview": "Our probing methodology starts by constructing challenge datasets (Figure FIGREF1, yellow box) from ..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "They focus on multiple-choice question answering.",
+          "sensitivity": 0.2585,
+          "similarity": 0.7415,
+          "answer_without": "They focus on multiple-choice question answering, specifically 5-way multiple-choice problems. Reading comprehension is not mentioned in the context.",
           "chunk_preview": "The nodes of this graph are $\\mathcal {V} = \\mathcal {C} \\cup \\mathcal {W} \\cup \\mathcal {S} \\cup \\m..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
+          "sensitivity": 0.223,
+          "similarity": 0.777,
           "answer_without": "They focus on multiple-choice question answering.",
           "chunk_preview": "For instance, when the relation in a triple is def, the corresponding edge maps a concept in $\\mathc..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.0043,
-          "similarity": 0.9957,
-          "answer_without": "They focus on multiple choice question answering.",
+          "sensitivity": 0.223,
+          "similarity": 0.777,
+          "answer_without": "They focus on multiple-choice question answering.",
           "chunk_preview": "Given a dataset $D =\\lbrace (\\textbf {q}^{(d)}, \\lbrace a_{1}^{(d)},..., a_{N}^{(d)}\\rbrace ) \\rbrac..."
         }
       ]
     },
-    "f1": 0.7273,
+    "f1": 0.2857,
     "exact_match": 0.0,
     "gemini_calls": 6,
     "trial_history": [
@@ -76,21 +86,31 @@
           "For instance, when the relation in a triple is def, the corresponding edge maps a concept in $\\mathcal {C}$ to a definition in $\\mathcal {D}$. To construct probe datasets, we rely on two heuristic functions, defined below for each individual probe: $\\textsc {gen}_{\\mathcal {Q}}(\\tau )$, which generates gold question-answer pairs $(\\textbf {q},\\textbf {a})$ from a set of triples $\\tau \\subseteq \\mathcal {T}$ and question templates $\\mathcal {Q}$, and $\\textsc {distr}(\\tau ^{\\prime })$, which generates distractor answers choices $\\lbrace a^{\\prime }_{1},...a^{\\prime }_{N-1} \\rbrace $ based on another set of triples $\\tau ^{\\prime }$ (where usually $\\tau \\subset \\tau ^{\\prime }$). For brevity, we will use $\\textsc {gen}(\\tau )$ to denote $\\textsc {gen}_{\\mathcal {Q}}(\\tau )$, leaving question templates $\\mathcal {Q}$ implicit.",
           "Given a dataset $D =\\lbrace (\\textbf {q}^{(d)}, \\lbrace a_{1}^{(d)},..., a_{N}^{(d)}\\rbrace ) \\rbrace _{d}^{\\mid D \\mid }$ consisting of pairs of questions stems $\\textbf {q}$ and answer choices $a_{i}$, the goal is to find the correct answer $a_{i^{*}}$ that correctly answers each $\\textbf {q}$. Throughout this paper, we look at 5-way multiple-choice problems (i.e., where each $N=5$)."
         ],
-        "answer": "They focus on multiple-choice question answering.",
+        "answer": "They focus on multiple-choice question answering. The context states that each probing dataset consists of \"multiple-choice questions\" and specifically looks at \"5-way multiple-choice problems.\"",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 1,
-          "matched_spans": 1,
+          "total_spans": 3,
+          "matched_spans": 3,
           "matched_list": [
-            "They focus on multiple-choice question answering"
+            "They focus on multiple-choice question answering",
+            "each probing dataset consists of 'multiple-choice questions'",
+            "specifically looks at '5-way multiple-choice problems'"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "Each of our probing datasets consists of multiple-choice questions",
-            "the goal is to find the correct answer a_{i^{*}} that correctly answers each q",
-            "Throughout this paper, we look at 5-way multiple-choice problems"
+            "multiple-choice questions",
+            "question q",
+            "set of answer choices or candidates {a1,...aN}",
+            "WordNet",
+            "GNU Collaborative International Dictionary of English (GCIDE)",
+            "WordNetQA",
+            "DictionaryQA",
+            "5-way multiple-choice problems",
+            "N=5",
+            "question stems q",
+            "answer choices ai"
           ],
-          "explanation": "The context explicitly states that the probing datasets consist of multiple-choice questions and that the goal is to find the correct answer for these problems.",
+          "explanation": "The answer is fully supported by the context, which explicitly mentions multiple-choice questions and 5-way multiple-choice problems.",
           "passes": true,
           "uncertain": false
         },
@@ -100,7 +120,7 @@
   },
   {
     "question": "After how many hops does accuracy decrease?",
-    "answer": "Not found in context.",
+    "answer": "Accuracy decreases substantially when going from 1-hop links to 2-hops. Performance also continues to degrade as the number of hops increases from 1 to 4.",
     "ground_truth": "1-hop links to 2-hops",
     "tier_used": "flat",
     "retrieved_chunks": [
@@ -163,22 +183,32 @@
       "Despite the positive results described above, results that look directly at the effect of different types of distractors and the complexity of reasoning show that our best models, even after additional fine-tuning, struggle with certain categories of hard distractors and multi-hop inferences. For some probes, our cluster-based analysis also reveals that errors are widespread across concept clusters, suggesting that models are not always consistent and robust. These results, taken together with our findings about the vulnerability of synthetic datasets to systematic biases, suggest that there is much room for improvement and that the positive results should be taken with a grain of salt. Developing better ways to evaluate semantic clusters and model robustness would be a step in this direction. We emphasize that using synthetic versus naturalistic QA data comes with important trade-offs.",
       "While we are able to generate large amounts of systematically controlled data at virtually no cost or need for manual annotation, it is much harder to validate the quality of such data at such a scale and such varying levels of complexity. Conversely, with benchmark QA datasets, it is much harder to perform the type of careful manipulations and cluster-based analyses we report here. While we assume that the expert knowledge we employ, in virtue of being hand-curated by human experts, is generally correct, we know that such resources are fallible and error-prone. Initial crowd-sourcing experiments that look at validating samples of our data show high agreement across probes and that human scores correlate with the model trends across the probe categories. More details of these studies are left for future work."
     ],
-    "nav_thinking": "The question asks about the relationship between the number of hops (inference complexity) and model accuracy. Section 15 mentions that the data includes semantic clusters with different inference complexity, and Section 20 discusses cluster-level accuracies for WordNetQA probes, which is where this relationship would be analyzed.",
+    "nav_thinking": "The question asks about the relationship between 'hops' and 'accuracy', which likely refers to taxonomic reasoning (ISA relations) in WordNet. Section 6 mentions generating distractors based on 'hops', and Section 20 discusses cluster-level accuracies for WordNetQA probes, which would likely contain the specific performance results across different hop counts.",
     "groundedness": {
-      "score": 0.0,
-      "total_spans": 0,
-      "matched_spans": 0,
-      "matched_list": [],
+      "score": 1.0,
+      "total_spans": 2,
+      "matched_spans": 2,
+      "matched_list": [
+        "Accuracy decreases substantially when going from 1-hop links to 2-hops",
+        "Performance also continues to degrade as the number of hops increases from 1 to 4"
+      ],
       "unmatched_list": [],
-      "context_spans": [],
-      "explanation": "Answer explicitly states the context contains no answer.",
-      "passes": false,
+      "context_spans": [
+        "performance of even the best QA models degrades substantially on our hyponym probes (by 8-15%) when going from 1-hop links to 2-hops",
+        "Model performance also clearly degrades for hypernymy and hyponymy across all models as the number of hops $k$ increases",
+        "degrades from 47% to 15% when the number of hops $k$ increases from 1 to 4",
+        "hyponym probes",
+        "1-hop links to 2-hops",
+        "number of hops $k$ increases from 1 to 4"
+      ],
+      "explanation": "The answer is fully supported by the context, which explicitly mentions substantial degradation from 1 to 2 hops and continued degradation up to 4 hops.",
+      "passes": true,
       "uncertain": false
     },
     "sensitivity": {
       "avg_sensitivity": -1.0,
       "most_influential_idx": -1,
-      "baseline_f1": 0.0,
+      "baseline_f1": 0.4286,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
@@ -186,13 +216,15 @@
         }
       ]
     },
-    "f1": 0.0,
+    "f1": 0.4286,
     "exact_match": 0.0,
     "gemini_calls": 4,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
+          "An example of how distractors are generated is shown in Figure FIGREF6, which relies on similar principles as above. For each concept $c$, we choose 4 distractor answers that are close in the WordNet semantic space. For example, when constructing hypernymy tests for $c$ from the set hops$(c,\\uparrow )$, we build distractors by drawing from $\\textsc {hops}(c,\\downarrow )$ (and vice versa), as well as from the $\\ell $-deep sister family of $c$, defined as follows. The 1-deep sister family is simply $c$'s siblings or sisters, i.e., the other children $\\tilde{c} \\ne c$ of the parent node $c^{\\prime }$ of $c$. For $\\ell > 1$, the $\\ell $-deep sister family also includes all descendants of each $\\tilde{c}$ up to $\\ell -1$ levels deep, denoted $\\textsc {hops}_{\\ell -1}(\\tilde{c},\\downarrow )$.",
+          "Formally: For definitions and synonyms we build distractors from all of these sets (with a similar restriction on the depth of sister distractors as noted above). In doing this, we can systematically investigate model performance on a wide range of distractor sets.",
           "Table TABREF32 shows cluster-level accuracies for the different WordNetQA probes. As with performance across the different inference/distractor categories, these results are mixed. For some probes, such as definitions, our best models appear to be rather robust; e.g., our RoBERTa model has a cluster accuracy of $75\\%$, meaning that it can answer all questions perfectly for 75% of the target concepts and that errors are concentrated on a small minority (25%) of concepts. On synonymy and hypernymy, both BERT and RoBERTa appear robust on the majority of concepts, showing that errors are similarly concentrated. In contrast, our best model on hyponymy has an accuracy of 36%, meaning that its errors are spread across many concepts, thus suggesting less robustness. Table TABREF30 shows a selection of semantic clusters involving ISA reasoning, as well as the model performance over different answers (shown symbolically) and perturbations.",
           "For example, in the the second case, the cluster is based around the concept/synset oppose.v.06 and involves 4 inferences and a total 24 questions (i.e., inferences with perturbations). Our weakest model, ESIM, answers only 5 out of 24 questions correctly, whereas RoBERTa gets 21/24. In the other cases, RoBERTa gets all clusters correct, whereas BERT and ESIM get none of them correct. We emphasize that these results only provide a crude look into model consistency and robustness. Recalling again the details in Table TABREF12, probes differ in terms of average size of clusters. Hyponymy, in virtue of having many more questions per cluster, might simply be a much more difficult dataset. In addition, such a strict evaluation does not take into account potential errors inside of clusters, which is an important issue that we discuss in the next section.",
           "We leave addressing such issues and coming up with more insightful cluster-based metrics for future work."
@@ -214,8 +246,8 @@
       {
         "tier": "fallback",
         "chunks": [
-          "The standard way to evaluate our MCQA models is by looking at the overall accuracy of the correct answer prediction, or what we call instance-level accuracy (as in Table TABREF25). Given the nature of our data and the existence of semantic clusters as detailed in Section SECREF11 (i.e., sets of questions and answers under different distractor choices and inference complexity), we also measure a model's cluster-level (or strict cluster) accuracy, which requires correctly answering all questions in a cluster. Example semantic clusters are shown in Table TABREF30; in the first case, there are 6 ISA$^\\uparrow $ questions (including perturbations) about the concept trouser.n.01 (e.g., involving knowing that trousers are a type of consumer good and garment/clothing), which a model must answer in order to receive full credit.",
-          "Our cluster-based analysis is motivated by the idea that if a model truly knows the meaning of a given concept, such as the concept of trousers, then it should be able to answer arbitrary questions about this concept without sensitivity to varied distractors. While our strict cluster metric is simplistic, it takes inspiration from work on visual QA BIBREF53, and allows us to evaluate how consistent and robust models are across our different probes, and to get insight into whether errors are concentrated on a small set of concepts or widespread across clusters."
+          "Open-domain question answering (QA) is known to involve several underlying knowledge and reasoning challenges, but are models actually learning such knowledge when trained on benchmark tasks? To investigate this, we introduce several new challenge tasks that probe whether state-of-the-art QA models have general knowledge about word definitions and general taxonomic reasoning, both of which are fundamental to more complex forms of reasoning and are widespread in benchmark datasets. As an alternative to expensive crowd-sourcing, we introduce a methodology for automatically building datasets from various types of expert knowledge (e.g., knowledge graphs and lexical taxonomies), allowing for systematic control over the resulting probes and for a more comprehensive evaluation. We find automatically constructing probes to be vulnerable to annotation artifacts, which we carefully control for. Our evaluation confirms that transformer-based QA models are already predisposed to recognize certain types of structural lexical knowledge.",
+          "However, it also reveals a more nuanced picture: their performance degrades substantially with even a slight increase in the number of hops in the underlying taxonomic hierarchy, or as more challenging distractor candidate answers are introduced. Further, even when these models succeed at the standard instance-level evaluation, they leave much room for improvement when assessed at the level of clusters of semantically connected probes (e.g., all Isa questions about a concept)."
         ],
         "answer": "Not found in context.",
         "groundedness": {
@@ -293,25 +325,35 @@
           "Despite the positive results described above, results that look directly at the effect of different types of distractors and the complexity of reasoning show that our best models, even after additional fine-tuning, struggle with certain categories of hard distractors and multi-hop inferences. For some probes, our cluster-based analysis also reveals that errors are widespread across concept clusters, suggesting that models are not always consistent and robust. These results, taken together with our findings about the vulnerability of synthetic datasets to systematic biases, suggest that there is much room for improvement and that the positive results should be taken with a grain of salt. Developing better ways to evaluate semantic clusters and model robustness would be a step in this direction. We emphasize that using synthetic versus naturalistic QA data comes with important trade-offs.",
           "While we are able to generate large amounts of systematically controlled data at virtually no cost or need for manual annotation, it is much harder to validate the quality of such data at such a scale and such varying levels of complexity. Conversely, with benchmark QA datasets, it is much harder to perform the type of careful manipulations and cluster-based analyses we report here. While we assume that the expert knowledge we employ, in virtue of being hand-curated by human experts, is generally correct, we know that such resources are fallible and error-prone. Initial crowd-sourcing experiments that look at validating samples of our data show high agreement across probes and that human scores correlate with the model trends across the probe categories. More details of these studies are left for future work."
         ],
-        "answer": "Not found in context.",
+        "answer": "Accuracy decreases substantially when going from 1-hop links to 2-hops. Performance also continues to degrade as the number of hops increases from 1 to 4.",
         "groundedness": {
-          "score": 0.0,
-          "total_spans": 0,
-          "matched_spans": 0,
-          "matched_list": [],
+          "score": 1.0,
+          "total_spans": 2,
+          "matched_spans": 2,
+          "matched_list": [
+            "Accuracy decreases substantially when going from 1-hop links to 2-hops",
+            "Performance also continues to degrade as the number of hops increases from 1 to 4"
+          ],
           "unmatched_list": [],
-          "context_spans": [],
-          "explanation": "Answer explicitly states the context contains no answer.",
-          "passes": false,
+          "context_spans": [
+            "performance of even the best QA models degrades substantially on our hyponym probes (by 8-15%) when going from 1-hop links to 2-hops",
+            "Model performance also clearly degrades for hypernymy and hyponymy across all models as the number of hops $k$ increases",
+            "degrades from 47% to 15% when the number of hops $k$ increases from 1 to 4",
+            "hyponym probes",
+            "1-hop links to 2-hops",
+            "number of hops $k$ increases from 1 to 4"
+          ],
+          "explanation": "The answer is fully supported by the context, which explicitly mentions substantial degradation from 1 to 2 hops and continued degradation up to 4 hops.",
+          "passes": true,
           "uncertain": false
         },
-        "passed": false
+        "passed": true
       }
     ]
   },
   {
     "question": "How do they control for annotation artificats?",
-    "answer": "They control for annotation artifacts by training MCQA baseline models (including partial-input baselines, Choice-Only, Choice-to-choice, Question-to-choice, ESIM, and VecSimilarity models) directly on each target probe to check for systematic biases related to answer choices and relationships between questions and answers.",
+    "answer": "To control for annotation artifacts, the researchers use the following methods:\n\n*   **Partial-input baselines:** They train **Choice-Only** and **Choice-to-Choice** models to check for systematic biases related to answer choices and distractor generation.\n*   **Question-to-choice models:** They use models (including ESIM and VecSimilarity) to identify artifacts between questions and answers that partial-input baselines might miss.\n*   **Filtering:** They apply filtering steps to remove distractors that lead to high baseline scores (e.g., removing distractors sampled from entries without example sentences).\n*   **De-duplication:** They attempt to entirely de-duplicate dataset splits in terms of gold answers and distractor types.\n*   **Rigorous Baselines:** They utilize high-performing models like BERT and RoBERTa as partial-input baselines to ensure biases are not overlooked by weaker models.",
     "ground_truth": "we use several of the MCQA baseline models first introduced in BIBREF0",
     "tier_used": "primary",
     "retrieved_chunks": [
@@ -322,86 +364,90 @@
       "Given that several attempts were made to entirely de-duplicate the different splits (both in terms of gold answers and distractor types), the source of these biases is not at all obvious, which shows how easy it is for unintended biases in expert knowledge to appear in the resulting datasets and the importance of having rigorous baselines. We also note the large gap in some cases between the BERT and RoBERTa versus GloVe choice-only models, which highlights the need for having partial-input baselines that use the best available models. Using a more conventional set of Task-Specific QA models (i.e., the LSTM-based Question-to-Choice models trained directly on the probes), we can see that results are not particularly strong on any of the datasets, suggesting that our probes are indeed sufficiently challenging and largely immune from overt artifacts.",
       "The poor performance of the VecSimilarity (which uses pre-trained Word2Vec embeddings without additional training) provides additional evidence that elementary lexical matching strategies are insufficient for solving any of the probing tasks."
     ],
-    "nav_thinking": "Section 13 explicitly discusses the methodology for testing for annotation artifacts using baseline models, while Section 17 provides the results and specific examples of how they identified and filtered these artifacts in the DictionaryQA dataset.",
+    "nav_thinking": "The question asks about controlling for annotation artifacts. Section 13 specifically mentions 'annotation artifacts' and 'systematic biases' in its summary, while Section 17 discusses the results of these checks and mentions a 'filtering step' used to remove biases.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 5,
-      "matched_spans": 5,
+      "total_spans": 8,
+      "matched_spans": 8,
       "matched_list": [
-        "training MCQA baseline models",
-        "including partial-input baselines, Choice-Only, Choice-to-choice, Question-to-choice, ESIM, and VecSimilarity models",
-        "directly on each target probe",
-        "check for systematic biases related to answer choices",
-        "check for relationships between questions and answers"
+        "Partial-input baselines: They train Choice-Only and Choice-to-Choice models",
+        "check for systematic biases related to answer choices and distractor generation",
+        "Question-to-choice models: They use models (including ESIM and VecSimilarity)",
+        "identify artifacts between questions and answers",
+        "Filtering: They apply filtering steps to remove distractors",
+        "removing distractors sampled from entries without example sentences",
+        "De-duplication: They attempt to entirely de-duplicate dataset splits in terms of gold answers and distractor types",
+        "Rigorous Baselines: They utilize high-performing models like BERT and RoBERTa as partial-input baselines"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "MCQA baseline models",
-        "partial-input baselines",
-        "Choice-Only model",
-        "Choice-to-choice model",
-        "Question-to-choice model",
+        "annotation artifacts",
+        "Choice-Only",
+        "Choice-to-Choice",
+        "Question-to-choice",
         "ESIM",
-        "VecSimilarity model",
-        "train directly on each target probe",
-        "check whether systematic biases related to answer choices were introduced",
-        "check for artifacts between questions and answers"
+        "VecSimilarity",
+        "filtering step",
+        "de-duplicate the different splits",
+        "gold answers and distractor types",
+        "BERT and RoBERTa choice-only models",
+        "distractors were sampled from entries without example sentences"
       ],
-      "explanation": "The generated answer accurately summarizes the methodology described in the context passages for identifying annotation artifacts.",
+      "explanation": "The answer accurately reflects the methods described in the context, including specific model types, filtering techniques, and de-duplication efforts.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.17,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.1277,
+      "avg_sensitivity": 0.1184,
+      "most_influential_idx": 2,
+      "baseline_f1": 0.1304,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.2236,
-          "similarity": 0.7764,
-          "answer_without": "They control for annotation artifacts by using partial-input baselines (such as Choice-Only, Choice-to-Choice, and Question-to-Choice models) to check for systematic biases, and by applying filtering steps to remove distractors that introduce biases.",
+          "sensitivity": 0.121,
+          "similarity": 0.879,
+          "answer_without": "They control for annotation artifacts by:\n\n*   **Using partial-input baselines:** Choice-Only and Choice-to-Choice models are used to check for systematic biases in answer choices, while Question-to-choice and VecSimilarity models check for artifacts between questions and answers.\n*   **Applying filtering steps:** Distractors are removed if they result in high baseline scores (e.g., filtering distractors in DictionaryQA and the hypernymy probe).\n*   **De-duplicating splits:** Attempts are made to entirely de-duplicate different data splits in terms of gold answers and distractor types.\n*   **Employing rigorous models:** They use high-performing models like BERT and RoBERTa as baselines to identify unintended biases that simpler models might miss.",
           "chunk_preview": "When creating synthetic datasets, it is important to ensure that systematic biases, or annotation ar..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.1722,
-          "similarity": 0.8278,
-          "answer_without": "They control for annotation artifacts by using MCQA baseline models (including partial-input baselines, Question-to-Choice models, ESIM, and VecSimilarity) to check for systematic biases. Additionally, they employ filtering steps to remove problematic distractors and perform de-duplication of splits.",
+          "sensitivity": 0.0987,
+          "similarity": 0.9013,
+          "answer_without": "To control for annotation artifacts, they use the following methods:\n\n*   **Partial-input baselines:** They employ Choice-Only and Choice-to-Choice models (including LSTM-based, GloVe, BERT, and RoBERTa versions) to check for systematic biases related to answer choices and distractor generation.\n*   **Task-Specific QA models:** They use LSTM-based Question-to-Choice models, ESIM, and VecSimilarity models to identify artifacts between questions and answers that partial-input baselines might miss.\n*   **Filtering:** They apply filtering steps to remove distractors that result in high baseline scores (e.g., removing distractors sampled from entries without example sentences).\n*   **De-duplication:** They attempt to entirely de-duplicate different dataset splits in terms of both gold answers and distractor types.",
           "chunk_preview": "A contextual representation for each $s$ is then built by applying an element-wise max operation ove..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.174,
-          "similarity": 0.826,
-          "answer_without": "They control for annotation artifacts by using MCQA baseline models (such as Choice-Only and Choice-to-Choice models) to test for systematic biases, applying filtering steps to remove problematic distractors, and de-duplicating splits in terms of gold answers and distractor types.",
+          "sensitivity": 0.146,
+          "similarity": 0.854,
+          "answer_without": "To control for annotation artifacts, they use the following methods:\n\n*   **Partial-input baselines:** They employ Choice-Only and Choice-to-Choice models to test if the probes are immune to biases relating to distractor generation.\n*   **Filtering:** They apply filtering steps to remove distractors that result in high baseline scores.\n*   **De-duplication:** They attempt to entirely de-duplicate different splits in terms of gold answers and distractor types.\n*   **Task-Specific QA models:** They use LSTM-based Question-to-Choice models and lexical matching strategies (VecSimilarity) to ensure the probes are sufficiently challenging and free from overt artifacts.",
           "chunk_preview": "In using these partial-input baselines, which we train directly on each target probe, we can check w..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.0825,
-          "similarity": 0.9175,
-          "answer_without": "They control for annotation artifacts by training MCQA baseline models (including partial-input baselines like Choice-Only and Choice-to-choice models, as well as Question-to-choice models using ESIM or VecSimilarity) directly on the target probes to check for systematic biases.",
+          "sensitivity": 0.0917,
+          "similarity": 0.9083,
+          "answer_without": "To control for annotation artifacts, they use the following methods:\n\n*   **Partial-input baselines:** Models like **Choice-Only** and **Choice-to-choice** are used to check for systematic biases related specifically to answer choices.\n*   **Question-to-choice models:** Models such as **ESIM** and **VecSimilarity** are used to identify artifacts between questions and answers that partial-input baselines might miss.\n*   **De-duplication:** They attempt to entirely de-duplicate different splits in terms of both gold answers and distractor types.\n*   **Performance Analysis:** They ensure that results from these baseline models (including LSTM-based and lexical matching strategies) are not strong, which suggests the probes are challenging and largely immune from overt artifacts.",
           "chunk_preview": "As shown in Table TABREF25, most of our partial-input baselines (i.e., Choice-Only and Choice-to-Cho..."
         },
         {
           "chunk_idx": 4,
-          "sensitivity": 0.1441,
-          "similarity": 0.8559,
-          "answer_without": "They control for annotation artifacts by training MCQA baseline models (such as Choice-Only, Choice-to-Choice, Question-to-choice, ESIM, and VecSimilarity) directly on the target probes to check for systematic biases. If biases are detected, they apply filtering steps to remove problematic data.",
+          "sensitivity": 0.1449,
+          "similarity": 0.8551,
+          "answer_without": "To control for annotation artifacts, they use several partial-input baseline models\u2014including **Choice-Only**, **Choice-to-Choice**, and **Question-to-choice** models\u2014to check for systematic biases in answer choices and relationships between questions and answers. Additionally, they apply **filtering steps** to remove distractors that result in high baseline scores.",
           "chunk_preview": "Given that several attempts were made to entirely de-duplicate the different splits (both in terms o..."
         },
         {
           "chunk_idx": 5,
-          "sensitivity": 0.2236,
-          "similarity": 0.7764,
-          "answer_without": "They control for annotation artifacts by training partial-input baselines (such as Choice-Only, Choice-to-Choice, and Question-to-Choice models) directly on the target probes to check for systematic biases. When biases are identified, they apply filtering steps to remove problematic distractors.",
+          "sensitivity": 0.1082,
+          "similarity": 0.8918,
+          "answer_without": "To control for annotation artifacts, they use several MCQA baseline models trained directly on the target probes to check for systematic biases:\n\n*   **Partial-input baselines:** Models like **Choice-Only** and **Choice-to-Choice** are used to identify biases related to how distractors were generated.\n*   **Question-to-Choice models:** These (including ESIM and VecSimilarity) check for artifacts between questions and answers not captured by partial-input baselines.\n*   **Filtering:** They apply filtering steps to remove distractors that lead to high accuracy in baseline models (e.g., Choice-Only-GloVe).\n*   **De-duplication:** They attempt to entirely de-duplicate dataset splits in terms of gold answers and distractor types.\n*   **Advanced Baselines:** They utilize high-performing models like BERT and RoBERTa as partial-input baselines to identify biases that simpler models (like GloVe) might miss.",
           "chunk_preview": "The poor performance of the VecSimilarity (which uses pre-trained Word2Vec embeddings without additi..."
         }
       ]
     },
-    "f1": 0.1277,
+    "f1": 0.1304,
     "exact_match": 0.0,
     "gemini_calls": 8,
     "trial_history": [
@@ -415,32 +461,36 @@
           "Given that several attempts were made to entirely de-duplicate the different splits (both in terms of gold answers and distractor types), the source of these biases is not at all obvious, which shows how easy it is for unintended biases in expert knowledge to appear in the resulting datasets and the importance of having rigorous baselines. We also note the large gap in some cases between the BERT and RoBERTa versus GloVe choice-only models, which highlights the need for having partial-input baselines that use the best available models. Using a more conventional set of Task-Specific QA models (i.e., the LSTM-based Question-to-Choice models trained directly on the probes), we can see that results are not particularly strong on any of the datasets, suggesting that our probes are indeed sufficiently challenging and largely immune from overt artifacts.",
           "The poor performance of the VecSimilarity (which uses pre-trained Word2Vec embeddings without additional training) provides additional evidence that elementary lexical matching strategies are insufficient for solving any of the probing tasks."
         ],
-        "answer": "They control for annotation artifacts by training MCQA baseline models (including partial-input baselines, Choice-Only, Choice-to-choice, Question-to-choice, ESIM, and VecSimilarity models) directly on each target probe to check for systematic biases related to answer choices and relationships between questions and answers.",
+        "answer": "To control for annotation artifacts, the researchers use the following methods:\n\n*   **Partial-input baselines:** They train **Choice-Only** and **Choice-to-Choice** models to check for systematic biases related to answer choices and distractor generation.\n*   **Question-to-choice models:** They use models (including ESIM and VecSimilarity) to identify artifacts between questions and answers that partial-input baselines might miss.\n*   **Filtering:** They apply filtering steps to remove distractors that lead to high baseline scores (e.g., removing distractors sampled from entries without example sentences).\n*   **De-duplication:** They attempt to entirely de-duplicate dataset splits in terms of gold answers and distractor types.\n*   **Rigorous Baselines:** They utilize high-performing models like BERT and RoBERTa as partial-input baselines to ensure biases are not overlooked by weaker models.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 5,
-          "matched_spans": 5,
+          "total_spans": 8,
+          "matched_spans": 8,
           "matched_list": [
-            "training MCQA baseline models",
-            "including partial-input baselines, Choice-Only, Choice-to-choice, Question-to-choice, ESIM, and VecSimilarity models",
-            "directly on each target probe",
-            "check for systematic biases related to answer choices",
-            "check for relationships between questions and answers"
+            "Partial-input baselines: They train Choice-Only and Choice-to-Choice models",
+            "check for systematic biases related to answer choices and distractor generation",
+            "Question-to-choice models: They use models (including ESIM and VecSimilarity)",
+            "identify artifacts between questions and answers",
+            "Filtering: They apply filtering steps to remove distractors",
+            "removing distractors sampled from entries without example sentences",
+            "De-duplication: They attempt to entirely de-duplicate dataset splits in terms of gold answers and distractor types",
+            "Rigorous Baselines: They utilize high-performing models like BERT and RoBERTa as partial-input baselines"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "MCQA baseline models",
-            "partial-input baselines",
-            "Choice-Only model",
-            "Choice-to-choice model",
-            "Question-to-choice model",
+            "annotation artifacts",
+            "Choice-Only",
+            "Choice-to-Choice",
+            "Question-to-choice",
             "ESIM",
-            "VecSimilarity model",
-            "train directly on each target probe",
-            "check whether systematic biases related to answer choices were introduced",
-            "check for artifacts between questions and answers"
+            "VecSimilarity",
+            "filtering step",
+            "de-duplicate the different splits",
+            "gold answers and distractor types",
+            "BERT and RoBERTa choice-only models",
+            "distractors were sampled from entries without example sentences"
           ],
-          "explanation": "The generated answer accurately summarizes the methodology described in the context passages for identifying annotation artifacts.",
+          "explanation": "The answer accurately reflects the methods described in the context, including specific model types, filtering techniques, and de-duplication efforts.",
           "passes": true,
           "uncertain": false
         },

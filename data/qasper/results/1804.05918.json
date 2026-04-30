@@ -1,75 +1,88 @@
 [
   {
     "question": "What discourse relations does it work best/worst for?",
-    "answer": "The provided context does not explicitly state which discourse relations the model works \"best\" or \"worst\" for in absolute terms, though it notes that performance on the three small classes (Comp, Cont, and Temp) remains low, and that the model yields good performance for recognizing explicit discourse relations.",
+    "answer": "Based on the context provided:\n\n*   **Best:** The model performs best on **explicit discourse relations** (achieving a 92.05% macro F1-score). Within implicit relations, it showed the most significant improvements in **Temporal** and **Comparison** relations.\n*   **Worst:** Performance remains lowest for the three small classes: **Comparison (Comp)**, **Contingency (Cont)**, and **Temporal (Temp)**.",
     "ground_truth": "explicit discourse relations",
     "tier_used": "primary",
     "retrieved_chunks": [
       "Multi-way Classification: The first section of table 3 shows macro average F1-scores and accuracies of previous works. The second section of table 3 shows the multi-class classification results of our implemented baseline systems. Consistent with results of previous works, neural tensors, when applied to Bi-LSTMs, improved implicit discourse relation prediction performance. However, the performance on the three small classes (Comp, Cont and Temp) remains low. The third section of table 3 shows the multi-class classification results of our proposed paragraph-level neural network models that capture inter-dependencies among discourse units. The first row shows the performance of a variant of our basic model, where we only identify implicit relations and ignore identifying explicit relations by setting the $\\alpha $ in equation (5) to be 0.",
       "Compared with the baseline Bi-LSTM model, the only difference is that this model considers paragraph-wide contexts and model inter-dependencies among discourse units when building representation for individual DU. We can see that this model has greatly improved implicit relation classification performance across all the four relations and improved the macro-average F1-score by over 7 percents. In addition, compared with the baseline Bi-LSTM model with tensor, this model improved implicit relation classification performance across the three small classes, with clear performance gains of around 2 and 8 percents on contingency and temporal relations respectively, and overall improved the macro-average F1-score by 2.2 percents. The second row shows the performance of our basic paragraph-level model which predicts both implicit and explicit discourse relations in a paragraph. Compared to the variant system (the first row), the basic model further improved the classification performance on the first three implicit relations.",
       "Especially on the contingency relation, the classification performance was improved by another 1.42 percents. Moreover, the basic model yields good performance for recognizing explicit discourse relations as well, which is comparable with previous best result (92.05% macro F1-score and 93.09% accuracy as reported in BIBREF11 ). After untying parameters in the softmax prediction layer, implicit discourse relation classification performance was improved across all four relations, meanwhile, the explicit discourse relation classification performance was also improved. The CRF layer further improved implicit discourse relation recognition performance on the three small classes. In summary, our full paragraph-level neural network model achieves the best macro-average F1-score of 48.82% in predicting implicit discourse relations, which outperforms previous neural tensor network models (e.g., BIBREF18 ) by more than 2 percents and outperforms the best previous system BIBREF19 by 1 percent.",
-      "Binary Classification: From table 4 , we can see that compared against the best previous systems, our paragraph-level model with untied parameters in the prediction layer achieves F1-score improvements of 6 points on Comparison and 7 points on Temporal, which demonstrates that paragraph-wide contexts are important in detecting minority discourse relations. Note that the CRF layer of the model is not suitable for binary classification."
+      "Binary Classification: From table 4 , we can see that compared against the best previous systems, our paragraph-level model with untied parameters in the prediction layer achieves F1-score improvements of 6 points on Comparison and 7 points on Temporal, which demonstrates that paragraph-wide contexts are important in detecting minority discourse relations. Note that the CRF layer of the model is not suitable for binary classification.",
+      "For the example ( \"Implicit Discourse Relation Recognition\" ), the baseline neural tensor model predicted both implicit relations wrongly (\u201cImplicit-Contingency\u201d between DU2 and DU3; \u201cImplicit-Expansion\u201d between DU3 and DU4), while our paragraph-level model predicted all the four discourse relations correctly, which indicates that paragraph-wide contexts play a key role in implicit discourse relation prediction. (2): [Marshall came clanking in like Marley's ghost dragging those chains of brigades and air wings and links with Arab despots.] $_{DU1}$ (Implicit-Temporal) [He wouldn't leave] $_{DU2}$ until (Explicit-Temporal) [Mr. Cheney promised to do whatever the Pentagon systems analysts told him.] $_{DU3}$ Our basic paragraph-level model wrongly predicted the implicit discourse relation between DU1 and DU2 to be \u201cImplicit-Comparison\u201d, without being able to effectively use the succeeding \u201cExplicit-Temporal\u201d relation. On the contrary, the full model corrected this mistake by modeling discourse relation patterns with the CRF layer."
     ],
-    "nav_thinking": "Section 11 explicitly discusses the model's performance across different semantic classes, noting which ones it struggles with. Section 14 provides qualitative analysis that may further illustrate specific relation types where the model succeeds or fails.",
+    "nav_thinking": "The question asks for specific discourse relations where the model performs best or worst. Section 11 (Experimental Results) explicitly mentions performance gains in specific classes like temporal relations, while Section 14 (Example Analysis) provides qualitative details on specific relation types like Expansion, Contingency, and Comparison.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 2,
-      "matched_spans": 2,
+      "total_spans": 4,
+      "matched_spans": 4,
       "matched_list": [
-        "performance on the three small classes (Comp, Cont, and Temp) remains low",
-        "model yields good performance for recognizing explicit discourse relations"
+        "performs best on explicit discourse relations",
+        "92.05% macro F1-score",
+        "most significant improvements in Temporal and Comparison relations",
+        "Performance remains lowest for the three small classes: Comparison (Comp), Contingency (Cont), and Temporal (Temp)"
       ],
       "unmatched_list": [],
       "context_spans": [
         "performance on the three small classes (Comp, Cont and Temp) remains low",
-        "basic model yields good performance for recognizing explicit discourse relations",
-        "improved implicit relation classification performance across all the four relations",
-        "improved implicit relation classification performance across the three small classes",
-        "clear performance gains of around 2 and 8 percents on contingency and temporal relations"
+        "92.05% macro F1-score",
+        "best macro-average F1-score of 48.82% in predicting implicit discourse relations",
+        "performance gains of around 2 and 8 percents on contingency and temporal relations",
+        "F1-score improvements of 6 points on Comparison and 7 points on Temporal",
+        "three small classes (Comp, Cont and Temp)",
+        "explicit discourse relations",
+        "implicit discourse relations"
       ],
-      "explanation": "The answer accurately reflects the context's statements regarding the performance on small classes and explicit discourse relations.",
+      "explanation": "The answer is fully grounded in the context, accurately citing the performance metrics for explicit relations and identifying the specific improvements and low-performance areas for implicit relations as described in the text.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.3461,
-      "most_influential_idx": 1,
-      "baseline_f1": 0.1463,
+      "avg_sensitivity": 0.1764,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.1364,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.3212,
-          "similarity": 0.6788,
-          "answer_without": "The model works best for contingency and temporal relations (showing clear performance gains) and minority discourse relations like Comparison and Temporal. The provided context does not specify which relations it works worst for.",
+          "sensitivity": 0.2647,
+          "similarity": 0.7353,
+          "answer_without": "The model works best for **Temporal** and **Comparison** relations, achieving F1-score improvements of 7 and 6 points respectively. It also shows significant performance gains in the **Contingency** relation. The context does not specify which relation it works worst for.",
           "chunk_preview": "Multi-way Classification: The first section of table 3 shows macro average F1-scores and accuracies ..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.5157,
-          "similarity": 0.4843,
-          "answer_without": "It works best for the contingency relation (where performance improved by 1.42%) and minority relations such as Comparison and Temporal (where it achieved F1-score improvements of 6 and 7 points, respectively). It works worst for the three small classes (Comp, Cont, and Temp), where performance remains low.",
+          "sensitivity": 0.1379,
+          "similarity": 0.8621,
+          "answer_without": "The model works **best** for recognizing **explicit discourse relations**. It works **worst** for the three small classes of implicit relations: **Comparison (Comp)**, **Contingency (Cont)**, and **Temporal (Temp)**, where performance remains low despite improvements.",
           "chunk_preview": "Compared with the baseline Bi-LSTM model, the only difference is that this model considers paragraph..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.4637,
-          "similarity": 0.5363,
-          "answer_without": "Based on the provided context:\n\n*   **Best:** The paragraph-level models show the most significant improvements on the minority/small classes, specifically **Temporal** (8% gain in multi-way; 7 points in binary) and **Contingency** (2% gain in multi-way), as well as **Comparison** (6 points in binary).\n*   **Worst:** The performance remains low for the three small classes (**Comparison, Contingency, and Temporal**) when using baseline systems.",
+          "sensitivity": 0.1887,
+          "similarity": 0.8113,
+          "answer_without": "The model works best for **minority discourse relations**, specifically **Comparison** and **Temporal**, where it achieved F1-score improvements of 6 and 7 points, respectively. The context does not explicitly state which relation the model works worst for, though it notes that performance on the three small classes (**Comparison, Contingency, and Temporal**) was low for baseline systems.",
           "chunk_preview": "Especially on the contingency relation, the classification performance was improved by another 1.42 ..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.0837,
-          "similarity": 0.9163,
-          "answer_without": "The provided context does not explicitly state which discourse relations the model works \"best\" or \"worst\" for in absolute terms, other than noting that performance on the three small classes (Comp, Cont, and Temp) remains low for baseline systems, and that the proposed models show improved performance on these same classes (specifically contingency and temporal relations).",
+          "sensitivity": 0.1647,
+          "similarity": 0.8353,
+          "answer_without": "The model works **best for explicit discourse relations**, achieving performance comparable to previous best results. It performs **worst on the three small classes: Comparison (Comp), Contingency (Cont), and Temporal (Temp)**, as performance on these relations \"remains low\" despite improvements made by the proposed paragraph-level models.",
           "chunk_preview": "Binary Classification: From table 4 , we can see that compared against the best previous systems, ou..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.1261,
+          "similarity": 0.8739,
+          "answer_without": "The model works **best for explicit discourse relations** (achieving a 92.05% macro F1-score). Performance **remains low for the three small classes**: Comparison (Comp), Contingency (Cont), and Temporal (Temp).",
+          "chunk_preview": "For the example ( \"Implicit Discourse Relation Recognition\" ), the baseline neural tensor model pred..."
         }
       ]
     },
-    "f1": 0.1463,
+    "f1": 0.1364,
     "exact_match": 0.0,
-    "gemini_calls": 6,
+    "gemini_calls": 7,
     "trial_history": [
       {
         "tier": "primary",
@@ -77,26 +90,32 @@
           "Multi-way Classification: The first section of table 3 shows macro average F1-scores and accuracies of previous works. The second section of table 3 shows the multi-class classification results of our implemented baseline systems. Consistent with results of previous works, neural tensors, when applied to Bi-LSTMs, improved implicit discourse relation prediction performance. However, the performance on the three small classes (Comp, Cont and Temp) remains low. The third section of table 3 shows the multi-class classification results of our proposed paragraph-level neural network models that capture inter-dependencies among discourse units. The first row shows the performance of a variant of our basic model, where we only identify implicit relations and ignore identifying explicit relations by setting the $\\alpha $ in equation (5) to be 0.",
           "Compared with the baseline Bi-LSTM model, the only difference is that this model considers paragraph-wide contexts and model inter-dependencies among discourse units when building representation for individual DU. We can see that this model has greatly improved implicit relation classification performance across all the four relations and improved the macro-average F1-score by over 7 percents. In addition, compared with the baseline Bi-LSTM model with tensor, this model improved implicit relation classification performance across the three small classes, with clear performance gains of around 2 and 8 percents on contingency and temporal relations respectively, and overall improved the macro-average F1-score by 2.2 percents. The second row shows the performance of our basic paragraph-level model which predicts both implicit and explicit discourse relations in a paragraph. Compared to the variant system (the first row), the basic model further improved the classification performance on the first three implicit relations.",
           "Especially on the contingency relation, the classification performance was improved by another 1.42 percents. Moreover, the basic model yields good performance for recognizing explicit discourse relations as well, which is comparable with previous best result (92.05% macro F1-score and 93.09% accuracy as reported in BIBREF11 ). After untying parameters in the softmax prediction layer, implicit discourse relation classification performance was improved across all four relations, meanwhile, the explicit discourse relation classification performance was also improved. The CRF layer further improved implicit discourse relation recognition performance on the three small classes. In summary, our full paragraph-level neural network model achieves the best macro-average F1-score of 48.82% in predicting implicit discourse relations, which outperforms previous neural tensor network models (e.g., BIBREF18 ) by more than 2 percents and outperforms the best previous system BIBREF19 by 1 percent.",
-          "Binary Classification: From table 4 , we can see that compared against the best previous systems, our paragraph-level model with untied parameters in the prediction layer achieves F1-score improvements of 6 points on Comparison and 7 points on Temporal, which demonstrates that paragraph-wide contexts are important in detecting minority discourse relations. Note that the CRF layer of the model is not suitable for binary classification."
+          "Binary Classification: From table 4 , we can see that compared against the best previous systems, our paragraph-level model with untied parameters in the prediction layer achieves F1-score improvements of 6 points on Comparison and 7 points on Temporal, which demonstrates that paragraph-wide contexts are important in detecting minority discourse relations. Note that the CRF layer of the model is not suitable for binary classification.",
+          "For the example ( \"Implicit Discourse Relation Recognition\" ), the baseline neural tensor model predicted both implicit relations wrongly (\u201cImplicit-Contingency\u201d between DU2 and DU3; \u201cImplicit-Expansion\u201d between DU3 and DU4), while our paragraph-level model predicted all the four discourse relations correctly, which indicates that paragraph-wide contexts play a key role in implicit discourse relation prediction. (2): [Marshall came clanking in like Marley's ghost dragging those chains of brigades and air wings and links with Arab despots.] $_{DU1}$ (Implicit-Temporal) [He wouldn't leave] $_{DU2}$ until (Explicit-Temporal) [Mr. Cheney promised to do whatever the Pentagon systems analysts told him.] $_{DU3}$ Our basic paragraph-level model wrongly predicted the implicit discourse relation between DU1 and DU2 to be \u201cImplicit-Comparison\u201d, without being able to effectively use the succeeding \u201cExplicit-Temporal\u201d relation. On the contrary, the full model corrected this mistake by modeling discourse relation patterns with the CRF layer."
         ],
-        "answer": "The provided context does not explicitly state which discourse relations the model works \"best\" or \"worst\" for in absolute terms, though it notes that performance on the three small classes (Comp, Cont, and Temp) remains low, and that the model yields good performance for recognizing explicit discourse relations.",
+        "answer": "Based on the context provided:\n\n*   **Best:** The model performs best on **explicit discourse relations** (achieving a 92.05% macro F1-score). Within implicit relations, it showed the most significant improvements in **Temporal** and **Comparison** relations.\n*   **Worst:** Performance remains lowest for the three small classes: **Comparison (Comp)**, **Contingency (Cont)**, and **Temporal (Temp)**.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 2,
-          "matched_spans": 2,
+          "total_spans": 4,
+          "matched_spans": 4,
           "matched_list": [
-            "performance on the three small classes (Comp, Cont, and Temp) remains low",
-            "model yields good performance for recognizing explicit discourse relations"
+            "performs best on explicit discourse relations",
+            "92.05% macro F1-score",
+            "most significant improvements in Temporal and Comparison relations",
+            "Performance remains lowest for the three small classes: Comparison (Comp), Contingency (Cont), and Temporal (Temp)"
           ],
           "unmatched_list": [],
           "context_spans": [
             "performance on the three small classes (Comp, Cont and Temp) remains low",
-            "basic model yields good performance for recognizing explicit discourse relations",
-            "improved implicit relation classification performance across all the four relations",
-            "improved implicit relation classification performance across the three small classes",
-            "clear performance gains of around 2 and 8 percents on contingency and temporal relations"
+            "92.05% macro F1-score",
+            "best macro-average F1-score of 48.82% in predicting implicit discourse relations",
+            "performance gains of around 2 and 8 percents on contingency and temporal relations",
+            "F1-score improvements of 6 points on Comparison and 7 points on Temporal",
+            "three small classes (Comp, Cont and Temp)",
+            "explicit discourse relations",
+            "implicit discourse relations"
           ],
-          "explanation": "The answer accurately reflects the context's statements regarding the performance on small classes and explicit discourse relations.",
+          "explanation": "The answer is fully grounded in the context, accurately citing the performance metrics for explicit relations and identifying the specific improvements and low-performance areas for implicit relations as described in the text.",
           "passes": true,
           "uncertain": false
         },
@@ -106,123 +125,123 @@
   },
   {
     "question": "How much does this model improve state-of-the-art?",
-    "answer": "The model improves the macro-average F1-score by over 7% compared to the baseline Bi-LSTM model, by 2.2% compared to the baseline Bi-LSTM model with tensor, by more than 2% compared to previous neural tensor network models, and by 1% compared to the best previous system (BIBREF19).",
+    "answer": "For multi-way classification of implicit discourse relations, the model outperforms the best previous system by 1 percent (achieving a macro-average F1-score of 48.82%). For binary classification, it improves F1-scores by 6 points on Comparison and 7 points on Temporal compared to the best previous systems. For explicit discourse relations, the model's performance is comparable with the previous best result.",
     "ground_truth": "the basic model yields good performance for recognizing explicit discourse relations as well, which is comparable with previous best result (92.05% macro F1-score and 93.09% accuracy as reported in BIBREF11 ). full paragraph-level neural network model achieves the best macro-average F1-score of 48.82% in predicting implicit discourse relations, which outperforms previous neural tensor network models (e.g., BIBREF18 ) by more than 2 percents and outperforms the best previous system BIBREF19 by 1 percent. Then we also created ensemble models by applying majority voting to combine results of ten runs. From table 5 , each ensemble model obtains performance improvements compared with single model. The full model achieves performance boosting of (51.84 - 48.82 = 3.02) and (94.17 - 93.21 = 0.96) in macro F1-scores for predicting implicit and explicit discourse relations respectively.",
-    "tier_used": "fallback",
+    "tier_used": "primary",
     "retrieved_chunks": [
       "Multi-way Classification: The first section of table 3 shows macro average F1-scores and accuracies of previous works. The second section of table 3 shows the multi-class classification results of our implemented baseline systems. Consistent with results of previous works, neural tensors, when applied to Bi-LSTMs, improved implicit discourse relation prediction performance. However, the performance on the three small classes (Comp, Cont and Temp) remains low. The third section of table 3 shows the multi-class classification results of our proposed paragraph-level neural network models that capture inter-dependencies among discourse units. The first row shows the performance of a variant of our basic model, where we only identify implicit relations and ignore identifying explicit relations by setting the $\\alpha $ in equation (5) to be 0.",
       "Compared with the baseline Bi-LSTM model, the only difference is that this model considers paragraph-wide contexts and model inter-dependencies among discourse units when building representation for individual DU. We can see that this model has greatly improved implicit relation classification performance across all the four relations and improved the macro-average F1-score by over 7 percents. In addition, compared with the baseline Bi-LSTM model with tensor, this model improved implicit relation classification performance across the three small classes, with clear performance gains of around 2 and 8 percents on contingency and temporal relations respectively, and overall improved the macro-average F1-score by 2.2 percents. The second row shows the performance of our basic paragraph-level model which predicts both implicit and explicit discourse relations in a paragraph. Compared to the variant system (the first row), the basic model further improved the classification performance on the first three implicit relations.",
       "Especially on the contingency relation, the classification performance was improved by another 1.42 percents. Moreover, the basic model yields good performance for recognizing explicit discourse relations as well, which is comparable with previous best result (92.05% macro F1-score and 93.09% accuracy as reported in BIBREF11 ). After untying parameters in the softmax prediction layer, implicit discourse relation classification performance was improved across all four relations, meanwhile, the explicit discourse relation classification performance was also improved. The CRF layer further improved implicit discourse relation recognition performance on the three small classes. In summary, our full paragraph-level neural network model achieves the best macro-average F1-score of 48.82% in predicting implicit discourse relations, which outperforms previous neural tensor network models (e.g., BIBREF18 ) by more than 2 percents and outperforms the best previous system BIBREF19 by 1 percent.",
-      "Binary Classification: From table 4 , we can see that compared against the best previous systems, our paragraph-level model with untied parameters in the prediction layer achieves F1-score improvements of 6 points on Comparison and 7 points on Temporal, which demonstrates that paragraph-wide contexts are important in detecting minority discourse relations. Note that the CRF layer of the model is not suitable for binary classification."
+      "Binary Classification: From table 4 , we can see that compared against the best previous systems, our paragraph-level model with untied parameters in the prediction layer achieves F1-score improvements of 6 points on Comparison and 7 points on Temporal, which demonstrates that paragraph-wide contexts are important in detecting minority discourse relations. Note that the CRF layer of the model is not suitable for binary classification.",
+      "As we explained in section 4.2, we ran our models for 10 times to obtain stable average performance. Then we also created ensemble models by applying majority voting to combine results of ten runs. From table 5 , each ensemble model obtains performance improvements compared with single model. The full model achieves performance boosting of (51.84 - 48.82 = 3.02) and (94.17 - 93.21 = 0.96) in macro F1-scores for predicting implicit and explicit discourse relations respectively. Furthermore, the ensemble model achieves the best performance for predicting both implicit and explicit discourse relations simultaneously."
     ],
-    "nav_thinking": "Section 12 explicitly quantifies the performance improvement (macro F1-score increases) achieved by the model, while Section 11 provides the broader context of the experimental results compared to baselines.",
+    "nav_thinking": "The question asks for the specific improvement over state-of-the-art, which is typically found in the results section or the abstract. Section 11 (Experimental Results) provides specific percentage improvements and comparisons, while Section 12 (Ensemble Model) provides the final peak performance metrics.",
     "groundedness": {
       "score": 1.0,
       "total_spans": 4,
       "matched_spans": 4,
       "matched_list": [
-        "improves the macro-average F1-score by over 7% compared to the baseline Bi-LSTM model",
-        "by 2.2% compared to the baseline Bi-LSTM model with tensor",
-        "by more than 2% compared to previous neural tensor network models",
-        "by 1% compared to the best previous system (BIBREF19)"
+        "the model outperforms the best previous system by 1 percent",
+        "achieving a macro-average F1-score of 48.82%",
+        "improves F1-scores by 6 points on Comparison and 7 points on Temporal compared to the best previous systems",
+        "For explicit discourse relations, the model's performance is comparable with the previous best result"
       ],
       "unmatched_list": [],
       "context_spans": [
+        "macro-average F1-score of 48.82%",
+        "outperforms the best previous system BIBREF19 by 1 percent",
+        "F1-score improvements of 6 points on Comparison",
+        "7 points on Temporal",
+        "comparable with previous best result (92.05% macro F1-score and 93.09% accuracy as reported in BIBREF11)",
         "improved the macro-average F1-score by over 7 percents",
         "improved the macro-average F1-score by 2.2 percents",
-        "outperforms previous neural tensor network models (e.g., BIBREF18 ) by more than 2 percents",
-        "outperforms the best previous system BIBREF19 by 1 percent"
+        "51.84",
+        "94.17"
       ],
-      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "explanation": "The answer is fully grounded as all claims regarding multi-way classification, binary classification, and explicit relation performance are directly supported by the context.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.2592,
-      "most_influential_idx": 1,
-      "baseline_f1": 0.3761,
+      "avg_sensitivity": 0.1562,
+      "most_influential_idx": 2,
+      "baseline_f1": 0.4444,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.3556,
-          "similarity": 0.6444,
-          "answer_without": "The model improves the macro-average F1-score for implicit relation classification by more than 2 percent over previous neural tensor network models and by 1 percent over the best previous system (BIBREF19). In binary classification, it achieves F1-score improvements of 6 points on Comparison and 7 points on Temporal compared to the best previous systems.",
+          "sensitivity": 0.1379,
+          "similarity": 0.8621,
+          "answer_without": "The model improves the state-of-the-art as follows:\n\n*   **Implicit Discourse Relations:** The full model outperforms the best previous system (BIBREF19) by **1%** in macro-average F1-score.\n*   **Binary Classification:** Compared to the best previous systems, the model achieves F1-score improvements of **6 points** on Comparison and **7 points** on Temporal relations.\n*   **Explicit Discourse Relations:** The model yields performance **comparable** with the previous best result (92.05% macro F1-score).",
           "chunk_preview": "Multi-way Classification: The first section of table 3 shows macro average F1-scores and accuracies ..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.3857,
-          "similarity": 0.6143,
-          "answer_without": "The model outperforms previous neural tensor network models by more than 2% and the best previous system (BIBREF19) by 1% in predicting implicit discourse relations. In binary classification, it achieves F1-score improvements of 6 points on Comparison and 7 points on Temporal compared to the best previous systems.",
+          "sensitivity": 0.0512,
+          "similarity": 0.9488,
+          "answer_without": "For multi-way classification of implicit discourse relations, the model outperforms the best previous system by 1 percent (and previous neural tensor models by more than 2 percent). For binary classification, it achieves F1-score improvements of 6 points on Comparison and 7 points on Temporal compared to the best previous systems.",
           "chunk_preview": "Compared with the baseline Bi-LSTM model, the only difference is that this model considers paragraph..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.0702,
-          "similarity": 0.9298,
-          "answer_without": "The model improved the macro-average F1-score by over 7% compared to the baseline Bi-LSTM model, and by 2.2% compared to the baseline Bi-LSTM model with tensor. In binary classification, it achieved F1-score improvements of 6 points on Comparison and 7 points on Temporal compared against the best previous systems.",
+          "sensitivity": 0.4242,
+          "similarity": 0.5758,
+          "answer_without": "Compared to the best previous systems, the model improves state-of-the-art as follows:\n\n*   **Binary Classification:** F1-score improvements of 6 points on Comparison and 7 points on Temporal relations.\n*   **Multi-way Classification:** Improved macro-average F1-score by over 7% compared to the baseline Bi-LSTM and by 2.2% compared to the Bi-LSTM with tensor.\n*   **Ensemble Model:** Achieves performance boosting of 3.02 in macro F1-scores for implicit relations and 0.96 for explicit relations, reaching the best performance for predicting both simultaneously.",
           "chunk_preview": "Especially on the contingency relation, the classification performance was improved by another 1.42 ..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.2252,
-          "similarity": 0.7748,
-          "answer_without": "The model improves the macro-average F1-score by more than 2 percent over previous neural tensor network models and by 1 percent over the best previous system.",
+          "sensitivity": 0.1198,
+          "similarity": 0.8802,
+          "answer_without": "The model improves the state-of-the-art for implicit discourse relations by **1 percent** (macro-average F1-score) compared to the best previous system (BIBREF19). For explicit discourse relations, the model's performance is comparable to the previous best result of 92.05% macro F1-score.",
           "chunk_preview": "Binary Classification: From table 4 , we can see that compared against the best previous systems, ou..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.0481,
+          "similarity": 0.9519,
+          "answer_without": "For multi-way classification of implicit discourse relations, the model outperforms the best previous system by 1% (and previous neural tensor network models by more than 2%). For binary classification, it improves F1-scores by 6 points on Comparison and 7 points on Temporal compared to the best previous systems.",
+          "chunk_preview": "As we explained in section 4.2, we ran our models for 10 times to obtain stable average performance...."
         }
       ]
     },
-    "f1": 0.3761,
+    "f1": 0.4444,
     "exact_match": 0.0,
     "gemini_calls": 7,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "As we explained in section 4.2, we ran our models for 10 times to obtain stable average performance. Then we also created ensemble models by applying majority voting to combine results of ten runs. From table 5 , each ensemble model obtains performance improvements compared with single model. The full model achieves performance boosting of (51.84 - 48.82 = 3.02) and (94.17 - 93.21 = 0.96) in macro F1-scores for predicting implicit and explicit discourse relations respectively. Furthermore, the ensemble model achieves the best performance for predicting both implicit and explicit discourse relations simultaneously."
-        ],
-        "answer": "Not found in context.",
-        "groundedness": {
-          "score": 0.0,
-          "total_spans": 0,
-          "matched_spans": 0,
-          "matched_list": [],
-          "unmatched_list": [],
-          "context_spans": [],
-          "explanation": "Answer explicitly states the context contains no answer.",
-          "passes": false,
-          "uncertain": false
-        },
-        "passed": false
-      },
-      {
-        "tier": "fallback",
-        "chunks": [
           "Multi-way Classification: The first section of table 3 shows macro average F1-scores and accuracies of previous works. The second section of table 3 shows the multi-class classification results of our implemented baseline systems. Consistent with results of previous works, neural tensors, when applied to Bi-LSTMs, improved implicit discourse relation prediction performance. However, the performance on the three small classes (Comp, Cont and Temp) remains low. The third section of table 3 shows the multi-class classification results of our proposed paragraph-level neural network models that capture inter-dependencies among discourse units. The first row shows the performance of a variant of our basic model, where we only identify implicit relations and ignore identifying explicit relations by setting the $\\alpha $ in equation (5) to be 0.",
           "Compared with the baseline Bi-LSTM model, the only difference is that this model considers paragraph-wide contexts and model inter-dependencies among discourse units when building representation for individual DU. We can see that this model has greatly improved implicit relation classification performance across all the four relations and improved the macro-average F1-score by over 7 percents. In addition, compared with the baseline Bi-LSTM model with tensor, this model improved implicit relation classification performance across the three small classes, with clear performance gains of around 2 and 8 percents on contingency and temporal relations respectively, and overall improved the macro-average F1-score by 2.2 percents. The second row shows the performance of our basic paragraph-level model which predicts both implicit and explicit discourse relations in a paragraph. Compared to the variant system (the first row), the basic model further improved the classification performance on the first three implicit relations.",
           "Especially on the contingency relation, the classification performance was improved by another 1.42 percents. Moreover, the basic model yields good performance for recognizing explicit discourse relations as well, which is comparable with previous best result (92.05% macro F1-score and 93.09% accuracy as reported in BIBREF11 ). After untying parameters in the softmax prediction layer, implicit discourse relation classification performance was improved across all four relations, meanwhile, the explicit discourse relation classification performance was also improved. The CRF layer further improved implicit discourse relation recognition performance on the three small classes. In summary, our full paragraph-level neural network model achieves the best macro-average F1-score of 48.82% in predicting implicit discourse relations, which outperforms previous neural tensor network models (e.g., BIBREF18 ) by more than 2 percents and outperforms the best previous system BIBREF19 by 1 percent.",
-          "Binary Classification: From table 4 , we can see that compared against the best previous systems, our paragraph-level model with untied parameters in the prediction layer achieves F1-score improvements of 6 points on Comparison and 7 points on Temporal, which demonstrates that paragraph-wide contexts are important in detecting minority discourse relations. Note that the CRF layer of the model is not suitable for binary classification."
+          "Binary Classification: From table 4 , we can see that compared against the best previous systems, our paragraph-level model with untied parameters in the prediction layer achieves F1-score improvements of 6 points on Comparison and 7 points on Temporal, which demonstrates that paragraph-wide contexts are important in detecting minority discourse relations. Note that the CRF layer of the model is not suitable for binary classification.",
+          "As we explained in section 4.2, we ran our models for 10 times to obtain stable average performance. Then we also created ensemble models by applying majority voting to combine results of ten runs. From table 5 , each ensemble model obtains performance improvements compared with single model. The full model achieves performance boosting of (51.84 - 48.82 = 3.02) and (94.17 - 93.21 = 0.96) in macro F1-scores for predicting implicit and explicit discourse relations respectively. Furthermore, the ensemble model achieves the best performance for predicting both implicit and explicit discourse relations simultaneously."
         ],
-        "answer": "The model improves the macro-average F1-score by over 7% compared to the baseline Bi-LSTM model, by 2.2% compared to the baseline Bi-LSTM model with tensor, by more than 2% compared to previous neural tensor network models, and by 1% compared to the best previous system (BIBREF19).",
+        "answer": "For multi-way classification of implicit discourse relations, the model outperforms the best previous system by 1 percent (achieving a macro-average F1-score of 48.82%). For binary classification, it improves F1-scores by 6 points on Comparison and 7 points on Temporal compared to the best previous systems. For explicit discourse relations, the model's performance is comparable with the previous best result.",
         "groundedness": {
           "score": 1.0,
           "total_spans": 4,
           "matched_spans": 4,
           "matched_list": [
-            "improves the macro-average F1-score by over 7% compared to the baseline Bi-LSTM model",
-            "by 2.2% compared to the baseline Bi-LSTM model with tensor",
-            "by more than 2% compared to previous neural tensor network models",
-            "by 1% compared to the best previous system (BIBREF19)"
+            "the model outperforms the best previous system by 1 percent",
+            "achieving a macro-average F1-score of 48.82%",
+            "improves F1-scores by 6 points on Comparison and 7 points on Temporal compared to the best previous systems",
+            "For explicit discourse relations, the model's performance is comparable with the previous best result"
           ],
           "unmatched_list": [],
           "context_spans": [
+            "macro-average F1-score of 48.82%",
+            "outperforms the best previous system BIBREF19 by 1 percent",
+            "F1-score improvements of 6 points on Comparison",
+            "7 points on Temporal",
+            "comparable with previous best result (92.05% macro F1-score and 93.09% accuracy as reported in BIBREF11)",
             "improved the macro-average F1-score by over 7 percents",
             "improved the macro-average F1-score by 2.2 percents",
-            "outperforms previous neural tensor network models (e.g., BIBREF18 ) by more than 2 percents",
-            "outperforms the best previous system BIBREF19 by 1 percent"
+            "51.84",
+            "94.17"
           ],
-          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "explanation": "The answer is fully grounded as all claims regarding multi-way classification, binary classification, and explicit relation performance are directly supported by the context.",
           "passes": true,
           "uncertain": false
         },

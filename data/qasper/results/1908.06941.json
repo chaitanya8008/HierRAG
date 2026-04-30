@@ -1,66 +1,224 @@
 [
   {
     "question": "What novel PMI variants are introduced?",
-    "answer": "The novel PMI variants introduced are $-\\mathit{PMI}$ (specifically $-\\mathit{CPMI}_{\\texttt{-}2}$) and $+\\mathit{PMI}$ (specifically $+\\mathit{PPMI}$).",
+    "answer": "Based on the context provided, the novel PMI variants introduced are:\n\n*   **Clipped PMI ($CPMI$ or $CPMI_z$):** A variant used to deal with negative values, equivalent to $PPMI$ when $z=0$. The paper specifically utilizes $CPMI_{-2}$.\n*   **NNEGPMI:** A variant of normalized PMI ($NPMI$) that only normalizes the negative spectrum ($-PMI$).",
     "ground_truth": "clipped PMI; NNEGPMI",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "PMI: A cooccurrence matrix $M$ is constructed by sliding a symmetric window over the subsampled BIBREF9 training corpus and for each center word $w$ and context word $c$ within the window, incrementing $M_{wc}$. $\\mathit {PMI}$ is then equal to: where * denotes summation over the corresponding index. To deal with negative values, we propose clipped $\\mathit {PMI}$, which is equivalent to $\\mathit {PPMI}$ when $z = 0$. Matrix factorization: LexVec BIBREF15 performs the factorization $M^{\\prime } = WC^\\top $, where $M^{\\prime }$ is any transformation of $M$ (such as $\\mathit {PPMI}$), and $W, C$ are the word and context embeddings respectively.",
+      "By sliding a symmetric window over the training corpus (window sampling), LexVec performs one Stochastic Gradient Descent (SGD) step every time a $(w,c)$ pair is observed, minimizing Additionally, for every center word $w$, $k$ negative words BIBREF9 are drawn from the unigram context distribution $P_n$ (negative sampling) and SGD steps taken to minimize: Thus the loss function prioritizes the correct approximation of frequently cooccurring pairs and of pairs where either word occurs with high frequency; these are pairs for which we have more reliable statistics. In our experiments, we use LexVec over Singular Value Decomposition (SVD) because a) Empirical results shows it outperforms SVD BIBREF15. b) The weighting of reconstruction errors by statistical confidence is particularly important for $\\mathit {\\texttt {-}PMI}$, where negative cooccurrence between a pair of frequent words is more significant and should be better approximated than that between a pair of rare words.",
+      "GloVe's matrix factorization is even more unsuitable for our experiments as its loss weighting \u2014 a monotonically increasing function of $M_{wc}$ \u2014 ignores reconstruction errors of non-cooccurring pairs. Spectrum of PMI: To better understand the distribution of $\\mathit {CPMI}$ values, we plot a histogram of $10^5$ pairs randomly sampled by window sampling and negative sampling in fig:hist, setting $z=-5$. We can clearly see the spectrum of $\\mathit {\\texttt {-}PMI}$ that is collapsed when we use $\\mathit {PPMI}$ ($z=0$). In practice we find that $z=-2$ captures most of the negative spectrum and consistently gives better results than smaller values so we use this value for the rest of this paper. We suspect this is due to the large number of non-cooccurring pairs ($41.7\\%$ in this sample) which end up dominating the loss function when $z$ is too small.",
+      "Normalization: We also experiment with normalized $\\mathit {PMI}$ ($\\mathit {NPMI}$) BIBREF7: such that $NPMI(w,c) = -1$ when $(w,c)$ never cooccur, $NPMI(w,c) = 0$ when they are independent, and $NPMI(w,c) = 1$ when they always cooccur together. This effectively captures the entire negative spectrum, but has the downside of normalization which discards scale information. In practice we find this works poorly if done symmetrically, so we introduce a variant called $\\mathit {NNEGPMI}$ which only normalizes $\\mathit {\\texttt {-}PMI}$: We also experimented with Laplace smoothing as in BIBREF18 for various pseudocounts but found it to work consistently worse than both $\\mathit {CPMI_z}$ and $\\mathit {NNEGPMI}$ so we omit further discussion in this paper.",
+      "All results are shown in tab:senteval. Negative PMI: We observe that using only $\\mathit {\\texttt {-}PMI}$ (rows $\\mathit {\\texttt {-}CPMI_{\\texttt {-}2}}$ and $\\mathit {\\texttt {-}NNEGPMI}$) performs similarly to all other models in POS tagging and both syntactic probing tasks, but very poorly on all semantic tasks, strongly supporting our main claim that $\\mathit {\\texttt {-}PMI}$ mostly encodes syntactic information. Our hypothesis for this is that the grammar that generates language implicitly creates negative cooccurrence and so $\\mathit {\\texttt {-}PMI}$ encodes this syntactic information. Interestingly, this idea creates a bridge between distributional semantics and the argument by BIBREF17 that indirect negative evidence might play an important role in human language acquisition of grammar. Positive PMI: The $\\mathit {\\texttt {+}PPMI}$ model performs as well or better as the full spectrum models on nearly all tasks, clearly indicating that $\\mathit {\\texttt {+}PMI}$ encodes both semantic and syntactic information. Why incorporate -PMI?",
+      "$\\mathit {\\texttt {+}PPMI}$ only falters on the RW and analogy tasks, and we hypothesize this is where $\\mathit {\\texttt {-}PMI}$ is useful: in the absence of positive information, negative information can be used to improve rare word representations and word analogies. Analogies are solved using nearest neighbor lookups in the vector space, and so accounting for negative cooccurrence effectively repels words with which no positive cooccurrence was observed. In future work, we will explore incorporating $\\mathit {\\texttt {-}PMI}$ only for rare words (where it is most needed). Full spectrum models: The $\\mathit {PPMI}$, $\\mathit {CPMI_{\\texttt {-}2}}$, and $\\mathit {NNEGPMI}$ models perform similarly, whereas the $\\mathit {NPMI}$ model is significantly worst on nearly all semantic tasks. We thus conclude that accounting for scale in the positive spectrum is more important than in the negative spectrum.",
+      "We hypothesize this is because scale helps to uniquely identify words, which is critical for semantics (results on $WC$ task correlate strongly with performance on semantic tasks), but in syntax, words with the same function should be indistinguishable. Since $\\mathit {\\texttt {+}PMI}$ encodes both semantics and syntax, scale must be preserved, whereas $\\mathit {\\texttt {-}PMI}$ encodes mostly syntax, and so scale information can be discarded. Collapsing the negative spectrum: The $\\mathit {PPMI}$ model, which collapses the negative spectrum to zero, performs almost identically to the $\\mathit {CPMI_{\\texttt {-}2}}$ and $\\mathit {NNEGPMI}$ models that account for the range of negative values. This is justified by 1) Our discussion which shows that $\\mathit {\\texttt {+}PMI}$ is far more informative than $\\mathit {\\texttt {-}PMI}$ and 2) Looking at fig:hist, we see that collapsed values \u2014 interval $(-5,0]$ \u2014 account for only $11\\%$ of samples compared to $41.7\\%$ for non-collapsed negative values."
+    ],
+    "nav_thinking": "Section 3 explicitly introduces Clipped PMI (CPMI) as a novel variant, while Section 5 lists specific variants used in the experiments such as -CPMI, -NNEGPMI, and NNEGPMI.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 7,
+      "matched_spans": 7,
+      "matched_list": [
+        "Clipped PMI (CPMI or CPMI_z)",
+        "variant used to deal with negative values",
+        "equivalent to PPMI when z=0",
+        "paper specifically utilizes CPMI_{-2}",
+        "NNEGPMI",
+        "variant of normalized PMI (NPMI)",
+        "only normalizes the negative spectrum (-PMI)"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "we propose clipped PMI",
+        "equivalent to PPMI when z = 0",
+        "z = -2 captures most of the negative spectrum",
+        "we use this value for the rest of this paper",
+        "we introduce a variant called NNEGPMI",
+        "only normalizes -PMI",
+        "CPMI_z",
+        "NPMI",
+        "negative spectrum"
+      ],
+      "explanation": "The answer accurately identifies the novel PMI variants (Clipped PMI and NNEGPMI) and their specific configurations and definitions as provided in the context.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.0416,
+      "most_influential_idx": 3,
+      "baseline_f1": 0.1463,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.0381,
+          "similarity": 0.9619,
+          "answer_without": "The novel PMI variants introduced are:\n\n*   **$CPMI_z$** (specifically **$CPMI_{-2}$**): A variant used to capture the negative spectrum of PMI by setting a threshold $z$.\n*   **$NNEGPMI$**: A variant of normalized PMI ($NPMI$) that only normalizes the negative PMI ($\\text{-}PMI$) values.",
+          "chunk_preview": "PMI: A cooccurrence matrix $M$ is constructed by sliding a symmetric window over the subsampled BIBR..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0529,
+          "similarity": 0.9471,
+          "answer_without": "The novel PMI variants introduced are:\n\n*   **Clipped PMI ($\\mathit{CPMI}$ or $\\mathit{CPMI_z}$):** A version of PMI that captures the negative spectrum down to a threshold $z$ (specifically $z=-2$ in the experiments) to deal with negative values.\n*   **$\\mathit{NNEGPMI}$:** A variant of normalized PMI ($\\mathit{NPMI}$) that only normalizes the negative spectrum ($\\mathit{-PMI}$).",
+          "chunk_preview": "By sliding a symmetric window over the training corpus (window sampling), LexVec performs one Stocha..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0304,
+          "similarity": 0.9696,
+          "answer_without": "The novel PMI variants introduced are:\n\n*   **Clipped PMI ($\\mathit{CPMI}$ or $\\mathit{CPMI_z}$):** A variant proposed to deal with negative values, which is equivalent to $\\mathit{PPMI}$ when $z=0$.\n*   **$\\mathit{NNEGPMI}$:** A variant that only normalizes the negative spectrum of PMI ($\\mathit{-PMI}$).",
+          "chunk_preview": "GloVe's matrix factorization is even more unsuitable for our experiments as its loss weighting \u2014 a m..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0758,
+          "similarity": 0.9242,
+          "answer_without": "The context introduces the following novel PMI variants:\n\n*   **Clipped PMI (CPMI):** A variant proposed to deal with negative values, equivalent to PPMI when $z=0$.\n*   **$CPMI_{-2}$:** A specific version of clipped PMI where $z=-2$ to capture the negative spectrum.\n*   **NNEGPMI:** A model that accounts for the range of negative values.\n*   **$-CPMI_{-2}$ and $-NNEGPMI$:** Variants used to isolate and study negative PMI.\n*   **$+PPMI$:** A variant used to isolate and study positive PMI.",
+          "chunk_preview": "Normalization: We also experiment with normalized $\\mathit {PMI}$ ($\\mathit {NPMI}$) BIBREF7: such t..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.0182,
+          "similarity": 0.9818,
+          "answer_without": "Based on the context provided, the novel PMI variants introduced are:\n\n*   **Clipped PMI ($\\mathit{CPMI}$ or $\\mathit{CPMI_z}$):** A variant that deals with negative values and is equivalent to $\\mathit{PPMI}$ when $z=0$. The authors specifically use $\\mathit{CPMI_{-2}}$.\n*   **$\\mathit{NNEGPMI}$:** A variant of normalized PMI ($\\mathit{NPMI}$) that only normalizes the negative spectrum ($\\mathit{-PMI}$).",
+          "chunk_preview": "All results are shown in tab:senteval. Negative PMI: We observe that using only $\\mathit {\\texttt {-..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.0482,
+          "similarity": 0.9518,
+          "answer_without": "The novel PMI variants introduced are:\n\n*   **Clipped PMI (CPMI or $CPMI_z$):** A variant used to deal with negative values, equivalent to PPMI when $z=0$.\n*   **NNEGPMI:** A variant of normalized PMI (NPMI) that only normalizes the negative PMI values.",
+          "chunk_preview": "$\\mathit {\\texttt {+}PPMI}$ only falters on the RW and analogy tasks, and we hypothesize this is whe..."
+        },
+        {
+          "chunk_idx": 6,
+          "sensitivity": 0.0274,
+          "similarity": 0.9726,
+          "answer_without": "The novel PMI variants introduced are:\n\n*   **Clipped PMI ($\\mathit{CPMI}$ or $\\mathit{CPMI_z}$):** A variant designed to deal with negative values by clipping them at a specific value $z$ (with $z=-2$ found to be most effective).\n*   **$\\mathit{NNEGPMI}$:** A variant of normalized PMI ($\\mathit{NPMI}$) that only normalizes the negative spectrum ($\\mathit{-PMI}$).",
+          "chunk_preview": "We hypothesize this is because scale helps to uniquely identify words, which is critical for semanti..."
+        }
+      ]
+    },
+    "f1": 0.1463,
+    "exact_match": 0.0,
+    "gemini_calls": 9,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "PMI: A cooccurrence matrix $M$ is constructed by sliding a symmetric window over the subsampled BIBREF9 training corpus and for each center word $w$ and context word $c$ within the window, incrementing $M_{wc}$. $\\mathit {PMI}$ is then equal to: where * denotes summation over the corresponding index. To deal with negative values, we propose clipped $\\mathit {PMI}$, which is equivalent to $\\mathit {PPMI}$ when $z = 0$. Matrix factorization: LexVec BIBREF15 performs the factorization $M^{\\prime } = WC^\\top $, where $M^{\\prime }$ is any transformation of $M$ (such as $\\mathit {PPMI}$), and $W, C$ are the word and context embeddings respectively.",
+          "By sliding a symmetric window over the training corpus (window sampling), LexVec performs one Stochastic Gradient Descent (SGD) step every time a $(w,c)$ pair is observed, minimizing Additionally, for every center word $w$, $k$ negative words BIBREF9 are drawn from the unigram context distribution $P_n$ (negative sampling) and SGD steps taken to minimize: Thus the loss function prioritizes the correct approximation of frequently cooccurring pairs and of pairs where either word occurs with high frequency; these are pairs for which we have more reliable statistics. In our experiments, we use LexVec over Singular Value Decomposition (SVD) because a) Empirical results shows it outperforms SVD BIBREF15. b) The weighting of reconstruction errors by statistical confidence is particularly important for $\\mathit {\\texttt {-}PMI}$, where negative cooccurrence between a pair of frequent words is more significant and should be better approximated than that between a pair of rare words.",
+          "GloVe's matrix factorization is even more unsuitable for our experiments as its loss weighting \u2014 a monotonically increasing function of $M_{wc}$ \u2014 ignores reconstruction errors of non-cooccurring pairs. Spectrum of PMI: To better understand the distribution of $\\mathit {CPMI}$ values, we plot a histogram of $10^5$ pairs randomly sampled by window sampling and negative sampling in fig:hist, setting $z=-5$. We can clearly see the spectrum of $\\mathit {\\texttt {-}PMI}$ that is collapsed when we use $\\mathit {PPMI}$ ($z=0$). In practice we find that $z=-2$ captures most of the negative spectrum and consistently gives better results than smaller values so we use this value for the rest of this paper. We suspect this is due to the large number of non-cooccurring pairs ($41.7\\%$ in this sample) which end up dominating the loss function when $z$ is too small.",
+          "Normalization: We also experiment with normalized $\\mathit {PMI}$ ($\\mathit {NPMI}$) BIBREF7: such that $NPMI(w,c) = -1$ when $(w,c)$ never cooccur, $NPMI(w,c) = 0$ when they are independent, and $NPMI(w,c) = 1$ when they always cooccur together. This effectively captures the entire negative spectrum, but has the downside of normalization which discards scale information. In practice we find this works poorly if done symmetrically, so we introduce a variant called $\\mathit {NNEGPMI}$ which only normalizes $\\mathit {\\texttt {-}PMI}$: We also experimented with Laplace smoothing as in BIBREF18 for various pseudocounts but found it to work consistently worse than both $\\mathit {CPMI_z}$ and $\\mathit {NNEGPMI}$ so we omit further discussion in this paper.",
+          "All results are shown in tab:senteval. Negative PMI: We observe that using only $\\mathit {\\texttt {-}PMI}$ (rows $\\mathit {\\texttt {-}CPMI_{\\texttt {-}2}}$ and $\\mathit {\\texttt {-}NNEGPMI}$) performs similarly to all other models in POS tagging and both syntactic probing tasks, but very poorly on all semantic tasks, strongly supporting our main claim that $\\mathit {\\texttt {-}PMI}$ mostly encodes syntactic information. Our hypothesis for this is that the grammar that generates language implicitly creates negative cooccurrence and so $\\mathit {\\texttt {-}PMI}$ encodes this syntactic information. Interestingly, this idea creates a bridge between distributional semantics and the argument by BIBREF17 that indirect negative evidence might play an important role in human language acquisition of grammar. Positive PMI: The $\\mathit {\\texttt {+}PPMI}$ model performs as well or better as the full spectrum models on nearly all tasks, clearly indicating that $\\mathit {\\texttt {+}PMI}$ encodes both semantic and syntactic information. Why incorporate -PMI?",
+          "$\\mathit {\\texttt {+}PPMI}$ only falters on the RW and analogy tasks, and we hypothesize this is where $\\mathit {\\texttt {-}PMI}$ is useful: in the absence of positive information, negative information can be used to improve rare word representations and word analogies. Analogies are solved using nearest neighbor lookups in the vector space, and so accounting for negative cooccurrence effectively repels words with which no positive cooccurrence was observed. In future work, we will explore incorporating $\\mathit {\\texttt {-}PMI}$ only for rare words (where it is most needed). Full spectrum models: The $\\mathit {PPMI}$, $\\mathit {CPMI_{\\texttt {-}2}}$, and $\\mathit {NNEGPMI}$ models perform similarly, whereas the $\\mathit {NPMI}$ model is significantly worst on nearly all semantic tasks. We thus conclude that accounting for scale in the positive spectrum is more important than in the negative spectrum.",
+          "We hypothesize this is because scale helps to uniquely identify words, which is critical for semantics (results on $WC$ task correlate strongly with performance on semantic tasks), but in syntax, words with the same function should be indistinguishable. Since $\\mathit {\\texttt {+}PMI}$ encodes both semantics and syntax, scale must be preserved, whereas $\\mathit {\\texttt {-}PMI}$ encodes mostly syntax, and so scale information can be discarded. Collapsing the negative spectrum: The $\\mathit {PPMI}$ model, which collapses the negative spectrum to zero, performs almost identically to the $\\mathit {CPMI_{\\texttt {-}2}}$ and $\\mathit {NNEGPMI}$ models that account for the range of negative values. This is justified by 1) Our discussion which shows that $\\mathit {\\texttt {+}PMI}$ is far more informative than $\\mathit {\\texttt {-}PMI}$ and 2) Looking at fig:hist, we see that collapsed values \u2014 interval $(-5,0]$ \u2014 account for only $11\\%$ of samples compared to $41.7\\%$ for non-collapsed negative values."
+        ],
+        "answer": "Based on the context provided, the novel PMI variants introduced are:\n\n*   **Clipped PMI ($CPMI$ or $CPMI_z$):** A variant used to deal with negative values, equivalent to $PPMI$ when $z=0$. The paper specifically utilizes $CPMI_{-2}$.\n*   **NNEGPMI:** A variant of normalized PMI ($NPMI$) that only normalizes the negative spectrum ($-PMI$).",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 7,
+          "matched_spans": 7,
+          "matched_list": [
+            "Clipped PMI (CPMI or CPMI_z)",
+            "variant used to deal with negative values",
+            "equivalent to PPMI when z=0",
+            "paper specifically utilizes CPMI_{-2}",
+            "NNEGPMI",
+            "variant of normalized PMI (NPMI)",
+            "only normalizes the negative spectrum (-PMI)"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "we propose clipped PMI",
+            "equivalent to PPMI when z = 0",
+            "z = -2 captures most of the negative spectrum",
+            "we use this value for the rest of this paper",
+            "we introduce a variant called NNEGPMI",
+            "only normalizes -PMI",
+            "CPMI_z",
+            "NPMI",
+            "negative spectrum"
+          ],
+          "explanation": "The answer accurately identifies the novel PMI variants (Clipped PMI and NNEGPMI) and their specific configurations and definitions as provided in the context.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "What semantic and syntactic tasks are used as probes?",
+    "answer": "The semantic and syntactic tasks used are:\n\n*   **Semantic:** SimLex and Rare Word (RW) word similarity, Google Semantic (GSem) analogies, Semantic Textual Similarity (STSB), and the Word Content (WC) probing task.\n*   **Syntactic:** Google Syntactic (GSyn) analogies, Depth (Dep) and Top Constituent (TopC) probing tasks, and part-of-speech (POS) tagging.",
+    "ground_truth": "Word Content (WC) probing task Depth (Dep) and Top Constituent (TopC) (of the input sentence's constituent parse tree) probing tasks",
     "tier_used": "primary",
     "retrieved_chunks": [
       "In order to identify the role that $\\mathit {\\texttt {-}PMI}$ and $\\mathit {\\texttt {+}PMI}$ play in distributional semantics, we train LexVec models that skip SGD steps when target cell values are $>0$ or $\\le 0$, respectively. For example, $-\\mathit {CPMI}_{\\texttt {-}2}$ skips steps when $\\mathit {CPMI}_{\\texttt {-}2}(w,c) > 0$. Similarly, the $\\mathit {\\texttt {+}PPMI}$ model skips SGD steps when $\\mathit {PPMI}(w,c) \\le 0$. We compare these to models that include both negative and positive information to see how the two interact. We use the default LexVec configuration for all $\\mathit {PMI}$ variants: fixed window of size 2, embedding dimension of 300, 5 negative samples, positional contexts, context distribution smoothing of $.75$, learning rate of $.025$, no subword information, and negative distribution power of $.75$. We train on a lowercased, alphanumerical 2015 Wikipedia dump with $3.8$B tokens, discarding tokens with frequency $< 100$, for a vocabulary size of $303,517$ words.",
       "For comparison, we include results for a randomly initialized, non-trained embedding to establish task baselines. Semantics: To evaluate word-level semantics, we use the SimLex BIBREF19 and Rare Word (RW) BIBREF20 word similarity datasets, and the Google Semantic (GSem) analogies BIBREF9. We evaluate sentence-level semantics using averaged bag of vectors (BoV) representations on the Semantic Textual Similarity (STSB) task BIBREF21 and Word Content (WC) probing task (identify from a list of words which is contained in the sentence representation) from SentEval BIBREF22. Syntax: Similarly, we use the Google Syntactic analogies (GSyn) BIBREF9 to evaluate word-level syntactic information, and Depth (Dep) and Top Constituent (TopC) (of the input sentence's constituent parse tree) probing tasks from SentEval BIBREF22 for sentence-level syntax. Classifiers for all SentEval probing tasks are multilayer perceptrons with a single hidden layer of 100 units and dropout of $.1$.",
       "Our final syntactic task is part-of-speech (POS) tagging using the same BiLSTM-CRF setup as BIBREF23 but using only word embeddings (no hand-engineered features) as input, trained on the WSJ section of the Penn Treebank BIBREF24."
     ],
-    "nav_thinking": "Section 4 explicitly defines specific models and variants (like -CPMI and +PPMI) used to isolate the roles of negative and positive PMI, which is where the novel variants are likely introduced and defined. Section 3 provides the mathematical foundation for PMI and matrix factorization, which is necessary to understand the context of these variants.",
+    "nav_thinking": "Section 4 (Materials) explicitly lists the semantic and syntactic tasks used for evaluation, including specific names like SimLex, RW, GSem, GSyn, and POS tagging. Section 5 (Results) discusses the performance on these tasks and may provide additional context or details about them.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 4,
-      "matched_spans": 4,
+      "total_spans": 7,
+      "matched_spans": 7,
       "matched_list": [
-        "-PMI",
-        "-CPMI_{-2}",
-        "+PMI",
-        "+PPMI"
+        "SimLex and Rare Word (RW) word similarity",
+        "Google Semantic (GSem) analogies",
+        "Semantic Textual Similarity (STSB)",
+        "Word Content (WC) probing task",
+        "Google Syntactic (GSyn) analogies",
+        "Depth (Dep) and Top Constituent (TopC) probing tasks",
+        "part-of-speech (POS) tagging"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "-PMI",
-        "+PMI",
-        "-CPMI_{-2}",
-        "+PPMI"
+        "SimLex",
+        "Rare Word (RW)",
+        "Google Semantic (GSem) analogies",
+        "Semantic Textual Similarity (STSB)",
+        "Word Content (WC) probing task",
+        "Google Syntactic analogies (GSyn)",
+        "Depth (Dep)",
+        "Top Constituent (TopC)",
+        "part-of-speech (POS) tagging"
       ],
-      "explanation": "The answer accurately identifies the PMI variants mentioned in the context as being used in the LexVec models.",
+      "explanation": "The answer accurately lists all the semantic and syntactic evaluation tasks and probing tasks described in the context passages.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.2989,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.125,
+      "avg_sensitivity": 0.176,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.549,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.8914,
-          "similarity": 0.1086,
-          "answer_without": "Not found in context.",
+          "sensitivity": 0.1034,
+          "similarity": 0.8966,
+          "answer_without": "**Semantic tasks:**\n*   **Word-level:** SimLex, Rare Word (RW) word similarity datasets, and Google Semantic (GSem) analogies.\n*   **Sentence-level:** Semantic Textual Similarity (STSB) and Word Content (WC).\n\n**Syntactic tasks:**\n*   **Word-level:** Google Syntactic analogies (GSyn).\n*   **Sentence-level:** Depth (Dep) and Top Constituent (TopC).\n*   **Other:** Part-of-speech (POS) tagging.",
           "chunk_preview": "In order to identify the role that $\\mathit {\\texttt {-}PMI}$ and $\\mathit {\\texttt {+}PMI}$ play in..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "The novel PMI variants introduced are $-\\mathit{PMI}$ (specifically $-\\mathit{CPMI}_{\\texttt{-}2}$) and $+\\mathit{PMI}$ (specifically $+\\mathit{PPMI}$).",
+          "sensitivity": 0.3638,
+          "similarity": 0.6362,
+          "answer_without": "Syntactic task: Part-of-speech (POS) tagging.\nSemantic task: Not found in context.",
           "chunk_preview": "For comparison, we include results for a randomly initialized, non-trained embedding to establish ta..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.0053,
-          "similarity": 0.9947,
-          "answer_without": "The novel PMI variants introduced are $-\\mathit{PMI}$, $+\\mathit{PMI}$, $-\\mathit{CPMI}_{\\texttt{-}2}$, and $+\\mathit{PPMI}$.",
+          "sensitivity": 0.0608,
+          "similarity": 0.9392,
+          "answer_without": "The semantic and syntactic tasks used are:\n\n*   **Semantic:** SimLex, Rare Word (RW), Google Semantic (GSem) analogies, Semantic Textual Similarity (STSB), and Word Content (WC).\n*   **Syntactic:** Google Syntactic analogies (GSyn), Depth (Dep), and Top Constituent (TopC).",
           "chunk_preview": "Our final syntactic task is part-of-speech (POS) tagging using the same BiLSTM-CRF setup as BIBREF23..."
         }
       ]
     },
-    "f1": 0.125,
+    "f1": 0.549,
     "exact_match": 0.0,
     "gemini_calls": 5,
     "trial_history": [
@@ -71,154 +229,33 @@
           "For comparison, we include results for a randomly initialized, non-trained embedding to establish task baselines. Semantics: To evaluate word-level semantics, we use the SimLex BIBREF19 and Rare Word (RW) BIBREF20 word similarity datasets, and the Google Semantic (GSem) analogies BIBREF9. We evaluate sentence-level semantics using averaged bag of vectors (BoV) representations on the Semantic Textual Similarity (STSB) task BIBREF21 and Word Content (WC) probing task (identify from a list of words which is contained in the sentence representation) from SentEval BIBREF22. Syntax: Similarly, we use the Google Syntactic analogies (GSyn) BIBREF9 to evaluate word-level syntactic information, and Depth (Dep) and Top Constituent (TopC) (of the input sentence's constituent parse tree) probing tasks from SentEval BIBREF22 for sentence-level syntax. Classifiers for all SentEval probing tasks are multilayer perceptrons with a single hidden layer of 100 units and dropout of $.1$.",
           "Our final syntactic task is part-of-speech (POS) tagging using the same BiLSTM-CRF setup as BIBREF23 but using only word embeddings (no hand-engineered features) as input, trained on the WSJ section of the Penn Treebank BIBREF24."
         ],
-        "answer": "The novel PMI variants introduced are $-\\mathit{PMI}$ (specifically $-\\mathit{CPMI}_{\\texttt{-}2}$) and $+\\mathit{PMI}$ (specifically $+\\mathit{PPMI}$).",
+        "answer": "The semantic and syntactic tasks used are:\n\n*   **Semantic:** SimLex and Rare Word (RW) word similarity, Google Semantic (GSem) analogies, Semantic Textual Similarity (STSB), and the Word Content (WC) probing task.\n*   **Syntactic:** Google Syntactic (GSyn) analogies, Depth (Dep) and Top Constituent (TopC) probing tasks, and part-of-speech (POS) tagging.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 4,
-          "matched_spans": 4,
+          "total_spans": 7,
+          "matched_spans": 7,
           "matched_list": [
-            "-PMI",
-            "-CPMI_{-2}",
-            "+PMI",
-            "+PPMI"
-          ],
-          "unmatched_list": [],
-          "context_spans": [
-            "-PMI",
-            "+PMI",
-            "-CPMI_{-2}",
-            "+PPMI"
-          ],
-          "explanation": "The answer accurately identifies the PMI variants mentioned in the context as being used in the LexVec models.",
-          "passes": true,
-          "uncertain": false
-        },
-        "passed": true
-      }
-    ]
-  },
-  {
-    "question": "What semantic and syntactic tasks are used as probes?",
-    "answer": "The semantic and syntactic tasks used as probes are:\n\n*   **Semantic:** Word Content (WC) probing task.\n*   **Syntactic:** Depth (Dep) and Top Constituent (TopC) probing tasks.",
-    "ground_truth": "Word Content (WC) probing task Depth (Dep) and Top Constituent (TopC) (of the input sentence's constituent parse tree) probing tasks",
-    "tier_used": "fallback",
-    "retrieved_chunks": [
-      "In order to identify the role that $\\mathit {\\texttt {-}PMI}$ and $\\mathit {\\texttt {+}PMI}$ play in distributional semantics, we train LexVec models that skip SGD steps when target cell values are $>0$ or $\\le 0$, respectively. For example, $-\\mathit {CPMI}_{\\texttt {-}2}$ skips steps when $\\mathit {CPMI}_{\\texttt {-}2}(w,c) > 0$. Similarly, the $\\mathit {\\texttt {+}PPMI}$ model skips SGD steps when $\\mathit {PPMI}(w,c) \\le 0$. We compare these to models that include both negative and positive information to see how the two interact. We use the default LexVec configuration for all $\\mathit {PMI}$ variants: fixed window of size 2, embedding dimension of 300, 5 negative samples, positional contexts, context distribution smoothing of $.75$, learning rate of $.025$, no subword information, and negative distribution power of $.75$. We train on a lowercased, alphanumerical 2015 Wikipedia dump with $3.8$B tokens, discarding tokens with frequency $< 100$, for a vocabulary size of $303,517$ words.",
-      "For comparison, we include results for a randomly initialized, non-trained embedding to establish task baselines. Semantics: To evaluate word-level semantics, we use the SimLex BIBREF19 and Rare Word (RW) BIBREF20 word similarity datasets, and the Google Semantic (GSem) analogies BIBREF9. We evaluate sentence-level semantics using averaged bag of vectors (BoV) representations on the Semantic Textual Similarity (STSB) task BIBREF21 and Word Content (WC) probing task (identify from a list of words which is contained in the sentence representation) from SentEval BIBREF22. Syntax: Similarly, we use the Google Syntactic analogies (GSyn) BIBREF9 to evaluate word-level syntactic information, and Depth (Dep) and Top Constituent (TopC) (of the input sentence's constituent parse tree) probing tasks from SentEval BIBREF22 for sentence-level syntax. Classifiers for all SentEval probing tasks are multilayer perceptrons with a single hidden layer of 100 units and dropout of $.1$.",
-      "Our final syntactic task is part-of-speech (POS) tagging using the same BiLSTM-CRF setup as BIBREF23 but using only word embeddings (no hand-engineered features) as input, trained on the WSJ section of the Penn Treebank BIBREF24."
-    ],
-    "nav_thinking": "The Results section explicitly discusses the performance of PMI variants on syntactic and semantic tasks, which implies it contains the list or description of the specific tasks used for evaluation.",
-    "groundedness": {
-      "score": 1.0,
-      "total_spans": 3,
-      "matched_spans": 3,
-      "matched_list": [
-        "Word Content (WC) probing task",
-        "Depth (Dep) probing task",
-        "Top Constituent (TopC) probing task"
-      ],
-      "unmatched_list": [],
-      "context_spans": [
-        "Word Content (WC) probing task",
-        "Depth (Dep) probing task",
-        "Top Constituent (TopC) probing task",
-        "SentEval",
-        "Google Semantic (GSem) analogies",
-        "SimLex",
-        "Rare Word (RW)",
-        "Semantic Textual Similarity (STSB)",
-        "Google Syntactic analogies (GSyn)",
-        "part-of-speech (POS) tagging"
-      ],
-      "explanation": "The answer correctly identifies the specific probing tasks mentioned in the context, although it omits other semantic and syntactic tasks listed in the text.",
-      "passes": true,
-      "uncertain": false
-    },
-    "sensitivity": {
-      "avg_sensitivity": 0.3279,
-      "most_influential_idx": 1,
-      "baseline_f1": 0.6842,
-      "baseline_em": 0.0,
-      "chunk_sensitivities": [
-        {
-          "chunk_idx": 0,
-          "sensitivity": 0.0564,
-          "similarity": 0.9436,
-          "answer_without": "The semantic and syntactic tasks used as probes are:\n\n*   **Semantics:** Word Content (WC) probing task.\n*   **Syntax:** Depth (Dep) and Top Constituent (TopC) probing tasks, and part-of-speech (POS) tagging.",
-          "chunk_preview": "In order to identify the role that $\\mathit {\\texttt {-}PMI}$ and $\\mathit {\\texttt {+}PMI}$ play in..."
-        },
-        {
-          "chunk_idx": 1,
-          "sensitivity": 0.8676,
-          "similarity": 0.1324,
-          "answer_without": "Not found in context.",
-          "chunk_preview": "For comparison, we include results for a randomly initialized, non-trained embedding to establish ta..."
-        },
-        {
-          "chunk_idx": 2,
-          "sensitivity": 0.0598,
-          "similarity": 0.9402,
-          "answer_without": "The semantic tasks used as probes are Word Content (WC) and the syntactic tasks are Depth (Dep) and Top Constituent (TopC).",
-          "chunk_preview": "Our final syntactic task is part-of-speech (POS) tagging using the same BiLSTM-CRF setup as BIBREF23..."
-        }
-      ]
-    },
-    "f1": 0.6842,
-    "exact_match": 0.0,
-    "gemini_calls": 6,
-    "trial_history": [
-      {
-        "tier": "primary",
-        "chunks": [
-          "All results are shown in tab:senteval. Negative PMI: We observe that using only $\\mathit {\\texttt {-}PMI}$ (rows $\\mathit {\\texttt {-}CPMI_{\\texttt {-}2}}$ and $\\mathit {\\texttt {-}NNEGPMI}$) performs similarly to all other models in POS tagging and both syntactic probing tasks, but very poorly on all semantic tasks, strongly supporting our main claim that $\\mathit {\\texttt {-}PMI}$ mostly encodes syntactic information. Our hypothesis for this is that the grammar that generates language implicitly creates negative cooccurrence and so $\\mathit {\\texttt {-}PMI}$ encodes this syntactic information. Interestingly, this idea creates a bridge between distributional semantics and the argument by BIBREF17 that indirect negative evidence might play an important role in human language acquisition of grammar. Positive PMI: The $\\mathit {\\texttt {+}PPMI}$ model performs as well or better as the full spectrum models on nearly all tasks, clearly indicating that $\\mathit {\\texttt {+}PMI}$ encodes both semantic and syntactic information. Why incorporate -PMI?",
-          "$\\mathit {\\texttt {+}PPMI}$ only falters on the RW and analogy tasks, and we hypothesize this is where $\\mathit {\\texttt {-}PMI}$ is useful: in the absence of positive information, negative information can be used to improve rare word representations and word analogies. Analogies are solved using nearest neighbor lookups in the vector space, and so accounting for negative cooccurrence effectively repels words with which no positive cooccurrence was observed. In future work, we will explore incorporating $\\mathit {\\texttt {-}PMI}$ only for rare words (where it is most needed). Full spectrum models: The $\\mathit {PPMI}$, $\\mathit {CPMI_{\\texttt {-}2}}$, and $\\mathit {NNEGPMI}$ models perform similarly, whereas the $\\mathit {NPMI}$ model is significantly worst on nearly all semantic tasks. We thus conclude that accounting for scale in the positive spectrum is more important than in the negative spectrum.",
-          "We hypothesize this is because scale helps to uniquely identify words, which is critical for semantics (results on $WC$ task correlate strongly with performance on semantic tasks), but in syntax, words with the same function should be indistinguishable. Since $\\mathit {\\texttt {+}PMI}$ encodes both semantics and syntax, scale must be preserved, whereas $\\mathit {\\texttt {-}PMI}$ encodes mostly syntax, and so scale information can be discarded. Collapsing the negative spectrum: The $\\mathit {PPMI}$ model, which collapses the negative spectrum to zero, performs almost identically to the $\\mathit {CPMI_{\\texttt {-}2}}$ and $\\mathit {NNEGPMI}$ models that account for the range of negative values. This is justified by 1) Our discussion which shows that $\\mathit {\\texttt {+}PMI}$ is far more informative than $\\mathit {\\texttt {-}PMI}$ and 2) Looking at fig:hist, we see that collapsed values \u2014 interval $(-5,0]$ \u2014 account for only $11\\%$ of samples compared to $41.7\\%$ for non-collapsed negative values."
-        ],
-        "answer": "Not found in context.",
-        "groundedness": {
-          "score": 0.0,
-          "total_spans": 0,
-          "matched_spans": 0,
-          "matched_list": [],
-          "unmatched_list": [],
-          "context_spans": [],
-          "explanation": "Answer explicitly states the context contains no answer.",
-          "passes": false,
-          "uncertain": false
-        },
-        "passed": false
-      },
-      {
-        "tier": "fallback",
-        "chunks": [
-          "In order to identify the role that $\\mathit {\\texttt {-}PMI}$ and $\\mathit {\\texttt {+}PMI}$ play in distributional semantics, we train LexVec models that skip SGD steps when target cell values are $>0$ or $\\le 0$, respectively. For example, $-\\mathit {CPMI}_{\\texttt {-}2}$ skips steps when $\\mathit {CPMI}_{\\texttt {-}2}(w,c) > 0$. Similarly, the $\\mathit {\\texttt {+}PPMI}$ model skips SGD steps when $\\mathit {PPMI}(w,c) \\le 0$. We compare these to models that include both negative and positive information to see how the two interact. We use the default LexVec configuration for all $\\mathit {PMI}$ variants: fixed window of size 2, embedding dimension of 300, 5 negative samples, positional contexts, context distribution smoothing of $.75$, learning rate of $.025$, no subword information, and negative distribution power of $.75$. We train on a lowercased, alphanumerical 2015 Wikipedia dump with $3.8$B tokens, discarding tokens with frequency $< 100$, for a vocabulary size of $303,517$ words.",
-          "For comparison, we include results for a randomly initialized, non-trained embedding to establish task baselines. Semantics: To evaluate word-level semantics, we use the SimLex BIBREF19 and Rare Word (RW) BIBREF20 word similarity datasets, and the Google Semantic (GSem) analogies BIBREF9. We evaluate sentence-level semantics using averaged bag of vectors (BoV) representations on the Semantic Textual Similarity (STSB) task BIBREF21 and Word Content (WC) probing task (identify from a list of words which is contained in the sentence representation) from SentEval BIBREF22. Syntax: Similarly, we use the Google Syntactic analogies (GSyn) BIBREF9 to evaluate word-level syntactic information, and Depth (Dep) and Top Constituent (TopC) (of the input sentence's constituent parse tree) probing tasks from SentEval BIBREF22 for sentence-level syntax. Classifiers for all SentEval probing tasks are multilayer perceptrons with a single hidden layer of 100 units and dropout of $.1$.",
-          "Our final syntactic task is part-of-speech (POS) tagging using the same BiLSTM-CRF setup as BIBREF23 but using only word embeddings (no hand-engineered features) as input, trained on the WSJ section of the Penn Treebank BIBREF24."
-        ],
-        "answer": "The semantic and syntactic tasks used as probes are:\n\n*   **Semantic:** Word Content (WC) probing task.\n*   **Syntactic:** Depth (Dep) and Top Constituent (TopC) probing tasks.",
-        "groundedness": {
-          "score": 1.0,
-          "total_spans": 3,
-          "matched_spans": 3,
-          "matched_list": [
-            "Word Content (WC) probing task",
-            "Depth (Dep) probing task",
-            "Top Constituent (TopC) probing task"
-          ],
-          "unmatched_list": [],
-          "context_spans": [
-            "Word Content (WC) probing task",
-            "Depth (Dep) probing task",
-            "Top Constituent (TopC) probing task",
-            "SentEval",
+            "SimLex and Rare Word (RW) word similarity",
             "Google Semantic (GSem) analogies",
-            "SimLex",
-            "Rare Word (RW)",
             "Semantic Textual Similarity (STSB)",
-            "Google Syntactic analogies (GSyn)",
+            "Word Content (WC) probing task",
+            "Google Syntactic (GSyn) analogies",
+            "Depth (Dep) and Top Constituent (TopC) probing tasks",
             "part-of-speech (POS) tagging"
           ],
-          "explanation": "The answer correctly identifies the specific probing tasks mentioned in the context, although it omits other semantic and syntactic tasks listed in the text.",
+          "unmatched_list": [],
+          "context_spans": [
+            "SimLex",
+            "Rare Word (RW)",
+            "Google Semantic (GSem) analogies",
+            "Semantic Textual Similarity (STSB)",
+            "Word Content (WC) probing task",
+            "Google Syntactic analogies (GSyn)",
+            "Depth (Dep)",
+            "Top Constituent (TopC)",
+            "part-of-speech (POS) tagging"
+          ],
+          "explanation": "The answer accurately lists all the semantic and syntactic evaluation tasks and probing tasks described in the context passages.",
           "passes": true,
           "uncertain": false
         },
@@ -228,135 +265,130 @@
   },
   {
     "question": "What are the disadvantages to clipping negative PMI?",
-    "answer": "Not found in context.",
+    "answer": "Clipping negative PMI (creating PPMI) results in poorer performance on **rare word (RW) and analogy tasks**. In the absence of positive information, negative PMI is useful for improving rare word representations and solving analogies by effectively repelling words with which no positive cooccurrence was observed.",
     "ground_truth": "It may lead to poor rare word representations and word analogies.",
-    "tier_used": "flat",
+    "tier_used": "primary",
     "retrieved_chunks": [
-      "In distributional semantics, the pointwise mutual information ($\\mathit{PMI}$) weighting of the cooccurrence matrix performs far better than raw counts. There is, however, an issue with unobserved pair cooccurrences as $\\mathit{PMI}$ goes to negative infinity. This problem is aggravated by unreliable statistics from finite corpora which lead to a large number of such pairs. A common practice is to clip negative $\\mathit{PMI}$ ($\\mathit{\\texttt{-} PMI}$) at $0$, also known as Positive $\\mathit{PMI}$ ($\\mathit{PPMI}$). In this paper, we investigate alternative ways of dealing with $\\mathit{\\texttt{-} PMI}$ and, more importantly, study the role that negative information plays in the performance of a low-rank, weighted factorization of different $\\mathit{PMI}$ matrices. Using various semantic and syntactic tasks as probes into models which use either negative or positive $\\mathit{PMI}$ (or both), we find that most of the encoded semantics and syntax come from positive $\\mathit{PMI}$, in contrast to $\\mathit{\\texttt{-} PMI}$ which contributes almost exclusively syntactic information.",
-      "Our findings deepen our understanding of distributional semantics, while also introducing novel $PMI$ variants and grounding the popular $PPMI$ measure.",
       "Dense word vectors (or embeddings) are a key component in modern NLP architectures for tasks such as sentiment analysis, parsing, and machine translation. These vectors can be learned by exploiting the distributional hypothesis BIBREF0, paraphrased by BIBREF1 as \u201ca word is characterized by the company that it keeps\u201d, usually by constructing a cooccurrence matrix over a training corpus, re-weighting it using Pointwise Mutual Information ($\\mathit {PMI}$) BIBREF2, and performing a low-rank factorization to obtain dense vectors. Unfortunately, $\\mathit {PMI}(w,c)$ goes to negative infinity when the word-context pair $(w,c)$ does not appear in the training corpus. Due to unreliable statistics, this happens very frequently in finite corpora. Many models work around this issue by clipping negative $\\mathit {PMI}$ values at 0, a measure known as Positive $\\mathit {PMI}$ ($\\mathit {PPMI}$), which works very well in practice.",
       "An unanswered question is: \u201cWhat is lost/gained by collapsing the negative $\\mathit {PMI}$ spectrum to 0?\u201d. Understanding which type of information is captured by $\\mathit {\\texttt {-}PMI}$ can help in tailoring models for optimal performance. In this work, we attempt to answer this question by studying the kind of information contained in the negative and positive spectrums of $\\mathit {PMI}$ ($\\mathit {\\texttt {-}PMI}$ and $\\mathit {\\texttt {+}PMI}$). We evaluate weighted factorization of different matrices which use either $\\mathit {\\texttt {-}PMI}$, $\\mathit {\\texttt {+}PMI}$, or both on various semantic and syntactic tasks. Results show that $\\mathit {\\texttt {+}PMI}$ alone performs quite well on most tasks, capturing both semantics and syntax, in contrast to $\\mathit {\\texttt {-}PMI}$, which performs poorly on nearly all tasks, except those that test for syntax.",
       "Our main contribution is deepening our understanding of distributional semantics by extending BIBREF1's paraphrase of the distributional hypothesis to \u201ca word is not only characterized by the company that it keeps, but also by the company it rejects\u201d. Our secondary contributions are the proposal of two $PMI$ variants that account for the spectrum of $\\mathit {\\texttt {-}PMI}$, and the justification of the popular $PPMI$ measure. In this paper, we first look at related work ($\u00a7$SECREF2), then study $\\mathit {\\texttt {-}PMI}$ and ways of accounting for it ($\u00a7$SECREF3), describe experiments ($\u00a7$SECREF4), analyze results ($\u00a7$SECREF5), and close with ideas for future work ($\u00a7$SECREF6).",
-      "There is a long history of studying weightings (also known as association measures) of general (not only word-context) cooccurrence matrices; see BIBREF3, BIBREF4 for an overview and BIBREF5 for comparison of different weightings. BIBREF6 show that word vectors derived from $\\mathit {PPMI}$ matrices perform better than alternative weightings for word-context cooccurrence. In the field of collocation extraction, BIBREF7 address the negative infinity issue with $\\mathit {PMI}$ by introducing the normalized $\\mathit {PMI}$ metric. BIBREF8 show theoretically that the popular Skip-gram model BIBREF9 performs implicit factorization of shifted $\\mathit {PMI}$. Recently, work in explicit low-rank matrix factorization of $\\mathit {PMI}$ variants has achieved state of the art results in word embedding. GloVe BIBREF10 performs weighted factorization of the log cooccurrence matrix with added bias terms, but does not account for zero cells.",
-      "BIBREF11 point out that GloVe's bias terms correlate strongly with unigram log counts, suggesting that GloVe is factorizing a variant of $\\mathit {PMI}$. Their SwiVel model modifies the GloVe objective to use Laplace smoothing and hinge loss for zero counts of the cooccurrence matrix, directly factorizing the $\\mathit {PMI}$ matrix, sidestepping the negative infinity issue. An alternative is to use $\\mathit {PPMI}$ and variants as in BIBREF12, BIBREF13, BIBREF14, BIBREF15, BIBREF16. However, it is not clear what is lost by clipping the negative spectrum of $\\mathit {PMI}$, which makes the use of $\\mathit {PPMI}$, though it works well in practice, seem unprincipled. In the study of language acquisition, BIBREF17 argue that indirect negative evidence might play an important role in human acquisition of grammar, but do not link this idea to distributional semantics.",
-      "PMI: A cooccurrence matrix $M$ is constructed by sliding a symmetric window over the subsampled BIBREF9 training corpus and for each center word $w$ and context word $c$ within the window, incrementing $M_{wc}$. $\\mathit {PMI}$ is then equal to: where * denotes summation over the corresponding index. To deal with negative values, we propose clipped $\\mathit {PMI}$, which is equivalent to $\\mathit {PPMI}$ when $z = 0$. Matrix factorization: LexVec BIBREF15 performs the factorization $M^{\\prime } = WC^\\top $, where $M^{\\prime }$ is any transformation of $M$ (such as $\\mathit {PPMI}$), and $W, C$ are the word and context embeddings respectively.",
-      "By sliding a symmetric window over the training corpus (window sampling), LexVec performs one Stochastic Gradient Descent (SGD) step every time a $(w,c)$ pair is observed, minimizing Additionally, for every center word $w$, $k$ negative words BIBREF9 are drawn from the unigram context distribution $P_n$ (negative sampling) and SGD steps taken to minimize: Thus the loss function prioritizes the correct approximation of frequently cooccurring pairs and of pairs where either word occurs with high frequency; these are pairs for which we have more reliable statistics. In our experiments, we use LexVec over Singular Value Decomposition (SVD) because a) Empirical results shows it outperforms SVD BIBREF15. b) The weighting of reconstruction errors by statistical confidence is particularly important for $\\mathit {\\texttt {-}PMI}$, where negative cooccurrence between a pair of frequent words is more significant and should be better approximated than that between a pair of rare words.",
-      "GloVe's matrix factorization is even more unsuitable for our experiments as its loss weighting \u2014 a monotonically increasing function of $M_{wc}$ \u2014 ignores reconstruction errors of non-cooccurring pairs. Spectrum of PMI: To better understand the distribution of $\\mathit {CPMI}$ values, we plot a histogram of $10^5$ pairs randomly sampled by window sampling and negative sampling in fig:hist, setting $z=-5$. We can clearly see the spectrum of $\\mathit {\\texttt {-}PMI}$ that is collapsed when we use $\\mathit {PPMI}$ ($z=0$). In practice we find that $z=-2$ captures most of the negative spectrum and consistently gives better results than smaller values so we use this value for the rest of this paper. We suspect this is due to the large number of non-cooccurring pairs ($41.7\\%$ in this sample) which end up dominating the loss function when $z$ is too small.",
-      "Normalization: We also experiment with normalized $\\mathit {PMI}$ ($\\mathit {NPMI}$) BIBREF7: such that $NPMI(w,c) = -1$ when $(w,c)$ never cooccur, $NPMI(w,c) = 0$ when they are independent, and $NPMI(w,c) = 1$ when they always cooccur together. This effectively captures the entire negative spectrum, but has the downside of normalization which discards scale information. In practice we find this works poorly if done symmetrically, so we introduce a variant called $\\mathit {NNEGPMI}$ which only normalizes $\\mathit {\\texttt {-}PMI}$: We also experimented with Laplace smoothing as in BIBREF18 for various pseudocounts but found it to work consistently worse than both $\\mathit {CPMI_z}$ and $\\mathit {NNEGPMI}$ so we omit further discussion in this paper.",
-      "In order to identify the role that $\\mathit {\\texttt {-}PMI}$ and $\\mathit {\\texttt {+}PMI}$ play in distributional semantics, we train LexVec models that skip SGD steps when target cell values are $>0$ or $\\le 0$, respectively. For example, $-\\mathit {CPMI}_{\\texttt {-}2}$ skips steps when $\\mathit {CPMI}_{\\texttt {-}2}(w,c) > 0$. Similarly, the $\\mathit {\\texttt {+}PPMI}$ model skips SGD steps when $\\mathit {PPMI}(w,c) \\le 0$. We compare these to models that include both negative and positive information to see how the two interact. We use the default LexVec configuration for all $\\mathit {PMI}$ variants: fixed window of size 2, embedding dimension of 300, 5 negative samples, positional contexts, context distribution smoothing of $.75$, learning rate of $.025$, no subword information, and negative distribution power of $.75$. We train on a lowercased, alphanumerical 2015 Wikipedia dump with $3.8$B tokens, discarding tokens with frequency $< 100$, for a vocabulary size of $303,517$ words.",
-      "For comparison, we include results for a randomly initialized, non-trained embedding to establish task baselines. Semantics: To evaluate word-level semantics, we use the SimLex BIBREF19 and Rare Word (RW) BIBREF20 word similarity datasets, and the Google Semantic (GSem) analogies BIBREF9. We evaluate sentence-level semantics using averaged bag of vectors (BoV) representations on the Semantic Textual Similarity (STSB) task BIBREF21 and Word Content (WC) probing task (identify from a list of words which is contained in the sentence representation) from SentEval BIBREF22. Syntax: Similarly, we use the Google Syntactic analogies (GSyn) BIBREF9 to evaluate word-level syntactic information, and Depth (Dep) and Top Constituent (TopC) (of the input sentence's constituent parse tree) probing tasks from SentEval BIBREF22 for sentence-level syntax. Classifiers for all SentEval probing tasks are multilayer perceptrons with a single hidden layer of 100 units and dropout of $.1$.",
-      "Our final syntactic task is part-of-speech (POS) tagging using the same BiLSTM-CRF setup as BIBREF23 but using only word embeddings (no hand-engineered features) as input, trained on the WSJ section of the Penn Treebank BIBREF24.",
       "All results are shown in tab:senteval. Negative PMI: We observe that using only $\\mathit {\\texttt {-}PMI}$ (rows $\\mathit {\\texttt {-}CPMI_{\\texttt {-}2}}$ and $\\mathit {\\texttt {-}NNEGPMI}$) performs similarly to all other models in POS tagging and both syntactic probing tasks, but very poorly on all semantic tasks, strongly supporting our main claim that $\\mathit {\\texttt {-}PMI}$ mostly encodes syntactic information. Our hypothesis for this is that the grammar that generates language implicitly creates negative cooccurrence and so $\\mathit {\\texttt {-}PMI}$ encodes this syntactic information. Interestingly, this idea creates a bridge between distributional semantics and the argument by BIBREF17 that indirect negative evidence might play an important role in human language acquisition of grammar. Positive PMI: The $\\mathit {\\texttt {+}PPMI}$ model performs as well or better as the full spectrum models on nearly all tasks, clearly indicating that $\\mathit {\\texttt {+}PMI}$ encodes both semantic and syntactic information. Why incorporate -PMI?",
       "$\\mathit {\\texttt {+}PPMI}$ only falters on the RW and analogy tasks, and we hypothesize this is where $\\mathit {\\texttt {-}PMI}$ is useful: in the absence of positive information, negative information can be used to improve rare word representations and word analogies. Analogies are solved using nearest neighbor lookups in the vector space, and so accounting for negative cooccurrence effectively repels words with which no positive cooccurrence was observed. In future work, we will explore incorporating $\\mathit {\\texttt {-}PMI}$ only for rare words (where it is most needed). Full spectrum models: The $\\mathit {PPMI}$, $\\mathit {CPMI_{\\texttt {-}2}}$, and $\\mathit {NNEGPMI}$ models perform similarly, whereas the $\\mathit {NPMI}$ model is significantly worst on nearly all semantic tasks. We thus conclude that accounting for scale in the positive spectrum is more important than in the negative spectrum.",
-      "We hypothesize this is because scale helps to uniquely identify words, which is critical for semantics (results on $WC$ task correlate strongly with performance on semantic tasks), but in syntax, words with the same function should be indistinguishable. Since $\\mathit {\\texttt {+}PMI}$ encodes both semantics and syntax, scale must be preserved, whereas $\\mathit {\\texttt {-}PMI}$ encodes mostly syntax, and so scale information can be discarded. Collapsing the negative spectrum: The $\\mathit {PPMI}$ model, which collapses the negative spectrum to zero, performs almost identically to the $\\mathit {CPMI_{\\texttt {-}2}}$ and $\\mathit {NNEGPMI}$ models that account for the range of negative values. This is justified by 1) Our discussion which shows that $\\mathit {\\texttt {+}PMI}$ is far more informative than $\\mathit {\\texttt {-}PMI}$ and 2) Looking at fig:hist, we see that collapsed values \u2014 interval $(-5,0]$ \u2014 account for only $11\\%$ of samples compared to $41.7\\%$ for non-collapsed negative values.",
-      "In this paper, we evaluated existing and novel ways of incorporating $\\mathit {\\texttt {-}PMI}$ into word embedding models based on explicit weighted matrix factorization, and, more importantly, studied the role that $\\mathit {\\texttt {-}PMI}$ and $\\mathit {\\texttt {+}PMI}$ each play in distributional semantics, finding that \u201ca word is not only characterized by the company that it keeps, but also by the company it rejects\u201d. In future work, we wish to further study the link between our work and language acquisition, and explore the fact the $\\mathit {\\texttt {-}PMI}$ is almost purely syntactic to (possibly) subtract syntax from the full spectrum models, studying the frontier (if there is one) between semantics and syntax.",
-      "This research was partly supported by CAPES and CNPq (projects 312114/2015-0, 423843/2016-8, and 140402/2018-7)."
+      "We hypothesize this is because scale helps to uniquely identify words, which is critical for semantics (results on $WC$ task correlate strongly with performance on semantic tasks), but in syntax, words with the same function should be indistinguishable. Since $\\mathit {\\texttt {+}PMI}$ encodes both semantics and syntax, scale must be preserved, whereas $\\mathit {\\texttt {-}PMI}$ encodes mostly syntax, and so scale information can be discarded. Collapsing the negative spectrum: The $\\mathit {PPMI}$ model, which collapses the negative spectrum to zero, performs almost identically to the $\\mathit {CPMI_{\\texttt {-}2}}$ and $\\mathit {NNEGPMI}$ models that account for the range of negative values. This is justified by 1) Our discussion which shows that $\\mathit {\\texttt {+}PMI}$ is far more informative than $\\mathit {\\texttt {-}PMI}$ and 2) Looking at fig:hist, we see that collapsed values \u2014 interval $(-5,0]$ \u2014 account for only $11\\%$ of samples compared to $41.7\\%$ for non-collapsed negative values."
     ],
-    "nav_thinking": "The abstract and introduction discuss the common practice of clipping negative PMI and the motivation for investigating alternatives, which implies these sections will contain the rationale and potential drawbacks of the standard clipping approach.",
+    "nav_thinking": "The abstract and introduction mention that clipping negative PMI (PPMI) results in information loss, while the results section specifically details how this clipping affects performance on rare words and syntactic tasks.",
     "groundedness": {
-      "score": 0.0,
-      "total_spans": 0,
-      "matched_spans": 0,
-      "matched_list": [],
+      "score": 1.0,
+      "total_spans": 3,
+      "matched_spans": 3,
+      "matched_list": [
+        "Clipping negative PMI (creating PPMI) results in poorer performance on rare word (RW) and analogy tasks",
+        "In the absence of positive information, negative PMI is useful for improving rare word representations and solving analogies",
+        "negative PMI effectively repels words with which no positive cooccurrence was observed"
+      ],
       "unmatched_list": [],
-      "context_spans": [],
-      "explanation": "Answer explicitly states the context contains no answer.",
-      "passes": false,
+      "context_spans": [
+        "clipping negative PMI values at 0, a measure known as Positive PMI (PPMI)",
+        "PPMI only falters on the RW and analogy tasks",
+        "negative information can be used to improve rare word representations and word analogies",
+        "accounting for negative cooccurrence effectively repels words with which no positive cooccurrence was observed",
+        "-PMI mostly encodes syntactic information",
+        "+PMI encodes both semantic and syntactic information",
+        "PMI(w,c) goes to negative infinity when the word-context pair (w,c) does not appear in the training corpus"
+      ],
+      "explanation": "The answer is fully supported by the context, which explicitly states that PPMI falters on RW and analogy tasks and explains how negative PMI helps in those cases.",
+      "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": -1.0,
-      "most_influential_idx": -1,
-      "baseline_f1": 0.0,
+      "avg_sensitivity": 0.2448,
+      "most_influential_idx": 4,
+      "baseline_f1": 0.2083,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
-          "note": "skipped on flat retrieval \u2014 too many chunks"
+          "chunk_idx": 0,
+          "sensitivity": 0.0729,
+          "similarity": 0.9271,
+          "answer_without": "Clipping negative PMI (collapsing it to zero) results in poorer performance on **rare word (RW)** and **analogy tasks**. In the absence of positive information, negative PMI is useful for improving rare word representations and helping to \"repel\" words with no positive cooccurrence during nearest neighbor lookups for analogies.",
+          "chunk_preview": "Dense word vectors (or embeddings) are a key component in modern NLP architectures for tasks such as..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.1002,
+          "similarity": 0.8998,
+          "answer_without": "Clipping negative PMI (creating PPMI) has the following disadvantages:\n\n*   **Poorer performance on rare word (RW) and analogy tasks:** PPMI falters on these specific tasks compared to models that incorporate negative information.\n*   **Loss of useful negative information:** In the absence of positive information, negative cooccurrence data can be used to improve rare word representations.\n*   **Reduced effectiveness in word analogies:** Accounting for negative cooccurrence helps solve analogies by effectively repelling words with which no positive cooccurrence was observed.",
+          "chunk_preview": "An unanswered question is: \u201cWhat is lost/gained by collapsing the negative $\\mathit {PMI}$ spectrum ..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0991,
+          "similarity": 0.9009,
+          "answer_without": "Clipping negative PMI (PPMI) results in the loss of information that is useful for **rare word (RW) representations** and **word analogies**. Specifically, negative information helps improve these tasks by repelling words with no observed positive cooccurrence during nearest neighbor lookups.",
+          "chunk_preview": "Our main contribution is deepening our understanding of distributional semantics by extending BIBREF..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.179,
+          "similarity": 0.821,
+          "answer_without": "Clipping negative PMI (PPMI) has the following disadvantages:\n\n*   **Performance on specific tasks:** It falters on Rare Word (RW) and analogy tasks.\n*   **Loss of negative information:** It loses information that can improve rare word representations and word analogies by repelling words with which no positive cooccurrence was observed.\n*   **Loss of syntactic information:** Negative PMI encodes mostly syntax, which is lost when the spectrum is collapsed to zero.",
+          "chunk_preview": "All results are shown in tab:senteval. Negative PMI: We observe that using only $\\mathit {\\texttt {-..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.9109,
+          "similarity": 0.0891,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "$\\mathit {\\texttt {+}PPMI}$ only falters on the RW and analogy tasks, and we hypothesize this is whe..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.1064,
+          "similarity": 0.8936,
+          "answer_without": "Clipping negative PMI (PPMI) results in the following disadvantages:\n\n*   **Loss of syntactic information:** Negative PMI mostly encodes syntactic information, which is lost when the spectrum is collapsed to 0.\n*   **Poorer performance on specific tasks:** PPMI falters on rare word (RW) and analogy tasks.\n*   **Reduced representation quality for rare words:** In the absence of positive information, negative information is useful for improving rare word representations.\n*   **Loss of \"repelling\" effect:** Negative cooccurrence helps repel words with no observed positive cooccurrence during nearest neighbor lookups, which is beneficial for solving analogies.",
+          "chunk_preview": "We hypothesize this is because scale helps to uniquely identify words, which is critical for semanti..."
         }
       ]
     },
-    "f1": 0.0,
+    "f1": 0.2083,
     "exact_match": 0.0,
-    "gemini_calls": 4,
+    "gemini_calls": 8,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "In distributional semantics, the pointwise mutual information ($\\mathit{PMI}$) weighting of the cooccurrence matrix performs far better than raw counts. There is, however, an issue with unobserved pair cooccurrences as $\\mathit{PMI}$ goes to negative infinity. This problem is aggravated by unreliable statistics from finite corpora which lead to a large number of such pairs. A common practice is to clip negative $\\mathit{PMI}$ ($\\mathit{\\texttt{-} PMI}$) at $0$, also known as Positive $\\mathit{PMI}$ ($\\mathit{PPMI}$). In this paper, we investigate alternative ways of dealing with $\\mathit{\\texttt{-} PMI}$ and, more importantly, study the role that negative information plays in the performance of a low-rank, weighted factorization of different $\\mathit{PMI}$ matrices. Using various semantic and syntactic tasks as probes into models which use either negative or positive $\\mathit{PMI}$ (or both), we find that most of the encoded semantics and syntax come from positive $\\mathit{PMI}$, in contrast to $\\mathit{\\texttt{-} PMI}$ which contributes almost exclusively syntactic information.",
-          "Our findings deepen our understanding of distributional semantics, while also introducing novel $PMI$ variants and grounding the popular $PPMI$ measure.",
-          "Dense word vectors (or embeddings) are a key component in modern NLP architectures for tasks such as sentiment analysis, parsing, and machine translation. These vectors can be learned by exploiting the distributional hypothesis BIBREF0, paraphrased by BIBREF1 as \u201ca word is characterized by the company that it keeps\u201d, usually by constructing a cooccurrence matrix over a training corpus, re-weighting it using Pointwise Mutual Information ($\\mathit {PMI}$) BIBREF2, and performing a low-rank factorization to obtain dense vectors. Unfortunately, $\\mathit {PMI}(w,c)$ goes to negative infinity when the word-context pair $(w,c)$ does not appear in the training corpus. Due to unreliable statistics, this happens very frequently in finite corpora. Many models work around this issue by clipping negative $\\mathit {PMI}$ values at 0, a measure known as Positive $\\mathit {PMI}$ ($\\mathit {PPMI}$), which works very well in practice.",
-          "An unanswered question is: \u201cWhat is lost/gained by collapsing the negative $\\mathit {PMI}$ spectrum to 0?\u201d. Understanding which type of information is captured by $\\mathit {\\texttt {-}PMI}$ can help in tailoring models for optimal performance. In this work, we attempt to answer this question by studying the kind of information contained in the negative and positive spectrums of $\\mathit {PMI}$ ($\\mathit {\\texttt {-}PMI}$ and $\\mathit {\\texttt {+}PMI}$). We evaluate weighted factorization of different matrices which use either $\\mathit {\\texttt {-}PMI}$, $\\mathit {\\texttt {+}PMI}$, or both on various semantic and syntactic tasks. Results show that $\\mathit {\\texttt {+}PMI}$ alone performs quite well on most tasks, capturing both semantics and syntax, in contrast to $\\mathit {\\texttt {-}PMI}$, which performs poorly on nearly all tasks, except those that test for syntax.",
-          "Our main contribution is deepening our understanding of distributional semantics by extending BIBREF1's paraphrase of the distributional hypothesis to \u201ca word is not only characterized by the company that it keeps, but also by the company it rejects\u201d. Our secondary contributions are the proposal of two $PMI$ variants that account for the spectrum of $\\mathit {\\texttt {-}PMI}$, and the justification of the popular $PPMI$ measure. In this paper, we first look at related work ($\u00a7$SECREF2), then study $\\mathit {\\texttt {-}PMI}$ and ways of accounting for it ($\u00a7$SECREF3), describe experiments ($\u00a7$SECREF4), analyze results ($\u00a7$SECREF5), and close with ideas for future work ($\u00a7$SECREF6)."
-        ],
-        "answer": "Not found in context.",
-        "groundedness": {
-          "score": 0.0,
-          "total_spans": 0,
-          "matched_spans": 0,
-          "matched_list": [],
-          "unmatched_list": [],
-          "context_spans": [],
-          "explanation": "Answer explicitly states the context contains no answer.",
-          "passes": false,
-          "uncertain": false
-        },
-        "passed": false
-      },
-      {
-        "tier": "fallback",
-        "chunks": [
-          "In this paper, we evaluated existing and novel ways of incorporating $\\mathit {\\texttt {-}PMI}$ into word embedding models based on explicit weighted matrix factorization, and, more importantly, studied the role that $\\mathit {\\texttt {-}PMI}$ and $\\mathit {\\texttt {+}PMI}$ each play in distributional semantics, finding that \u201ca word is not only characterized by the company that it keeps, but also by the company it rejects\u201d. In future work, we wish to further study the link between our work and language acquisition, and explore the fact the $\\mathit {\\texttt {-}PMI}$ is almost purely syntactic to (possibly) subtract syntax from the full spectrum models, studying the frontier (if there is one) between semantics and syntax."
-        ],
-        "answer": "Not found in context.",
-        "groundedness": {
-          "score": 0.0,
-          "total_spans": 0,
-          "matched_spans": 0,
-          "matched_list": [],
-          "unmatched_list": [],
-          "context_spans": [],
-          "explanation": "Answer explicitly states the context contains no answer.",
-          "passes": false,
-          "uncertain": false
-        },
-        "passed": false
-      },
-      {
-        "tier": "flat",
-        "chunks": [
-          "In distributional semantics, the pointwise mutual information ($\\mathit{PMI}$) weighting of the cooccurrence matrix performs far better than raw counts. There is, however, an issue with unobserved pair cooccurrences as $\\mathit{PMI}$ goes to negative infinity. This problem is aggravated by unreliable statistics from finite corpora which lead to a large number of such pairs. A common practice is to clip negative $\\mathit{PMI}$ ($\\mathit{\\texttt{-} PMI}$) at $0$, also known as Positive $\\mathit{PMI}$ ($\\mathit{PPMI}$). In this paper, we investigate alternative ways of dealing with $\\mathit{\\texttt{-} PMI}$ and, more importantly, study the role that negative information plays in the performance of a low-rank, weighted factorization of different $\\mathit{PMI}$ matrices. Using various semantic and syntactic tasks as probes into models which use either negative or positive $\\mathit{PMI}$ (or both), we find that most of the encoded semantics and syntax come from positive $\\mathit{PMI}$, in contrast to $\\mathit{\\texttt{-} PMI}$ which contributes almost exclusively syntactic information.",
-          "Our findings deepen our understanding of distributional semantics, while also introducing novel $PMI$ variants and grounding the popular $PPMI$ measure.",
           "Dense word vectors (or embeddings) are a key component in modern NLP architectures for tasks such as sentiment analysis, parsing, and machine translation. These vectors can be learned by exploiting the distributional hypothesis BIBREF0, paraphrased by BIBREF1 as \u201ca word is characterized by the company that it keeps\u201d, usually by constructing a cooccurrence matrix over a training corpus, re-weighting it using Pointwise Mutual Information ($\\mathit {PMI}$) BIBREF2, and performing a low-rank factorization to obtain dense vectors. Unfortunately, $\\mathit {PMI}(w,c)$ goes to negative infinity when the word-context pair $(w,c)$ does not appear in the training corpus. Due to unreliable statistics, this happens very frequently in finite corpora. Many models work around this issue by clipping negative $\\mathit {PMI}$ values at 0, a measure known as Positive $\\mathit {PMI}$ ($\\mathit {PPMI}$), which works very well in practice.",
           "An unanswered question is: \u201cWhat is lost/gained by collapsing the negative $\\mathit {PMI}$ spectrum to 0?\u201d. Understanding which type of information is captured by $\\mathit {\\texttt {-}PMI}$ can help in tailoring models for optimal performance. In this work, we attempt to answer this question by studying the kind of information contained in the negative and positive spectrums of $\\mathit {PMI}$ ($\\mathit {\\texttt {-}PMI}$ and $\\mathit {\\texttt {+}PMI}$). We evaluate weighted factorization of different matrices which use either $\\mathit {\\texttt {-}PMI}$, $\\mathit {\\texttt {+}PMI}$, or both on various semantic and syntactic tasks. Results show that $\\mathit {\\texttt {+}PMI}$ alone performs quite well on most tasks, capturing both semantics and syntax, in contrast to $\\mathit {\\texttt {-}PMI}$, which performs poorly on nearly all tasks, except those that test for syntax.",
           "Our main contribution is deepening our understanding of distributional semantics by extending BIBREF1's paraphrase of the distributional hypothesis to \u201ca word is not only characterized by the company that it keeps, but also by the company it rejects\u201d. Our secondary contributions are the proposal of two $PMI$ variants that account for the spectrum of $\\mathit {\\texttt {-}PMI}$, and the justification of the popular $PPMI$ measure. In this paper, we first look at related work ($\u00a7$SECREF2), then study $\\mathit {\\texttt {-}PMI}$ and ways of accounting for it ($\u00a7$SECREF3), describe experiments ($\u00a7$SECREF4), analyze results ($\u00a7$SECREF5), and close with ideas for future work ($\u00a7$SECREF6).",
-          "There is a long history of studying weightings (also known as association measures) of general (not only word-context) cooccurrence matrices; see BIBREF3, BIBREF4 for an overview and BIBREF5 for comparison of different weightings. BIBREF6 show that word vectors derived from $\\mathit {PPMI}$ matrices perform better than alternative weightings for word-context cooccurrence. In the field of collocation extraction, BIBREF7 address the negative infinity issue with $\\mathit {PMI}$ by introducing the normalized $\\mathit {PMI}$ metric. BIBREF8 show theoretically that the popular Skip-gram model BIBREF9 performs implicit factorization of shifted $\\mathit {PMI}$. Recently, work in explicit low-rank matrix factorization of $\\mathit {PMI}$ variants has achieved state of the art results in word embedding. GloVe BIBREF10 performs weighted factorization of the log cooccurrence matrix with added bias terms, but does not account for zero cells.",
-          "BIBREF11 point out that GloVe's bias terms correlate strongly with unigram log counts, suggesting that GloVe is factorizing a variant of $\\mathit {PMI}$. Their SwiVel model modifies the GloVe objective to use Laplace smoothing and hinge loss for zero counts of the cooccurrence matrix, directly factorizing the $\\mathit {PMI}$ matrix, sidestepping the negative infinity issue. An alternative is to use $\\mathit {PPMI}$ and variants as in BIBREF12, BIBREF13, BIBREF14, BIBREF15, BIBREF16. However, it is not clear what is lost by clipping the negative spectrum of $\\mathit {PMI}$, which makes the use of $\\mathit {PPMI}$, though it works well in practice, seem unprincipled. In the study of language acquisition, BIBREF17 argue that indirect negative evidence might play an important role in human acquisition of grammar, but do not link this idea to distributional semantics.",
-          "PMI: A cooccurrence matrix $M$ is constructed by sliding a symmetric window over the subsampled BIBREF9 training corpus and for each center word $w$ and context word $c$ within the window, incrementing $M_{wc}$. $\\mathit {PMI}$ is then equal to: where * denotes summation over the corresponding index. To deal with negative values, we propose clipped $\\mathit {PMI}$, which is equivalent to $\\mathit {PPMI}$ when $z = 0$. Matrix factorization: LexVec BIBREF15 performs the factorization $M^{\\prime } = WC^\\top $, where $M^{\\prime }$ is any transformation of $M$ (such as $\\mathit {PPMI}$), and $W, C$ are the word and context embeddings respectively.",
-          "By sliding a symmetric window over the training corpus (window sampling), LexVec performs one Stochastic Gradient Descent (SGD) step every time a $(w,c)$ pair is observed, minimizing Additionally, for every center word $w$, $k$ negative words BIBREF9 are drawn from the unigram context distribution $P_n$ (negative sampling) and SGD steps taken to minimize: Thus the loss function prioritizes the correct approximation of frequently cooccurring pairs and of pairs where either word occurs with high frequency; these are pairs for which we have more reliable statistics. In our experiments, we use LexVec over Singular Value Decomposition (SVD) because a) Empirical results shows it outperforms SVD BIBREF15. b) The weighting of reconstruction errors by statistical confidence is particularly important for $\\mathit {\\texttt {-}PMI}$, where negative cooccurrence between a pair of frequent words is more significant and should be better approximated than that between a pair of rare words.",
-          "GloVe's matrix factorization is even more unsuitable for our experiments as its loss weighting \u2014 a monotonically increasing function of $M_{wc}$ \u2014 ignores reconstruction errors of non-cooccurring pairs. Spectrum of PMI: To better understand the distribution of $\\mathit {CPMI}$ values, we plot a histogram of $10^5$ pairs randomly sampled by window sampling and negative sampling in fig:hist, setting $z=-5$. We can clearly see the spectrum of $\\mathit {\\texttt {-}PMI}$ that is collapsed when we use $\\mathit {PPMI}$ ($z=0$). In practice we find that $z=-2$ captures most of the negative spectrum and consistently gives better results than smaller values so we use this value for the rest of this paper. We suspect this is due to the large number of non-cooccurring pairs ($41.7\\%$ in this sample) which end up dominating the loss function when $z$ is too small.",
-          "Normalization: We also experiment with normalized $\\mathit {PMI}$ ($\\mathit {NPMI}$) BIBREF7: such that $NPMI(w,c) = -1$ when $(w,c)$ never cooccur, $NPMI(w,c) = 0$ when they are independent, and $NPMI(w,c) = 1$ when they always cooccur together. This effectively captures the entire negative spectrum, but has the downside of normalization which discards scale information. In practice we find this works poorly if done symmetrically, so we introduce a variant called $\\mathit {NNEGPMI}$ which only normalizes $\\mathit {\\texttt {-}PMI}$: We also experimented with Laplace smoothing as in BIBREF18 for various pseudocounts but found it to work consistently worse than both $\\mathit {CPMI_z}$ and $\\mathit {NNEGPMI}$ so we omit further discussion in this paper.",
-          "In order to identify the role that $\\mathit {\\texttt {-}PMI}$ and $\\mathit {\\texttt {+}PMI}$ play in distributional semantics, we train LexVec models that skip SGD steps when target cell values are $>0$ or $\\le 0$, respectively. For example, $-\\mathit {CPMI}_{\\texttt {-}2}$ skips steps when $\\mathit {CPMI}_{\\texttt {-}2}(w,c) > 0$. Similarly, the $\\mathit {\\texttt {+}PPMI}$ model skips SGD steps when $\\mathit {PPMI}(w,c) \\le 0$. We compare these to models that include both negative and positive information to see how the two interact. We use the default LexVec configuration for all $\\mathit {PMI}$ variants: fixed window of size 2, embedding dimension of 300, 5 negative samples, positional contexts, context distribution smoothing of $.75$, learning rate of $.025$, no subword information, and negative distribution power of $.75$. We train on a lowercased, alphanumerical 2015 Wikipedia dump with $3.8$B tokens, discarding tokens with frequency $< 100$, for a vocabulary size of $303,517$ words.",
-          "For comparison, we include results for a randomly initialized, non-trained embedding to establish task baselines. Semantics: To evaluate word-level semantics, we use the SimLex BIBREF19 and Rare Word (RW) BIBREF20 word similarity datasets, and the Google Semantic (GSem) analogies BIBREF9. We evaluate sentence-level semantics using averaged bag of vectors (BoV) representations on the Semantic Textual Similarity (STSB) task BIBREF21 and Word Content (WC) probing task (identify from a list of words which is contained in the sentence representation) from SentEval BIBREF22. Syntax: Similarly, we use the Google Syntactic analogies (GSyn) BIBREF9 to evaluate word-level syntactic information, and Depth (Dep) and Top Constituent (TopC) (of the input sentence's constituent parse tree) probing tasks from SentEval BIBREF22 for sentence-level syntax. Classifiers for all SentEval probing tasks are multilayer perceptrons with a single hidden layer of 100 units and dropout of $.1$.",
-          "Our final syntactic task is part-of-speech (POS) tagging using the same BiLSTM-CRF setup as BIBREF23 but using only word embeddings (no hand-engineered features) as input, trained on the WSJ section of the Penn Treebank BIBREF24.",
           "All results are shown in tab:senteval. Negative PMI: We observe that using only $\\mathit {\\texttt {-}PMI}$ (rows $\\mathit {\\texttt {-}CPMI_{\\texttt {-}2}}$ and $\\mathit {\\texttt {-}NNEGPMI}$) performs similarly to all other models in POS tagging and both syntactic probing tasks, but very poorly on all semantic tasks, strongly supporting our main claim that $\\mathit {\\texttt {-}PMI}$ mostly encodes syntactic information. Our hypothesis for this is that the grammar that generates language implicitly creates negative cooccurrence and so $\\mathit {\\texttt {-}PMI}$ encodes this syntactic information. Interestingly, this idea creates a bridge between distributional semantics and the argument by BIBREF17 that indirect negative evidence might play an important role in human language acquisition of grammar. Positive PMI: The $\\mathit {\\texttt {+}PPMI}$ model performs as well or better as the full spectrum models on nearly all tasks, clearly indicating that $\\mathit {\\texttt {+}PMI}$ encodes both semantic and syntactic information. Why incorporate -PMI?",
           "$\\mathit {\\texttt {+}PPMI}$ only falters on the RW and analogy tasks, and we hypothesize this is where $\\mathit {\\texttt {-}PMI}$ is useful: in the absence of positive information, negative information can be used to improve rare word representations and word analogies. Analogies are solved using nearest neighbor lookups in the vector space, and so accounting for negative cooccurrence effectively repels words with which no positive cooccurrence was observed. In future work, we will explore incorporating $\\mathit {\\texttt {-}PMI}$ only for rare words (where it is most needed). Full spectrum models: The $\\mathit {PPMI}$, $\\mathit {CPMI_{\\texttt {-}2}}$, and $\\mathit {NNEGPMI}$ models perform similarly, whereas the $\\mathit {NPMI}$ model is significantly worst on nearly all semantic tasks. We thus conclude that accounting for scale in the positive spectrum is more important than in the negative spectrum.",
-          "We hypothesize this is because scale helps to uniquely identify words, which is critical for semantics (results on $WC$ task correlate strongly with performance on semantic tasks), but in syntax, words with the same function should be indistinguishable. Since $\\mathit {\\texttt {+}PMI}$ encodes both semantics and syntax, scale must be preserved, whereas $\\mathit {\\texttt {-}PMI}$ encodes mostly syntax, and so scale information can be discarded. Collapsing the negative spectrum: The $\\mathit {PPMI}$ model, which collapses the negative spectrum to zero, performs almost identically to the $\\mathit {CPMI_{\\texttt {-}2}}$ and $\\mathit {NNEGPMI}$ models that account for the range of negative values. This is justified by 1) Our discussion which shows that $\\mathit {\\texttt {+}PMI}$ is far more informative than $\\mathit {\\texttt {-}PMI}$ and 2) Looking at fig:hist, we see that collapsed values \u2014 interval $(-5,0]$ \u2014 account for only $11\\%$ of samples compared to $41.7\\%$ for non-collapsed negative values.",
-          "In this paper, we evaluated existing and novel ways of incorporating $\\mathit {\\texttt {-}PMI}$ into word embedding models based on explicit weighted matrix factorization, and, more importantly, studied the role that $\\mathit {\\texttt {-}PMI}$ and $\\mathit {\\texttt {+}PMI}$ each play in distributional semantics, finding that \u201ca word is not only characterized by the company that it keeps, but also by the company it rejects\u201d. In future work, we wish to further study the link between our work and language acquisition, and explore the fact the $\\mathit {\\texttt {-}PMI}$ is almost purely syntactic to (possibly) subtract syntax from the full spectrum models, studying the frontier (if there is one) between semantics and syntax.",
-          "This research was partly supported by CAPES and CNPq (projects 312114/2015-0, 423843/2016-8, and 140402/2018-7)."
+          "We hypothesize this is because scale helps to uniquely identify words, which is critical for semantics (results on $WC$ task correlate strongly with performance on semantic tasks), but in syntax, words with the same function should be indistinguishable. Since $\\mathit {\\texttt {+}PMI}$ encodes both semantics and syntax, scale must be preserved, whereas $\\mathit {\\texttt {-}PMI}$ encodes mostly syntax, and so scale information can be discarded. Collapsing the negative spectrum: The $\\mathit {PPMI}$ model, which collapses the negative spectrum to zero, performs almost identically to the $\\mathit {CPMI_{\\texttt {-}2}}$ and $\\mathit {NNEGPMI}$ models that account for the range of negative values. This is justified by 1) Our discussion which shows that $\\mathit {\\texttt {+}PMI}$ is far more informative than $\\mathit {\\texttt {-}PMI}$ and 2) Looking at fig:hist, we see that collapsed values \u2014 interval $(-5,0]$ \u2014 account for only $11\\%$ of samples compared to $41.7\\%$ for non-collapsed negative values."
         ],
-        "answer": "Not found in context.",
+        "answer": "Clipping negative PMI (creating PPMI) results in poorer performance on **rare word (RW) and analogy tasks**. In the absence of positive information, negative PMI is useful for improving rare word representations and solving analogies by effectively repelling words with which no positive cooccurrence was observed.",
         "groundedness": {
-          "score": 0.0,
-          "total_spans": 0,
-          "matched_spans": 0,
-          "matched_list": [],
+          "score": 1.0,
+          "total_spans": 3,
+          "matched_spans": 3,
+          "matched_list": [
+            "Clipping negative PMI (creating PPMI) results in poorer performance on rare word (RW) and analogy tasks",
+            "In the absence of positive information, negative PMI is useful for improving rare word representations and solving analogies",
+            "negative PMI effectively repels words with which no positive cooccurrence was observed"
+          ],
           "unmatched_list": [],
-          "context_spans": [],
-          "explanation": "Answer explicitly states the context contains no answer.",
-          "passes": false,
+          "context_spans": [
+            "clipping negative PMI values at 0, a measure known as Positive PMI (PPMI)",
+            "PPMI only falters on the RW and analogy tasks",
+            "negative information can be used to improve rare word representations and word analogies",
+            "accounting for negative cooccurrence effectively repels words with which no positive cooccurrence was observed",
+            "-PMI mostly encodes syntactic information",
+            "+PMI encodes both semantic and syntactic information",
+            "PMI(w,c) goes to negative infinity when the word-context pair (w,c) does not appear in the training corpus"
+          ],
+          "explanation": "The answer is fully supported by the context, which explicitly states that PPMI falters on RW and analogy tasks and explains how negative PMI helps in those cases.",
+          "passes": true,
           "uncertain": false
         },
-        "passed": false
+        "passed": true
       }
     ]
   }

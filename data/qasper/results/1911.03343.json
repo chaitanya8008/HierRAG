@@ -1,55 +1,62 @@
 [
   {
     "question": "How did they extend LAMA evaluation framework to focus on negation?",
-    "answer": "They extended the LAMA evaluation framework by manually inserting a negation element into each template or statement for Google-RE, T-REx, SQuAD, and a subset of ConceptNet.",
+    "answer": "They manually inserted a negation element into each template or statement of Google-RE, T-REx, and SQuAD, as well as a filtered subset of ConceptNet.",
     "ground_truth": "To this end, we introduce the negated LAMA dataset. We construct it by simply inserting negation elements (e.g., \u201cnot\u201d) in LAMA cloze statement",
     "tier_used": "primary",
     "retrieved_chunks": [
       "A cloze statement is generated from a subject-relation-object triple from a knowledge base and from a templatic statement for the relation that contains variables X and Y for subject and object (e.g, \u201cX was born in Y\u201d). We then substitute the subject for X and MASK for Y. The triples are chosen such that Y is always a single-token answer. LAMA covers different sources: The Google-RE set covers the three relations \u201cplace of birth\u201d, \u201cdate of birth\u201d and \u201cplace of death\u201d. T-REx BIBREF4 consists of a subset of Wikidata triples covering 41 relations. ConceptNet BIBREF5 combines 16 commonsense relationships between words and/or phrases. The underlying Open Mind Common Sense corpus provides matching statements to query the language model. SQuAD BIBREF6 is a standard question answering dataset. LAMA contains a subset of 305 context-insensitive questions and provides manually reformulated cloze-style statements to query the model.",
       "We created negated versions of Google-RE, T-REx and SQuAD by manually inserting a negation element in each template or statement. We did the same for a subset of ConceptNet that is easy to negate. We selected this subset by filtering for sentence length and extracting common queries."
     ],
-    "nav_thinking": "The methodology for constructing the negated dataset and extending the LAMA framework is most likely detailed in the Data section, which explains how the cloze statements are constructed. The Introduction provides the necessary context on the original LAMA framework, making it a suitable fallback.",
+    "nav_thinking": "The question asks how the LAMA framework was extended to focus on negation. Section 2 (Data) specifically describes the construction of the Negated LAMA dataset, including the manual insertion of negation elements into templates for various data sources.",
     "groundedness": {
       "score": 1.0,
       "total_spans": 2,
       "matched_spans": 2,
       "matched_list": [
-        "manually inserting a negation element into each template or statement for Google-RE, T-REx, SQuAD",
-        "a subset of ConceptNet"
+        "manually inserted a negation element into each template or statement of Google-RE, T-REx, and SQuAD",
+        "manually inserted a negation element into a filtered subset of ConceptNet"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "negated versions of Google-RE, T-REx and SQuAD",
-        "manually inserting a negation element in each template or statement",
-        "subset of ConceptNet that is easy to negate"
+        "Google-RE",
+        "T-REx",
+        "SQuAD",
+        "ConceptNet",
+        "manually inserting a negation element",
+        "each template or statement",
+        "subset of ConceptNet",
+        "filtering for sentence length",
+        "extracting common queries",
+        "LAMA"
       ],
-      "explanation": "The generated answer accurately reflects the methodology described in the context for extending the LAMA framework to include negation.",
+      "explanation": "The answer is fully supported by the context, which details the manual insertion of negation elements into Google-RE, T-REx, SQuAD, and a filtered subset of ConceptNet.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.4481,
+      "avg_sensitivity": 0.3633,
       "most_influential_idx": 1,
-      "baseline_f1": 0.2449,
+      "baseline_f1": 0.0889,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.1468,
-          "similarity": 0.8532,
-          "answer_without": "They extended the framework by manually inserting a negation element into each template or statement for Google-RE, T-REx, SQuAD, and a subset of ConceptNet.",
+          "sensitivity": 0.0141,
+          "similarity": 0.9859,
+          "answer_without": "They manually inserted a negation element into each template or statement of Google-RE, T-REx, SQuAD, and a subset of ConceptNet.",
           "chunk_preview": "A cloze statement is generated from a subject-relation-object triple from a knowledge base and from ..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.7494,
-          "similarity": 0.2506,
+          "sensitivity": 0.7124,
+          "similarity": 0.2876,
           "answer_without": "Not found in context.",
           "chunk_preview": "We created negated versions of Google-RE, T-REx and SQuAD by manually inserting a negation element i..."
         }
       ]
     },
-    "f1": 0.2449,
+    "f1": 0.0889,
     "exact_match": 0.0,
     "gemini_calls": 4,
     "trial_history": [
@@ -59,22 +66,29 @@
           "A cloze statement is generated from a subject-relation-object triple from a knowledge base and from a templatic statement for the relation that contains variables X and Y for subject and object (e.g, \u201cX was born in Y\u201d). We then substitute the subject for X and MASK for Y. The triples are chosen such that Y is always a single-token answer. LAMA covers different sources: The Google-RE set covers the three relations \u201cplace of birth\u201d, \u201cdate of birth\u201d and \u201cplace of death\u201d. T-REx BIBREF4 consists of a subset of Wikidata triples covering 41 relations. ConceptNet BIBREF5 combines 16 commonsense relationships between words and/or phrases. The underlying Open Mind Common Sense corpus provides matching statements to query the language model. SQuAD BIBREF6 is a standard question answering dataset. LAMA contains a subset of 305 context-insensitive questions and provides manually reformulated cloze-style statements to query the model.",
           "We created negated versions of Google-RE, T-REx and SQuAD by manually inserting a negation element in each template or statement. We did the same for a subset of ConceptNet that is easy to negate. We selected this subset by filtering for sentence length and extracting common queries."
         ],
-        "answer": "They extended the LAMA evaluation framework by manually inserting a negation element into each template or statement for Google-RE, T-REx, SQuAD, and a subset of ConceptNet.",
+        "answer": "They manually inserted a negation element into each template or statement of Google-RE, T-REx, and SQuAD, as well as a filtered subset of ConceptNet.",
         "groundedness": {
           "score": 1.0,
           "total_spans": 2,
           "matched_spans": 2,
           "matched_list": [
-            "manually inserting a negation element into each template or statement for Google-RE, T-REx, SQuAD",
-            "a subset of ConceptNet"
+            "manually inserted a negation element into each template or statement of Google-RE, T-REx, and SQuAD",
+            "manually inserted a negation element into a filtered subset of ConceptNet"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "negated versions of Google-RE, T-REx and SQuAD",
-            "manually inserting a negation element in each template or statement",
-            "subset of ConceptNet that is easy to negate"
+            "Google-RE",
+            "T-REx",
+            "SQuAD",
+            "ConceptNet",
+            "manually inserting a negation element",
+            "each template or statement",
+            "subset of ConceptNet",
+            "filtering for sentence length",
+            "extracting common queries",
+            "LAMA"
           ],
-          "explanation": "The generated answer accurately reflects the methodology described in the context for extending the LAMA framework to include negation.",
+          "explanation": "The answer is fully supported by the context, which details the manual insertion of negation elements into Google-RE, T-REx, SQuAD, and a filtered subset of ConceptNet.",
           "passes": true,
           "uncertain": false
         },

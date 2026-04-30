@@ -1,225 +1,213 @@
 [
   {
     "question": "Which other approaches do they compare their model with?",
-    "answer": "Not found in context.",
+    "answer": "The context mentions that the model is compared to **existing systems**, but it does not specify the names or types of those approaches.",
     "ground_truth": "Akbik et al. (2018), Link et al. (2012)",
-    "tier_used": "flat",
+    "tier_used": "primary",
     "retrieved_chunks": [
-      "Fine-grained Named Entity Recognition is a task whereby we detect and classify entity mentions to a large set of types. These types can span diverse domains such as finance, healthcare, and politics. We observe that when the type set spans several domains the accuracy of the entity detection becomes a limitation for supervised learning models. The primary reason being the lack of datasets where entity boundaries are properly annotated, whilst covering a large spectrum of entity types. Furthermore, many named entity systems suffer when considering the categorization of fine grained entity types. Our work attempts to address these issues, in part, by combining state-of-the-art deep learning models (ELMo) with an expansive knowledge base (Wikidata). Using our framework, we cross-validate our model on the 112 fine-grained entity types based on the hierarchy given from the Wiki(gold) dataset.",
-      "Named entity recognition (NER) BIBREF0 , BIBREF1 , BIBREF2 , BIBREF3 is the process by which we identify text spans which mention named entities, and to classify them into predefined categories such as person, location, organization etc. NER serves as the basis for a variety of natural language processing (NLP) applications such as relation extraction BIBREF4 , machine translation BIBREF5 , question answering BIBREF6 and knowledge base construction BIBREF7 . Although early NER systems have been successful in producing adequate recognition accuracy, they often require significant human effort in carefully designing rules or features. In recent years, deep learning methods been employed in NER systems, yielding state-of-the-art performance. However, the number of types detected are still not sufficient for certain domain-specific applications.",
-      "For relation extraction, identifying fine-grained types has been shown to significantly increase the performance of the extractor BIBREF8 , BIBREF9 since this helps in filtering out candidate relation types which do not follow this type constraint. Furthermore, for question answering fine-grained Named Entity Recognition (FgNER) can provide additional information helping to match questions to its potential answers thus improving performance BIBREF10 . For example, Li and Roth BIBREF11 rank questions based on their expected answer types (i.e. will the answer be food, vehicle or disease). Typically, FgNER systems use over a hundred labels, arranged in a hierarchical structure. We find that available training data for FgNER typically contain noisy labels, and creating manually annotated training data for FgNER is a time-consuming process. Furthermore, human annotators will have to assign a subset of correct labels from hundreds of possible labels making this a somewhat arduous task.",
-      "Currently, FgNER systems use distant supervision BIBREF12 to automatically generate training data. Distant supervision is a technique which maps each entity in the corpus to knowledge bases such as Freebase BIBREF13 , DBpedia BIBREF14 , YAGO BIBREF15 and helps with the generation of labeled data. This method will assign the same set of labels to all mentions of a particular entity in the corpus. For example, \u201cBarack Obama\u201d is a person, politician, lawyer, and author. If a knowledge base has these four matching labels, the distant supervision technique will assign all of them to every mention of \u201cBarack Obama\u201d. Therefore, the training data will also fail to distinguish between mentions of \u201cBarack Obama\u201d in all subsequent utterances. Ling et al. ling2012fine proposed the first system for FgNER, where they used 112 overlapping labels with a linear classifier perceptron for multi-label classification. Yosef et al.",
-      "spaniol2012hyena used multiple binary SVM classifiers to assign entities to a set of 505 types. Gillick et al. gillick2014context introduced context dependent FgNER and proposed a set of heuristics for pruning labels that might not be relevant given the local context of the entity. Yogatama et al. yogatama2015embedding proposed an embedding based model where user-defined features and labels were embedded into a low dimensional feature space to facilitate information sharing among labels. Shimaoka et al. shimaoka2016attentive proposed an attentive neural network model which used long short-term memory (LSTMs) to encode the context of the entity, then used an attention mechanism to allow the model to focus on relevant expressions in the entity mention's context. To learn entity representations, we propose a scheme which is potentially more generalizable.",
-      "We evaluate our model on two publicly available datasets. The statistics for both are shown in Table TABREF3 . The details of these datasets are as follows: OntoNotes: OntoNotes 5.0 BIBREF16 includes texts from five different text genres: broadcast conversation (200k), broadcast news (200k), magazine (120k), newswire (625k), and web data (300k). This dataset is annotated with 18 categories. Wiki(gold): The training data consists of Wikipedia sentences and was automatically generated using a distant supervision method, mapping hyperlinks in Wikipedia articles to Freebase, which we do not use in this study. The test data, mainly consisting of sentences from news reports, was manually annotated as described in BIBREF8 . The class hierarchy is shown in Figure FIGREF2 . This dataset is annotated with 7 main categories (bold text in Figure FIGREF2 ), which maps directly to OntoNotes.",
-      "The miscellaneous category in Figure FIGREF2 does not have direct mappings, so future work may include redefining these categories so the mappings are more meaningful.",
-      "NER involves identifying both entity boundaries and entity types. With \u201cexact-match evaluation\u201d, a named entity is considered correctly recognized only if both the boundaries and type match the ground truth BIBREF8 , BIBREF17 , BIBREF18 . Precision, Recall, and F-1 scores are computed on the number of true positives (TP), false positives (FP), and false negatives (FN). Their formal definitions are as follows: True Positive (TP): entities that are recognized by NER and match the ground truth. False Positive (FP): entities that are recognized by NER but do not match the ground truth. False Negative (FN): entities annotated in the ground which that are not recognized by NER. Precision measures the ability of a NER system to present only correct entities, and Recall measures the ability of a NER system to recognize all entities in a corpus.",
-      "DISPLAYFORM0 The F-1 score is the harmonic mean of precision and recall, and the balanced F-1 score is the variant which is most commonly used. This is defined as: DISPLAYFORM0 Since most NER systems involve multiple entity types, it is often required to assess the performance across all entity classes. Two measures are commonly used for this purpose: the macro-averaged F-1 score and the micro-averaged F-1 score. The macro-averaged F-1 score computes the F-1 score independently for each entity type, then takes the average (hence treating all entity types equally). The micro-averaged F-1 score aggregates the contributions of entities from all classes to compute the average (treating all entities equally). We use the micro-averaged F-1 in our study since this accounts for label imbalances in the evaluation data and therefore a more meaningful statistic.",
-      "Over the few past years, the emergence of deep neural networks has fundamentally changed the design of entity detection systems. Consequently, recurrent neural networks (RNN) have found popularity in the field since they are able to learn long term dependencies of sequential data. The recent success of neural network based architectures principally comes from its deep structure. Training a deep neural network, however, is a difficult problem due to vanishing or exploding gradients. In order to solve this, LSTMs were proposed. An LSTM is an internal memory cell controlled by forget gate and input gate networks. A forget gate in an LSTM layer which determines how much prior memory should be passed into the next time increment. Similarly, an input gate scales new input to memory cells. Depending on the states of both gates, LSTM is able to capture long-term or short-term dependencies for sequential data.",
-      "Recently, Peters et al. BIBREF19 proposed ELMo word representations. ELMo extends a traditional word embedding model with features produced bidirectionally with character convolutions. It has been shown that the utilization of ELMo for different NLP tasks result in improved performance compared to other types of word embedding models such as Word2Vec BIBREF20 , GloVe BIBREF21 , and fastText BIBREF22 . The architecture of our proposed model is shown in Figure FIGREF12 . The input is a list of tokens and the output are the predicted entity types. The ELMo embeddings are then used with a residual LSTM to learn informative morphological representations from the character sequence of each token. We then pass this to a softmax layer as a tag decoder to predict the entity types. Hyperparameter settings: The hidden-layer size of each LSTM within the model is set 512.",
-      "We use a dropout with the probability of 0.2 on the output of the LSTM encoders. The embedding dimension from ELMo is 1024. The optimization method we use is Adam BIBREF23 . We train with a batch size of 32 for 30 epochs. The model was implemented using the TensorFlow framework.",
-      "Entity linking (EL) BIBREF24 , also known as named entity disambiguation or normalization, is the task to determine the identity of entities mentioned in a piece of text with reference to a knowledge base. There are a number of knowledge bases that provide a background repository for entity classification of this type. For this study, we use Wikidata, which can be seen diagrammatically in Figure FIGREF12 . Systems such as DeepType BIBREF25 integrate symbolic information into the reasoning process of a neural network with a type system and show state-of-the-art performances for EL. They do not, however, quote results on Wiki(gold) so a direct comparison is difficult. While these knowledge bases provide semantically rich and fine-granular classes and relationship types, the task of entity classification often requires associating coarse-grained classes with discovered surface forms of entities.",
-      "Most existing studies consider NER and entity linking as two separate tasks, whereas we try to combine the two. It has been shown that one can significantly increase the semantic information carried by a NER system when we successfully linking entities from a deep learning method to the related entities from a knowledge base BIBREF26 , BIBREF27 . Redirection: For the Wikidata linking element, we recognize that the lookup will be constrained by the most common lookup name for each entity. Consider the utterance (referring to the NBA basketball player) from Figure FIGREF12 \u201cMichael Jeffrey Jordan in San Jose\u201d as an example. The lookup for this entity in Wikidata is \u201cMichael Jordan\u201d and consequently will not be picked up if we were to use an exact string match. A simple method to circumvent such a problem is the usage of a redirection list.",
-      "Such a list is provided on an entity by entity basis in the \u201cAlso known as\u201d section in Wikidata. Using this redirection list, when we do not find an exact string match improves the recall of our model by 5-10%. Moreover, with the example of Michael Jordan (person), using our current framework, we will always refer to the retired basketball player (Q41421). We will never, for instance, pick up Michael Jordan (Q27069141) the American football cornerback. Or in fact any other Michael Jordan, famous or otherwise. One possible method to overcome this is to add a disambiguation layer, which seeks to use context from earlier parts of the text. This is, however, work for future improvement and we only consider the most common version of that entity. Clustering: The Wikidata taxonomy provides thousands of possible instance of, and subclass of types for our entities.",
-      "Consequently, in order to perform a meaningful validation of our model, we must find a way to cluster these onto the 112 types provided by Wiki(gold). Our clustering is performed as follows: If the entity type is either person, location, organization we use the NECKAr BIBREF28 tool to narrow down our list of searchable entities. We then look at either the occupation for person, or instance of for location/organization categories to map to the available subtypes. If the entity type is not person, location, or organization we search all of Wikidata. The clustering we perform in part 1 or 2 is from a cosine similarity of the entity description to the list of possible subtypes for that entity. For this we use Word2Vec word embeddings trained on Wikipedia. We set the minimum threshold of the average cosine similarity to be 0.1.",
-      "As an example, consider the test sentence: \u201cThe device will be available on sale on 20th April 2011 on amazon uk Apple's iPad\u201d from Figure FIGREF18 . First, we tag iPad as product using the context encoder described in Section 2.1. We then search Wikidata and return the most common variant for that entity in this case Q2796 (the most referenced variant is the one with the lowest Q-id). We then calculate a cosine similarity of the description, in this case \u201cline of tablet computers\u201d, with the possible subtypes of product. The possible subtypes, in this case, are engine, airplane, car, ship, spacecraft, train, camera, mobile phone, computer, software, game, instrument, ship, weapon. We return the highest result above 0.1, which in this case is computer (0.54).",
       "The results for each class type are shown in Table TABREF19 , with some specific examples shown in Figure FIGREF18 . For the Wiki(gold) we quote the micro-averaged F-1 scores for the entire top level entity category. The total F-1 score on the OntoNotes dataset is 88%, and the total F-1 cross-validation score on the 112 class Wiki(gold) dataset is 53%. It is worth noting that one could improve Wiki(gold) results by training directly using this dataset. However, the aim is not to tune our model specifically on this class hierarchy. We instead aim to present a framework which can be modified easily to any domain hierarchy and has acceptable out-of-the-box performances to any fine-grained dataset. The results in Table TABREF19 (OntoNotes) only show the main 7 categories in OntoNotes which map to Wiki(gold) for clarity.",
       "The other categories (date, time, norp, language, ordinal, cardinal, quantity, percent, money, law) have F-1 scores between 80-90%, with the exception of time (65%)",
       "In this paper, we present a deep neural network model for the task of fine-grained named entity classification using ELMo embeddings and Wikidata. The proposed model learns representations for entity mentions based on its context and incorporates the rich structure of Wikidata to augment these labels into finer-grained subtypes. We can see comparisons of our model made on Wiki(gold) in Table TABREF20 . We note that the model performs similarly to existing systems without being trained or tuned on that particular dataset. Future work may include refining the clustering method described in Section 2.2 to extend to types other than person, location, organization, and also to include disambiguation of entity types."
     ],
-    "nav_thinking": "The Results section typically contains the comparative analysis against baselines or other models, while the Entity Linking section explicitly mentions comparing against the DeepType system.",
+    "nav_thinking": "The 'Results' section typically presents the performance comparison between the proposed model and existing baselines or state-of-the-art approaches. The 'Conclusion and Future Work' section also mentions that the model achieves performance comparable to existing systems, suggesting it contains references to those systems.",
     "groundedness": {
-      "score": 0.0,
-      "total_spans": 0,
-      "matched_spans": 0,
-      "matched_list": [],
+      "score": 1.0,
+      "total_spans": 2,
+      "matched_spans": 2,
+      "matched_list": [
+        "model is compared to existing systems",
+        "does not specify the names or types of those approaches"
+      ],
       "unmatched_list": [],
-      "context_spans": [],
-      "explanation": "Answer explicitly states the context contains no answer.",
-      "passes": false,
+      "context_spans": [
+        "Wiki(gold)",
+        "OntoNotes",
+        "88%",
+        "53%",
+        "deep neural network model",
+        "ELMo embeddings",
+        "Wikidata",
+        "Table TABREF20",
+        "existing systems",
+        "person, location, organization"
+      ],
+      "explanation": "The answer is fully supported as the context explicitly mentions comparisons to existing systems while omitting specific names or technical details of those systems.",
+      "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": -1.0,
-      "most_influential_idx": -1,
+      "avg_sensitivity": 0.842,
+      "most_influential_idx": 0,
       "baseline_f1": 0.0,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
-          "note": "skipped on flat retrieval \u2014 too many chunks"
+          "chunk_idx": 0,
+          "sensitivity": 0.842,
+          "similarity": 0.158,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "The results for each class type are shown in Table TABREF19 , with some specific examples shown in F..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.842,
+          "similarity": 0.158,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "The other categories (date, time, norp, language, ordinal, cardinal, quantity, percent, money, law) ..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.842,
+          "similarity": 0.158,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "In this paper, we present a deep neural network model for the task of fine-grained named entity clas..."
         }
       ]
     },
     "f1": 0.0,
     "exact_match": 0.0,
-    "gemini_calls": 4,
+    "gemini_calls": 5,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
           "The results for each class type are shown in Table TABREF19 , with some specific examples shown in Figure FIGREF18 . For the Wiki(gold) we quote the micro-averaged F-1 scores for the entire top level entity category. The total F-1 score on the OntoNotes dataset is 88%, and the total F-1 cross-validation score on the 112 class Wiki(gold) dataset is 53%. It is worth noting that one could improve Wiki(gold) results by training directly using this dataset. However, the aim is not to tune our model specifically on this class hierarchy. We instead aim to present a framework which can be modified easily to any domain hierarchy and has acceptable out-of-the-box performances to any fine-grained dataset. The results in Table TABREF19 (OntoNotes) only show the main 7 categories in OntoNotes which map to Wiki(gold) for clarity.",
-          "The other categories (date, time, norp, language, ordinal, cardinal, quantity, percent, money, law) have F-1 scores between 80-90%, with the exception of time (65%)"
-        ],
-        "answer": "Not found in context.",
-        "groundedness": {
-          "score": 0.0,
-          "total_spans": 0,
-          "matched_spans": 0,
-          "matched_list": [],
-          "unmatched_list": [],
-          "context_spans": [],
-          "explanation": "Answer explicitly states the context contains no answer.",
-          "passes": false,
-          "uncertain": false
-        },
-        "passed": false
-      },
-      {
-        "tier": "fallback",
-        "chunks": [
-          "Entity linking (EL) BIBREF24 , also known as named entity disambiguation or normalization, is the task to determine the identity of entities mentioned in a piece of text with reference to a knowledge base. There are a number of knowledge bases that provide a background repository for entity classification of this type. For this study, we use Wikidata, which can be seen diagrammatically in Figure FIGREF12 . Systems such as DeepType BIBREF25 integrate symbolic information into the reasoning process of a neural network with a type system and show state-of-the-art performances for EL. They do not, however, quote results on Wiki(gold) so a direct comparison is difficult. While these knowledge bases provide semantically rich and fine-granular classes and relationship types, the task of entity classification often requires associating coarse-grained classes with discovered surface forms of entities.",
-          "Most existing studies consider NER and entity linking as two separate tasks, whereas we try to combine the two. It has been shown that one can significantly increase the semantic information carried by a NER system when we successfully linking entities from a deep learning method to the related entities from a knowledge base BIBREF26 , BIBREF27 . Redirection: For the Wikidata linking element, we recognize that the lookup will be constrained by the most common lookup name for each entity. Consider the utterance (referring to the NBA basketball player) from Figure FIGREF12 \u201cMichael Jeffrey Jordan in San Jose\u201d as an example. The lookup for this entity in Wikidata is \u201cMichael Jordan\u201d and consequently will not be picked up if we were to use an exact string match. A simple method to circumvent such a problem is the usage of a redirection list.",
-          "Such a list is provided on an entity by entity basis in the \u201cAlso known as\u201d section in Wikidata. Using this redirection list, when we do not find an exact string match improves the recall of our model by 5-10%. Moreover, with the example of Michael Jordan (person), using our current framework, we will always refer to the retired basketball player (Q41421). We will never, for instance, pick up Michael Jordan (Q27069141) the American football cornerback. Or in fact any other Michael Jordan, famous or otherwise. One possible method to overcome this is to add a disambiguation layer, which seeks to use context from earlier parts of the text. This is, however, work for future improvement and we only consider the most common version of that entity. Clustering: The Wikidata taxonomy provides thousands of possible instance of, and subclass of types for our entities.",
-          "Consequently, in order to perform a meaningful validation of our model, we must find a way to cluster these onto the 112 types provided by Wiki(gold). Our clustering is performed as follows: If the entity type is either person, location, organization we use the NECKAr BIBREF28 tool to narrow down our list of searchable entities. We then look at either the occupation for person, or instance of for location/organization categories to map to the available subtypes. If the entity type is not person, location, or organization we search all of Wikidata. The clustering we perform in part 1 or 2 is from a cosine similarity of the entity description to the list of possible subtypes for that entity. For this we use Word2Vec word embeddings trained on Wikipedia. We set the minimum threshold of the average cosine similarity to be 0.1.",
-          "As an example, consider the test sentence: \u201cThe device will be available on sale on 20th April 2011 on amazon uk Apple's iPad\u201d from Figure FIGREF18 . First, we tag iPad as product using the context encoder described in Section 2.1. We then search Wikidata and return the most common variant for that entity in this case Q2796 (the most referenced variant is the one with the lowest Q-id). We then calculate a cosine similarity of the description, in this case \u201cline of tablet computers\u201d, with the possible subtypes of product. The possible subtypes, in this case, are engine, airplane, car, ship, spacecraft, train, camera, mobile phone, computer, software, game, instrument, ship, weapon. We return the highest result above 0.1, which in this case is computer (0.54)."
-        ],
-        "answer": "Not found in context.",
-        "groundedness": {
-          "score": 0.0,
-          "total_spans": 0,
-          "matched_spans": 0,
-          "matched_list": [],
-          "unmatched_list": [],
-          "context_spans": [],
-          "explanation": "Answer explicitly states the context contains no answer.",
-          "passes": false,
-          "uncertain": false
-        },
-        "passed": false
-      },
-      {
-        "tier": "flat",
-        "chunks": [
-          "Fine-grained Named Entity Recognition is a task whereby we detect and classify entity mentions to a large set of types. These types can span diverse domains such as finance, healthcare, and politics. We observe that when the type set spans several domains the accuracy of the entity detection becomes a limitation for supervised learning models. The primary reason being the lack of datasets where entity boundaries are properly annotated, whilst covering a large spectrum of entity types. Furthermore, many named entity systems suffer when considering the categorization of fine grained entity types. Our work attempts to address these issues, in part, by combining state-of-the-art deep learning models (ELMo) with an expansive knowledge base (Wikidata). Using our framework, we cross-validate our model on the 112 fine-grained entity types based on the hierarchy given from the Wiki(gold) dataset.",
-          "Named entity recognition (NER) BIBREF0 , BIBREF1 , BIBREF2 , BIBREF3 is the process by which we identify text spans which mention named entities, and to classify them into predefined categories such as person, location, organization etc. NER serves as the basis for a variety of natural language processing (NLP) applications such as relation extraction BIBREF4 , machine translation BIBREF5 , question answering BIBREF6 and knowledge base construction BIBREF7 . Although early NER systems have been successful in producing adequate recognition accuracy, they often require significant human effort in carefully designing rules or features. In recent years, deep learning methods been employed in NER systems, yielding state-of-the-art performance. However, the number of types detected are still not sufficient for certain domain-specific applications.",
-          "For relation extraction, identifying fine-grained types has been shown to significantly increase the performance of the extractor BIBREF8 , BIBREF9 since this helps in filtering out candidate relation types which do not follow this type constraint. Furthermore, for question answering fine-grained Named Entity Recognition (FgNER) can provide additional information helping to match questions to its potential answers thus improving performance BIBREF10 . For example, Li and Roth BIBREF11 rank questions based on their expected answer types (i.e. will the answer be food, vehicle or disease). Typically, FgNER systems use over a hundred labels, arranged in a hierarchical structure. We find that available training data for FgNER typically contain noisy labels, and creating manually annotated training data for FgNER is a time-consuming process. Furthermore, human annotators will have to assign a subset of correct labels from hundreds of possible labels making this a somewhat arduous task.",
-          "Currently, FgNER systems use distant supervision BIBREF12 to automatically generate training data. Distant supervision is a technique which maps each entity in the corpus to knowledge bases such as Freebase BIBREF13 , DBpedia BIBREF14 , YAGO BIBREF15 and helps with the generation of labeled data. This method will assign the same set of labels to all mentions of a particular entity in the corpus. For example, \u201cBarack Obama\u201d is a person, politician, lawyer, and author. If a knowledge base has these four matching labels, the distant supervision technique will assign all of them to every mention of \u201cBarack Obama\u201d. Therefore, the training data will also fail to distinguish between mentions of \u201cBarack Obama\u201d in all subsequent utterances. Ling et al. ling2012fine proposed the first system for FgNER, where they used 112 overlapping labels with a linear classifier perceptron for multi-label classification. Yosef et al.",
-          "spaniol2012hyena used multiple binary SVM classifiers to assign entities to a set of 505 types. Gillick et al. gillick2014context introduced context dependent FgNER and proposed a set of heuristics for pruning labels that might not be relevant given the local context of the entity. Yogatama et al. yogatama2015embedding proposed an embedding based model where user-defined features and labels were embedded into a low dimensional feature space to facilitate information sharing among labels. Shimaoka et al. shimaoka2016attentive proposed an attentive neural network model which used long short-term memory (LSTMs) to encode the context of the entity, then used an attention mechanism to allow the model to focus on relevant expressions in the entity mention's context. To learn entity representations, we propose a scheme which is potentially more generalizable.",
-          "We evaluate our model on two publicly available datasets. The statistics for both are shown in Table TABREF3 . The details of these datasets are as follows: OntoNotes: OntoNotes 5.0 BIBREF16 includes texts from five different text genres: broadcast conversation (200k), broadcast news (200k), magazine (120k), newswire (625k), and web data (300k). This dataset is annotated with 18 categories. Wiki(gold): The training data consists of Wikipedia sentences and was automatically generated using a distant supervision method, mapping hyperlinks in Wikipedia articles to Freebase, which we do not use in this study. The test data, mainly consisting of sentences from news reports, was manually annotated as described in BIBREF8 . The class hierarchy is shown in Figure FIGREF2 . This dataset is annotated with 7 main categories (bold text in Figure FIGREF2 ), which maps directly to OntoNotes.",
-          "The miscellaneous category in Figure FIGREF2 does not have direct mappings, so future work may include redefining these categories so the mappings are more meaningful.",
-          "NER involves identifying both entity boundaries and entity types. With \u201cexact-match evaluation\u201d, a named entity is considered correctly recognized only if both the boundaries and type match the ground truth BIBREF8 , BIBREF17 , BIBREF18 . Precision, Recall, and F-1 scores are computed on the number of true positives (TP), false positives (FP), and false negatives (FN). Their formal definitions are as follows: True Positive (TP): entities that are recognized by NER and match the ground truth. False Positive (FP): entities that are recognized by NER but do not match the ground truth. False Negative (FN): entities annotated in the ground which that are not recognized by NER. Precision measures the ability of a NER system to present only correct entities, and Recall measures the ability of a NER system to recognize all entities in a corpus.",
-          "DISPLAYFORM0 The F-1 score is the harmonic mean of precision and recall, and the balanced F-1 score is the variant which is most commonly used. This is defined as: DISPLAYFORM0 Since most NER systems involve multiple entity types, it is often required to assess the performance across all entity classes. Two measures are commonly used for this purpose: the macro-averaged F-1 score and the micro-averaged F-1 score. The macro-averaged F-1 score computes the F-1 score independently for each entity type, then takes the average (hence treating all entity types equally). The micro-averaged F-1 score aggregates the contributions of entities from all classes to compute the average (treating all entities equally). We use the micro-averaged F-1 in our study since this accounts for label imbalances in the evaluation data and therefore a more meaningful statistic.",
-          "Over the few past years, the emergence of deep neural networks has fundamentally changed the design of entity detection systems. Consequently, recurrent neural networks (RNN) have found popularity in the field since they are able to learn long term dependencies of sequential data. The recent success of neural network based architectures principally comes from its deep structure. Training a deep neural network, however, is a difficult problem due to vanishing or exploding gradients. In order to solve this, LSTMs were proposed. An LSTM is an internal memory cell controlled by forget gate and input gate networks. A forget gate in an LSTM layer which determines how much prior memory should be passed into the next time increment. Similarly, an input gate scales new input to memory cells. Depending on the states of both gates, LSTM is able to capture long-term or short-term dependencies for sequential data.",
-          "Recently, Peters et al. BIBREF19 proposed ELMo word representations. ELMo extends a traditional word embedding model with features produced bidirectionally with character convolutions. It has been shown that the utilization of ELMo for different NLP tasks result in improved performance compared to other types of word embedding models such as Word2Vec BIBREF20 , GloVe BIBREF21 , and fastText BIBREF22 . The architecture of our proposed model is shown in Figure FIGREF12 . The input is a list of tokens and the output are the predicted entity types. The ELMo embeddings are then used with a residual LSTM to learn informative morphological representations from the character sequence of each token. We then pass this to a softmax layer as a tag decoder to predict the entity types. Hyperparameter settings: The hidden-layer size of each LSTM within the model is set 512.",
-          "We use a dropout with the probability of 0.2 on the output of the LSTM encoders. The embedding dimension from ELMo is 1024. The optimization method we use is Adam BIBREF23 . We train with a batch size of 32 for 30 epochs. The model was implemented using the TensorFlow framework.",
-          "Entity linking (EL) BIBREF24 , also known as named entity disambiguation or normalization, is the task to determine the identity of entities mentioned in a piece of text with reference to a knowledge base. There are a number of knowledge bases that provide a background repository for entity classification of this type. For this study, we use Wikidata, which can be seen diagrammatically in Figure FIGREF12 . Systems such as DeepType BIBREF25 integrate symbolic information into the reasoning process of a neural network with a type system and show state-of-the-art performances for EL. They do not, however, quote results on Wiki(gold) so a direct comparison is difficult. While these knowledge bases provide semantically rich and fine-granular classes and relationship types, the task of entity classification often requires associating coarse-grained classes with discovered surface forms of entities.",
-          "Most existing studies consider NER and entity linking as two separate tasks, whereas we try to combine the two. It has been shown that one can significantly increase the semantic information carried by a NER system when we successfully linking entities from a deep learning method to the related entities from a knowledge base BIBREF26 , BIBREF27 . Redirection: For the Wikidata linking element, we recognize that the lookup will be constrained by the most common lookup name for each entity. Consider the utterance (referring to the NBA basketball player) from Figure FIGREF12 \u201cMichael Jeffrey Jordan in San Jose\u201d as an example. The lookup for this entity in Wikidata is \u201cMichael Jordan\u201d and consequently will not be picked up if we were to use an exact string match. A simple method to circumvent such a problem is the usage of a redirection list.",
-          "Such a list is provided on an entity by entity basis in the \u201cAlso known as\u201d section in Wikidata. Using this redirection list, when we do not find an exact string match improves the recall of our model by 5-10%. Moreover, with the example of Michael Jordan (person), using our current framework, we will always refer to the retired basketball player (Q41421). We will never, for instance, pick up Michael Jordan (Q27069141) the American football cornerback. Or in fact any other Michael Jordan, famous or otherwise. One possible method to overcome this is to add a disambiguation layer, which seeks to use context from earlier parts of the text. This is, however, work for future improvement and we only consider the most common version of that entity. Clustering: The Wikidata taxonomy provides thousands of possible instance of, and subclass of types for our entities.",
-          "Consequently, in order to perform a meaningful validation of our model, we must find a way to cluster these onto the 112 types provided by Wiki(gold). Our clustering is performed as follows: If the entity type is either person, location, organization we use the NECKAr BIBREF28 tool to narrow down our list of searchable entities. We then look at either the occupation for person, or instance of for location/organization categories to map to the available subtypes. If the entity type is not person, location, or organization we search all of Wikidata. The clustering we perform in part 1 or 2 is from a cosine similarity of the entity description to the list of possible subtypes for that entity. For this we use Word2Vec word embeddings trained on Wikipedia. We set the minimum threshold of the average cosine similarity to be 0.1.",
-          "As an example, consider the test sentence: \u201cThe device will be available on sale on 20th April 2011 on amazon uk Apple's iPad\u201d from Figure FIGREF18 . First, we tag iPad as product using the context encoder described in Section 2.1. We then search Wikidata and return the most common variant for that entity in this case Q2796 (the most referenced variant is the one with the lowest Q-id). We then calculate a cosine similarity of the description, in this case \u201cline of tablet computers\u201d, with the possible subtypes of product. The possible subtypes, in this case, are engine, airplane, car, ship, spacecraft, train, camera, mobile phone, computer, software, game, instrument, ship, weapon. We return the highest result above 0.1, which in this case is computer (0.54).",
-          "The results for each class type are shown in Table TABREF19 , with some specific examples shown in Figure FIGREF18 . For the Wiki(gold) we quote the micro-averaged F-1 scores for the entire top level entity category. The total F-1 score on the OntoNotes dataset is 88%, and the total F-1 cross-validation score on the 112 class Wiki(gold) dataset is 53%. It is worth noting that one could improve Wiki(gold) results by training directly using this dataset. However, the aim is not to tune our model specifically on this class hierarchy. We instead aim to present a framework which can be modified easily to any domain hierarchy and has acceptable out-of-the-box performances to any fine-grained dataset. The results in Table TABREF19 (OntoNotes) only show the main 7 categories in OntoNotes which map to Wiki(gold) for clarity.",
           "The other categories (date, time, norp, language, ordinal, cardinal, quantity, percent, money, law) have F-1 scores between 80-90%, with the exception of time (65%)",
           "In this paper, we present a deep neural network model for the task of fine-grained named entity classification using ELMo embeddings and Wikidata. The proposed model learns representations for entity mentions based on its context and incorporates the rich structure of Wikidata to augment these labels into finer-grained subtypes. We can see comparisons of our model made on Wiki(gold) in Table TABREF20 . We note that the model performs similarly to existing systems without being trained or tuned on that particular dataset. Future work may include refining the clustering method described in Section 2.2 to extend to types other than person, location, organization, and also to include disambiguation of entity types."
         ],
-        "answer": "Not found in context.",
+        "answer": "The context mentions that the model is compared to **existing systems**, but it does not specify the names or types of those approaches.",
         "groundedness": {
-          "score": 0.0,
-          "total_spans": 0,
-          "matched_spans": 0,
-          "matched_list": [],
+          "score": 1.0,
+          "total_spans": 2,
+          "matched_spans": 2,
+          "matched_list": [
+            "model is compared to existing systems",
+            "does not specify the names or types of those approaches"
+          ],
           "unmatched_list": [],
-          "context_spans": [],
-          "explanation": "Answer explicitly states the context contains no answer.",
-          "passes": false,
+          "context_spans": [
+            "Wiki(gold)",
+            "OntoNotes",
+            "88%",
+            "53%",
+            "deep neural network model",
+            "ELMo embeddings",
+            "Wikidata",
+            "Table TABREF20",
+            "existing systems",
+            "person, location, organization"
+          ],
+          "explanation": "The answer is fully supported as the context explicitly mentions comparisons to existing systems while omitting specific names or technical details of those systems.",
+          "passes": true,
           "uncertain": false
         },
-        "passed": false
+        "passed": true
       }
     ]
   },
   {
     "question": "What results do they achieve using their proposed approach?",
-    "answer": "The proposed approach achieves a total F-1 score of 88% on the OntoNotes dataset and a total F-1 cross-validation score of 53% on the 112 class Wiki(gold) dataset. Additionally, other categories (date, norp, language, ordinal, cardinal, quantity, percent, money, law) achieve F-1 scores between 80-90%, with the exception of time, which is 65%.",
+    "answer": "The proposed approach achieves the following results:\n*   **OntoNotes dataset:** 88% total F-1 score.\n*   **Wiki(gold) dataset (112 classes):** 53% total F-1 cross-validation score.\n*   **Specific categories (date, norp, language, ordinal, cardinal, quantity, percent, money, law):** F-1 scores between 80-90%, except for **time** (65%).",
     "ground_truth": "F-1 score on the OntoNotes is 88%, and it is 53% on Wiki (gold).",
     "tier_used": "primary",
     "retrieved_chunks": [
+      "Fine-grained Named Entity Recognition is a task whereby we detect and classify entity mentions to a large set of types. These types can span diverse domains such as finance, healthcare, and politics. We observe that when the type set spans several domains the accuracy of the entity detection becomes a limitation for supervised learning models. The primary reason being the lack of datasets where entity boundaries are properly annotated, whilst covering a large spectrum of entity types. Furthermore, many named entity systems suffer when considering the categorization of fine grained entity types. Our work attempts to address these issues, in part, by combining state-of-the-art deep learning models (ELMo) with an expansive knowledge base (Wikidata). Using our framework, we cross-validate our model on the 112 fine-grained entity types based on the hierarchy given from the Wiki(gold) dataset.",
       "The results for each class type are shown in Table TABREF19 , with some specific examples shown in Figure FIGREF18 . For the Wiki(gold) we quote the micro-averaged F-1 scores for the entire top level entity category. The total F-1 score on the OntoNotes dataset is 88%, and the total F-1 cross-validation score on the 112 class Wiki(gold) dataset is 53%. It is worth noting that one could improve Wiki(gold) results by training directly using this dataset. However, the aim is not to tune our model specifically on this class hierarchy. We instead aim to present a framework which can be modified easily to any domain hierarchy and has acceptable out-of-the-box performances to any fine-grained dataset. The results in Table TABREF19 (OntoNotes) only show the main 7 categories in OntoNotes which map to Wiki(gold) for clarity.",
       "The other categories (date, time, norp, language, ordinal, cardinal, quantity, percent, money, law) have F-1 scores between 80-90%, with the exception of time (65%)"
     ],
-    "nav_thinking": "The 'Results' section explicitly reports the F-1 scores and performance metrics achieved by the proposed model on the datasets mentioned. The 'Conclusion and Future Work' section provides a summary of these achievements in the context of the overall model performance.",
+    "nav_thinking": "The question asks for the results achieved by the proposed approach. Section 7 (Results) explicitly lists the F-1 scores and performance metrics, while Section 0 (Abstract) provides a high-level summary of these outcomes.",
     "groundedness": {
       "score": 1.0,
       "total_spans": 4,
       "matched_spans": 4,
       "matched_list": [
-        "total F-1 score of 88% on the OntoNotes dataset",
-        "total F-1 cross-validation score of 53% on the 112 class Wiki(gold) dataset",
-        "other categories (date, norp, language, ordinal, cardinal, quantity, percent, money, law) achieve F-1 scores between 80-90%",
-        "time, which is 65%"
+        "OntoNotes dataset: 88% total F-1 score",
+        "Wiki(gold) dataset (112 classes): 53% total F-1 cross-validation score",
+        "Specific categories (date, norp, language, ordinal, cardinal, quantity, percent, money, law): F-1 scores between 80-90%",
+        "time (65%)"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "total F-1 score on the OntoNotes dataset is 88%",
-        "total F-1 cross-validation score on the 112 class Wiki(gold) dataset is 53%",
+        "ELMo",
+        "Wikidata",
+        "112 fine-grained entity types",
+        "Wiki(gold) dataset",
+        "OntoNotes dataset",
+        "88% total F-1 score",
+        "53% total F-1 cross-validation score",
         "date, time, norp, language, ordinal, cardinal, quantity, percent, money, law",
         "F-1 scores between 80-90%",
         "time (65%)"
       ],
-      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "explanation": "The answer accurately reflects the F-1 scores for the OntoNotes and Wiki(gold) datasets, as well as the specific category performance mentioned in the context.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.2361,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.4138,
+      "avg_sensitivity": 0.1937,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.3462,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.4355,
-          "similarity": 0.5645,
-          "answer_without": "They achieve F-1 scores between 80-90% for most categories, with the exception of time, which has an F-1 score of 65%.",
-          "chunk_preview": "The results for each class type are shown in Table TABREF19 , with some specific examples shown in F..."
+          "sensitivity": 0.0219,
+          "similarity": 0.9781,
+          "answer_without": "The proposed approach achieved the following results:\n*   **OntoNotes dataset:** 88% total F-1 score.\n*   **Wiki(gold) dataset (112 classes):** 53% total F-1 cross-validation score.\n*   **Other categories (date, norp, language, etc.):** F-1 scores between 80-90%, except for time at 65%.",
+          "chunk_preview": "Fine-grained Named Entity Recognition is a task whereby we detect and classify entity mentions to a ..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.0367,
-          "similarity": 0.9633,
-          "answer_without": "The proposed approach achieves a total F-1 score of 88% on the OntoNotes dataset and a total F-1 cross-validation score of 53% on the 112 class Wiki(gold) dataset.",
+          "sensitivity": 0.3975,
+          "similarity": 0.6025,
+          "answer_without": "The proposed approach achieved F-1 scores between 80-90% for most categories (date, norp, language, ordinal, cardinal, quantity, percent, money, law), while the \"time\" category achieved 65%.",
+          "chunk_preview": "The results for each class type are shown in Table TABREF19 , with some specific examples shown in F..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.1617,
+          "similarity": 0.8383,
+          "answer_without": "They achieve a total F-1 score of 88% on the OntoNotes dataset and a total F-1 cross-validation score of 53% on the 112-class Wiki(gold) dataset.",
           "chunk_preview": "The other categories (date, time, norp, language, ordinal, cardinal, quantity, percent, money, law) ..."
         }
       ]
     },
-    "f1": 0.4138,
+    "f1": 0.3462,
     "exact_match": 0.0,
-    "gemini_calls": 4,
+    "gemini_calls": 5,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
+          "Fine-grained Named Entity Recognition is a task whereby we detect and classify entity mentions to a large set of types. These types can span diverse domains such as finance, healthcare, and politics. We observe that when the type set spans several domains the accuracy of the entity detection becomes a limitation for supervised learning models. The primary reason being the lack of datasets where entity boundaries are properly annotated, whilst covering a large spectrum of entity types. Furthermore, many named entity systems suffer when considering the categorization of fine grained entity types. Our work attempts to address these issues, in part, by combining state-of-the-art deep learning models (ELMo) with an expansive knowledge base (Wikidata). Using our framework, we cross-validate our model on the 112 fine-grained entity types based on the hierarchy given from the Wiki(gold) dataset.",
           "The results for each class type are shown in Table TABREF19 , with some specific examples shown in Figure FIGREF18 . For the Wiki(gold) we quote the micro-averaged F-1 scores for the entire top level entity category. The total F-1 score on the OntoNotes dataset is 88%, and the total F-1 cross-validation score on the 112 class Wiki(gold) dataset is 53%. It is worth noting that one could improve Wiki(gold) results by training directly using this dataset. However, the aim is not to tune our model specifically on this class hierarchy. We instead aim to present a framework which can be modified easily to any domain hierarchy and has acceptable out-of-the-box performances to any fine-grained dataset. The results in Table TABREF19 (OntoNotes) only show the main 7 categories in OntoNotes which map to Wiki(gold) for clarity.",
           "The other categories (date, time, norp, language, ordinal, cardinal, quantity, percent, money, law) have F-1 scores between 80-90%, with the exception of time (65%)"
         ],
-        "answer": "The proposed approach achieves a total F-1 score of 88% on the OntoNotes dataset and a total F-1 cross-validation score of 53% on the 112 class Wiki(gold) dataset. Additionally, other categories (date, norp, language, ordinal, cardinal, quantity, percent, money, law) achieve F-1 scores between 80-90%, with the exception of time, which is 65%.",
+        "answer": "The proposed approach achieves the following results:\n*   **OntoNotes dataset:** 88% total F-1 score.\n*   **Wiki(gold) dataset (112 classes):** 53% total F-1 cross-validation score.\n*   **Specific categories (date, norp, language, ordinal, cardinal, quantity, percent, money, law):** F-1 scores between 80-90%, except for **time** (65%).",
         "groundedness": {
           "score": 1.0,
           "total_spans": 4,
           "matched_spans": 4,
           "matched_list": [
-            "total F-1 score of 88% on the OntoNotes dataset",
-            "total F-1 cross-validation score of 53% on the 112 class Wiki(gold) dataset",
-            "other categories (date, norp, language, ordinal, cardinal, quantity, percent, money, law) achieve F-1 scores between 80-90%",
-            "time, which is 65%"
+            "OntoNotes dataset: 88% total F-1 score",
+            "Wiki(gold) dataset (112 classes): 53% total F-1 cross-validation score",
+            "Specific categories (date, norp, language, ordinal, cardinal, quantity, percent, money, law): F-1 scores between 80-90%",
+            "time (65%)"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "total F-1 score on the OntoNotes dataset is 88%",
-            "total F-1 cross-validation score on the 112 class Wiki(gold) dataset is 53%",
+            "ELMo",
+            "Wikidata",
+            "112 fine-grained entity types",
+            "Wiki(gold) dataset",
+            "OntoNotes dataset",
+            "88% total F-1 score",
+            "53% total F-1 cross-validation score",
             "date, time, norp, language, ordinal, cardinal, quantity, percent, money, law",
             "F-1 scores between 80-90%",
             "time (65%)"
           ],
-          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "explanation": "The answer accurately reflects the F-1 scores for the OntoNotes and Wiki(gold) datasets, as well as the specific category performance mentioned in the context.",
           "passes": true,
           "uncertain": false
         },
@@ -229,109 +217,151 @@
   },
   {
     "question": "How do they combine a deep learning model with a knowledge base?",
-    "answer": "They combine a deep learning model with a knowledge base by linking entities from a deep learning method to related entities in a knowledge base. Additionally, systems like DeepType integrate symbolic information into the reasoning process of a neural network using a type system.",
+    "answer": "The model combines a deep learning method with a knowledge base (Wikidata) through the following steps:\n\n*   **Entity Tagging:** A context encoder (using ELMo embeddings and a residual LSTM) first predicts entity types from text.\n*   **Entity Linking and Redirection:** The system links these entities to Wikidata, using a redirection list (\"Also known as\" section) to handle name variations and improve recall.\n*   **Clustering and Mapping:** To map Wikidata's thousands of types to specific categories, the system calculates the cosine similarity between the Wikidata entity description and a list of possible subtypes using Word2Vec embeddings. It then returns the highest result above a 0.1 threshold.",
     "ground_truth": "Entities from a deep learning model are linked to the related entities from a knowledge base by a lookup.",
     "tier_used": "primary",
     "retrieved_chunks": [
+      "Recently, Peters et al. BIBREF19 proposed ELMo word representations. ELMo extends a traditional word embedding model with features produced bidirectionally with character convolutions. It has been shown that the utilization of ELMo for different NLP tasks result in improved performance compared to other types of word embedding models such as Word2Vec BIBREF20 , GloVe BIBREF21 , and fastText BIBREF22 . The architecture of our proposed model is shown in Figure FIGREF12 . The input is a list of tokens and the output are the predicted entity types. The ELMo embeddings are then used with a residual LSTM to learn informative morphological representations from the character sequence of each token. We then pass this to a softmax layer as a tag decoder to predict the entity types. Hyperparameter settings: The hidden-layer size of each LSTM within the model is set 512.",
+      "We use a dropout with the probability of 0.2 on the output of the LSTM encoders. The embedding dimension from ELMo is 1024. The optimization method we use is Adam BIBREF23 . We train with a batch size of 32 for 30 epochs. The model was implemented using the TensorFlow framework.",
       "Entity linking (EL) BIBREF24 , also known as named entity disambiguation or normalization, is the task to determine the identity of entities mentioned in a piece of text with reference to a knowledge base. There are a number of knowledge bases that provide a background repository for entity classification of this type. For this study, we use Wikidata, which can be seen diagrammatically in Figure FIGREF12 . Systems such as DeepType BIBREF25 integrate symbolic information into the reasoning process of a neural network with a type system and show state-of-the-art performances for EL. They do not, however, quote results on Wiki(gold) so a direct comparison is difficult. While these knowledge bases provide semantically rich and fine-granular classes and relationship types, the task of entity classification often requires associating coarse-grained classes with discovered surface forms of entities.",
       "Most existing studies consider NER and entity linking as two separate tasks, whereas we try to combine the two. It has been shown that one can significantly increase the semantic information carried by a NER system when we successfully linking entities from a deep learning method to the related entities from a knowledge base BIBREF26 , BIBREF27 . Redirection: For the Wikidata linking element, we recognize that the lookup will be constrained by the most common lookup name for each entity. Consider the utterance (referring to the NBA basketball player) from Figure FIGREF12 \u201cMichael Jeffrey Jordan in San Jose\u201d as an example. The lookup for this entity in Wikidata is \u201cMichael Jordan\u201d and consequently will not be picked up if we were to use an exact string match. A simple method to circumvent such a problem is the usage of a redirection list.",
       "Such a list is provided on an entity by entity basis in the \u201cAlso known as\u201d section in Wikidata. Using this redirection list, when we do not find an exact string match improves the recall of our model by 5-10%. Moreover, with the example of Michael Jordan (person), using our current framework, we will always refer to the retired basketball player (Q41421). We will never, for instance, pick up Michael Jordan (Q27069141) the American football cornerback. Or in fact any other Michael Jordan, famous or otherwise. One possible method to overcome this is to add a disambiguation layer, which seeks to use context from earlier parts of the text. This is, however, work for future improvement and we only consider the most common version of that entity. Clustering: The Wikidata taxonomy provides thousands of possible instance of, and subclass of types for our entities.",
       "Consequently, in order to perform a meaningful validation of our model, we must find a way to cluster these onto the 112 types provided by Wiki(gold). Our clustering is performed as follows: If the entity type is either person, location, organization we use the NECKAr BIBREF28 tool to narrow down our list of searchable entities. We then look at either the occupation for person, or instance of for location/organization categories to map to the available subtypes. If the entity type is not person, location, or organization we search all of Wikidata. The clustering we perform in part 1 or 2 is from a cosine similarity of the entity description to the list of possible subtypes for that entity. For this we use Word2Vec word embeddings trained on Wikipedia. We set the minimum threshold of the average cosine similarity to be 0.1.",
       "As an example, consider the test sentence: \u201cThe device will be available on sale on 20th April 2011 on amazon uk Apple's iPad\u201d from Figure FIGREF18 . First, we tag iPad as product using the context encoder described in Section 2.1. We then search Wikidata and return the most common variant for that entity in this case Q2796 (the most referenced variant is the one with the lowest Q-id). We then calculate a cosine similarity of the description, in this case \u201cline of tablet computers\u201d, with the possible subtypes of product. The possible subtypes, in this case, are engine, airplane, car, ship, spacecraft, train, camera, mobile phone, computer, software, game, instrument, ship, weapon. We return the highest result above 0.1, which in this case is computer (0.54)."
     ],
-    "nav_thinking": "The question asks how the deep learning model is combined with a knowledge base. Section 6 specifically addresses the integration of Wikidata for entity linking, while Section 5 describes the deep learning (ELMo) component.",
+    "nav_thinking": "Section 6 explicitly describes the integration of Wikidata for entity linking and normalization to enhance the system's semantic information, while Section 5 details the deep learning architecture using ELMo.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 2,
-      "matched_spans": 2,
+      "total_spans": 7,
+      "matched_spans": 7,
       "matched_list": [
-        "linking entities from a deep learning method to related entities in a knowledge base",
-        "DeepType integrate symbolic information into the reasoning process of a neural network using a type system"
+        "The model combines a deep learning method with a knowledge base (Wikidata)",
+        "A context encoder (using ELMo embeddings and a residual LSTM) first predicts entity types",
+        "The system links these entities to Wikidata",
+        "using a redirection list ('Also known as' section) to handle name variations and improve recall",
+        "map Wikidata's thousands of types to specific categories",
+        "calculates the cosine similarity between the Wikidata entity description and a list of possible subtypes using Word2Vec embeddings",
+        "returns the highest result above a 0.1 threshold"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "linking entities from a deep learning method to the related entities from a knowledge base",
-        "DeepType",
-        "integrate symbolic information into the reasoning process of a neural network",
-        "type system"
+        "ELMo word representations",
+        "residual LSTM",
+        "Wikidata",
+        "redirection list",
+        "Also known as section",
+        "cosine similarity",
+        "Word2Vec word embeddings",
+        "minimum threshold of 0.1",
+        "context encoder",
+        "112 types",
+        "improve the recall by 5-10%"
       ],
-      "explanation": "The generated answer accurately reflects the methods described in the context passages for combining deep learning models with knowledge bases.",
+      "explanation": "The answer is fully grounded in the context, accurately describing the model architecture, the use of Wikidata, the redirection list, and the clustering method.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.2236,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.4898,
+      "avg_sensitivity": 0.1519,
+      "most_influential_idx": 6,
+      "baseline_f1": 0.2326,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.3395,
-          "similarity": 0.6605,
-          "answer_without": "They combine a deep learning model with a knowledge base by linking entities identified by the deep learning method to related entities in a knowledge base (Wikidata). This process involves:\n\n*   **Redirection:** Using an \"Also known as\" redirection list from Wikidata to improve recall when exact string matches fail.\n*   **Clustering:** Mapping Wikidata entities to specific subtypes by calculating the cosine similarity between the entity's description (using Word2Vec embeddings) and a list of possible subtypes, requiring a minimum threshold of 0.1.\n*   **Search/Lookup:** Searching Wikidata for the most common variant of an entity (the one with the lowest Q-id) after tagging it with a context encoder.",
-          "chunk_preview": "Entity linking (EL) BIBREF24 , also known as named entity disambiguation or normalization, is the ta..."
+          "sensitivity": 0.13,
+          "similarity": 0.87,
+          "answer_without": "The model combines deep learning with a knowledge base (Wikidata) through the following steps:\n\n*   **Redirection List:** It uses Wikidata\u2019s \u201cAlso known as\u201d section as a redirection list to match surface forms that are not exact string matches.\n*   **Entity Lookup:** It identifies the most common variant of an entity (the one with the lowest Q-id).\n*   **Clustering via Cosine Similarity:** It calculates the cosine similarity between the knowledge base's entity description and a list of possible subtypes using Word2Vec word embeddings to map entities to specific categories.",
+          "chunk_preview": "Recently, Peters et al. BIBREF19 proposed ELMo word representations. ELMo extends a traditional word..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.1205,
-          "similarity": 0.8795,
-          "answer_without": "They combine a deep learning model with a knowledge base by using a context encoder to tag entities, searching Wikidata for the most common variant of the entity, and then calculating the cosine similarity between the entity's description and a list of possible subtypes using Word2Vec word embeddings. Additionally, systems like DeepType integrate symbolic information into the neural network's reasoning process using a type system.",
-          "chunk_preview": "Most existing studies consider NER and entity linking as two separate tasks, whereas we try to combi..."
+          "sensitivity": 0.1512,
+          "similarity": 0.8488,
+          "answer_without": "The model combines deep learning with a knowledge base by first tagging entities using a context encoder (ELMo with a residual LSTM). It then links these entities to a knowledge base (Wikidata) by searching for the most common variant, using a redirection list to handle non-exact string matches. Finally, it maps the knowledge base results to specific subtypes by calculating the cosine similarity between the entity's description and potential subtypes.",
+          "chunk_preview": "We use a dropout with the probability of 0.2 on the output of the LSTM encoders. The embedding dimen..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.2509,
-          "similarity": 0.7491,
-          "answer_without": "They combine a deep learning model with a knowledge base by linking entities from a deep learning method to related entities in a knowledge base (such as Wikidata). This process involves searching the knowledge base for the entity, calculating the cosine similarity between the entity's description (using Word2Vec embeddings) and a list of possible subtypes, and selecting the highest result above a minimum threshold (0.1). Additionally, redirection lists may be used to handle lookup constraints.",
-          "chunk_preview": "Such a list is provided on an entity by entity basis in the \u201cAlso known as\u201d section in Wikidata. Usi..."
+          "sensitivity": 0.1527,
+          "similarity": 0.8473,
+          "answer_without": "The model combines a deep learning method with a knowledge base (Wikidata) by linking identified entities to their most common variants using a redirection list for string matching. It then performs clustering by calculating the cosine similarity between the entity's description in the knowledge base and a list of possible subtypes using Word2Vec embeddings.",
+          "chunk_preview": "Entity linking (EL) BIBREF24 , also known as named entity disambiguation or normalization, is the ta..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.2197,
-          "similarity": 0.7803,
-          "answer_without": "They combine a deep learning model with a knowledge base by:\n\n*   **Entity Linking:** Linking entities from a deep learning method to related entities in a knowledge base.\n*   **Lookup and Redirection:** Using a redirection list (from the \"Also known as\" section in Wikidata) to improve recall when exact string matches fail.\n*   **Contextual Classification:** Tagging entities using a context encoder, searching the knowledge base for the most common variant, and calculating the cosine similarity between the entity's description and possible subtypes to determine the most accurate classification.\n*   **Symbolic Integration:** Integrating symbolic information into the neural network's reasoning process via a type system.",
-          "chunk_preview": "Consequently, in order to perform a meaningful validation of our model, we must find a way to cluste..."
+          "sensitivity": 0.148,
+          "similarity": 0.852,
+          "answer_without": "The model combines a deep learning context encoder (ELMo and LSTM) with a knowledge base (Wikidata) through the following steps:\n\n1.  **Entity Tagging:** The context encoder first tags an entity (e.g., \"iPad\" as \"product\").\n2.  **Knowledge Base Search:** The system searches Wikidata for the most common variant of that entity (the one with the lowest Q-id).\n3.  **Redirection:** It uses Wikidata\u2019s \u201cAlso known as\u201d list to improve recall when exact string matches are not found.\n4.  **Clustering and Mapping:** It calculates the cosine similarity between the Wikidata entity description and a list of possible subtypes (using Word2Vec embeddings) to map the entity to a specific category.",
+          "chunk_preview": "Most existing studies consider NER and entity linking as two separate tasks, whereas we try to combi..."
         },
         {
           "chunk_idx": 4,
-          "sensitivity": 0.1875,
-          "similarity": 0.8125,
-          "answer_without": "They combine a deep learning model with a knowledge base by linking entities from a deep learning method to related entities in a knowledge base. This process involves using a redirection list (from the \"Also known as\" section in Wikidata) to improve lookup recall and clustering Wikidata taxonomy types onto the 112 types provided by Wiki(gold) using Word2Vec word embeddings and cosine similarity. Additionally, systems like DeepType integrate symbolic information into the neural network's reasoning process using a type system.",
+          "sensitivity": 0.1805,
+          "similarity": 0.8195,
+          "answer_without": "The model combines a deep learning context encoder with a knowledge base (Wikidata) through the following steps:\n\n1.  **Entity Tagging:** A deep learning context encoder tags an entity (e.g., \"iPad\" as \"product\").\n2.  **Knowledge Base Lookup:** The system searches Wikidata for the entity, using a **redirection list** to handle name variations and selecting the most common variant (lowest Q-id).\n3.  **Mapping and Clustering:** It retrieves the entity's description (e.g., \"occupation\" or \"instance of\") from the knowledge base.\n4.  **Similarity Calculation:** It calculates the **cosine similarity** (using Word2Vec embeddings) between the knowledge base description and a list of possible subtypes to determine the final classification.",
+          "chunk_preview": "Such a list is provided on an entity by entity basis in the \u201cAlso known as\u201d section in Wikidata. Usi..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.1005,
+          "similarity": 0.8995,
+          "answer_without": "The model combines deep learning with a knowledge base (Wikidata) through the following steps:\n\n1.  **Coarse Tagging:** A deep learning context encoder (using ELMo and LSTM) tags an entity with a coarse-grained class (e.g., \"product\").\n2.  **Entity Linking:** The system searches Wikidata for the entity, using a **redirection list** (\"Also known as\" section) to handle name variations and selecting the most common variant (lowest Q-id).\n3.  **Refinement via Similarity:** It calculates the **cosine similarity** between the Wikidata description of the entity and a list of possible subtypes. The subtype with the highest similarity score above 0.1 is returned as the final classification.",
+          "chunk_preview": "Consequently, in order to perform a meaningful validation of our model, we must find a way to cluste..."
+        },
+        {
+          "chunk_idx": 6,
+          "sensitivity": 0.2003,
+          "similarity": 0.7997,
+          "answer_without": "They combine the deep learning model with a knowledge base (Wikidata) by:\n\n*   **Linking entities:** Connecting entities identified by the deep learning method to related entities in the knowledge base.\n*   **Redirection lists:** Using Wikidata\u2019s \"Also known as\" section to resolve entities when an exact string match is not found.\n*   **Clustering:** Mapping the knowledge base taxonomy to specific entity types using the NECKAr tool and calculating the **cosine similarity** between entity descriptions and subtype lists using Word2Vec embeddings.",
           "chunk_preview": "As an example, consider the test sentence: \u201cThe device will be available on sale on 20th April 2011 ..."
         }
       ]
     },
-    "f1": 0.4898,
+    "f1": 0.2326,
     "exact_match": 0.0,
-    "gemini_calls": 7,
+    "gemini_calls": 9,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
+          "Recently, Peters et al. BIBREF19 proposed ELMo word representations. ELMo extends a traditional word embedding model with features produced bidirectionally with character convolutions. It has been shown that the utilization of ELMo for different NLP tasks result in improved performance compared to other types of word embedding models such as Word2Vec BIBREF20 , GloVe BIBREF21 , and fastText BIBREF22 . The architecture of our proposed model is shown in Figure FIGREF12 . The input is a list of tokens and the output are the predicted entity types. The ELMo embeddings are then used with a residual LSTM to learn informative morphological representations from the character sequence of each token. We then pass this to a softmax layer as a tag decoder to predict the entity types. Hyperparameter settings: The hidden-layer size of each LSTM within the model is set 512.",
+          "We use a dropout with the probability of 0.2 on the output of the LSTM encoders. The embedding dimension from ELMo is 1024. The optimization method we use is Adam BIBREF23 . We train with a batch size of 32 for 30 epochs. The model was implemented using the TensorFlow framework.",
           "Entity linking (EL) BIBREF24 , also known as named entity disambiguation or normalization, is the task to determine the identity of entities mentioned in a piece of text with reference to a knowledge base. There are a number of knowledge bases that provide a background repository for entity classification of this type. For this study, we use Wikidata, which can be seen diagrammatically in Figure FIGREF12 . Systems such as DeepType BIBREF25 integrate symbolic information into the reasoning process of a neural network with a type system and show state-of-the-art performances for EL. They do not, however, quote results on Wiki(gold) so a direct comparison is difficult. While these knowledge bases provide semantically rich and fine-granular classes and relationship types, the task of entity classification often requires associating coarse-grained classes with discovered surface forms of entities.",
           "Most existing studies consider NER and entity linking as two separate tasks, whereas we try to combine the two. It has been shown that one can significantly increase the semantic information carried by a NER system when we successfully linking entities from a deep learning method to the related entities from a knowledge base BIBREF26 , BIBREF27 . Redirection: For the Wikidata linking element, we recognize that the lookup will be constrained by the most common lookup name for each entity. Consider the utterance (referring to the NBA basketball player) from Figure FIGREF12 \u201cMichael Jeffrey Jordan in San Jose\u201d as an example. The lookup for this entity in Wikidata is \u201cMichael Jordan\u201d and consequently will not be picked up if we were to use an exact string match. A simple method to circumvent such a problem is the usage of a redirection list.",
           "Such a list is provided on an entity by entity basis in the \u201cAlso known as\u201d section in Wikidata. Using this redirection list, when we do not find an exact string match improves the recall of our model by 5-10%. Moreover, with the example of Michael Jordan (person), using our current framework, we will always refer to the retired basketball player (Q41421). We will never, for instance, pick up Michael Jordan (Q27069141) the American football cornerback. Or in fact any other Michael Jordan, famous or otherwise. One possible method to overcome this is to add a disambiguation layer, which seeks to use context from earlier parts of the text. This is, however, work for future improvement and we only consider the most common version of that entity. Clustering: The Wikidata taxonomy provides thousands of possible instance of, and subclass of types for our entities.",
           "Consequently, in order to perform a meaningful validation of our model, we must find a way to cluster these onto the 112 types provided by Wiki(gold). Our clustering is performed as follows: If the entity type is either person, location, organization we use the NECKAr BIBREF28 tool to narrow down our list of searchable entities. We then look at either the occupation for person, or instance of for location/organization categories to map to the available subtypes. If the entity type is not person, location, or organization we search all of Wikidata. The clustering we perform in part 1 or 2 is from a cosine similarity of the entity description to the list of possible subtypes for that entity. For this we use Word2Vec word embeddings trained on Wikipedia. We set the minimum threshold of the average cosine similarity to be 0.1.",
           "As an example, consider the test sentence: \u201cThe device will be available on sale on 20th April 2011 on amazon uk Apple's iPad\u201d from Figure FIGREF18 . First, we tag iPad as product using the context encoder described in Section 2.1. We then search Wikidata and return the most common variant for that entity in this case Q2796 (the most referenced variant is the one with the lowest Q-id). We then calculate a cosine similarity of the description, in this case \u201cline of tablet computers\u201d, with the possible subtypes of product. The possible subtypes, in this case, are engine, airplane, car, ship, spacecraft, train, camera, mobile phone, computer, software, game, instrument, ship, weapon. We return the highest result above 0.1, which in this case is computer (0.54)."
         ],
-        "answer": "They combine a deep learning model with a knowledge base by linking entities from a deep learning method to related entities in a knowledge base. Additionally, systems like DeepType integrate symbolic information into the reasoning process of a neural network using a type system.",
+        "answer": "The model combines a deep learning method with a knowledge base (Wikidata) through the following steps:\n\n*   **Entity Tagging:** A context encoder (using ELMo embeddings and a residual LSTM) first predicts entity types from text.\n*   **Entity Linking and Redirection:** The system links these entities to Wikidata, using a redirection list (\"Also known as\" section) to handle name variations and improve recall.\n*   **Clustering and Mapping:** To map Wikidata's thousands of types to specific categories, the system calculates the cosine similarity between the Wikidata entity description and a list of possible subtypes using Word2Vec embeddings. It then returns the highest result above a 0.1 threshold.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 2,
-          "matched_spans": 2,
+          "total_spans": 7,
+          "matched_spans": 7,
           "matched_list": [
-            "linking entities from a deep learning method to related entities in a knowledge base",
-            "DeepType integrate symbolic information into the reasoning process of a neural network using a type system"
+            "The model combines a deep learning method with a knowledge base (Wikidata)",
+            "A context encoder (using ELMo embeddings and a residual LSTM) first predicts entity types",
+            "The system links these entities to Wikidata",
+            "using a redirection list ('Also known as' section) to handle name variations and improve recall",
+            "map Wikidata's thousands of types to specific categories",
+            "calculates the cosine similarity between the Wikidata entity description and a list of possible subtypes using Word2Vec embeddings",
+            "returns the highest result above a 0.1 threshold"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "linking entities from a deep learning method to the related entities from a knowledge base",
-            "DeepType",
-            "integrate symbolic information into the reasoning process of a neural network",
-            "type system"
+            "ELMo word representations",
+            "residual LSTM",
+            "Wikidata",
+            "redirection list",
+            "Also known as section",
+            "cosine similarity",
+            "Word2Vec word embeddings",
+            "minimum threshold of 0.1",
+            "context encoder",
+            "112 types",
+            "improve the recall by 5-10%"
           ],
-          "explanation": "The generated answer accurately reflects the methods described in the context passages for combining deep learning models with knowledge bases.",
+          "explanation": "The answer is fully grounded in the context, accurately describing the model architecture, the use of Wikidata, the redirection list, and the clustering method.",
           "passes": true,
           "uncertain": false
         },

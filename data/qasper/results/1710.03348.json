@@ -1,7 +1,7 @@
 [
   {
     "question": "What useful information does attention capture?",
-    "answer": "For verbs, attention captures relevant information such as auxiliary verbs, adverbs (including negation), subjects, and objects.",
+    "answer": "Attention captures dependency roles and relevant information beyond word alignments. Specifically, for nouns, it captures adjectives and determiners; for verbs, it captures auxiliary verbs, adverbs (including negation), subjects, and objects.",
     "ground_truth": "it captures other information rather than only the translational equivalent in the case of verbs",
     "tier_used": "primary",
     "retrieved_chunks": [
@@ -10,65 +10,71 @@
       "In this paper, we have studied attention in neural machine translation and provided an analysis of the relation between attention and word alignment. We have shown that attention agrees with traditional alignment to a certain extent. However, this differs substantially by attention mechanism and the type of the word being generated. We have shown that attention has different patterns based on the POS tag of the target word. The concentrated pattern of attention and the relatively high correlations for nouns show that training the attention with explicit alignment labels is useful for generating nouns. However, this is not the case for verbs, since the large portion of attention being paid to words other than alignment points, is already capturing other relevant information. Training attention with alignments in this case will force the attention model to forget these useful information.",
       "This explains the mixed results reported when guiding attention to comply with alignments BIBREF9 , BIBREF7 , BIBREF8 ."
     ],
-    "nav_thinking": "Section 11 directly investigates the distribution of attention and its mapping to dependency roles, while Section 12 summarizes the findings regarding what information is captured beyond standard alignments.",
+    "nav_thinking": "Section 11 explicitly details the specific syntactic relationships (like subjects, objects, and auxiliary verbs) that attention captures beyond simple alignment, while Section 12 summarizes these findings as useful syntactic information.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 1,
-      "matched_spans": 1,
+      "total_spans": 4,
+      "matched_spans": 4,
       "matched_list": [
-        "For verbs, attention captures relevant information such as auxiliary verbs, adverbs (including negation), subjects, and objects."
+        "Attention captures dependency roles",
+        "Attention captures relevant information beyond word alignments",
+        "for nouns, it captures adjectives and determiners",
+        "for verbs, it captures auxiliary verbs, adverbs (including negation), subjects, and objects"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "most attended roles when translating to verbs",
-        "auxiliary verbs",
-        "adverbs (including negation)",
-        "subjects",
-        "objects",
-        "attention being paid to words other than alignment points",
-        "capturing other relevant information"
+        "attention distribution over dependency roles",
+        "ParZu parser",
+        "attention probability mass",
+        "alignment points",
+        "most attended roles when translating to nouns include adjectives and determiners",
+        "translating to verbs, it includes auxiliary verbs, adverbs (including negation), subjects, and objects",
+        "attention agrees with traditional alignment",
+        "POS tag of the target word",
+        "capturing other relevant information",
+        "guiding attention to comply with alignments"
       ],
-      "explanation": "The answer accurately reflects the context, which explicitly lists auxiliary verbs, adverbs, subjects, and objects as the roles attended to when translating to verbs, identifying them as relevant information.",
+      "explanation": "The answer is fully supported by the context, which explicitly details how attention is distributed over dependency roles like adjectives, determiners, and auxiliary verbs for specific POS tags.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.1681,
+      "avg_sensitivity": 0.0625,
       "most_influential_idx": 1,
-      "baseline_f1": 0.2069,
+      "baseline_f1": 0.2162,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.1314,
-          "similarity": 0.8686,
-          "answer_without": "Attention captures dependency roles, such as adjectives and determiners when translating to nouns, and auxiliary verbs, adverbs (including negation), subjects, and objects when translating to verbs.",
+          "sensitivity": 0.0281,
+          "similarity": 0.9719,
+          "answer_without": "Attention captures dependency roles and relevant information beyond explicit alignment points. Specifically:\n*   **For nouns:** It captures adjectives and determiners.\n*   **For verbs:** It captures auxiliary verbs, adverbs (including negation), subjects, and objects.",
           "chunk_preview": "To further understand under which conditions attention is paid to words other than the aligned words..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.319,
-          "similarity": 0.681,
-          "answer_without": "The provided context does not specify what the \"other relevant information\" captured by attention is, only that it is relevant for verbs.",
+          "sensitivity": 0.1298,
+          "similarity": 0.8702,
+          "answer_without": "Attention captures **dependency roles** in the source side and **other relevant information** (specifically for verbs) when attention is paid to words other than alignment points.",
           "chunk_preview": "Then we compute how the attention probability mass given to the words other than the alignment point..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.1416,
-          "similarity": 0.8584,
-          "answer_without": "Attention captures dependency roles, specifically adjectives and determiners when translating to nouns, and auxiliary verbs, adverbs (including negation), subjects, and objects when translating to verbs.",
+          "sensitivity": 0.0916,
+          "similarity": 0.9084,
+          "answer_without": "Attention captures dependency roles in the source sentence. Specifically, when translating nouns, it focuses on adjectives and determiners; when translating verbs, it focuses on auxiliary verbs, adverbs (including negation), subjects, and objects.",
           "chunk_preview": "In this paper, we have studied attention in neural machine translation and provided an analysis of t..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.0802,
-          "similarity": 0.9198,
-          "answer_without": "Attention captures relevant information such as dependency roles, including adjectives and determiners for nouns, and auxiliary verbs, adverbs (including negation), subjects, and objects for verbs.",
+          "sensitivity": 0.0005,
+          "similarity": 0.9995,
+          "answer_without": "Attention captures dependency roles and relevant information beyond word alignment. Specifically, for nouns, it captures adjectives and determiners; for verbs, it captures auxiliary verbs, adverbs (including negation), subjects, and objects.",
           "chunk_preview": "This explains the mixed results reported when guiding attention to comply with alignments BIBREF9 , ..."
         }
       ]
     },
-    "f1": 0.2069,
+    "f1": 0.2162,
     "exact_match": 0.0,
     "gemini_calls": 6,
     "trial_history": [
@@ -80,25 +86,31 @@
           "In this paper, we have studied attention in neural machine translation and provided an analysis of the relation between attention and word alignment. We have shown that attention agrees with traditional alignment to a certain extent. However, this differs substantially by attention mechanism and the type of the word being generated. We have shown that attention has different patterns based on the POS tag of the target word. The concentrated pattern of attention and the relatively high correlations for nouns show that training the attention with explicit alignment labels is useful for generating nouns. However, this is not the case for verbs, since the large portion of attention being paid to words other than alignment points, is already capturing other relevant information. Training attention with alignments in this case will force the attention model to forget these useful information.",
           "This explains the mixed results reported when guiding attention to comply with alignments BIBREF9 , BIBREF7 , BIBREF8 ."
         ],
-        "answer": "For verbs, attention captures relevant information such as auxiliary verbs, adverbs (including negation), subjects, and objects.",
+        "answer": "Attention captures dependency roles and relevant information beyond word alignments. Specifically, for nouns, it captures adjectives and determiners; for verbs, it captures auxiliary verbs, adverbs (including negation), subjects, and objects.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 1,
-          "matched_spans": 1,
+          "total_spans": 4,
+          "matched_spans": 4,
           "matched_list": [
-            "For verbs, attention captures relevant information such as auxiliary verbs, adverbs (including negation), subjects, and objects."
+            "Attention captures dependency roles",
+            "Attention captures relevant information beyond word alignments",
+            "for nouns, it captures adjectives and determiners",
+            "for verbs, it captures auxiliary verbs, adverbs (including negation), subjects, and objects"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "most attended roles when translating to verbs",
-            "auxiliary verbs",
-            "adverbs (including negation)",
-            "subjects",
-            "objects",
-            "attention being paid to words other than alignment points",
-            "capturing other relevant information"
+            "attention distribution over dependency roles",
+            "ParZu parser",
+            "attention probability mass",
+            "alignment points",
+            "most attended roles when translating to nouns include adjectives and determiners",
+            "translating to verbs, it includes auxiliary verbs, adverbs (including negation), subjects, and objects",
+            "attention agrees with traditional alignment",
+            "POS tag of the target word",
+            "capturing other relevant information",
+            "guiding attention to comply with alignments"
           ],
-          "explanation": "The answer accurately reflects the context, which explicitly lists auxiliary verbs, adverbs, subjects, and objects as the roles attended to when translating to verbs, identifying them as relevant information.",
+          "explanation": "The answer is fully supported by the context, which explicitly details how attention is distributed over dependency roles like adjectives, determiners, and auxiliary verbs for specific POS tags.",
           "passes": true,
           "uncertain": false
         },
@@ -108,7 +120,7 @@
   },
   {
     "question": "What datasets are used?",
-    "answer": "The RWTH German-English dataset.",
+    "answer": "The datasets used are the **RWTH German-English dataset** (for manual alignments) and the **WMT15 German-to-English training data** (for training).",
     "ground_truth": "WMT15 German-to-English RWTH German-English dataset",
     "tier_used": "primary",
     "retrieved_chunks": [
@@ -119,73 +131,83 @@
       "We train both of the systems on the WMT15 German-to-English training data, see Table TABREF18 for some statistics. Table TABREF17 shows the BLEU scores BIBREF12 for both systems on different test sets. Since we use POS tags and dependency roles in our analysis, both of which are based on words, we chose not to use BPE BIBREF13 which operates at the sub-word level. We report alignment error rate (AER) BIBREF14 , which is commonly used to measure alignment quality, in Table TABREF20 to show the difference between attentions and human alignments provided by RWTH German-English dataset. To compute AER over attentions, we follow DBLPjournalscorrLuongPM15 to produce hard alignments from attentions by choosing the most attended source word for each target word. We also use GIZA++ BIBREF10 to produce automatic alignments over the data set to allow for a comparison between automatically generated alignments and the attentions generated by our systems.",
       "GIZA++ is run in both directions and alignments are symmetrized using the grow-diag-final-and refined alignment heuristic. As shown in Table TABREF20 , the input-feeding system not only achieves a higher BLEU score, but also uses attentions that are closer to the human alignments. Table TABREF21 compares input-feeding and non-recurrent attention in terms of attention loss computed using Equation EQREF11 . Here the losses between the attention produced by each system and the human alignments is reported. As expected, the difference in attention losses are in line with AER. The difference between these comparisons is that AER only takes the most attended word into account while attention loss considers the entire attention distribution."
     ],
-    "nav_thinking": "Section 5 explicitly mentions the use of the RWTH German-English dataset for alignment, and Section 8 explicitly mentions the use of the WMT15 German-to-English dataset for evaluating the NMT systems.",
+    "nav_thinking": "Section 8 explicitly mentions the WMT15 German-to-English dataset and the RWTH dataset used for evaluation, while Section 5 introduces the RWTH German-English dataset in the context of measuring accuracy.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 1,
-      "matched_spans": 1,
+      "total_spans": 2,
+      "matched_spans": 2,
       "matched_list": [
-        "RWTH German-English dataset"
+        "The datasets used are the RWTH German-English dataset (for manual alignments)",
+        "the WMT15 German-to-English training data (for training)"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "RWTH German-English dataset"
+        "RWTH German-English dataset",
+        "manual alignments",
+        "WMT15 German-to-English training data",
+        "BLEU scores",
+        "AER",
+        "GIZA++",
+        "input-feeding system",
+        "non-recurrent attention",
+        "POS tags",
+        "dependency roles"
       ],
-      "explanation": "The answer correctly identifies the dataset mentioned in the context as the one used for manual alignments.",
+      "explanation": "The answer accurately identifies the two datasets mentioned in the context and correctly attributes their specific uses for manual alignments and training.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.1604,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.7273,
+      "avg_sensitivity": 0.0674,
+      "most_influential_idx": 4,
+      "baseline_f1": 0.5455,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.1955,
-          "similarity": 0.8045,
-          "answer_without": "The datasets used are the WMT15 German-to-English training data and the RWTH German-English dataset.",
+          "sensitivity": 0.0346,
+          "similarity": 0.9654,
+          "answer_without": "The datasets used are the **WMT15 German-to-English training data** and the **RWTH German-English dataset** (for human alignments).",
           "chunk_preview": "In order to compare attentions of multiple systems as well as to measure the difference between atte..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.1917,
-          "similarity": 0.8083,
-          "answer_without": "The datasets used are the RWTH German-English dataset and the WMT15 German-to-English training data.",
+          "sensitivity": 0.0187,
+          "similarity": 0.9813,
+          "answer_without": "The datasets used are the RWTH German-English dataset (for manual alignments) and the WMT15 German-to-English training data.",
           "chunk_preview": "After conversion of the hard alignments to soft ones, we compute the attention loss as follows: DISP..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.1917,
-          "similarity": 0.8083,
-          "answer_without": "The datasets used are the RWTH German-English dataset and the WMT15 German-to-English training data.",
+          "sensitivity": 0.0187,
+          "similarity": 0.9813,
+          "answer_without": "The datasets used are the RWTH German-English dataset (for manual alignments) and the WMT15 German-to-English training data.",
           "chunk_preview": "The word prediction loss for word INLINEFORM0 is logarithm of the probability given in Equation EQRE..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.1917,
-          "similarity": 0.8083,
+          "sensitivity": 0.0457,
+          "similarity": 0.9543,
           "answer_without": "The datasets used are the RWTH German-English dataset and the WMT15 German-to-English training data.",
           "chunk_preview": "Figure FIGREF13 shows an example with different levels of consistency between attention and word ali..."
         },
         {
           "chunk_idx": 4,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "The RWTH German-English dataset.",
+          "sensitivity": 0.2409,
+          "similarity": 0.7591,
+          "answer_without": "RWTH German-English dataset.",
           "chunk_preview": "We train both of the systems on the WMT15 German-to-English training data, see Table TABREF18 for so..."
         },
         {
           "chunk_idx": 5,
-          "sensitivity": 0.1917,
-          "similarity": 0.8083,
+          "sensitivity": 0.0457,
+          "similarity": 0.9543,
           "answer_without": "The datasets used are the RWTH German-English dataset and the WMT15 German-to-English training data.",
           "chunk_preview": "GIZA++ is run in both directions and alignments are symmetrized using the grow-diag-final-and refine..."
         }
       ]
     },
-    "f1": 0.7273,
+    "f1": 0.5455,
     "exact_match": 0.0,
     "gemini_calls": 8,
     "trial_history": [
@@ -199,19 +221,29 @@
           "We train both of the systems on the WMT15 German-to-English training data, see Table TABREF18 for some statistics. Table TABREF17 shows the BLEU scores BIBREF12 for both systems on different test sets. Since we use POS tags and dependency roles in our analysis, both of which are based on words, we chose not to use BPE BIBREF13 which operates at the sub-word level. We report alignment error rate (AER) BIBREF14 , which is commonly used to measure alignment quality, in Table TABREF20 to show the difference between attentions and human alignments provided by RWTH German-English dataset. To compute AER over attentions, we follow DBLPjournalscorrLuongPM15 to produce hard alignments from attentions by choosing the most attended source word for each target word. We also use GIZA++ BIBREF10 to produce automatic alignments over the data set to allow for a comparison between automatically generated alignments and the attentions generated by our systems.",
           "GIZA++ is run in both directions and alignments are symmetrized using the grow-diag-final-and refined alignment heuristic. As shown in Table TABREF20 , the input-feeding system not only achieves a higher BLEU score, but also uses attentions that are closer to the human alignments. Table TABREF21 compares input-feeding and non-recurrent attention in terms of attention loss computed using Equation EQREF11 . Here the losses between the attention produced by each system and the human alignments is reported. As expected, the difference in attention losses are in line with AER. The difference between these comparisons is that AER only takes the most attended word into account while attention loss considers the entire attention distribution."
         ],
-        "answer": "The RWTH German-English dataset.",
+        "answer": "The datasets used are the **RWTH German-English dataset** (for manual alignments) and the **WMT15 German-to-English training data** (for training).",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 1,
-          "matched_spans": 1,
+          "total_spans": 2,
+          "matched_spans": 2,
           "matched_list": [
-            "RWTH German-English dataset"
+            "The datasets used are the RWTH German-English dataset (for manual alignments)",
+            "the WMT15 German-to-English training data (for training)"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "RWTH German-English dataset"
+            "RWTH German-English dataset",
+            "manual alignments",
+            "WMT15 German-to-English training data",
+            "BLEU scores",
+            "AER",
+            "GIZA++",
+            "input-feeding system",
+            "non-recurrent attention",
+            "POS tags",
+            "dependency roles"
           ],
-          "explanation": "The answer correctly identifies the dataset mentioned in the context as the one used for manual alignments.",
+          "explanation": "The answer accurately identifies the two datasets mentioned in the context and correctly attributes their specific uses for manual alignments and training.",
           "passes": true,
           "uncertain": false
         },
@@ -221,104 +253,140 @@
   },
   {
     "question": "In what cases is attention different from alignment?",
-    "answer": "Attention differs from alignment based on the POS tag of the target word and the attention mechanism used. Specifically, for most POS tags, less than half of the attention is paid to alignment points. In the case of verbs, a large portion of attention is paid to words other than alignment points to capture relevant information such as auxiliary verbs, adverbs, subjects, and objects.",
+    "answer": "Attention is different from alignment in the following cases:\n\n*   **Verbs:** Attention for verbs is more distributed and inconsistent with word alignments because translating them requires paying attention to various parts of the source sentence rather than just the aligned word.\n*   **Pronouns (PRON) and Particles (PRT):** These tags exhibit more distributed attention compared to nouns, suggesting the model pays attention to multiple relevant places to produce better translations.\n*   **Common domains:** Unlike the e-commerce domain (which contains many OOV names and placeholders), common domains show that attention does not necessarily have to follow alignments to achieve accurate translations.",
     "ground_truth": "For certain POS tags, e.g. VERB, PRON.",
     "tier_used": "primary",
     "retrieved_chunks": [
-      "To further understand under which conditions attention is paid to words other than the aligned words, we study the distribution of attention over the source words. First, we measure how much attention is paid to the aligned words for each POS tag, on average. To this end, we compute the percentage of the probability mass that the attention model has assigned to aligned words for each POS tag, see Table TABREF35 . One can notice that less than half of the attention is paid to alignment points for most of the POS tags. To examine how the rest of attention in each case has been distributed over the source sentence we measure the attention distribution over dependency roles in the source side. We first parse the source side of RWTH data using the ParZu parser BIBREF16 .",
-      "Then we compute how the attention probability mass given to the words other than the alignment points, is distributed over dependency roles. Table TABREF33 gives the most attended roles for each POS tag. Here, we focus on POS tags discussed earlier. One can see that the most attended roles when translating to nouns include adjectives and determiners and in the case of translating to verbs, it includes auxiliary verbs, adverbs (including negation), subjects, and objects.",
-      "In this paper, we have studied attention in neural machine translation and provided an analysis of the relation between attention and word alignment. We have shown that attention agrees with traditional alignment to a certain extent. However, this differs substantially by attention mechanism and the type of the word being generated. We have shown that attention has different patterns based on the POS tag of the target word. The concentrated pattern of attention and the relatively high correlations for nouns show that training the attention with explicit alignment labels is useful for generating nouns. However, this is not the case for verbs, since the large portion of attention being paid to words other than alignment points, is already capturing other relevant information. Training attention with alignments in this case will force the attention model to forget these useful information.",
-      "This explains the mixed results reported when guiding attention to comply with alignments BIBREF9 , BIBREF7 , BIBREF8 ."
+      "Based on the results in Section SECREF19 , one might be inclined to conclude that the closer the attention is to the word alignments the better the translation. However, chen2016guided, liu-EtAl:2016:COLING, alkhouli-EtAl:2016:WMT report mixed results by optimizing their NMT system with respect to word prediction and alignment quality. These findings warrant a more fine-grained analysis of attention. To this end, we include POS tags in our analysis and study the patterns of attention based on POS tags of the target words. We choose POS tags because they exhibit some simple syntactic characteristics. We use the coarse grained universal POS tags BIBREF15 given in Table TABREF25 . To better understand how attention accuracy affects translation quality, we analyse the relationship between attention loss and word prediction loss for individual part-of-speech classes. Figure FIGREF22 shows how attention loss differs when generating different POS tags.",
+      "One can see that attention loss varies substantially across different POS tags. In particular, we focus on the cases of NOUN and VERB which are the most frequent POS tags in the dataset. As shown, the attention of NOUN is the closest to alignments on average. But the average attention loss for VERB is almost two times larger than the loss for NOUN. Considering this difference and the observations in Section SECREF19 , a natural follow-up would be to focus on getting the attention of verbs to be closer to alignments. However, Figure FIGREF22 shows that the average word prediction loss for verbs is actually smaller compared to the loss for nouns. In other words, although the attention for verbs is substantially more inconsistent with the word alignments than for nouns, the NMT system translates verbs more accurately than nouns on average.",
+      "To formalize this relationship we compute Spearman's rank correlation between word prediction loss and attention loss, based on the POS tags of the target side, for the input-feeding model, see Figure FIGREF27 . The low correlation for verbs confirms that attention to other parts of source sentence rather than the aligned word is necessary for translating verbs and that attention does not necessarily have to follow alignments. However, the higher correlation for nouns means that consistency of attention with alignments is more desirable. This could, in a way, explain the mixed result reported for training attention using alignments BIBREF9 , BIBREF7 , BIBREF8 . Especially the results by chen2016guided in which large improvements are achieved for the e-commerce domain which contains many OOV product names and placeholders, but no or very weak improvements were achieved over common domains.",
+      "In word alignment, most target words are aligned to one source word. The average number of source words aligned to nouns and verbs is 1.1 and 1.2 respectively. To investigate to what extent this also holds for attention we measure the attention concentration by computing the entropy of the attention distribution, see Equation EQREF16 . Figure FIGREF28 shows the average entropy of attention based on POS tags. As shown, nouns have one of the lowest entropies meaning that on average the attention for nouns tends to be concentrated. This also explains the closeness of the attention to alignments for nouns. In addition, the correlation between attention entropy and attention loss in case of nouns is high as shown in Figure FIGREF28 . This means that attention entropy can be used as a measure of closeness of attention to alignment in the case of nouns.",
+      "The higher attention entropy for verbs, in Figure FIGREF28 , shows that the attention is more distributed compared to nouns. The low correlation between attention entropy and word prediction loss (see Figure FIGREF32 ) shows that attention concentration is not required when translating into verbs. This also confirms that the correct translation of verbs requires the systems to pay attention to different parts of the source sentence. Another interesting observation here is the low correlation for pronouns (PRON) and particles (PRT), see Figure FIGREF32 . As can be seen in Figure FIGREF28 , these tags have more distributed attention comparing to nouns, for example. This could either mean that the attention model does not know where to focus or it deliberately pays attention to multiple, somehow relevant, places to be able to produce a better translation.",
+      "The latter is supported by the relatively low word prediction losses, shown in the Figure FIGREF22 ."
     ],
-    "nav_thinking": "Section 11 directly investigates the distribution of attention versus alignment, and Section 12 summarizes the specific cases where they differ based on word types and syntactic roles.",
+    "nav_thinking": "The question asks for specific cases where attention differs from alignment. Sections 9, 10, and 11 provide a detailed empirical analysis showing that verbs, pronouns, and particles exhibit different attention behaviors compared to nouns, often focusing on syntactic context rather than direct translational equivalents.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 3,
-      "matched_spans": 3,
+      "total_spans": 5,
+      "matched_spans": 5,
       "matched_list": [
-        "Attention differs from alignment based on the POS tag of the target word and the attention mechanism used",
-        "for most POS tags, less than half of the attention is paid to alignment points",
-        "In the case of verbs, a large portion of attention is paid to words other than alignment points to capture relevant information such as auxiliary verbs, adverbs, subjects, and objects"
+        "Attention for verbs is more distributed and inconsistent with word alignments",
+        "translating [verbs] requires paying attention to various parts of the source sentence rather than just the aligned word",
+        "Pronouns (PRON) and Particles (PRT)... exhibit more distributed attention compared to nouns",
+        "model pays attention to multiple relevant places to produce better translations",
+        "common domains show that attention does not necessarily have to follow alignments to achieve accurate translations"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "differs substantially by attention mechanism and the type of the word being generated",
-        "less than half of the attention is paid to alignment points for most of the POS tags",
-        "most attended roles when translating to nouns include adjectives and determiners",
-        "in the case of translating to verbs, it includes auxiliary verbs, adverbs (including negation), subjects, and objects",
-        "large portion of attention being paid to words other than alignment points, is already capturing other relevant information"
+        "NOUN",
+        "VERB",
+        "PRON",
+        "PRT",
+        "Spearman's rank correlation",
+        "attention entropy",
+        "word prediction loss",
+        "e-commerce domain",
+        "common domains",
+        "OOV product names",
+        "placeholders",
+        "universal POS tags"
       ],
-      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "explanation": "The answer is fully grounded as the context explicitly discusses the distributed nature of attention for verbs, pronouns, and particles, and notes the lack of improvement in common domains when forcing alignment.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.0624,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.1176,
+      "avg_sensitivity": 0.0516,
+      "most_influential_idx": 4,
+      "baseline_f1": 0.1,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.1149,
-          "similarity": 0.8851,
-          "answer_without": "Attention differs from alignment when translating verbs, as a large portion of attention is paid to words other than alignment points to capture relevant information (such as auxiliary verbs, adverbs, subjects, and objects). Additionally, attention patterns differ based on the attention mechanism and the POS tag of the target word.",
-          "chunk_preview": "To further understand under which conditions attention is paid to words other than the aligned words..."
+          "sensitivity": 0.0561,
+          "similarity": 0.9439,
+          "answer_without": "Attention is different from alignment in the following cases:\n\n*   **Verbs (VERB):** Attention is substantially more inconsistent with alignments and more distributed (higher entropy) than for nouns. Translating verbs requires the system to pay attention to different parts of the source sentence rather than just the aligned word.\n*   **Pronouns (PRON) and Particles (PRT):** These tags exhibit more distributed attention compared to nouns, suggesting the model either lacks focus or deliberately attends to multiple relevant places to improve translation.",
+          "chunk_preview": "Based on the results in Section SECREF19 , one might be inclined to conclude that the closer the att..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.0511,
-          "similarity": 0.9489,
-          "answer_without": "Attention differs from alignment when the target word is a verb, as a large portion of attention is paid to words other than alignment points to capture other relevant information. Additionally, attention differs from alignment based on the attention mechanism used and the POS tag of the target word.",
-          "chunk_preview": "Then we compute how the attention probability mass given to the words other than the alignment point..."
+          "sensitivity": 0.0829,
+          "similarity": 0.9171,
+          "answer_without": "Attention is different from alignment in the following cases:\n\n*   **Verbs:** Translating verbs requires attention to various parts of the source sentence rather than just the aligned word, resulting in a low correlation between word prediction loss and attention loss.\n*   **Pronouns (PRON) and Particles (PRT):** These tags exhibit more distributed attention across multiple relevant places in the source sentence to produce better translations, rather than concentrating on a single alignment.",
+          "chunk_preview": "One can see that attention loss varies substantially across different POS tags. In particular, we fo..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.0834,
-          "similarity": 0.9166,
-          "answer_without": "Attention is different from alignment when the attention model assigns probability mass to words other than the alignment points. This occurs for most POS tags, where less than half of the attention is paid to alignment points, with the remaining attention distributed over dependency roles such as adjectives, determiners, auxiliary verbs, adverbs, subjects, and objects.",
-          "chunk_preview": "In this paper, we have studied attention in neural machine translation and provided an analysis of t..."
+          "sensitivity": 0.0593,
+          "similarity": 0.9407,
+          "answer_without": "Attention is different from alignment in the following cases:\n\n*   **Verbs (VERB):** Attention is substantially more inconsistent with word alignments and more distributed (higher entropy) than for nouns, as translating verbs requires paying attention to different parts of the source sentence.\n*   **Pronouns (PRON) and Particles (PRT):** These tags have more distributed attention compared to nouns, as the model may deliberately focus on multiple relevant places to produce better translations.",
+          "chunk_preview": "To formalize this relationship we compute Spearman's rank correlation between word prediction loss a..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "Attention differs from alignment based on the POS tag of the target word and the attention mechanism used. Specifically, for most POS tags, less than half of the attention is paid to alignment points. In the case of verbs, a large portion of attention is paid to words other than alignment points to capture relevant information such as auxiliary verbs, adverbs, subjects, and objects.",
-          "chunk_preview": "This explains the mixed results reported when guiding attention to comply with alignments BIBREF9 , ..."
+          "sensitivity": 0.0069,
+          "similarity": 0.9931,
+          "answer_without": "Attention is different from alignment in the following cases:\n\n*   **Verbs (VERB):** Attention is substantially more inconsistent with alignments and more distributed (higher entropy), as translating verbs requires the system to attend to various parts of the source sentence rather than just the aligned word.\n*   **Pronouns (PRON) and Particles (PRT):** These tags exhibit more distributed attention compared to nouns, suggesting the model pays attention to multiple relevant places to produce better translations.\n*   **Common domains:** Unlike the e-commerce domain (where alignment is more consistent with attention for OOV names and placeholders), common domains show that attention does not necessarily have to follow alignments for accurate translation.",
+          "chunk_preview": "In word alignment, most target words are aligned to one source word. The average number of source wo..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.098,
+          "similarity": 0.902,
+          "answer_without": "Attention is different from alignment in the following cases:\n\n*   **Verbs:** Attention for verbs is substantially more inconsistent with word alignments than for nouns, as translating verbs requires attention to parts of the source sentence other than the aligned word.\n*   **Common domains:** Unlike the e-commerce domain, common domains show weak or no improvements when attention is trained to follow alignments.\n*   **High-entropy cases:** While nouns have concentrated attention (low entropy) that closely follows alignments, higher entropy in the attention distribution indicates a divergence from alignment.",
+          "chunk_preview": "The higher attention entropy for verbs, in Figure FIGREF28 , shows that the attention is more distri..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.0064,
+          "similarity": 0.9936,
+          "answer_without": "Attention is different from alignment in the following cases:\n\n*   **Verbs (VERB):** Attention is more distributed and inconsistent with word alignments because translating verbs requires the system to pay attention to different parts of the source sentence rather than just the aligned word.\n*   **Pronouns (PRON) and Particles (PRT):** These tags exhibit more distributed attention compared to nouns, suggesting the model pays attention to multiple relevant places to produce better translations.\n*   **Common Domains:** Unlike the e-commerce domain (where attention and alignment are more consistent due to OOV names and placeholders), common domains show that attention does not necessarily have to follow alignments for accurate translation.",
+          "chunk_preview": "The latter is supported by the relatively low word prediction losses, shown in the Figure FIGREF22 ...."
         }
       ]
     },
-    "f1": 0.1176,
+    "f1": 0.1,
     "exact_match": 0.0,
-    "gemini_calls": 6,
+    "gemini_calls": 8,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "To further understand under which conditions attention is paid to words other than the aligned words, we study the distribution of attention over the source words. First, we measure how much attention is paid to the aligned words for each POS tag, on average. To this end, we compute the percentage of the probability mass that the attention model has assigned to aligned words for each POS tag, see Table TABREF35 . One can notice that less than half of the attention is paid to alignment points for most of the POS tags. To examine how the rest of attention in each case has been distributed over the source sentence we measure the attention distribution over dependency roles in the source side. We first parse the source side of RWTH data using the ParZu parser BIBREF16 .",
-          "Then we compute how the attention probability mass given to the words other than the alignment points, is distributed over dependency roles. Table TABREF33 gives the most attended roles for each POS tag. Here, we focus on POS tags discussed earlier. One can see that the most attended roles when translating to nouns include adjectives and determiners and in the case of translating to verbs, it includes auxiliary verbs, adverbs (including negation), subjects, and objects.",
-          "In this paper, we have studied attention in neural machine translation and provided an analysis of the relation between attention and word alignment. We have shown that attention agrees with traditional alignment to a certain extent. However, this differs substantially by attention mechanism and the type of the word being generated. We have shown that attention has different patterns based on the POS tag of the target word. The concentrated pattern of attention and the relatively high correlations for nouns show that training the attention with explicit alignment labels is useful for generating nouns. However, this is not the case for verbs, since the large portion of attention being paid to words other than alignment points, is already capturing other relevant information. Training attention with alignments in this case will force the attention model to forget these useful information.",
-          "This explains the mixed results reported when guiding attention to comply with alignments BIBREF9 , BIBREF7 , BIBREF8 ."
+          "Based on the results in Section SECREF19 , one might be inclined to conclude that the closer the attention is to the word alignments the better the translation. However, chen2016guided, liu-EtAl:2016:COLING, alkhouli-EtAl:2016:WMT report mixed results by optimizing their NMT system with respect to word prediction and alignment quality. These findings warrant a more fine-grained analysis of attention. To this end, we include POS tags in our analysis and study the patterns of attention based on POS tags of the target words. We choose POS tags because they exhibit some simple syntactic characteristics. We use the coarse grained universal POS tags BIBREF15 given in Table TABREF25 . To better understand how attention accuracy affects translation quality, we analyse the relationship between attention loss and word prediction loss for individual part-of-speech classes. Figure FIGREF22 shows how attention loss differs when generating different POS tags.",
+          "One can see that attention loss varies substantially across different POS tags. In particular, we focus on the cases of NOUN and VERB which are the most frequent POS tags in the dataset. As shown, the attention of NOUN is the closest to alignments on average. But the average attention loss for VERB is almost two times larger than the loss for NOUN. Considering this difference and the observations in Section SECREF19 , a natural follow-up would be to focus on getting the attention of verbs to be closer to alignments. However, Figure FIGREF22 shows that the average word prediction loss for verbs is actually smaller compared to the loss for nouns. In other words, although the attention for verbs is substantially more inconsistent with the word alignments than for nouns, the NMT system translates verbs more accurately than nouns on average.",
+          "To formalize this relationship we compute Spearman's rank correlation between word prediction loss and attention loss, based on the POS tags of the target side, for the input-feeding model, see Figure FIGREF27 . The low correlation for verbs confirms that attention to other parts of source sentence rather than the aligned word is necessary for translating verbs and that attention does not necessarily have to follow alignments. However, the higher correlation for nouns means that consistency of attention with alignments is more desirable. This could, in a way, explain the mixed result reported for training attention using alignments BIBREF9 , BIBREF7 , BIBREF8 . Especially the results by chen2016guided in which large improvements are achieved for the e-commerce domain which contains many OOV product names and placeholders, but no or very weak improvements were achieved over common domains.",
+          "In word alignment, most target words are aligned to one source word. The average number of source words aligned to nouns and verbs is 1.1 and 1.2 respectively. To investigate to what extent this also holds for attention we measure the attention concentration by computing the entropy of the attention distribution, see Equation EQREF16 . Figure FIGREF28 shows the average entropy of attention based on POS tags. As shown, nouns have one of the lowest entropies meaning that on average the attention for nouns tends to be concentrated. This also explains the closeness of the attention to alignments for nouns. In addition, the correlation between attention entropy and attention loss in case of nouns is high as shown in Figure FIGREF28 . This means that attention entropy can be used as a measure of closeness of attention to alignment in the case of nouns.",
+          "The higher attention entropy for verbs, in Figure FIGREF28 , shows that the attention is more distributed compared to nouns. The low correlation between attention entropy and word prediction loss (see Figure FIGREF32 ) shows that attention concentration is not required when translating into verbs. This also confirms that the correct translation of verbs requires the systems to pay attention to different parts of the source sentence. Another interesting observation here is the low correlation for pronouns (PRON) and particles (PRT), see Figure FIGREF32 . As can be seen in Figure FIGREF28 , these tags have more distributed attention comparing to nouns, for example. This could either mean that the attention model does not know where to focus or it deliberately pays attention to multiple, somehow relevant, places to be able to produce a better translation.",
+          "The latter is supported by the relatively low word prediction losses, shown in the Figure FIGREF22 ."
         ],
-        "answer": "Attention differs from alignment based on the POS tag of the target word and the attention mechanism used. Specifically, for most POS tags, less than half of the attention is paid to alignment points. In the case of verbs, a large portion of attention is paid to words other than alignment points to capture relevant information such as auxiliary verbs, adverbs, subjects, and objects.",
+        "answer": "Attention is different from alignment in the following cases:\n\n*   **Verbs:** Attention for verbs is more distributed and inconsistent with word alignments because translating them requires paying attention to various parts of the source sentence rather than just the aligned word.\n*   **Pronouns (PRON) and Particles (PRT):** These tags exhibit more distributed attention compared to nouns, suggesting the model pays attention to multiple relevant places to produce better translations.\n*   **Common domains:** Unlike the e-commerce domain (which contains many OOV names and placeholders), common domains show that attention does not necessarily have to follow alignments to achieve accurate translations.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 3,
-          "matched_spans": 3,
+          "total_spans": 5,
+          "matched_spans": 5,
           "matched_list": [
-            "Attention differs from alignment based on the POS tag of the target word and the attention mechanism used",
-            "for most POS tags, less than half of the attention is paid to alignment points",
-            "In the case of verbs, a large portion of attention is paid to words other than alignment points to capture relevant information such as auxiliary verbs, adverbs, subjects, and objects"
+            "Attention for verbs is more distributed and inconsistent with word alignments",
+            "translating [verbs] requires paying attention to various parts of the source sentence rather than just the aligned word",
+            "Pronouns (PRON) and Particles (PRT)... exhibit more distributed attention compared to nouns",
+            "model pays attention to multiple relevant places to produce better translations",
+            "common domains show that attention does not necessarily have to follow alignments to achieve accurate translations"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "differs substantially by attention mechanism and the type of the word being generated",
-            "less than half of the attention is paid to alignment points for most of the POS tags",
-            "most attended roles when translating to nouns include adjectives and determiners",
-            "in the case of translating to verbs, it includes auxiliary verbs, adverbs (including negation), subjects, and objects",
-            "large portion of attention being paid to words other than alignment points, is already capturing other relevant information"
+            "NOUN",
+            "VERB",
+            "PRON",
+            "PRT",
+            "Spearman's rank correlation",
+            "attention entropy",
+            "word prediction loss",
+            "e-commerce domain",
+            "common domains",
+            "OOV product names",
+            "placeholders",
+            "universal POS tags"
           ],
-          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "explanation": "The answer is fully grounded as the context explicitly discusses the distributed nature of attention for verbs, pronouns, and particles, and notes the lack of improvement in common domains when forcing alignment.",
           "passes": true,
           "uncertain": false
         },

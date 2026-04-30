@@ -1,7 +1,7 @@
 [
   {
     "question": "How much better than the baseline is LiLi?",
-    "answer": "Not found in context.",
+    "answer": "Based on the context provided, LiLi outperforms its baselines with the following specific statistical significance:\n\n*   **Compared to Sep (no lifelong learning):** LiLi outperforms this baseline with $p < 0.01$ across both knowledge bases and all relation types. With very few clues ($N_{clue} = 10$), it outperforms Sep on Freebase with $p < 0.05$ regarding MCC.\n*   **Compared to F-th (fixed threshold):** LiLi shows a performance improvement with $p < 0.01$ on Freebase.\n*   **Compared to BG (blind guessing):** LiLi\u2019s guessing mechanism performs better with $p < 0.05$.\n*   **Compared to w/o PTS (no past task selection):** LiLi shows a significant performance difference on Freebase with $p < 0.05$.\n\nWith minimal user participation, LiLi achieves an average positive F1 score of **0.57 on Freebase** and **0.62 on WordNet**.",
     "ground_truth": "In case of Freebase knowledge base, LiLi model had better F1 score than the single model by 0.20 , 0.01, 0.159 for kwn, unk, and all test Rel type.  The values for WordNet are 0.25, 0.1, 0.2.",
     "tier_used": "flat",
     "retrieved_chunks": [
@@ -54,22 +54,40 @@
       "In this paper, we are interested in building a generic engine for continuous knowledge learning in human-machine conversations. We first showed that the problem underlying the engine can be formulated as an open-world knowledge base completion (OKBC) problem. We then proposed an lifelong interactive learning and inference (LiLi) approach to solving the OKBC problem. OKBC is a generalization of KBC. LiLi solves the OKBC problem by first formulating a query-specific inference strategy using RL and then executing it to solve the problem by interacting with the user in a lifelong learning manner. Experimental results showed the effectiveness of LiLi in terms of both predictive quality and strategy formulation ability. We believe that a system with the LiLi approach can serve as a knowledge learning engine for conversations. Our future work will improve LiLi to make more accurate.",
       "This work was supported in part by National Science Foundation (NSF) under grant no. IIS-1407927 and IIS-1650900, and a gift from Huawei Technologies Co Ltd."
     ],
-    "nav_thinking": "The Results and Analysis section is the most likely place to find quantitative comparisons between the proposed model and baseline methods. The Experiments section provides the necessary context for how those comparisons were structured.",
+    "nav_thinking": "Section 7 (Results and Analysis) explicitly mentions performance metrics like MCC scores and compares LiLi against baselines like 'Sep' and 'Single model'. Section 6 (Experiments) provides the context and setup for these comparisons.",
     "groundedness": {
-      "score": 0.0,
-      "total_spans": 0,
-      "matched_spans": 0,
-      "matched_list": [],
+      "score": 1.0,
+      "total_spans": 6,
+      "matched_spans": 6,
+      "matched_list": [
+        "LiLi outperforms this baseline with $p < 0.01$ across both knowledge bases and all relation types.",
+        "With very few clues ($N_{clue} = 10$), it outperforms Sep on Freebase with $p < 0.05$ regarding MCC.",
+        "LiLi shows a performance improvement with $p < 0.01$ on Freebase.",
+        "LiLi\u2019s guessing mechanism performs better with $p < 0.05$.",
+        "LiLi shows a significant performance difference on Freebase with $p < 0.05$.",
+        "LiLi achieves an average positive F1 score of 0.57 on Freebase and 0.62 on WordNet."
+      ],
       "unmatched_list": [],
-      "context_spans": [],
-      "explanation": "Answer explicitly states the context contains no answer.",
-      "passes": false,
+      "context_spans": [
+        "LiLi outperforms Sep with $p < 0.01$ across both KBs and all relation types",
+        "$N_{clue} = 10$",
+        "LiLi outperforms Sep with $p < 0.05$ on Freebase considering MCC",
+        "performance improvement ($p < 0.01$) of LiLi over F-th on Freebase",
+        "LiLi\u2019s guessing mechanism works better ($p < 0.05$) than blind guessing (BG)",
+        "performance difference is more significant ($p < 0.05$)",
+        "avg. +ve F1 of 0.57 and 0.62 on FB and WN respectively",
+        "Sep: We do not transfer (past learned) weights",
+        "F-th): Here, we use a fixed prediction threshold 0.5",
+        "w/o PTS: LiLi does not ask for additional clues via past task selection"
+      ],
+      "explanation": "The answer correctly identifies the performance improvements of LiLi over various baselines (Sep, F-th, BG, w/o PTS) and the specific F1 scores achieved on Freebase and WordNet as stated in the context.",
+      "passes": true,
       "uncertain": false
     },
     "sensitivity": {
       "avg_sensitivity": -1.0,
       "most_influential_idx": -1,
-      "baseline_f1": 0.0526,
+      "baseline_f1": 0.2281,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
@@ -77,7 +95,7 @@
         }
       ]
     },
-    "f1": 0.0526,
+    "f1": 0.2281,
     "exact_match": 0.0,
     "gemini_calls": 4,
     "trial_history": [
@@ -180,26 +198,222 @@
           "In this paper, we are interested in building a generic engine for continuous knowledge learning in human-machine conversations. We first showed that the problem underlying the engine can be formulated as an open-world knowledge base completion (OKBC) problem. We then proposed an lifelong interactive learning and inference (LiLi) approach to solving the OKBC problem. OKBC is a generalization of KBC. LiLi solves the OKBC problem by first formulating a query-specific inference strategy using RL and then executing it to solve the problem by interacting with the user in a lifelong learning manner. Experimental results showed the effectiveness of LiLi in terms of both predictive quality and strategy formulation ability. We believe that a system with the LiLi approach can serve as a knowledge learning engine for conversations. Our future work will improve LiLi to make more accurate.",
           "This work was supported in part by National Science Foundation (NSF) under grant no. IIS-1407927 and IIS-1650900, and a gift from Huawei Technologies Co Ltd."
         ],
-        "answer": "Not found in context.",
+        "answer": "Based on the context provided, LiLi outperforms its baselines with the following specific statistical significance:\n\n*   **Compared to Sep (no lifelong learning):** LiLi outperforms this baseline with $p < 0.01$ across both knowledge bases and all relation types. With very few clues ($N_{clue} = 10$), it outperforms Sep on Freebase with $p < 0.05$ regarding MCC.\n*   **Compared to F-th (fixed threshold):** LiLi shows a performance improvement with $p < 0.01$ on Freebase.\n*   **Compared to BG (blind guessing):** LiLi\u2019s guessing mechanism performs better with $p < 0.05$.\n*   **Compared to w/o PTS (no past task selection):** LiLi shows a significant performance difference on Freebase with $p < 0.05$.\n\nWith minimal user participation, LiLi achieves an average positive F1 score of **0.57 on Freebase** and **0.62 on WordNet**.",
         "groundedness": {
-          "score": 0.0,
-          "total_spans": 0,
-          "matched_spans": 0,
-          "matched_list": [],
+          "score": 1.0,
+          "total_spans": 6,
+          "matched_spans": 6,
+          "matched_list": [
+            "LiLi outperforms this baseline with $p < 0.01$ across both knowledge bases and all relation types.",
+            "With very few clues ($N_{clue} = 10$), it outperforms Sep on Freebase with $p < 0.05$ regarding MCC.",
+            "LiLi shows a performance improvement with $p < 0.01$ on Freebase.",
+            "LiLi\u2019s guessing mechanism performs better with $p < 0.05$.",
+            "LiLi shows a significant performance difference on Freebase with $p < 0.05$.",
+            "LiLi achieves an average positive F1 score of 0.57 on Freebase and 0.62 on WordNet."
+          ],
           "unmatched_list": [],
-          "context_spans": [],
-          "explanation": "Answer explicitly states the context contains no answer.",
-          "passes": false,
+          "context_spans": [
+            "LiLi outperforms Sep with $p < 0.01$ across both KBs and all relation types",
+            "$N_{clue} = 10$",
+            "LiLi outperforms Sep with $p < 0.05$ on Freebase considering MCC",
+            "performance improvement ($p < 0.01$) of LiLi over F-th on Freebase",
+            "LiLi\u2019s guessing mechanism works better ($p < 0.05$) than blind guessing (BG)",
+            "performance difference is more significant ($p < 0.05$)",
+            "avg. +ve F1 of 0.57 and 0.62 on FB and WN respectively",
+            "Sep: We do not transfer (past learned) weights",
+            "F-th): Here, we use a fixed prediction threshold 0.5",
+            "w/o PTS: LiLi does not ask for additional clues via past task selection"
+          ],
+          "explanation": "The answer correctly identifies the performance improvements of LiLi over various baselines (Sep, F-th, BG, w/o PTS) and the specific F1 scores achieved on Freebase and WordNet as stated in the context.",
+          "passes": true,
           "uncertain": false
         },
-        "passed": false
+        "passed": true
       }
     ]
   },
   {
     "question": "What baseline is used in the experiments?",
-    "answer": "Not found in context.",
+    "answer": "The experiments use various versions of LiLi as baselines:\n*   **Single**: A version of LiLi that trains a single prediction model for all test relations.\n*   **Sep**: A version that disables lifelong learning (LL) by not transferring past learned weights for initialization.\n*   **F-th**: A version using a fixed prediction threshold of 0.5 instead of a relation-specific threshold.\n*   **BG (Blind Guessing)**: A version where missing links are filled blindly with \u201c@-RelatedTo-@\" without a guessing mechanism.\n*   **w/o PTS**: A version that does not use past task selection to ask for additional clues.",
     "ground_truth": "versions of LiLi",
+    "tier_used": "primary",
+    "retrieved_chunks": [
+      "We now evaluate LiLi in terms of its predictive performance and strategy formulation abilities. Data: We use two standard datasets (see Table 4): (1) Freebase FB15k, and (2) WordNet INLINEFORM0 . Using each dataset, we build a fairly large graph and use it as the original KB ( INLINEFORM1 ) for evaluation. We also augment INLINEFORM2 with inverse triples ( INLINEFORM3 , INLINEFORM4 , INLINEFORM5 ) for each ( INLINEFORM6 , INLINEFORM7 , INLINEFORM8 ) following existing KBC methods. Unless specified, the empirically set parameters (see Table 1) of LiLi are: INLINEFORM0 , INLINEFORM1 , INLINEFORM2 , INLINEFORM3 , INLINEFORM4 , INLINEFORM5 , INLINEFORM6 , INLINEFORM7 , INLINEFORM8 , INLINEFORM9 , INLINEFORM10 . For training RL-model with INLINEFORM11 -greedy strategy, we use INLINEFORM12 , INLINEFORM13 , pre-training steps=50000. We used Keras deep learning library to implement and train the prediction model. We set batch-size as 128, max.",
+      "training epoch as 150, dropout as 0.2, hidden units and embedding size as 300 and learning rate as 5e-3 which is reduced gradually on plateau with factor 0.5 and patience 5. Adam optimizer and early stopping were used in training. We also shuffle INLINEFORM14 in each epoch and adjust class weights inversely proportional to class frequencies in INLINEFORM15 . Labeled Dataset Generation and Simulated User Creation. We create a simulated user for each KB to evaluate LiLi. We create the labeled datasets, the simulated user\u2019s knowledge base ( INLINEFORM0 ), and the base KB ( INLINEFORM1 ) from INLINEFORM2 . INLINEFORM3 used as the initial KB graph ( INLINEFORM4 ) of LiLi. We followed BIBREF16 for labeled dataset generation. For Freebase, we found 86 relations with INLINEFORM0 triples and randomly selected 50 from various domains.",
+      "We randomly shuffle the list of 50 relations, select 25% of them as unknown relations and consider the rest (75%) as known relations. For each known relation INLINEFORM1 , we randomly shuffle the list of distinct triples for INLINEFORM2 , choose 1000 triples and split them into 60% training, 10% validation and 20% test. Rest 10% along with the leftover (not included in the list of 1000) triples are added to INLINEFORM3 . For each unknown relation INLINEFORM4 , we remove all triples of INLINEFORM5 from INLINEFORM6 and add them to INLINEFORM7 . In this process, we also randomly choose 20% triples as test instances for unknown INLINEFORM8 which are excluded from INLINEFORM9 . Note that, now INLINEFORM10 has at least 10% of chosen triples for each INLINEFORM11 (known and unknown) and so, user is always able to provide clues for both cases.",
+      "For each labeled dataset, we randomly choose 10% of the entities present in dataset triples, remove triples involving those entities from INLINEFORM12 and add to INLINEFORM13 . At this point, INLINEFORM14 gets reduced to INLINEFORM15 and is used as INLINEFORM16 for LiLi. The dataset stats in Table 4 shows that the base KB (60% triples of INLINEFORM17 ) is highly sparse (compared to original KB) which makes the inference task much harder. WordNet dataset being small, we select all 18 relations for evaluation and create labeled dataset, INLINEFORM18 and INLINEFORM19 following Freebase. Although the user may provide clues 100% of the time, it often cannot respond to MLQs and CLQs (due to lack of required triples/facts). Thus, we further enrich INLINEFORM20 with external KB triples.",
+      "Given a relation INLINEFORM0 and an observed triple ( INLINEFORM1 , INLINEFORM2 , INLINEFORM3 ) in training or testing, the pair ( INLINEFORM4 , INLINEFORM5 ) is regarded as a +ve instance for INLINEFORM6 . Following BIBREF18 , for each +ve instance ( INLINEFORM7 , INLINEFORM8 ), we generate two negative ones, one by randomly corrupting the source INLINEFORM9 , and the other by corrupting the target INLINEFORM10 . Note that, the test triples are not in INLINEFORM11 or INLINEFORM12 and none of the -ve instances overlap with the +ve ones. As none of the existing KBC methods can solve the OKBC problem, we choose various versions of LiLi as baselines. Single: Version of LiLi where we train a single prediction model INLINEFORM0 for all test relations. Sep: We do not transfer (past learned) weights for initializing INLINEFORM0 , i.e., we disable LL.",
+      "F-th): Here, we use a fixed prediction threshold 0.5 instead of relation-specific threshold INLINEFORM0 . BG: The missing or connecting links (when the user does not respond) are filled with \u201c@-RelatedTo-@\" blindly, no guessing mechanism. w/o PTS: LiLi does not ask for additional clues via past task selection for skillset improvement. To evaluate the strategy formulation ability, we introduce a measure called Coverage( INLINEFORM0 ), defined as the fraction of total query data instances, for which LiLi has successfully formulated strategies that lead to winning. If LiLi wins on all episodes for a given dataset, INLINEFORM1 is 1.0. To evaluate the predictive performance, we use Avg. MCC and avg. +ve F1 score.",
+      "Evaluation-I: Strategy Formulation Ability. Table 5 shows the list of inference strategies formulated by LiLi for various INLINEFORM0 and INLINEFORM1 , which control the strategy formulation of LiLi. When INLINEFORM2 , LiLi cannot interact with user and works like a closed-world method. Thus, INLINEFORM3 drops significantly (0.47). When INLINEFORM4 , i.e. with only one interaction per query, LiLi acquires knowledge well for instances where either of the entities or relation is unknown. However, as one unknown entity may appear in multiple test triples, once the entity becomes known, LiLi doesn\u2019t need to ask for it again and can perform inference on future triples causing significant increase in INLINEFORM5 (0.97). When INLINEFORM6 , LiLi is able to perform inference on all instances and INLINEFORM7 becomes 1. For INLINEFORM8 , LiLi uses INLINEFORM9 only once (as only one MLQ satisfies INLINEFORM10 ) compared to INLINEFORM11 .",
+      "In summary, LiLi\u2019s RL-model can effectively formulate query-specific inference strategies (based on specified parameter values). Evaluation-II: Predictive Performance. Table 6 shows the comparative performance of LiLi with baselines. To judge the overall improvements, we performed paired t-test considering +ve F1 scores on each relation as paired data. Considering both KBs and all relation types, LiLi outperforms Sep with INLINEFORM12 . If we set INLINEFORM13 (training with very few clues), LiLi outperforms Sep with INLINEFORM14 on Freebase considering MCC. Thus, the lifelong learning mechanism is effective in transferring helpful knowledge. Single model performs better than Sep for unknown relations due to the sharing of knowledge (weights) across tasks. However, for known relations, performance drops because, as a new relation arrives to the system, old weights get corrupted and catastrophic forgetting occurs. For unknown relations, as the relations are evaluated just after training, there is no chance for catastrophic forgetting.",
+      "The performance improvement ( INLINEFORM15 ) of LiLi over F-th on Freebase signifies that the relation-specific threshold INLINEFORM16 works better than fixed threshold 0.5 because, if all prediction values for test instances lie above (or below) 0.5, F-th predicts all instances as +ve (-ve) which degrades its performance. Due to the utilization of contextual similarity (highly correlated with class labels) of entity-pairs, LiLi\u2019s guessing mechanism works better ( INLINEFORM17 ) than blind guessing (BG). The past task selection mechanism of LiLi also improves its performance over w/o PTS, as it acquires more clues during testing for poorly performed tasks (evaluated on validation set). For Freebase, due to a large number of past tasks [9 (25% of 38)], the performance difference is more significant ( INLINEFORM18 ). For WordNet, the number is relatively small [3 (25% of 14)] and hence, the difference is not significant. Evaluation-III: User Interaction vs.",
+      "Table 7 shows the results of LiLi by varying clue acquisition rate ( INLINEFORM0 ). We use Freebase for tuning INLINEFORM1 due to its higher number of unknown test relations compared to WordNet. LiLi\u2019s performance improves significantly as it acquires more clues from the user. The results on INLINEFORM2 outperforms ( INLINEFORM3 ) that on INLINEFORM4 . Table 8 shows the results of LiLi on user responses to MLQ\u2019s and CLQ\u2019s. Answering MLQ\u2019s and CLQ\u2019s is very hard for simulated users (unlike crowd-sourcing) as often INLINEFORM5 lacks the required triple. Thus, we attempt to analyze how the performance is effected if the user does not respond at all. The results show a clear trend in overall performance improvement when the user responds. However, the improvement is not significant as the simulated user\u2019s query satisfaction rate (1% MLQs and 10% CLQs) is very small.",
+      "But, the analysis shows the effectiveness of LiLi\u2019s guessing mechanism and continual learning ability that help in achieving avg. +ve F1 of 0.57 and 0.62 on FB and WN respectively with minimal participation of the user."
+    ],
+    "nav_thinking": "The 'Experiments' section typically describes the setup, including baselines, while the 'Results and Analysis' section explicitly mentions and compares LiLi against specific baselines like 'Sep' and 'Single model'.",
+    "groundedness": {
+      "score": 1.0,
+      "total_spans": 6,
+      "matched_spans": 6,
+      "matched_list": [
+        "various versions of LiLi as baselines",
+        "Single: A version of LiLi that trains a single prediction model for all test relations",
+        "Sep: A version that disables lifelong learning (LL) by not transferring past learned weights for initialization",
+        "F-th: A version using a fixed prediction threshold of 0.5 instead of a relation-specific threshold",
+        "BG (Blind Guessing): A version where missing links are filled blindly with \u201c@-RelatedTo-@\u201d without a guessing mechanism",
+        "w/o PTS: A version that does not use past task selection to ask for additional clues"
+      ],
+      "unmatched_list": [],
+      "context_spans": [
+        "various versions of LiLi as baselines",
+        "Single: Version of LiLi where we train a single prediction model INLINEFORM0 for all test relations",
+        "Sep: We do not transfer (past learned) weights for initializing INLINEFORM0 , i.e., we disable LL",
+        "F-th): Here, we use a fixed prediction threshold 0.5 instead of relation-specific threshold INLINEFORM0",
+        "BG: The missing or connecting links (when the user does not respond) are filled with \u201c@-RelatedTo-@\u201d blindly, no guessing mechanism",
+        "w/o PTS: LiLi does not ask for additional clues via past task selection for skillset improvement"
+      ],
+      "explanation": "The answer accurately lists and describes the five baseline versions of LiLi as defined in the context passages.",
+      "passes": true,
+      "uncertain": false
+    },
+    "sensitivity": {
+      "avg_sensitivity": 0.0607,
+      "most_influential_idx": 6,
+      "baseline_f1": 0.0882,
+      "baseline_em": 0.0,
+      "chunk_sensitivities": [
+        {
+          "chunk_idx": 0,
+          "sensitivity": 0.0221,
+          "similarity": 0.9779,
+          "answer_without": "The baselines used in the experiments are various versions of LiLi:\n*   **Single**: A version of LiLi that trains a single prediction model for all test relations.\n*   **Sep**: A version where past learned weights are not transferred for initialization (disabling lifelong learning).\n*   **F-th**: A version using a fixed prediction threshold of 0.5 instead of a relation-specific threshold.\n*   **BG (Blind Guessing)**: A version where missing links are filled blindly with \u201c@-RelatedTo-@\" without a guessing mechanism.\n*   **w/o PTS**: A version where LiLi does not ask for additional clues via past task selection.",
+          "chunk_preview": "We now evaluate LiLi in terms of its predictive performance and strategy formulation abilities. Data..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.0559,
+          "similarity": 0.9441,
+          "answer_without": "The experiments use various versions of LiLi as baselines:\n\n*   **Single:** A version where a single prediction model is trained for all test relations.\n*   **Sep:** A version where lifelong learning (LL) is disabled by not transferring past learned weights.\n*   **F-th:** Uses a fixed prediction threshold of 0.5 instead of a relation-specific threshold.\n*   **BG (Blind Guessing):** Missing or connecting links are filled with a generic placeholder (\"@-RelatedTo-@\") without a guessing mechanism.\n*   **w/o PTS:** LiLi without past task selection for skillset improvement.",
+          "chunk_preview": "training epoch as 150, dropout as 0.2, hidden units and embedding size as 300 and learning rate as 5..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0138,
+          "similarity": 0.9862,
+          "answer_without": "The experiments use various versions of LiLi as baselines:\n*   **Single**: A version training a single prediction model for all test relations.\n*   **Sep**: A version where lifelong learning (LL) is disabled by not transferring past learned weights.\n*   **F-th**: A version using a fixed prediction threshold of 0.5 instead of a relation-specific threshold.\n*   **BG (Blind Guessing)**: A version where missing links are filled blindly with \u201c@-RelatedTo-@\" without a guessing mechanism.\n*   **w/o PTS**: A version that does not use past task selection for additional clues.",
+          "chunk_preview": "We randomly shuffle the list of 50 relations, select 25% of them as unknown relations and consider t..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0165,
+          "similarity": 0.9835,
+          "answer_without": "The baselines used in the experiments are various versions of LiLi:\n\n*   **Single**: A version of LiLi that trains a single prediction model for all test relations.\n*   **Sep**: A version that disables lifelong learning (LL) by not transferring past learned weights for initialization.\n*   **F-th**: A version using a fixed prediction threshold of 0.5 instead of a relation-specific threshold.\n*   **BG (Blind Guessing)**: A version where missing or connecting links are filled blindly with \u201c@-RelatedTo-@\" without a guessing mechanism.\n*   **w/o PTS**: A version where LiLi does not ask for additional clues via past task selection.",
+          "chunk_preview": "For each labeled dataset, we randomly choose 10% of the entities present in dataset triples, remove ..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.1383,
+          "similarity": 0.8617,
+          "answer_without": "Based on the context, the baselines used in the experiments include:\n\n*   **Sep**: A model compared against LiLi in predictive performance.\n*   **Single model**: A model that shares knowledge across tasks.\n*   **F-th**: Uses a fixed prediction threshold of 0.5 instead of a relation-specific threshold.\n*   **BG (Blind Guessing)**: Fills missing links with \u201c@-RelatedTo-@\" without a guessing mechanism.\n*   **w/o PTS**: A version of LiLi without the past task selection mechanism for skillset improvement.",
+          "chunk_preview": "Given a relation INLINEFORM0 and an observed triple ( INLINEFORM1 , INLINEFORM2 , INLINEFORM3 ) in t..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.0576,
+          "similarity": 0.9424,
+          "answer_without": "The experiments use various versions of LiLi as baselines, including:\n\n*   **Single**: A version where a single prediction model is trained for all test relations.\n*   **Sep**: A version where weight transfer (lifelong learning) is disabled.\n*   **F-th**: A version using a fixed threshold of 0.5 instead of a relation-specific threshold.\n*   **BG**: Blind guessing.\n*   **w/o PTS**: A version without the past task selection mechanism.",
+          "chunk_preview": "F-th): Here, we use a fixed prediction threshold 0.5 instead of relation-specific threshold INLINEFO..."
+        },
+        {
+          "chunk_idx": 6,
+          "sensitivity": 0.1513,
+          "similarity": 0.8487,
+          "answer_without": "The experiments use various versions of LiLi as baselines because existing KBC methods cannot solve the OKBC problem. These baselines include:\n\n*   **Single**: A version of LiLi that trains a single prediction model for all test relations.\n*   **Sep**: A version where lifelong learning (LL) is disabled by not transferring past learned weights.\n*   **F-th**: Uses a fixed prediction threshold of 0.5 instead of a relation-specific threshold.\n*   **BG (Blind Guessing)**: Fills missing or connecting links blindly with \u201c@-RelatedTo-@\u201d without a guessing mechanism.\n*   **w/o PTS**: LiLi without the past task selection mechanism for acquiring additional clues.",
+          "chunk_preview": "Evaluation-I: Strategy Formulation Ability. Table 5 shows the list of inference strategies formulate..."
+        },
+        {
+          "chunk_idx": 7,
+          "sensitivity": 0.0672,
+          "similarity": 0.9328,
+          "answer_without": "The experiments use various versions of LiLi as baselines:\n\n*   **Single**: A version with a single prediction model for all test relations.\n*   **Sep**: A version where lifelong learning (LL) is disabled (no weight transfer).\n*   **F-th**: A version using a fixed prediction threshold of 0.5.\n*   **BG (Blind Guessing)**: A version where missing links are filled blindly without a guessing mechanism.\n*   **w/o PTS**: A version that does not use past task selection for skillset improvement.",
+          "chunk_preview": "In summary, LiLi\u2019s RL-model can effectively formulate query-specific inference strategies (based on ..."
+        },
+        {
+          "chunk_idx": 8,
+          "sensitivity": 0.0283,
+          "similarity": 0.9717,
+          "answer_without": "The experiments use various versions of LiLi as baselines:\n*   **Single**: A version training a single prediction model for all test relations.\n*   **Sep**: A version where lifelong learning (LL) is disabled by not transferring past learned weights.\n*   **F-th**: A version using a fixed prediction threshold of 0.5.\n*   **BG**: A version where missing links are filled blindly with \u201c@-RelatedTo-@\" without a guessing mechanism.\n*   **w/o PTS**: A version where LiLi does not ask for additional clues via past task selection.",
+          "chunk_preview": "The performance improvement ( INLINEFORM15 ) of LiLi over F-th on Freebase signifies that the relati..."
+        },
+        {
+          "chunk_idx": 9,
+          "sensitivity": 0.0703,
+          "similarity": 0.9297,
+          "answer_without": "The experiments use various versions of LiLi as baselines:\n*   **Single**: A version with a single prediction model for all test relations.\n*   **Sep**: A version that disables lifelong learning by not transferring past learned weights.\n*   **F-th**: A version using a fixed prediction threshold of 0.5.\n*   **BG (Blind Guessing)**: A version where missing links are filled blindly without a guessing mechanism.\n*   **w/o PTS**: A version that does not use past task selection for skillset improvement.",
+          "chunk_preview": "Table 7 shows the results of LiLi by varying clue acquisition rate ( INLINEFORM0 ). We use Freebase ..."
+        },
+        {
+          "chunk_idx": 10,
+          "sensitivity": 0.0463,
+          "similarity": 0.9537,
+          "answer_without": "The baselines used in the experiments are various versions of LiLi:\n*   **Single**: A version training a single prediction model for all test relations.\n*   **Sep**: A version that disables lifelong learning (LL) by not transferring past learned weights.\n*   **F-th**: A version using a fixed prediction threshold of 0.5.\n*   **BG (Blind Guessing)**: A version where missing links are filled blindly without a guessing mechanism.\n*   **w/o PTS**: A version that does not use past task selection for additional clues.",
+          "chunk_preview": "But, the analysis shows the effectiveness of LiLi\u2019s guessing mechanism and continual learning abilit..."
+        }
+      ]
+    },
+    "f1": 0.0882,
+    "exact_match": 0.0,
+    "gemini_calls": 13,
+    "trial_history": [
+      {
+        "tier": "primary",
+        "chunks": [
+          "We now evaluate LiLi in terms of its predictive performance and strategy formulation abilities. Data: We use two standard datasets (see Table 4): (1) Freebase FB15k, and (2) WordNet INLINEFORM0 . Using each dataset, we build a fairly large graph and use it as the original KB ( INLINEFORM1 ) for evaluation. We also augment INLINEFORM2 with inverse triples ( INLINEFORM3 , INLINEFORM4 , INLINEFORM5 ) for each ( INLINEFORM6 , INLINEFORM7 , INLINEFORM8 ) following existing KBC methods. Unless specified, the empirically set parameters (see Table 1) of LiLi are: INLINEFORM0 , INLINEFORM1 , INLINEFORM2 , INLINEFORM3 , INLINEFORM4 , INLINEFORM5 , INLINEFORM6 , INLINEFORM7 , INLINEFORM8 , INLINEFORM9 , INLINEFORM10 . For training RL-model with INLINEFORM11 -greedy strategy, we use INLINEFORM12 , INLINEFORM13 , pre-training steps=50000. We used Keras deep learning library to implement and train the prediction model. We set batch-size as 128, max.",
+          "training epoch as 150, dropout as 0.2, hidden units and embedding size as 300 and learning rate as 5e-3 which is reduced gradually on plateau with factor 0.5 and patience 5. Adam optimizer and early stopping were used in training. We also shuffle INLINEFORM14 in each epoch and adjust class weights inversely proportional to class frequencies in INLINEFORM15 . Labeled Dataset Generation and Simulated User Creation. We create a simulated user for each KB to evaluate LiLi. We create the labeled datasets, the simulated user\u2019s knowledge base ( INLINEFORM0 ), and the base KB ( INLINEFORM1 ) from INLINEFORM2 . INLINEFORM3 used as the initial KB graph ( INLINEFORM4 ) of LiLi. We followed BIBREF16 for labeled dataset generation. For Freebase, we found 86 relations with INLINEFORM0 triples and randomly selected 50 from various domains.",
+          "We randomly shuffle the list of 50 relations, select 25% of them as unknown relations and consider the rest (75%) as known relations. For each known relation INLINEFORM1 , we randomly shuffle the list of distinct triples for INLINEFORM2 , choose 1000 triples and split them into 60% training, 10% validation and 20% test. Rest 10% along with the leftover (not included in the list of 1000) triples are added to INLINEFORM3 . For each unknown relation INLINEFORM4 , we remove all triples of INLINEFORM5 from INLINEFORM6 and add them to INLINEFORM7 . In this process, we also randomly choose 20% triples as test instances for unknown INLINEFORM8 which are excluded from INLINEFORM9 . Note that, now INLINEFORM10 has at least 10% of chosen triples for each INLINEFORM11 (known and unknown) and so, user is always able to provide clues for both cases.",
+          "For each labeled dataset, we randomly choose 10% of the entities present in dataset triples, remove triples involving those entities from INLINEFORM12 and add to INLINEFORM13 . At this point, INLINEFORM14 gets reduced to INLINEFORM15 and is used as INLINEFORM16 for LiLi. The dataset stats in Table 4 shows that the base KB (60% triples of INLINEFORM17 ) is highly sparse (compared to original KB) which makes the inference task much harder. WordNet dataset being small, we select all 18 relations for evaluation and create labeled dataset, INLINEFORM18 and INLINEFORM19 following Freebase. Although the user may provide clues 100% of the time, it often cannot respond to MLQs and CLQs (due to lack of required triples/facts). Thus, we further enrich INLINEFORM20 with external KB triples.",
+          "Given a relation INLINEFORM0 and an observed triple ( INLINEFORM1 , INLINEFORM2 , INLINEFORM3 ) in training or testing, the pair ( INLINEFORM4 , INLINEFORM5 ) is regarded as a +ve instance for INLINEFORM6 . Following BIBREF18 , for each +ve instance ( INLINEFORM7 , INLINEFORM8 ), we generate two negative ones, one by randomly corrupting the source INLINEFORM9 , and the other by corrupting the target INLINEFORM10 . Note that, the test triples are not in INLINEFORM11 or INLINEFORM12 and none of the -ve instances overlap with the +ve ones. As none of the existing KBC methods can solve the OKBC problem, we choose various versions of LiLi as baselines. Single: Version of LiLi where we train a single prediction model INLINEFORM0 for all test relations. Sep: We do not transfer (past learned) weights for initializing INLINEFORM0 , i.e., we disable LL.",
+          "F-th): Here, we use a fixed prediction threshold 0.5 instead of relation-specific threshold INLINEFORM0 . BG: The missing or connecting links (when the user does not respond) are filled with \u201c@-RelatedTo-@\" blindly, no guessing mechanism. w/o PTS: LiLi does not ask for additional clues via past task selection for skillset improvement. To evaluate the strategy formulation ability, we introduce a measure called Coverage( INLINEFORM0 ), defined as the fraction of total query data instances, for which LiLi has successfully formulated strategies that lead to winning. If LiLi wins on all episodes for a given dataset, INLINEFORM1 is 1.0. To evaluate the predictive performance, we use Avg. MCC and avg. +ve F1 score.",
+          "Evaluation-I: Strategy Formulation Ability. Table 5 shows the list of inference strategies formulated by LiLi for various INLINEFORM0 and INLINEFORM1 , which control the strategy formulation of LiLi. When INLINEFORM2 , LiLi cannot interact with user and works like a closed-world method. Thus, INLINEFORM3 drops significantly (0.47). When INLINEFORM4 , i.e. with only one interaction per query, LiLi acquires knowledge well for instances where either of the entities or relation is unknown. However, as one unknown entity may appear in multiple test triples, once the entity becomes known, LiLi doesn\u2019t need to ask for it again and can perform inference on future triples causing significant increase in INLINEFORM5 (0.97). When INLINEFORM6 , LiLi is able to perform inference on all instances and INLINEFORM7 becomes 1. For INLINEFORM8 , LiLi uses INLINEFORM9 only once (as only one MLQ satisfies INLINEFORM10 ) compared to INLINEFORM11 .",
+          "In summary, LiLi\u2019s RL-model can effectively formulate query-specific inference strategies (based on specified parameter values). Evaluation-II: Predictive Performance. Table 6 shows the comparative performance of LiLi with baselines. To judge the overall improvements, we performed paired t-test considering +ve F1 scores on each relation as paired data. Considering both KBs and all relation types, LiLi outperforms Sep with INLINEFORM12 . If we set INLINEFORM13 (training with very few clues), LiLi outperforms Sep with INLINEFORM14 on Freebase considering MCC. Thus, the lifelong learning mechanism is effective in transferring helpful knowledge. Single model performs better than Sep for unknown relations due to the sharing of knowledge (weights) across tasks. However, for known relations, performance drops because, as a new relation arrives to the system, old weights get corrupted and catastrophic forgetting occurs. For unknown relations, as the relations are evaluated just after training, there is no chance for catastrophic forgetting.",
+          "The performance improvement ( INLINEFORM15 ) of LiLi over F-th on Freebase signifies that the relation-specific threshold INLINEFORM16 works better than fixed threshold 0.5 because, if all prediction values for test instances lie above (or below) 0.5, F-th predicts all instances as +ve (-ve) which degrades its performance. Due to the utilization of contextual similarity (highly correlated with class labels) of entity-pairs, LiLi\u2019s guessing mechanism works better ( INLINEFORM17 ) than blind guessing (BG). The past task selection mechanism of LiLi also improves its performance over w/o PTS, as it acquires more clues during testing for poorly performed tasks (evaluated on validation set). For Freebase, due to a large number of past tasks [9 (25% of 38)], the performance difference is more significant ( INLINEFORM18 ). For WordNet, the number is relatively small [3 (25% of 14)] and hence, the difference is not significant. Evaluation-III: User Interaction vs.",
+          "Table 7 shows the results of LiLi by varying clue acquisition rate ( INLINEFORM0 ). We use Freebase for tuning INLINEFORM1 due to its higher number of unknown test relations compared to WordNet. LiLi\u2019s performance improves significantly as it acquires more clues from the user. The results on INLINEFORM2 outperforms ( INLINEFORM3 ) that on INLINEFORM4 . Table 8 shows the results of LiLi on user responses to MLQ\u2019s and CLQ\u2019s. Answering MLQ\u2019s and CLQ\u2019s is very hard for simulated users (unlike crowd-sourcing) as often INLINEFORM5 lacks the required triple. Thus, we attempt to analyze how the performance is effected if the user does not respond at all. The results show a clear trend in overall performance improvement when the user responds. However, the improvement is not significant as the simulated user\u2019s query satisfaction rate (1% MLQs and 10% CLQs) is very small.",
+          "But, the analysis shows the effectiveness of LiLi\u2019s guessing mechanism and continual learning ability that help in achieving avg. +ve F1 of 0.57 and 0.62 on FB and WN respectively with minimal participation of the user."
+        ],
+        "answer": "The experiments use various versions of LiLi as baselines:\n*   **Single**: A version of LiLi that trains a single prediction model for all test relations.\n*   **Sep**: A version that disables lifelong learning (LL) by not transferring past learned weights for initialization.\n*   **F-th**: A version using a fixed prediction threshold of 0.5 instead of a relation-specific threshold.\n*   **BG (Blind Guessing)**: A version where missing links are filled blindly with \u201c@-RelatedTo-@\" without a guessing mechanism.\n*   **w/o PTS**: A version that does not use past task selection to ask for additional clues.",
+        "groundedness": {
+          "score": 1.0,
+          "total_spans": 6,
+          "matched_spans": 6,
+          "matched_list": [
+            "various versions of LiLi as baselines",
+            "Single: A version of LiLi that trains a single prediction model for all test relations",
+            "Sep: A version that disables lifelong learning (LL) by not transferring past learned weights for initialization",
+            "F-th: A version using a fixed prediction threshold of 0.5 instead of a relation-specific threshold",
+            "BG (Blind Guessing): A version where missing links are filled blindly with \u201c@-RelatedTo-@\u201d without a guessing mechanism",
+            "w/o PTS: A version that does not use past task selection to ask for additional clues"
+          ],
+          "unmatched_list": [],
+          "context_spans": [
+            "various versions of LiLi as baselines",
+            "Single: Version of LiLi where we train a single prediction model INLINEFORM0 for all test relations",
+            "Sep: We do not transfer (past learned) weights for initializing INLINEFORM0 , i.e., we disable LL",
+            "F-th): Here, we use a fixed prediction threshold 0.5 instead of relation-specific threshold INLINEFORM0",
+            "BG: The missing or connecting links (when the user does not respond) are filled with \u201c@-RelatedTo-@\u201d blindly, no guessing mechanism",
+            "w/o PTS: LiLi does not ask for additional clues via past task selection for skillset improvement"
+          ],
+          "explanation": "The answer accurately lists and describes the five baseline versions of LiLi as defined in the context passages.",
+          "passes": true,
+          "uncertain": false
+        },
+        "passed": true
+      }
+    ]
+  },
+  {
+    "question": "In what way does LiLi imitate how humans acquire knowledge and perform inference during an interactive conversation?",
+    "answer": "LiLi imitates humans by performing inference using existing knowledge when encountering unknown concepts or relations. If its knowledge is insufficient to draw a conclusion, it asks questions to others to acquire related knowledge and incorporates it into the inference process. This involves an inference strategy that interleaves processing actions (such as selecting related facts or deriving inference chains) with interactive actions (such as deciding what to ask and formulating questions).",
+    "ground_truth": "newly acquired facts are retained in the KB and used in inference for future queries, and that the accumulated knowledge in addition to the updated KB including past inference performances are leveraged to guide future interaction and learning",
     "tier_used": "flat",
     "retrieved_chunks": [
       "Although chatbots have been very popular in recent years, they still have some serious weaknesses which limit the scope of their applications. One major weakness is that they cannot learn new knowledge during the conversation process, i.e., their knowledge is fixed beforehand and cannot be expanded or updated during conversation. In this paper, we propose to build a general knowledge learning engine for chatbots to enable them to continuously and interactively learn new knowledge during conversations. As time goes by, they become more and more knowledgeable and better and better at learning and conversation. We model the task as an open-world knowledge base completion problem and propose a novel technique called lifelong interactive learning and inference (LiLi) to solve it. LiLi works by imitating how humans acquire knowledge and perform inference during an interactive conversation. Our experimental results show LiLi is highly promising.",
@@ -251,22 +465,38 @@
       "In this paper, we are interested in building a generic engine for continuous knowledge learning in human-machine conversations. We first showed that the problem underlying the engine can be formulated as an open-world knowledge base completion (OKBC) problem. We then proposed an lifelong interactive learning and inference (LiLi) approach to solving the OKBC problem. OKBC is a generalization of KBC. LiLi solves the OKBC problem by first formulating a query-specific inference strategy using RL and then executing it to solve the problem by interacting with the user in a lifelong learning manner. Experimental results showed the effectiveness of LiLi in terms of both predictive quality and strategy formulation ability. We believe that a system with the LiLi approach can serve as a knowledge learning engine for conversations. Our future work will improve LiLi to make more accurate.",
       "This work was supported in part by National Science Foundation (NSF) under grant no. IIS-1407927 and IIS-1650900, and a gift from Huawei Technologies Co Ltd."
     ],
-    "nav_thinking": "The experimental setup and baselines are typically described in the 'Experiments' section, while 'Related Work' might provide context on existing methods used as comparisons.",
+    "nav_thinking": "The question asks how LiLi imitates human knowledge acquisition and inference. Section 3 (Interactive Knowledge Learning) and Section 5 (Working of LiLi) describe the specific mechanisms like CLQ, MLQ, and the MDP strategy formulation that model this interactive process.",
     "groundedness": {
-      "score": 0.0,
-      "total_spans": 0,
-      "matched_spans": 0,
-      "matched_list": [],
+      "score": 1.0,
+      "total_spans": 5,
+      "matched_spans": 5,
+      "matched_list": [
+        "performing inference using existing knowledge when encountering unknown concepts or relations",
+        "asks questions to others to acquire related knowledge",
+        "inference strategy that interleaves processing actions... with interactive actions",
+        "processing actions (such as selecting related facts or deriving inference chains)",
+        "interactive actions (such as deciding what to ask and formulating questions)"
+      ],
       "unmatched_list": [],
-      "context_spans": [],
-      "explanation": "Answer explicitly states the context contains no answer.",
-      "passes": false,
+      "context_spans": [
+        "LiLi works by imitating how humans acquire knowledge and perform inference",
+        "perform inference using our existing knowledge",
+        "ask questions to others to acquire related knowledge",
+        "inference strategy",
+        "interleaves a sequence of processing and interactive actions",
+        "selection of related facts",
+        "deriving inference chain",
+        "deciding what to ask",
+        "formulating a suitable question"
+      ],
+      "explanation": "The answer is fully supported by the context, which explicitly describes LiLi's imitation of human inference, its use of questions to acquire knowledge, and the components of its inference strategy.",
+      "passes": true,
       "uncertain": false
     },
     "sensitivity": {
       "avg_sensitivity": -1.0,
       "most_influential_idx": -1,
-      "baseline_f1": 0.0,
+      "baseline_f1": 0.1728,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
@@ -274,19 +504,30 @@
         }
       ]
     },
-    "f1": 0.0,
+    "f1": 0.1728,
     "exact_match": 0.0,
     "gemini_calls": 4,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "We now evaluate LiLi in terms of its predictive performance and strategy formulation abilities. Data: We use two standard datasets (see Table 4): (1) Freebase FB15k, and (2) WordNet INLINEFORM0 . Using each dataset, we build a fairly large graph and use it as the original KB ( INLINEFORM1 ) for evaluation. We also augment INLINEFORM2 with inverse triples ( INLINEFORM3 , INLINEFORM4 , INLINEFORM5 ) for each ( INLINEFORM6 , INLINEFORM7 , INLINEFORM8 ) following existing KBC methods. Unless specified, the empirically set parameters (see Table 1) of LiLi are: INLINEFORM0 , INLINEFORM1 , INLINEFORM2 , INLINEFORM3 , INLINEFORM4 , INLINEFORM5 , INLINEFORM6 , INLINEFORM7 , INLINEFORM8 , INLINEFORM9 , INLINEFORM10 . For training RL-model with INLINEFORM11 -greedy strategy, we use INLINEFORM12 , INLINEFORM13 , pre-training steps=50000. We used Keras deep learning library to implement and train the prediction model. We set batch-size as 128, max.",
-          "training epoch as 150, dropout as 0.2, hidden units and embedding size as 300 and learning rate as 5e-3 which is reduced gradually on plateau with factor 0.5 and patience 5. Adam optimizer and early stopping were used in training. We also shuffle INLINEFORM14 in each epoch and adjust class weights inversely proportional to class frequencies in INLINEFORM15 . Labeled Dataset Generation and Simulated User Creation. We create a simulated user for each KB to evaluate LiLi. We create the labeled datasets, the simulated user\u2019s knowledge base ( INLINEFORM0 ), and the base KB ( INLINEFORM1 ) from INLINEFORM2 . INLINEFORM3 used as the initial KB graph ( INLINEFORM4 ) of LiLi. We followed BIBREF16 for labeled dataset generation. For Freebase, we found 86 relations with INLINEFORM0 triples and randomly selected 50 from various domains.",
-          "We randomly shuffle the list of 50 relations, select 25% of them as unknown relations and consider the rest (75%) as known relations. For each known relation INLINEFORM1 , we randomly shuffle the list of distinct triples for INLINEFORM2 , choose 1000 triples and split them into 60% training, 10% validation and 20% test. Rest 10% along with the leftover (not included in the list of 1000) triples are added to INLINEFORM3 . For each unknown relation INLINEFORM4 , we remove all triples of INLINEFORM5 from INLINEFORM6 and add them to INLINEFORM7 . In this process, we also randomly choose 20% triples as test instances for unknown INLINEFORM8 which are excluded from INLINEFORM9 . Note that, now INLINEFORM10 has at least 10% of chosen triples for each INLINEFORM11 (known and unknown) and so, user is always able to provide clues for both cases.",
-          "For each labeled dataset, we randomly choose 10% of the entities present in dataset triples, remove triples involving those entities from INLINEFORM12 and add to INLINEFORM13 . At this point, INLINEFORM14 gets reduced to INLINEFORM15 and is used as INLINEFORM16 for LiLi. The dataset stats in Table 4 shows that the base KB (60% triples of INLINEFORM17 ) is highly sparse (compared to original KB) which makes the inference task much harder. WordNet dataset being small, we select all 18 relations for evaluation and create labeled dataset, INLINEFORM18 and INLINEFORM19 following Freebase. Although the user may provide clues 100% of the time, it often cannot respond to MLQs and CLQs (due to lack of required triples/facts). Thus, we further enrich INLINEFORM20 with external KB triples.",
-          "Given a relation INLINEFORM0 and an observed triple ( INLINEFORM1 , INLINEFORM2 , INLINEFORM3 ) in training or testing, the pair ( INLINEFORM4 , INLINEFORM5 ) is regarded as a +ve instance for INLINEFORM6 . Following BIBREF18 , for each +ve instance ( INLINEFORM7 , INLINEFORM8 ), we generate two negative ones, one by randomly corrupting the source INLINEFORM9 , and the other by corrupting the target INLINEFORM10 . Note that, the test triples are not in INLINEFORM11 or INLINEFORM12 and none of the -ve instances overlap with the +ve ones. As none of the existing KBC methods can solve the OKBC problem, we choose various versions of LiLi as baselines. Single: Version of LiLi where we train a single prediction model INLINEFORM0 for all test relations. Sep: We do not transfer (past learned) weights for initializing INLINEFORM0 , i.e., we disable LL.",
-          "F-th): Here, we use a fixed prediction threshold 0.5 instead of relation-specific threshold INLINEFORM0 . BG: The missing or connecting links (when the user does not respond) are filled with \u201c@-RelatedTo-@\" blindly, no guessing mechanism. w/o PTS: LiLi does not ask for additional clues via past task selection for skillset improvement. To evaluate the strategy formulation ability, we introduce a measure called Coverage( INLINEFORM0 ), defined as the fraction of total query data instances, for which LiLi has successfully formulated strategies that lead to winning. If LiLi wins on all episodes for a given dataset, INLINEFORM1 is 1.0. To evaluate the predictive performance, we use Avg. MCC and avg. +ve F1 score."
+          "We design LiLi as a combination of two interconnected models: (1) a RL model that learns to formulate a query-specific inference strategy for performing the OKBC task, and (2) a lifelong prediction model to predict whether a triple should be in the KB, which is invoked by an action while executing the inference strategy and is learned for each relation as in C-PR. The framework improves its performance over time through user interaction and knowledge retention. Compared to the existing KB inference methods, LiLi overcomes the following three challenges for OKBC: 1. Mapping open-world to close-world. Being a closed-world method, C-PR cannot extract path features and learn a prediction model when any of INLINEFORM0 , INLINEFORM1 or INLINEFORM2 is unknown. LiLi solves this problem through interactive knowledge acquisition. If INLINEFORM3 is unknown, LiLi asks the user to provide a clue (an example of INLINEFORM4 ).",
+          "And if INLINEFORM5 or INLINEFORM6 is unknown, LiLi asks the user to provide a link (relation) to connect the unknown entity with an existing entity (automatically selected) in the KB. We refer to such a query as a connecting link query (CLQ). The acquired knowledge reduces OKBC to KBC and makes the inference task feasible. Spareseness of KB. A main issue of all PR methods like C-PR is the connectivity of the KB graph. If there is no path connecting INLINEFORM0 and INLINEFORM1 in the graph, path enumeration of C-PR gets stuck and inference becomes infeasible. In such cases, LiLi uses a template relation (\u201c@-?-@\") as the missing link marker to connect entity-pairs and continues feature extraction. A path containing \u201c@-?-@\" is called an incomplete path. Thus, the extracted feature set contains both complete (no missing link) and incomplete paths.",
+          "Next, LiLi selects an incomplete path from the feature set and asks the user to provide a link for path completion. We refer to such a query as missing link query (MLQ). Limitation in user knowledge. If the user is unable to respond to MLQs or CLQs, LiLi uses a guessing mechanism (discussed later) to fill the gap. This enables LiLi to continue its inference even if the user cannot answer a system question.",
+          "Given an OKBC query ( INLINEFORM0 , INLINEFORM1 , INLINEFORM2 ), we represent it as a data instance INLINEFORM3 . INLINEFORM4 consists of INLINEFORM5 (the query triple), INLINEFORM6 (interaction limit set for INLINEFORM7 ), INLINEFORM8 (experience list storing the transition history of MDP for INLINEFORM9 in RL) and INLINEFORM10 (mode of INLINEFORM11 ) denoting if INLINEFORM12 is ` INLINEFORM13 ' (training), ` INLINEFORM14 ' (validation), ` INLINEFORM15 ' (evaluation) or ` INLINEFORM16 ' (clue) instance and INLINEFORM17 (feature set). We denote INLINEFORM18 ( INLINEFORM19 ) as the set of all complete (incomplete) path features in INLINEFORM20 . Given a data instance INLINEFORM21 , LiLi starts its initialization as follows: it sets the state as INLINEFORM22 (based on INLINEFORM23 , explained later), pushes the query tuple ( INLINEFORM24 , INLINEFORM25 ) into INLINEFORM26 and feeds INLINEFORM27 [top] to the RL-model for strategy formulation from INLINEFORM28 . Inference Strategy Formulation.",
+          "We view solving the strategy formulation problem as learning to play an inference game, where the goal is to formulate a strategy that \"makes the inference task possible\". Considering PR methods, inference is possible, iff (1) INLINEFORM0 becomes known to its KB (by acquiring clues when INLINEFORM1 is unknown) and (2) path features are extracted between INLINEFORM2 and INLINEFORM3 (which inturn requires INLINEFORM4 and INLINEFORM5 to be known to KB). If these conditions are met at the end of an episode (when strategy formulation finishes for a given query) of the game, LiLi wins and thus, it trains the prediction model for INLINEFORM6 and uses it for inference. LiLi's strategy formulation is modeled as a Markov Decision Process (MDP) with finite state ( INLINEFORM0 ) and action ( INLINEFORM1 ) spaces.",
+          "A state INLINEFORM2 consists of 10 binary state variables (Table 2), each of which keeps track of results of an action INLINEFORM3 taken by LiLi and thus, records the progress in inference process made so far. INLINEFORM4 is the initial state with all state bits set as 0. If the data instance (query) is a clue [ INLINEFORM5 ], INLINEFORM6 [CLUE] is set as 1. INLINEFORM7 consists of 6 actions (Table 3). INLINEFORM8 , INLINEFORM9 , INLINEFORM10 are processing actions and INLINEFORM11 , INLINEFORM12 , INLINEFORM13 are interactive actions. Whenever INLINEFORM14 is executed, the MDP reaches the terminal state. Given an action INLINEFORM15 in state INLINEFORM16 , if INLINEFORM17 is invalid in INLINEFORM21 or the objective of INLINEFORM22 is unsatisfied (* marked the condition in INLINEFORM23 ), RL receives a negative reward (empirically set); else receives a positive reward..",
+          "We use Q-learning BIBREF38 with INLINEFORM24 -greedy strategy to learn the optimal policy for training the RL model. Note that, the inference strategy is independent of KB type and correctness of prediction. Thus, the RL-model is trained only once from scratch (reused thereafter for other KBs) and also, independently of the prediction model. Sometimes the training dataset may not be enough to learn optimal policy for all INLINEFORM0 . Thus, encountering an unseen state during test can make RL-model clueless about the action. Given a state INLINEFORM1 , whenever an invalid INLINEFORM2 is chosen, LiLi remains in INLINEFORM3 . For INLINEFORM4 , LiLi remains in INLINEFORM5 untill INLINEFORM6 (see Table 1 for INLINEFORM7 ). So, if the state remains the same for ( INLINEFORM8 +1) times, it implies LiLi has encountered a fault (an unseen state).",
+          "RL-model instantly switches to the training mode and randomly explores INLINEFORM9 to learn the optimal action (fault-tolerant learning). While exploring INLINEFORM10 , the model chooses INLINEFORM11 only when it has tried all other INLINEFORM12 to avoid abrupt end of episode. Execution of Actions. At any given point in time, let ( INLINEFORM0 , INLINEFORM1 ) be the current INLINEFORM2 [top], INLINEFORM3 is the chosen action and the current version of KS components are INLINEFORM4 , INLINEFORM5 , INLINEFORM6 and INLINEFORM7 . Then, if INLINEFORM8 is invalid in INLINEFORM9 , LiLi only updates INLINEFORM10 [top] with ( INLINEFORM11 , INLINEFORM12 ) and returns INLINEFORM13 [top] to RL-model. In this process, LiLi adds experience ( INLINEFORM14 , INLINEFORM15 , INLINEFORM16 , INLINEFORM17 ) in INLINEFORM18 and then, replaces INLINEFORM19 [top] with ( INLINEFORM20 , INLINEFORM21 ).",
+          "If INLINEFORM22 is valid in INLINEFORM23 , LiLi first sets the next state INLINEFORM24 and performs a sequence of operations INLINEFORM25 based on INLINEFORM26 (discussed below). Unless specified, in INLINEFORM27 , LiLi always monitors INLINEFORM28 and if INLINEFORM29 becomes 0, LiLi sets INLINEFORM30 . Also, whenever LiLi asks the user a query, INLINEFORM31 is decremented by 1. Once INLINEFORM32 ends, LiLi updates INLINEFORM33 [top] with ( INLINEFORM34 , INLINEFORM35 ) and returns INLINEFORM36 [top] to RL-model for choosing the next action. In INLINEFORM0 , LiLi searches INLINEFORM1 , INLINEFORM2 , INLINEFORM3 in INLINEFORM4 and sets appropriate bits in INLINEFORM5 (see Table 2). If INLINEFORM6 was unknown before and is just added to INLINEFORM7 or is in the bottom INLINEFORM8 % (see Table 1 for INLINEFORM9 ) of INLINEFORM10 , LiLi randomly sets INLINEFORM14 with probability INLINEFORM15 .",
+          "If INLINEFORM16 is a clue and INLINEFORM17 , LiLi updates KS with triple INLINEFORM18 , where ( INLINEFORM19 , INLINEFORM20 , INLINEFORM21 ) and ( INLINEFORM22 , INLINEFORM23 , INLINEFORM24 ) gets added to INLINEFORM25 and INLINEFORM26 , INLINEFORM27 are set as 1. In INLINEFORM0 , LiLi asks the user to provide a clue (+ve instance) for INLINEFORM1 and corrupts INLINEFORM2 and INLINEFORM3 of the clue once at a time, to generate -ve instances by sampling nodes from INLINEFORM4 . These instances help in training prediction model for INLINEFORM5 while executing INLINEFORM6 . In INLINEFORM0 , LiLi selects an incomplete path INLINEFORM1 from INLINEFORM2 to formulate MLQ, such that INLINEFORM3 is most frequently observed for INLINEFORM4 and INLINEFORM5 is high, given by INLINEFORM6 . Here, INLINEFORM7 denotes the contextual similarity BIBREF16 of entity-pair INLINEFORM8 .",
+          "If INLINEFORM9 is high, INLINEFORM10 is more likely to possess a relation between them and so, is a good candidate for formulating MLQ. When the user does not respond to MLQ (or CLQ in INLINEFORM11 ), the guessing mechanism is used, which works as follows: Since contextual similarity of entity-pairs is highly correlated with their class labels BIBREF16 , LiLi divides the similarity range [-1, 1] into three segments, using a low ( INLINEFORM12 ) and high ( INLINEFORM13 ) similarity threshold and replaces the missing link with INLINEFORM14 in INLINEFORM15 to make it complete as follows: If INLINEFORM16 , INLINEFORM17 = \u201c@-LooselyRelatedTo-@\"; else if INLINEFORM18 , INLINEFORM19 =\u201c@-NotRelatedTo-@\"; Otherwise, INLINEFORM20 =\u201c@-RelatedTo-@\". In INLINEFORM0 , LiLi asks CLQs for connecting unknown entities INLINEFORM1 and/or INLINEFORM2 with INLINEFORM3 by selecting the most contextually relevant node (wrt INLINEFORM4 , INLINEFORM5 ) from INLINEFORM6 , given by link INLINEFORM7 .",
+          "We adopt the contextual relevance idea in BIBREF16 which is computed using word embedding BIBREF39 In INLINEFORM0 , LiLi extracts path features INLINEFORM1 between ( INLINEFORM2 , INLINEFORM3 ) and updates INLINEFORM4 with incomplete features from INLINEFORM5 . LiLi always trains the prediction model with complete features INLINEFORM6 and once INLINEFORM7 or INLINEFORM8 , LiLi stops asking MLQs. Thus, in both INLINEFORM9 and INLINEFORM10 , LiLi always monitors INLINEFORM11 to check for the said requirements and sets INLINEFORM12 to control interactions. In INLINEFORM0 , if LiLi wins the episode, it adds INLINEFORM1 in one of data buffers INLINEFORM2 based on its mode INLINEFORM3 . E.g., if INLINEFORM4 or INLINEFORM5 , INLINEFORM6 is used for training and added to INLINEFORM7 . Similarly validation buffer INLINEFORM8 and evaluation buffer INLINEFORM9 are populated. If INLINEFORM10 , LiLi invokes the prediction model for INLINEFORM11 . Lifelong Relation Prediction.",
+          "Given a relation INLINEFORM0 , LiLi uses INLINEFORM1 and INLINEFORM2 (see INLINEFORM3 ) to train a prediction model (say, INLINEFORM4 ) with parameters INLINEFORM5 . For a unknown INLINEFORM6 , the clue instances get stored in INLINEFORM7 and INLINEFORM8 . Thus, LiLi populates INLINEFORM9 by taking 10% (see \u00a74) of the instances from INLINEFORM10 and starts the training. For INLINEFORM11 , LiLi uses a LSTM BIBREF40 to compose the vector representation of each feature INLINEFORM12 as INLINEFORM13 and vector representation of INLINEFORM14 as INLINEFORM15 . Next, LiLi computes the prediction value, INLINEFORM16 as sigmoid of the mean cosine similarity of all features and INLINEFORM17 , given by INLINEFORM18 ) and maximize the log-likelihood of INLINEFORM19 for training. Once INLINEFORM20 is trained, LiLi updates INLINEFORM21 [ INLINEFORM22 ] using INLINEFORM23 .",
+          "We also train an inverse model for INLINEFORM24 , INLINEFORM25 by reversing the path features in INLINEFORM26 and INLINEFORM27 which help in lifelong learning (discussed below). Unlike BIBREF20 , BIBREF21 , while predicting the label for INLINEFORM28 , we compute a relation-specific prediction threshold INLINEFORM29 corresponding to INLINEFORM30 using INLINEFORM31 as: INLINEFORM32 and infer INLINEFORM33 as +ve if INLINEFORM34 and -ve otherwise. Here, INLINEFORM35 ( INLINEFORM36 ) is the mean prediction value for all +ve (-ve) examples in INLINEFORM37 . Models trained on a few examples (e.g., clues acquired for unknown INLINEFORM0 ) with randomly initialized weights often perform poorly due to underfitting. Thus, we transfer knowledge (weights) from the past most similar (wrt INLINEFORM1 ) task in a lifelong learning manner BIBREF31 .",
+          "LiLi uses INLINEFORM2 to find the past most similar task for INLINEFORM3 as follows: LiLi computes trancated SVD of INLINEFORM4 as INLINEFORM5 and then, the similarity matrix INLINEFORM6 . INLINEFORM7 provides the similarity between relations INLINEFORM8 and INLINEFORM9 in INLINEFORM10 . Thus, LiLi chooses a source relation INLINEFORM11 to transfer weights. Here, INLINEFORM12 is the set of all INLINEFORM13 and INLINEFORM14 for which LiLi has already learned a prediction model. Now, if INLINEFORM15 or INLINEFORM16 , LiLi randomly initializes the weights INLINEFORM17 for INLINEFORM18 and proceeds with the training. Otherwise, LiLi uses INLINEFORM19 as initial weights and fine-tunes INLINEFORM20 with a low learning rate. A Running Example. Considering the example shown in Figure 1, LiLi works as follows: first, LiLi executes INLINEFORM0 and detects that the source entity \u201cObama\" and query relation \u201cCitizenOf\" are unknown.",
+          "Thus, LiLi executes INLINEFORM1 to acquire clue (SF1) for \u201cCitizenOf\" and pushes the clue (+ve example) and two generated -ve examples into INLINEFORM2 . Once the clues are processed and a prediction model is trained for \u201cCitizenOf\" by formulating separate strategies for them, LiLi becomes aware of \u201cCitizenOf\". Now, as the clues have already been popped from INLINEFORM3 , the query becomes INLINEFORM4 and the strategy formulation process for the query resumes. Next, LiLi asks user to provide a connecting link for \u201cObama\" by performing INLINEFORM5 . Now, the query entities and relation being known, LiLi enumerates paths between \u201cObama\" and \u201cUSA\" by performing INLINEFORM6 . Let an extracted path be \u201c INLINEFORM7 \" with missing link between ( INLINEFORM8 , INLINEFORM9 ). LiLi asks the user to fill the link by performing INLINEFORM10 and then, extracts the complete feature \u201c INLINEFORM11 \".",
+          "The feature set is then fed to the prediction model and inference is made as a result of INLINEFORM12 . Thus, the formulated inference strategy is: \u201c INLINEFORM13 \"."
         ],
         "answer": "Not found in context.",
         "groundedness": {
@@ -305,9 +546,7 @@
       {
         "tier": "fallback",
         "chunks": [
-          "To the best of our knowledge, we are not aware of any knowledge learning system that can learn new knowledge in the conversation process. This section thus discusses other related work. Among existing KB completion approaches, BIBREF20 extended the vector space model for zero-shot KB inference. However, the model cannot handle unknown entities and can only work on fixed set of unknown relations with known embeddings. Recently, BIBREF22 proposed a method using external text corpus to perform inference on unknown entities. However, the method cannot handle unknown relations. Thus, these methods are not suitable for our open-world setting. None of the existing KB inference methods perform interactive knowledge learning like LiLi. NELL BIBREF23 continuously updates its KB using facts extracted from the Web. Our task is very different as we do not do Web fact extraction (which is also useful). We focus on user interactions in this paper.",
-          "Our work is related to interactive language learning (ILL) BIBREF24 , BIBREF25 , but these are not about KB completion. The work in BIBREF26 allows a learner to ask questions in dialogue. However, this work used RL to learn about whether to ask the user or not. The \u201cwhat to ask aspect\" was manually designed by modeling synthetic tasks. LiLi formulates query-specific inference strategies which embed interaction behaviors. Also, no existing dialogue systems BIBREF4 , BIBREF27 , BIBREF28 , BIBREF29 , BIBREF30 employ lifelong learning to train prediction models by using information/knowledge retained in the past. Our work is related to general lifelong learning in BIBREF31 , BIBREF32 , BIBREF33 , BIBREF34 , BIBREF35 , BIBREF36 . However, they learn only one type of tasks, e.g., supervised, topic modeling or reinforcement learning (RL) tasks.",
-          "None of them is suitable for our setting, which involves interleaving of RL, supervised and interactive learning. More details about lifelong learning can be found in the book BIBREF31 ."
+          "Although chatbots have been very popular in recent years, they still have some serious weaknesses which limit the scope of their applications. One major weakness is that they cannot learn new knowledge during the conversation process, i.e., their knowledge is fixed beforehand and cannot be expanded or updated during conversation. In this paper, we propose to build a general knowledge learning engine for chatbots to enable them to continuously and interactively learn new knowledge during conversations. As time goes by, they become more and more knowledgeable and better and better at learning and conversation. We model the task as an open-world knowledge base completion problem and propose a novel technique called lifelong interactive learning and inference (LiLi) to solve it. LiLi works by imitating how humans acquire knowledge and perform inference during an interactive conversation. Our experimental results show LiLi is highly promising."
         ],
         "answer": "Not found in context.",
         "groundedness": {
@@ -375,243 +614,31 @@
           "In this paper, we are interested in building a generic engine for continuous knowledge learning in human-machine conversations. We first showed that the problem underlying the engine can be formulated as an open-world knowledge base completion (OKBC) problem. We then proposed an lifelong interactive learning and inference (LiLi) approach to solving the OKBC problem. OKBC is a generalization of KBC. LiLi solves the OKBC problem by first formulating a query-specific inference strategy using RL and then executing it to solve the problem by interacting with the user in a lifelong learning manner. Experimental results showed the effectiveness of LiLi in terms of both predictive quality and strategy formulation ability. We believe that a system with the LiLi approach can serve as a knowledge learning engine for conversations. Our future work will improve LiLi to make more accurate.",
           "This work was supported in part by National Science Foundation (NSF) under grant no. IIS-1407927 and IIS-1650900, and a gift from Huawei Technologies Co Ltd."
         ],
-        "answer": "Not found in context.",
-        "groundedness": {
-          "score": 0.0,
-          "total_spans": 0,
-          "matched_spans": 0,
-          "matched_list": [],
-          "unmatched_list": [],
-          "context_spans": [],
-          "explanation": "Answer explicitly states the context contains no answer.",
-          "passes": false,
-          "uncertain": false
-        },
-        "passed": false
-      }
-    ]
-  },
-  {
-    "question": "In what way does LiLi imitate how humans acquire knowledge and perform inference during an interactive conversation?",
-    "answer": "LiLi imitates human knowledge acquisition and inference by interactively asking the user for information when it encounters unknown entities or missing links. Specifically, it asks the user for clues (examples) when an entity is unknown, and for connecting links (relations) to bridge unknown entities to the existing knowledge base. If the user cannot provide this information, LiLi employs a guessing mechanism to continue its inference process.",
-    "ground_truth": "newly acquired facts are retained in the KB and used in inference for future queries, and that the accumulated knowledge in addition to the updated KB including past inference performances are leveraged to guide future interaction and learning",
-    "tier_used": "primary",
-    "retrieved_chunks": [
-      "We design LiLi as a combination of two interconnected models: (1) a RL model that learns to formulate a query-specific inference strategy for performing the OKBC task, and (2) a lifelong prediction model to predict whether a triple should be in the KB, which is invoked by an action while executing the inference strategy and is learned for each relation as in C-PR. The framework improves its performance over time through user interaction and knowledge retention. Compared to the existing KB inference methods, LiLi overcomes the following three challenges for OKBC: 1. Mapping open-world to close-world. Being a closed-world method, C-PR cannot extract path features and learn a prediction model when any of INLINEFORM0 , INLINEFORM1 or INLINEFORM2 is unknown. LiLi solves this problem through interactive knowledge acquisition. If INLINEFORM3 is unknown, LiLi asks the user to provide a clue (an example of INLINEFORM4 ).",
-      "And if INLINEFORM5 or INLINEFORM6 is unknown, LiLi asks the user to provide a link (relation) to connect the unknown entity with an existing entity (automatically selected) in the KB. We refer to such a query as a connecting link query (CLQ). The acquired knowledge reduces OKBC to KBC and makes the inference task feasible. Spareseness of KB. A main issue of all PR methods like C-PR is the connectivity of the KB graph. If there is no path connecting INLINEFORM0 and INLINEFORM1 in the graph, path enumeration of C-PR gets stuck and inference becomes infeasible. In such cases, LiLi uses a template relation (\u201c@-?-@\") as the missing link marker to connect entity-pairs and continues feature extraction. A path containing \u201c@-?-@\" is called an incomplete path. Thus, the extracted feature set contains both complete (no missing link) and incomplete paths.",
-      "Next, LiLi selects an incomplete path from the feature set and asks the user to provide a link for path completion. We refer to such a query as missing link query (MLQ). Limitation in user knowledge. If the user is unable to respond to MLQs or CLQs, LiLi uses a guessing mechanism (discussed later) to fill the gap. This enables LiLi to continue its inference even if the user cannot answer a system question.",
-      "Given an OKBC query ( INLINEFORM0 , INLINEFORM1 , INLINEFORM2 ), we represent it as a data instance INLINEFORM3 . INLINEFORM4 consists of INLINEFORM5 (the query triple), INLINEFORM6 (interaction limit set for INLINEFORM7 ), INLINEFORM8 (experience list storing the transition history of MDP for INLINEFORM9 in RL) and INLINEFORM10 (mode of INLINEFORM11 ) denoting if INLINEFORM12 is ` INLINEFORM13 ' (training), ` INLINEFORM14 ' (validation), ` INLINEFORM15 ' (evaluation) or ` INLINEFORM16 ' (clue) instance and INLINEFORM17 (feature set). We denote INLINEFORM18 ( INLINEFORM19 ) as the set of all complete (incomplete) path features in INLINEFORM20 . Given a data instance INLINEFORM21 , LiLi starts its initialization as follows: it sets the state as INLINEFORM22 (based on INLINEFORM23 , explained later), pushes the query tuple ( INLINEFORM24 , INLINEFORM25 ) into INLINEFORM26 and feeds INLINEFORM27 [top] to the RL-model for strategy formulation from INLINEFORM28 . Inference Strategy Formulation.",
-      "We view solving the strategy formulation problem as learning to play an inference game, where the goal is to formulate a strategy that \"makes the inference task possible\". Considering PR methods, inference is possible, iff (1) INLINEFORM0 becomes known to its KB (by acquiring clues when INLINEFORM1 is unknown) and (2) path features are extracted between INLINEFORM2 and INLINEFORM3 (which inturn requires INLINEFORM4 and INLINEFORM5 to be known to KB). If these conditions are met at the end of an episode (when strategy formulation finishes for a given query) of the game, LiLi wins and thus, it trains the prediction model for INLINEFORM6 and uses it for inference. LiLi's strategy formulation is modeled as a Markov Decision Process (MDP) with finite state ( INLINEFORM0 ) and action ( INLINEFORM1 ) spaces.",
-      "A state INLINEFORM2 consists of 10 binary state variables (Table 2), each of which keeps track of results of an action INLINEFORM3 taken by LiLi and thus, records the progress in inference process made so far. INLINEFORM4 is the initial state with all state bits set as 0. If the data instance (query) is a clue [ INLINEFORM5 ], INLINEFORM6 [CLUE] is set as 1. INLINEFORM7 consists of 6 actions (Table 3). INLINEFORM8 , INLINEFORM9 , INLINEFORM10 are processing actions and INLINEFORM11 , INLINEFORM12 , INLINEFORM13 are interactive actions. Whenever INLINEFORM14 is executed, the MDP reaches the terminal state. Given an action INLINEFORM15 in state INLINEFORM16 , if INLINEFORM17 is invalid in INLINEFORM21 or the objective of INLINEFORM22 is unsatisfied (* marked the condition in INLINEFORM23 ), RL receives a negative reward (empirically set); else receives a positive reward..",
-      "We use Q-learning BIBREF38 with INLINEFORM24 -greedy strategy to learn the optimal policy for training the RL model. Note that, the inference strategy is independent of KB type and correctness of prediction. Thus, the RL-model is trained only once from scratch (reused thereafter for other KBs) and also, independently of the prediction model. Sometimes the training dataset may not be enough to learn optimal policy for all INLINEFORM0 . Thus, encountering an unseen state during test can make RL-model clueless about the action. Given a state INLINEFORM1 , whenever an invalid INLINEFORM2 is chosen, LiLi remains in INLINEFORM3 . For INLINEFORM4 , LiLi remains in INLINEFORM5 untill INLINEFORM6 (see Table 1 for INLINEFORM7 ). So, if the state remains the same for ( INLINEFORM8 +1) times, it implies LiLi has encountered a fault (an unseen state).",
-      "RL-model instantly switches to the training mode and randomly explores INLINEFORM9 to learn the optimal action (fault-tolerant learning). While exploring INLINEFORM10 , the model chooses INLINEFORM11 only when it has tried all other INLINEFORM12 to avoid abrupt end of episode. Execution of Actions. At any given point in time, let ( INLINEFORM0 , INLINEFORM1 ) be the current INLINEFORM2 [top], INLINEFORM3 is the chosen action and the current version of KS components are INLINEFORM4 , INLINEFORM5 , INLINEFORM6 and INLINEFORM7 . Then, if INLINEFORM8 is invalid in INLINEFORM9 , LiLi only updates INLINEFORM10 [top] with ( INLINEFORM11 , INLINEFORM12 ) and returns INLINEFORM13 [top] to RL-model. In this process, LiLi adds experience ( INLINEFORM14 , INLINEFORM15 , INLINEFORM16 , INLINEFORM17 ) in INLINEFORM18 and then, replaces INLINEFORM19 [top] with ( INLINEFORM20 , INLINEFORM21 ).",
-      "If INLINEFORM22 is valid in INLINEFORM23 , LiLi first sets the next state INLINEFORM24 and performs a sequence of operations INLINEFORM25 based on INLINEFORM26 (discussed below). Unless specified, in INLINEFORM27 , LiLi always monitors INLINEFORM28 and if INLINEFORM29 becomes 0, LiLi sets INLINEFORM30 . Also, whenever LiLi asks the user a query, INLINEFORM31 is decremented by 1. Once INLINEFORM32 ends, LiLi updates INLINEFORM33 [top] with ( INLINEFORM34 , INLINEFORM35 ) and returns INLINEFORM36 [top] to RL-model for choosing the next action. In INLINEFORM0 , LiLi searches INLINEFORM1 , INLINEFORM2 , INLINEFORM3 in INLINEFORM4 and sets appropriate bits in INLINEFORM5 (see Table 2). If INLINEFORM6 was unknown before and is just added to INLINEFORM7 or is in the bottom INLINEFORM8 % (see Table 1 for INLINEFORM9 ) of INLINEFORM10 , LiLi randomly sets INLINEFORM14 with probability INLINEFORM15 .",
-      "If INLINEFORM16 is a clue and INLINEFORM17 , LiLi updates KS with triple INLINEFORM18 , where ( INLINEFORM19 , INLINEFORM20 , INLINEFORM21 ) and ( INLINEFORM22 , INLINEFORM23 , INLINEFORM24 ) gets added to INLINEFORM25 and INLINEFORM26 , INLINEFORM27 are set as 1. In INLINEFORM0 , LiLi asks the user to provide a clue (+ve instance) for INLINEFORM1 and corrupts INLINEFORM2 and INLINEFORM3 of the clue once at a time, to generate -ve instances by sampling nodes from INLINEFORM4 . These instances help in training prediction model for INLINEFORM5 while executing INLINEFORM6 . In INLINEFORM0 , LiLi selects an incomplete path INLINEFORM1 from INLINEFORM2 to formulate MLQ, such that INLINEFORM3 is most frequently observed for INLINEFORM4 and INLINEFORM5 is high, given by INLINEFORM6 . Here, INLINEFORM7 denotes the contextual similarity BIBREF16 of entity-pair INLINEFORM8 .",
-      "If INLINEFORM9 is high, INLINEFORM10 is more likely to possess a relation between them and so, is a good candidate for formulating MLQ. When the user does not respond to MLQ (or CLQ in INLINEFORM11 ), the guessing mechanism is used, which works as follows: Since contextual similarity of entity-pairs is highly correlated with their class labels BIBREF16 , LiLi divides the similarity range [-1, 1] into three segments, using a low ( INLINEFORM12 ) and high ( INLINEFORM13 ) similarity threshold and replaces the missing link with INLINEFORM14 in INLINEFORM15 to make it complete as follows: If INLINEFORM16 , INLINEFORM17 = \u201c@-LooselyRelatedTo-@\"; else if INLINEFORM18 , INLINEFORM19 =\u201c@-NotRelatedTo-@\"; Otherwise, INLINEFORM20 =\u201c@-RelatedTo-@\". In INLINEFORM0 , LiLi asks CLQs for connecting unknown entities INLINEFORM1 and/or INLINEFORM2 with INLINEFORM3 by selecting the most contextually relevant node (wrt INLINEFORM4 , INLINEFORM5 ) from INLINEFORM6 , given by link INLINEFORM7 .",
-      "We adopt the contextual relevance idea in BIBREF16 which is computed using word embedding BIBREF39 In INLINEFORM0 , LiLi extracts path features INLINEFORM1 between ( INLINEFORM2 , INLINEFORM3 ) and updates INLINEFORM4 with incomplete features from INLINEFORM5 . LiLi always trains the prediction model with complete features INLINEFORM6 and once INLINEFORM7 or INLINEFORM8 , LiLi stops asking MLQs. Thus, in both INLINEFORM9 and INLINEFORM10 , LiLi always monitors INLINEFORM11 to check for the said requirements and sets INLINEFORM12 to control interactions. In INLINEFORM0 , if LiLi wins the episode, it adds INLINEFORM1 in one of data buffers INLINEFORM2 based on its mode INLINEFORM3 . E.g., if INLINEFORM4 or INLINEFORM5 , INLINEFORM6 is used for training and added to INLINEFORM7 . Similarly validation buffer INLINEFORM8 and evaluation buffer INLINEFORM9 are populated. If INLINEFORM10 , LiLi invokes the prediction model for INLINEFORM11 . Lifelong Relation Prediction.",
-      "Given a relation INLINEFORM0 , LiLi uses INLINEFORM1 and INLINEFORM2 (see INLINEFORM3 ) to train a prediction model (say, INLINEFORM4 ) with parameters INLINEFORM5 . For a unknown INLINEFORM6 , the clue instances get stored in INLINEFORM7 and INLINEFORM8 . Thus, LiLi populates INLINEFORM9 by taking 10% (see \u00a74) of the instances from INLINEFORM10 and starts the training. For INLINEFORM11 , LiLi uses a LSTM BIBREF40 to compose the vector representation of each feature INLINEFORM12 as INLINEFORM13 and vector representation of INLINEFORM14 as INLINEFORM15 . Next, LiLi computes the prediction value, INLINEFORM16 as sigmoid of the mean cosine similarity of all features and INLINEFORM17 , given by INLINEFORM18 ) and maximize the log-likelihood of INLINEFORM19 for training. Once INLINEFORM20 is trained, LiLi updates INLINEFORM21 [ INLINEFORM22 ] using INLINEFORM23 .",
-      "We also train an inverse model for INLINEFORM24 , INLINEFORM25 by reversing the path features in INLINEFORM26 and INLINEFORM27 which help in lifelong learning (discussed below). Unlike BIBREF20 , BIBREF21 , while predicting the label for INLINEFORM28 , we compute a relation-specific prediction threshold INLINEFORM29 corresponding to INLINEFORM30 using INLINEFORM31 as: INLINEFORM32 and infer INLINEFORM33 as +ve if INLINEFORM34 and -ve otherwise. Here, INLINEFORM35 ( INLINEFORM36 ) is the mean prediction value for all +ve (-ve) examples in INLINEFORM37 . Models trained on a few examples (e.g., clues acquired for unknown INLINEFORM0 ) with randomly initialized weights often perform poorly due to underfitting. Thus, we transfer knowledge (weights) from the past most similar (wrt INLINEFORM1 ) task in a lifelong learning manner BIBREF31 .",
-      "LiLi uses INLINEFORM2 to find the past most similar task for INLINEFORM3 as follows: LiLi computes trancated SVD of INLINEFORM4 as INLINEFORM5 and then, the similarity matrix INLINEFORM6 . INLINEFORM7 provides the similarity between relations INLINEFORM8 and INLINEFORM9 in INLINEFORM10 . Thus, LiLi chooses a source relation INLINEFORM11 to transfer weights. Here, INLINEFORM12 is the set of all INLINEFORM13 and INLINEFORM14 for which LiLi has already learned a prediction model. Now, if INLINEFORM15 or INLINEFORM16 , LiLi randomly initializes the weights INLINEFORM17 for INLINEFORM18 and proceeds with the training. Otherwise, LiLi uses INLINEFORM19 as initial weights and fine-tunes INLINEFORM20 with a low learning rate. A Running Example. Considering the example shown in Figure 1, LiLi works as follows: first, LiLi executes INLINEFORM0 and detects that the source entity \u201cObama\" and query relation \u201cCitizenOf\" are unknown.",
-      "Thus, LiLi executes INLINEFORM1 to acquire clue (SF1) for \u201cCitizenOf\" and pushes the clue (+ve example) and two generated -ve examples into INLINEFORM2 . Once the clues are processed and a prediction model is trained for \u201cCitizenOf\" by formulating separate strategies for them, LiLi becomes aware of \u201cCitizenOf\". Now, as the clues have already been popped from INLINEFORM3 , the query becomes INLINEFORM4 and the strategy formulation process for the query resumes. Next, LiLi asks user to provide a connecting link for \u201cObama\" by performing INLINEFORM5 . Now, the query entities and relation being known, LiLi enumerates paths between \u201cObama\" and \u201cUSA\" by performing INLINEFORM6 . Let an extracted path be \u201c INLINEFORM7 \" with missing link between ( INLINEFORM8 , INLINEFORM9 ). LiLi asks the user to fill the link by performing INLINEFORM10 and then, extracts the complete feature \u201c INLINEFORM11 \".",
-      "The feature set is then fed to the prediction model and inference is made as a result of INLINEFORM12 . Thus, the formulated inference strategy is: \u201c INLINEFORM13 \"."
-    ],
-    "nav_thinking": "Section 3 details the LiLi framework's core methodology for interactive learning and inference, while Section 5 explains the operational workflow and how the system processes queries and interactions, which directly addresses how it mimics human-like knowledge acquisition.",
-    "groundedness": {
-      "score": 1.0,
-      "total_spans": 4,
-      "matched_spans": 4,
-      "matched_list": [
-        "LiLi imitates human knowledge acquisition and inference by interactively asking the user for information when it encounters unknown entities or missing links",
-        "it asks the user for clues (examples) when an entity is unknown",
-        "for connecting links (relations) to bridge unknown entities to the existing knowledge base",
-        "If the user cannot provide this information, LiLi employs a guessing mechanism to continue its inference process"
-      ],
-      "unmatched_list": [],
-      "context_spans": [
-        "LiLi",
-        "asks the user to provide a clue (an example of INLINEFORM4)",
-        "asks the user to provide a link (relation) to connect the unknown entity with an existing entity",
-        "connecting link query (CLQ)",
-        "missing link query (MLQ)",
-        "guessing mechanism"
-      ],
-      "explanation": "The generated answer accurately reflects the interactive knowledge acquisition and inference strategies described in the context passages.",
-      "passes": true,
-      "uncertain": false
-    },
-    "sensitivity": {
-      "avg_sensitivity": 0.179,
-      "most_influential_idx": 14,
-      "baseline_f1": 0.1644,
-      "baseline_em": 0.0,
-      "chunk_sensitivities": [
-        {
-          "chunk_idx": 0,
-          "sensitivity": 0.0986,
-          "similarity": 0.9014,
-          "answer_without": "LiLi imitates human knowledge acquisition and inference through the following interactive processes:\n\n*   **Knowledge Acquisition:** When entities or relations are unknown, LiLi asks the user to provide connecting links (via connecting link queries) or clues to connect unknown entities to the knowledge base. If the user cannot respond, LiLi employs a guessing mechanism based on contextual similarity to fill knowledge gaps.\n*   **Inference:** LiLi performs inference by extracting path features between entities. When paths are incomplete due to missing links, LiLi asks the user to complete them (via missing link queries). It then uses these complete and incomplete paths to train a prediction model and perform inference, mimicking how humans might seek missing information to reach a conclusion.",
-          "chunk_preview": "We design LiLi as a combination of two interconnected models: (1) a RL model that learns to formulat..."
-        },
-        {
-          "chunk_idx": 1,
-          "sensitivity": 0.2005,
-          "similarity": 0.7995,
-          "answer_without": "LiLi imitates human knowledge acquisition and inference through the following interactive processes:\n\n*   **Interactive Knowledge Acquisition:** When information is unknown, LiLi asks the user to provide clues or links (missing link queries) to complete paths, similar to how a human might seek information to resolve gaps in their understanding.\n*   **Guessing Mechanism:** If a user is unable to respond to queries, LiLi employs a guessing mechanism based on contextual similarity to fill gaps, allowing it to continue inference despite incomplete user knowledge.\n*   **Strategy Formulation:** LiLi uses a reinforcement learning model to formulate an inference strategy, treating the process as an \"inference game\" where it learns to make the task possible by acquiring necessary clues and extracting path features.\n*   **Lifelong Learning:** LiLi retains knowledge and transfers weights from past similar tasks to improve performance on new, related tasks, mimicking the human ability to apply prior experience to new situations.",
-          "chunk_preview": "And if INLINEFORM5 or INLINEFORM6 is unknown, LiLi asks the user to provide a link (relation) to con..."
-        },
-        {
-          "chunk_idx": 2,
-          "sensitivity": 0.1977,
-          "similarity": 0.8023,
-          "answer_without": "LiLi imitates human knowledge acquisition and inference through interactive conversation by:\n\n*   **Interactive Knowledge Acquisition:** When information is unknown, LiLi asks the user to provide clues (examples) or connecting links (relations) to bridge unknown entities with existing ones in the knowledge base.\n*   **Strategy Formulation:** LiLi uses a reinforcement learning model to formulate an inference strategy, treating the process as an \"inference game\" where it learns to make the task feasible by acquiring necessary knowledge and extracting path features.\n*   **Lifelong Learning:** LiLi retains acquired knowledge and transfers weights from past, similar tasks to improve performance on new queries, mimicking how humans leverage past experience to learn new information.",
-          "chunk_preview": "Next, LiLi selects an incomplete path from the feature set and asks the user to provide a link for p..."
-        },
-        {
-          "chunk_idx": 3,
-          "sensitivity": 0.159,
-          "similarity": 0.841,
-          "answer_without": "LiLi imitates human knowledge acquisition and inference during interactive conversations by:\n\n*   **Acquiring missing information:** If an entity or relation is unknown, LiLi asks the user to provide clues or connecting links to bridge the gap, similar to how a human might ask for clarification or additional context.\n*   **Handling incomplete information:** When a user cannot provide an answer, LiLi employs a guessing mechanism based on contextual similarity to fill in missing links, allowing the inference process to continue.\n*   **Learning through interaction:** LiLi improves its performance over time through user interaction and knowledge retention, treating the formulation of an inference strategy as a game where it learns to make the inference task possible.\n*   **Transferring knowledge:** To address poor performance on new tasks with limited examples, LiLi transfers weights from past, similar tasks in a lifelong learning manner, mimicking how humans apply prior knowledge to new, related situations.",
-          "chunk_preview": "Given an OKBC query ( INLINEFORM0 , INLINEFORM1 , INLINEFORM2 ), we represent it as a data instance ..."
-        },
-        {
-          "chunk_idx": 4,
-          "sensitivity": 0.1917,
-          "similarity": 0.8083,
-          "answer_without": "LiLi imitates human knowledge acquisition and inference through the following interactive processes:\n\n*   **Interactive Knowledge Acquisition:** When faced with unknown entities or relations, LiLi asks the user to provide clues (examples) or connecting links (relations) to bridge gaps in its knowledge base, effectively reducing open-world problems to closed-world tasks.\n*   **Path Completion:** When path enumeration is blocked by missing links, LiLi identifies incomplete paths and asks the user to provide the missing link (Missing Link Query) to facilitate feature extraction.\n*   **Guessing Mechanism:** If a user cannot provide information, LiLi employs a guessing mechanism based on contextual similarity to fill gaps, allowing it to continue inference.\n*   **Lifelong Learning:** LiLi retains knowledge by storing experience in buffers and transferring learned weights from past, similar tasks to new ones, mimicking how humans apply prior experience to solve new problems.",
-          "chunk_preview": "We view solving the strategy formulation problem as learning to play an inference game, where the go..."
-        },
-        {
-          "chunk_idx": 5,
-          "sensitivity": 0.2194,
-          "similarity": 0.7806,
-          "answer_without": "LiLi imitates human knowledge acquisition and inference through the following interactive processes:\n\n*   **Interactive Knowledge Acquisition:** When entities or relations are unknown, LiLi asks the user to provide clues (examples) or connecting links (relations) to bridge gaps, similar to how a human might seek information to resolve uncertainty.\n*   **Handling Incomplete Information:** If a path is missing, LiLi uses a template relation as a marker to continue feature extraction. It then asks the user to complete the path. If the user cannot respond, LiLi employs a guessing mechanism based on contextual similarity to fill the gap, allowing it to continue inference despite limited user knowledge.\n*   **Strategy Formulation:** LiLi learns to formulate an inference strategy through a Markov Decision Process (MDP) that treats the task as an \"inference game,\" aiming to make the inference task feasible by acquiring necessary knowledge and extracting path features.\n*   **Lifelong Learning:** LiLi retains knowledge and transfers weights from past, similar tasks to improve performance on new queries, mimicking how humans apply prior experience to new situations.",
-          "chunk_preview": "A state INLINEFORM2 consists of 10 binary state variables (Table 2), each of which keeps track of re..."
-        },
-        {
-          "chunk_idx": 6,
-          "sensitivity": 0.2236,
-          "similarity": 0.7764,
-          "answer_without": "LiLi imitates human knowledge acquisition and inference through the following interactive processes:\n\n*   **Interactive Knowledge Acquisition:** When entities or relations are unknown, LiLi asks the user to provide clues or connecting links to bridge gaps in its knowledge base, similar to how a human might seek information to resolve uncertainty.\n*   **Inference Strategy Formulation:** LiLi uses a Reinforcement Learning (RL) model to learn an inference strategy, treating the process as an \"inference game\" where it takes actions to make the task feasible.\n*   **Handling Missing Information:** If a user cannot provide an answer, LiLi employs a guessing mechanism based on contextual similarity to fill gaps, allowing it to continue its inference process.\n*   **Lifelong Learning:** LiLi retains knowledge and transfers weights from past, similar tasks to improve performance on new queries, mimicking how humans apply prior experience to new situations.",
-          "chunk_preview": "We use Q-learning BIBREF38 with INLINEFORM24 -greedy strategy to learn the optimal policy for traini..."
-        },
-        {
-          "chunk_idx": 7,
-          "sensitivity": 0.1765,
-          "similarity": 0.8235,
-          "answer_without": "LiLi imitates human knowledge acquisition and inference through interactive conversation by:\n\n*   **Interactive Knowledge Acquisition:** When information is unknown, LiLi asks the user to provide clues (examples) or connecting links (relations) to bridge gaps in the knowledge base.\n*   **Path Completion:** When path enumeration is blocked due to sparse connectivity, LiLi identifies incomplete paths and asks the user to provide the missing link to complete the path.\n*   **Guessing Mechanism:** If a user is unable to respond to queries, LiLi employs a guessing mechanism based on contextual similarity to fill gaps, allowing the inference process to continue.\n*   **Strategy Formulation:** LiLi uses a reinforcement learning model to formulate an inference strategy, treating the process as an \"inference game\" where it learns to take specific actions\u2014such as querying the user or performing feature extraction\u2014to make the inference task feasible.",
-          "chunk_preview": "RL-model instantly switches to the training mode and randomly explores INLINEFORM9 to learn the opti..."
-        },
-        {
-          "chunk_idx": 8,
-          "sensitivity": 0.2158,
-          "similarity": 0.7842,
-          "answer_without": "LiLi imitates human knowledge acquisition and inference through the following interactive processes:\n\n*   **Interactive Knowledge Acquisition:** When information is unknown, LiLi asks the user for clues (examples) or connecting links (relations) to bridge unknown entities with existing ones in the knowledge base.\n*   **Handling Missing Information:** If a path is incomplete, LiLi asks the user to provide a link for path completion. If the user cannot respond, LiLi employs a guessing mechanism based on contextual similarity to fill the gap.\n*   **Strategy Formulation:** LiLi learns to formulate an inference strategy through a Markov Decision Process (MDP), where it treats the inference task as a game. It performs actions to acquire necessary knowledge and extract features, receiving positive or negative rewards to optimize its strategy.\n*   **Lifelong Learning:** LiLi retains knowledge by transferring weights from previously learned, similar tasks to new ones, allowing it to improve performance over time through interaction and knowledge retention.",
-          "chunk_preview": "If INLINEFORM22 is valid in INLINEFORM23 , LiLi first sets the next state INLINEFORM24 and performs ..."
-        },
-        {
-          "chunk_idx": 9,
-          "sensitivity": 0.1794,
-          "similarity": 0.8206,
-          "answer_without": "LiLi imitates human knowledge acquisition and inference through the following interactive processes:\n\n*   **Interactive Knowledge Acquisition:** When entities or relations are unknown, LiLi asks the user to provide clues (examples) or connecting links to bridge unknown entities with existing ones in the knowledge base.\n*   **Path Completion:** When path enumeration is stuck due to missing links, LiLi uses a template relation as a marker and asks the user to provide a link to complete the path.\n*   **Guessing Mechanism:** If a user cannot respond to queries, LiLi uses a guessing mechanism based on the contextual similarity of entity-pairs to fill gaps, allowing inference to continue.\n*   **Strategy Formulation:** LiLi uses a reinforcement learning model to formulate an inference strategy, treating the process as an \"inference game\" where it learns to make the task feasible by acquiring necessary knowledge and features.\n*   **Lifelong Learning:** LiLi retains knowledge by transferring weights from past, similar tasks to new ones, mimicking the way humans apply prior experience to new problems.",
-          "chunk_preview": "If INLINEFORM16 is a clue and INLINEFORM17 , LiLi updates KS with triple INLINEFORM18 , where ( INLI..."
-        },
-        {
-          "chunk_idx": 10,
-          "sensitivity": 0.112,
-          "similarity": 0.888,
-          "answer_without": "LiLi imitates human knowledge acquisition and inference through interactive communication:\n\n*   **Knowledge Acquisition:** When LiLi encounters unknown entities or relations, it asks the user to provide clues (examples) or connecting links to bridge gaps in its knowledge base. If the user cannot respond, LiLi employs a guessing mechanism to continue.\n*   **Inference:** LiLi uses a reinforcement learning (RL) model to formulate an inference strategy, treating the process like a game. It performs feature extraction and, when faced with incomplete paths in the knowledge base, uses a template relation as a missing link marker. It then asks the user to complete these paths (Missing Link Queries) to make the inference task feasible.",
-          "chunk_preview": "If INLINEFORM9 is high, INLINEFORM10 is more likely to possess a relation between them and so, is a ..."
-        },
-        {
-          "chunk_idx": 11,
-          "sensitivity": 0.1358,
-          "similarity": 0.8642,
-          "answer_without": "LiLi imitates human knowledge acquisition and inference through interactive engagement with the user:\n\n*   **Interactive Knowledge Acquisition:** When LiLi encounters unknown entities or relations, it asks the user to provide clues (examples) or connecting links to bridge unknown entities with existing ones in the knowledge base.\n*   **Path Completion:** When faced with incomplete paths (missing links) in the knowledge graph, LiLi asks the user to provide the missing link to complete the path, enabling further feature extraction.\n*   **Guessing Mechanism:** If the user is unable to respond to queries, LiLi employs a guessing mechanism based on contextual similarity to fill gaps, allowing the inference process to continue.\n*   **Strategy Formulation:** LiLi uses a reinforcement learning model to formulate an inference strategy, treating the process like an \"inference game\" where it learns to make the task feasible by acquiring necessary knowledge and performing path extraction.",
-          "chunk_preview": "We adopt the contextual relevance idea in BIBREF16 which is computed using word embedding BIBREF39 I..."
-        },
-        {
-          "chunk_idx": 12,
-          "sensitivity": 0.1574,
-          "similarity": 0.8426,
-          "answer_without": "LiLi imitates human knowledge acquisition and inference through interactive conversation by:\n\n*   **Interactive Knowledge Acquisition:** When information is unknown, LiLi asks the user to provide clues (examples) or connecting links (relations) to bridge gaps in its knowledge base, similar to how a human might ask for clarification or additional context.\n*   **Handling Missing Information:** If a user cannot provide the requested information, LiLi employs a guessing mechanism based on contextual similarity to fill gaps, allowing it to continue the inference process.\n*   **Strategy Formulation:** LiLi uses a reinforcement learning model to formulate an inference strategy, treating the task as an \"inference game\" where it learns to make the inference feasible by acquiring necessary knowledge and completing paths, mirroring the iterative process humans use to solve problems.",
-          "chunk_preview": "Given a relation INLINEFORM0 , LiLi uses INLINEFORM1 and INLINEFORM2 (see INLINEFORM3 ) to train a p..."
-        },
-        {
-          "chunk_idx": 13,
-          "sensitivity": 0.0846,
-          "similarity": 0.9154,
-          "answer_without": "LiLi imitates human knowledge acquisition and inference through interactive communication and a guessing mechanism:\n\n*   **Interactive Knowledge Acquisition:** When LiLi encounters unknown entities or relations, it asks the user to provide clues (examples) or connecting links (relations) to bridge gaps in its knowledge base.\n*   **Handling Incomplete Information:** If a path between entities is missing, LiLi uses a template relation as a marker to continue feature extraction. It then asks the user to complete these \"incomplete paths\" via missing link queries.\n*   **Guessing Mechanism:** If a user is unable to respond to queries, LiLi employs a guessing mechanism based on the contextual similarity of entity-pairs to fill gaps, allowing the inference process to continue.",
-          "chunk_preview": "We also train an inverse model for INLINEFORM24 , INLINEFORM25 by reversing the path features in INL..."
-        },
-        {
-          "chunk_idx": 14,
-          "sensitivity": 0.2697,
-          "similarity": 0.7303,
-          "answer_without": "LiLi imitates human knowledge acquisition and inference through the following interactive processes:\n\n*   **Interactive Knowledge Acquisition:** When information is missing, LiLi asks the user for clues (examples) or connecting links (relations) to bridge unknown entities, similar to how a human might seek clarification or additional information to understand a situation.\n*   **Inference Strategy Formulation:** LiLi uses a reinforcement learning (RL) model to learn an inference strategy, modeled as a Markov Decision Process (MDP). This mimics the human process of deciding on a sequence of actions to solve a problem, where LiLi receives positive or negative rewards based on whether its actions make the inference task feasible.\n*   **Handling Incomplete Information:** When a user cannot provide an answer, LiLi employs a guessing mechanism based on contextual similarity to fill gaps, allowing it to continue its inference process despite limitations in user knowledge.\n*   **Lifelong Learning:** LiLi retains acquired knowledge and transfers weights from past similar tasks to improve performance over time, mirroring how humans accumulate experience to perform better on future tasks.",
-          "chunk_preview": "LiLi uses INLINEFORM2 to find the past most similar task for INLINEFORM3 as follows: LiLi computes t..."
-        },
-        {
-          "chunk_idx": 15,
-          "sensitivity": 0.1947,
-          "similarity": 0.8053,
-          "answer_without": "LiLi imitates human knowledge acquisition and inference through interactive communication and lifelong learning:\n\n*   **Interactive Knowledge Acquisition:** When LiLi encounters unknown entities or missing links, it mimics human inquiry by asking the user to provide clues (examples) or connecting links (relations) to bridge gaps in its knowledge base.\n*   **Handling Incomplete Information:** If a user cannot provide an answer, LiLi employs a guessing mechanism based on contextual similarity to fill gaps, allowing it to continue inference despite limited user knowledge.\n*   **Lifelong Learning:** LiLi retains knowledge and improves performance over time. It transfers weights from previously learned, similar tasks to new ones to address underfitting when training data is scarce, similar to how humans apply past experience to new problems.",
-          "chunk_preview": "Thus, LiLi executes INLINEFORM1 to acquire clue (SF1) for \u201cCitizenOf\" and pushes the clue (+ve examp..."
-        },
-        {
-          "chunk_idx": 16,
-          "sensitivity": 0.2267,
-          "similarity": 0.7733,
-          "answer_without": "LiLi imitates human knowledge acquisition and inference through the following interactive processes:\n\n*   **Interactive Knowledge Acquisition:** When information is unknown, LiLi asks the user to provide clues (examples of relations) or connecting links (relations to connect unknown entities to existing ones in the KB).\n*   **Path Completion:** When faced with incomplete paths in the KB graph, LiLi asks the user to provide a link to complete the path.\n*   **Guessing Mechanism:** If a user is unable to respond to queries, LiLi uses a guessing mechanism based on contextual similarity to fill gaps, allowing it to continue inference.\n*   **Strategy Formulation:** LiLi learns to formulate an inference strategy through a Markov Decision Process (MDP), where it takes actions to make the inference task possible, similar to playing a game to achieve a goal.\n*   **Lifelong Learning:** LiLi retains knowledge and improves performance over time through user interaction, and it transfers knowledge (weights) from past similar tasks to improve prediction models when training data is limited.",
-          "chunk_preview": "The feature set is then fed to the prediction model and inference is made as a result of INLINEFORM1..."
-        }
-      ]
-    },
-    "f1": 0.1644,
-    "exact_match": 0.0,
-    "gemini_calls": 19,
-    "trial_history": [
-      {
-        "tier": "primary",
-        "chunks": [
-          "We design LiLi as a combination of two interconnected models: (1) a RL model that learns to formulate a query-specific inference strategy for performing the OKBC task, and (2) a lifelong prediction model to predict whether a triple should be in the KB, which is invoked by an action while executing the inference strategy and is learned for each relation as in C-PR. The framework improves its performance over time through user interaction and knowledge retention. Compared to the existing KB inference methods, LiLi overcomes the following three challenges for OKBC: 1. Mapping open-world to close-world. Being a closed-world method, C-PR cannot extract path features and learn a prediction model when any of INLINEFORM0 , INLINEFORM1 or INLINEFORM2 is unknown. LiLi solves this problem through interactive knowledge acquisition. If INLINEFORM3 is unknown, LiLi asks the user to provide a clue (an example of INLINEFORM4 ).",
-          "And if INLINEFORM5 or INLINEFORM6 is unknown, LiLi asks the user to provide a link (relation) to connect the unknown entity with an existing entity (automatically selected) in the KB. We refer to such a query as a connecting link query (CLQ). The acquired knowledge reduces OKBC to KBC and makes the inference task feasible. Spareseness of KB. A main issue of all PR methods like C-PR is the connectivity of the KB graph. If there is no path connecting INLINEFORM0 and INLINEFORM1 in the graph, path enumeration of C-PR gets stuck and inference becomes infeasible. In such cases, LiLi uses a template relation (\u201c@-?-@\") as the missing link marker to connect entity-pairs and continues feature extraction. A path containing \u201c@-?-@\" is called an incomplete path. Thus, the extracted feature set contains both complete (no missing link) and incomplete paths.",
-          "Next, LiLi selects an incomplete path from the feature set and asks the user to provide a link for path completion. We refer to such a query as missing link query (MLQ). Limitation in user knowledge. If the user is unable to respond to MLQs or CLQs, LiLi uses a guessing mechanism (discussed later) to fill the gap. This enables LiLi to continue its inference even if the user cannot answer a system question.",
-          "Given an OKBC query ( INLINEFORM0 , INLINEFORM1 , INLINEFORM2 ), we represent it as a data instance INLINEFORM3 . INLINEFORM4 consists of INLINEFORM5 (the query triple), INLINEFORM6 (interaction limit set for INLINEFORM7 ), INLINEFORM8 (experience list storing the transition history of MDP for INLINEFORM9 in RL) and INLINEFORM10 (mode of INLINEFORM11 ) denoting if INLINEFORM12 is ` INLINEFORM13 ' (training), ` INLINEFORM14 ' (validation), ` INLINEFORM15 ' (evaluation) or ` INLINEFORM16 ' (clue) instance and INLINEFORM17 (feature set). We denote INLINEFORM18 ( INLINEFORM19 ) as the set of all complete (incomplete) path features in INLINEFORM20 . Given a data instance INLINEFORM21 , LiLi starts its initialization as follows: it sets the state as INLINEFORM22 (based on INLINEFORM23 , explained later), pushes the query tuple ( INLINEFORM24 , INLINEFORM25 ) into INLINEFORM26 and feeds INLINEFORM27 [top] to the RL-model for strategy formulation from INLINEFORM28 . Inference Strategy Formulation.",
-          "We view solving the strategy formulation problem as learning to play an inference game, where the goal is to formulate a strategy that \"makes the inference task possible\". Considering PR methods, inference is possible, iff (1) INLINEFORM0 becomes known to its KB (by acquiring clues when INLINEFORM1 is unknown) and (2) path features are extracted between INLINEFORM2 and INLINEFORM3 (which inturn requires INLINEFORM4 and INLINEFORM5 to be known to KB). If these conditions are met at the end of an episode (when strategy formulation finishes for a given query) of the game, LiLi wins and thus, it trains the prediction model for INLINEFORM6 and uses it for inference. LiLi's strategy formulation is modeled as a Markov Decision Process (MDP) with finite state ( INLINEFORM0 ) and action ( INLINEFORM1 ) spaces.",
-          "A state INLINEFORM2 consists of 10 binary state variables (Table 2), each of which keeps track of results of an action INLINEFORM3 taken by LiLi and thus, records the progress in inference process made so far. INLINEFORM4 is the initial state with all state bits set as 0. If the data instance (query) is a clue [ INLINEFORM5 ], INLINEFORM6 [CLUE] is set as 1. INLINEFORM7 consists of 6 actions (Table 3). INLINEFORM8 , INLINEFORM9 , INLINEFORM10 are processing actions and INLINEFORM11 , INLINEFORM12 , INLINEFORM13 are interactive actions. Whenever INLINEFORM14 is executed, the MDP reaches the terminal state. Given an action INLINEFORM15 in state INLINEFORM16 , if INLINEFORM17 is invalid in INLINEFORM21 or the objective of INLINEFORM22 is unsatisfied (* marked the condition in INLINEFORM23 ), RL receives a negative reward (empirically set); else receives a positive reward..",
-          "We use Q-learning BIBREF38 with INLINEFORM24 -greedy strategy to learn the optimal policy for training the RL model. Note that, the inference strategy is independent of KB type and correctness of prediction. Thus, the RL-model is trained only once from scratch (reused thereafter for other KBs) and also, independently of the prediction model. Sometimes the training dataset may not be enough to learn optimal policy for all INLINEFORM0 . Thus, encountering an unseen state during test can make RL-model clueless about the action. Given a state INLINEFORM1 , whenever an invalid INLINEFORM2 is chosen, LiLi remains in INLINEFORM3 . For INLINEFORM4 , LiLi remains in INLINEFORM5 untill INLINEFORM6 (see Table 1 for INLINEFORM7 ). So, if the state remains the same for ( INLINEFORM8 +1) times, it implies LiLi has encountered a fault (an unseen state).",
-          "RL-model instantly switches to the training mode and randomly explores INLINEFORM9 to learn the optimal action (fault-tolerant learning). While exploring INLINEFORM10 , the model chooses INLINEFORM11 only when it has tried all other INLINEFORM12 to avoid abrupt end of episode. Execution of Actions. At any given point in time, let ( INLINEFORM0 , INLINEFORM1 ) be the current INLINEFORM2 [top], INLINEFORM3 is the chosen action and the current version of KS components are INLINEFORM4 , INLINEFORM5 , INLINEFORM6 and INLINEFORM7 . Then, if INLINEFORM8 is invalid in INLINEFORM9 , LiLi only updates INLINEFORM10 [top] with ( INLINEFORM11 , INLINEFORM12 ) and returns INLINEFORM13 [top] to RL-model. In this process, LiLi adds experience ( INLINEFORM14 , INLINEFORM15 , INLINEFORM16 , INLINEFORM17 ) in INLINEFORM18 and then, replaces INLINEFORM19 [top] with ( INLINEFORM20 , INLINEFORM21 ).",
-          "If INLINEFORM22 is valid in INLINEFORM23 , LiLi first sets the next state INLINEFORM24 and performs a sequence of operations INLINEFORM25 based on INLINEFORM26 (discussed below). Unless specified, in INLINEFORM27 , LiLi always monitors INLINEFORM28 and if INLINEFORM29 becomes 0, LiLi sets INLINEFORM30 . Also, whenever LiLi asks the user a query, INLINEFORM31 is decremented by 1. Once INLINEFORM32 ends, LiLi updates INLINEFORM33 [top] with ( INLINEFORM34 , INLINEFORM35 ) and returns INLINEFORM36 [top] to RL-model for choosing the next action. In INLINEFORM0 , LiLi searches INLINEFORM1 , INLINEFORM2 , INLINEFORM3 in INLINEFORM4 and sets appropriate bits in INLINEFORM5 (see Table 2). If INLINEFORM6 was unknown before and is just added to INLINEFORM7 or is in the bottom INLINEFORM8 % (see Table 1 for INLINEFORM9 ) of INLINEFORM10 , LiLi randomly sets INLINEFORM14 with probability INLINEFORM15 .",
-          "If INLINEFORM16 is a clue and INLINEFORM17 , LiLi updates KS with triple INLINEFORM18 , where ( INLINEFORM19 , INLINEFORM20 , INLINEFORM21 ) and ( INLINEFORM22 , INLINEFORM23 , INLINEFORM24 ) gets added to INLINEFORM25 and INLINEFORM26 , INLINEFORM27 are set as 1. In INLINEFORM0 , LiLi asks the user to provide a clue (+ve instance) for INLINEFORM1 and corrupts INLINEFORM2 and INLINEFORM3 of the clue once at a time, to generate -ve instances by sampling nodes from INLINEFORM4 . These instances help in training prediction model for INLINEFORM5 while executing INLINEFORM6 . In INLINEFORM0 , LiLi selects an incomplete path INLINEFORM1 from INLINEFORM2 to formulate MLQ, such that INLINEFORM3 is most frequently observed for INLINEFORM4 and INLINEFORM5 is high, given by INLINEFORM6 . Here, INLINEFORM7 denotes the contextual similarity BIBREF16 of entity-pair INLINEFORM8 .",
-          "If INLINEFORM9 is high, INLINEFORM10 is more likely to possess a relation between them and so, is a good candidate for formulating MLQ. When the user does not respond to MLQ (or CLQ in INLINEFORM11 ), the guessing mechanism is used, which works as follows: Since contextual similarity of entity-pairs is highly correlated with their class labels BIBREF16 , LiLi divides the similarity range [-1, 1] into three segments, using a low ( INLINEFORM12 ) and high ( INLINEFORM13 ) similarity threshold and replaces the missing link with INLINEFORM14 in INLINEFORM15 to make it complete as follows: If INLINEFORM16 , INLINEFORM17 = \u201c@-LooselyRelatedTo-@\"; else if INLINEFORM18 , INLINEFORM19 =\u201c@-NotRelatedTo-@\"; Otherwise, INLINEFORM20 =\u201c@-RelatedTo-@\". In INLINEFORM0 , LiLi asks CLQs for connecting unknown entities INLINEFORM1 and/or INLINEFORM2 with INLINEFORM3 by selecting the most contextually relevant node (wrt INLINEFORM4 , INLINEFORM5 ) from INLINEFORM6 , given by link INLINEFORM7 .",
-          "We adopt the contextual relevance idea in BIBREF16 which is computed using word embedding BIBREF39 In INLINEFORM0 , LiLi extracts path features INLINEFORM1 between ( INLINEFORM2 , INLINEFORM3 ) and updates INLINEFORM4 with incomplete features from INLINEFORM5 . LiLi always trains the prediction model with complete features INLINEFORM6 and once INLINEFORM7 or INLINEFORM8 , LiLi stops asking MLQs. Thus, in both INLINEFORM9 and INLINEFORM10 , LiLi always monitors INLINEFORM11 to check for the said requirements and sets INLINEFORM12 to control interactions. In INLINEFORM0 , if LiLi wins the episode, it adds INLINEFORM1 in one of data buffers INLINEFORM2 based on its mode INLINEFORM3 . E.g., if INLINEFORM4 or INLINEFORM5 , INLINEFORM6 is used for training and added to INLINEFORM7 . Similarly validation buffer INLINEFORM8 and evaluation buffer INLINEFORM9 are populated. If INLINEFORM10 , LiLi invokes the prediction model for INLINEFORM11 . Lifelong Relation Prediction.",
-          "Given a relation INLINEFORM0 , LiLi uses INLINEFORM1 and INLINEFORM2 (see INLINEFORM3 ) to train a prediction model (say, INLINEFORM4 ) with parameters INLINEFORM5 . For a unknown INLINEFORM6 , the clue instances get stored in INLINEFORM7 and INLINEFORM8 . Thus, LiLi populates INLINEFORM9 by taking 10% (see \u00a74) of the instances from INLINEFORM10 and starts the training. For INLINEFORM11 , LiLi uses a LSTM BIBREF40 to compose the vector representation of each feature INLINEFORM12 as INLINEFORM13 and vector representation of INLINEFORM14 as INLINEFORM15 . Next, LiLi computes the prediction value, INLINEFORM16 as sigmoid of the mean cosine similarity of all features and INLINEFORM17 , given by INLINEFORM18 ) and maximize the log-likelihood of INLINEFORM19 for training. Once INLINEFORM20 is trained, LiLi updates INLINEFORM21 [ INLINEFORM22 ] using INLINEFORM23 .",
-          "We also train an inverse model for INLINEFORM24 , INLINEFORM25 by reversing the path features in INLINEFORM26 and INLINEFORM27 which help in lifelong learning (discussed below). Unlike BIBREF20 , BIBREF21 , while predicting the label for INLINEFORM28 , we compute a relation-specific prediction threshold INLINEFORM29 corresponding to INLINEFORM30 using INLINEFORM31 as: INLINEFORM32 and infer INLINEFORM33 as +ve if INLINEFORM34 and -ve otherwise. Here, INLINEFORM35 ( INLINEFORM36 ) is the mean prediction value for all +ve (-ve) examples in INLINEFORM37 . Models trained on a few examples (e.g., clues acquired for unknown INLINEFORM0 ) with randomly initialized weights often perform poorly due to underfitting. Thus, we transfer knowledge (weights) from the past most similar (wrt INLINEFORM1 ) task in a lifelong learning manner BIBREF31 .",
-          "LiLi uses INLINEFORM2 to find the past most similar task for INLINEFORM3 as follows: LiLi computes trancated SVD of INLINEFORM4 as INLINEFORM5 and then, the similarity matrix INLINEFORM6 . INLINEFORM7 provides the similarity between relations INLINEFORM8 and INLINEFORM9 in INLINEFORM10 . Thus, LiLi chooses a source relation INLINEFORM11 to transfer weights. Here, INLINEFORM12 is the set of all INLINEFORM13 and INLINEFORM14 for which LiLi has already learned a prediction model. Now, if INLINEFORM15 or INLINEFORM16 , LiLi randomly initializes the weights INLINEFORM17 for INLINEFORM18 and proceeds with the training. Otherwise, LiLi uses INLINEFORM19 as initial weights and fine-tunes INLINEFORM20 with a low learning rate. A Running Example. Considering the example shown in Figure 1, LiLi works as follows: first, LiLi executes INLINEFORM0 and detects that the source entity \u201cObama\" and query relation \u201cCitizenOf\" are unknown.",
-          "Thus, LiLi executes INLINEFORM1 to acquire clue (SF1) for \u201cCitizenOf\" and pushes the clue (+ve example) and two generated -ve examples into INLINEFORM2 . Once the clues are processed and a prediction model is trained for \u201cCitizenOf\" by formulating separate strategies for them, LiLi becomes aware of \u201cCitizenOf\". Now, as the clues have already been popped from INLINEFORM3 , the query becomes INLINEFORM4 and the strategy formulation process for the query resumes. Next, LiLi asks user to provide a connecting link for \u201cObama\" by performing INLINEFORM5 . Now, the query entities and relation being known, LiLi enumerates paths between \u201cObama\" and \u201cUSA\" by performing INLINEFORM6 . Let an extracted path be \u201c INLINEFORM7 \" with missing link between ( INLINEFORM8 , INLINEFORM9 ). LiLi asks the user to fill the link by performing INLINEFORM10 and then, extracts the complete feature \u201c INLINEFORM11 \".",
-          "The feature set is then fed to the prediction model and inference is made as a result of INLINEFORM12 . Thus, the formulated inference strategy is: \u201c INLINEFORM13 \"."
-        ],
-        "answer": "LiLi imitates human knowledge acquisition and inference by interactively asking the user for information when it encounters unknown entities or missing links. Specifically, it asks the user for clues (examples) when an entity is unknown, and for connecting links (relations) to bridge unknown entities to the existing knowledge base. If the user cannot provide this information, LiLi employs a guessing mechanism to continue its inference process.",
+        "answer": "LiLi imitates humans by performing inference using existing knowledge when encountering unknown concepts or relations. If its knowledge is insufficient to draw a conclusion, it asks questions to others to acquire related knowledge and incorporates it into the inference process. This involves an inference strategy that interleaves processing actions (such as selecting related facts or deriving inference chains) with interactive actions (such as deciding what to ask and formulating questions).",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 4,
-          "matched_spans": 4,
+          "total_spans": 5,
+          "matched_spans": 5,
           "matched_list": [
-            "LiLi imitates human knowledge acquisition and inference by interactively asking the user for information when it encounters unknown entities or missing links",
-            "it asks the user for clues (examples) when an entity is unknown",
-            "for connecting links (relations) to bridge unknown entities to the existing knowledge base",
-            "If the user cannot provide this information, LiLi employs a guessing mechanism to continue its inference process"
+            "performing inference using existing knowledge when encountering unknown concepts or relations",
+            "asks questions to others to acquire related knowledge",
+            "inference strategy that interleaves processing actions... with interactive actions",
+            "processing actions (such as selecting related facts or deriving inference chains)",
+            "interactive actions (such as deciding what to ask and formulating questions)"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "LiLi",
-            "asks the user to provide a clue (an example of INLINEFORM4)",
-            "asks the user to provide a link (relation) to connect the unknown entity with an existing entity",
-            "connecting link query (CLQ)",
-            "missing link query (MLQ)",
-            "guessing mechanism"
+            "LiLi works by imitating how humans acquire knowledge and perform inference",
+            "perform inference using our existing knowledge",
+            "ask questions to others to acquire related knowledge",
+            "inference strategy",
+            "interleaves a sequence of processing and interactive actions",
+            "selection of related facts",
+            "deriving inference chain",
+            "deciding what to ask",
+            "formulating a suitable question"
           ],
-          "explanation": "The generated answer accurately reflects the interactive knowledge acquisition and inference strategies described in the context passages.",
+          "explanation": "The answer is fully supported by the context, which explicitly describes LiLi's imitation of human inference, its use of questions to acquire knowledge, and the components of its inference strategy.",
           "passes": true,
           "uncertain": false
         },

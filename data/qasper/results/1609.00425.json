@@ -1,117 +1,160 @@
 [
   {
     "question": "what are the topics pulled from Reddit?",
-    "answer": "The topics pulled from Reddit are politics, business, science, AskReddit, and the Reddit frontpage.",
+    "answer": "Topics pulled from Reddit include guns, LGBT issues, climate change, abortion, world news, relationship advice, the future of artificial intelligence, religion, politics, cooking, and hobbies such as photography and homebrewing. Other specific areas of discussion include socially awkward messages and internet or social media fights.",
     "ground_truth": "politics, business, science, and AskReddit, and 1000 additional posts from the Reddit frontpage.",
     "tier_used": "primary",
     "retrieved_chunks": [
-      "Posts on Reddit capture debate and discussion across a diverse set of topics, making them a natural starting point for untangling domain-independent linguistic features of dogmatism. Subreddits are sub-communities on Reddit oriented around specific interests or topics, such as technology or politics. Sampling from Reddit as a whole would bias the model towards the most commonly discussed content. But by sampling posts from individual subreddits, we can control the kinds of posts we use to train our model. To collect a diverse training dataset, we have randomly sampled 1000 posts each from the subreddits politics, business, science, and AskReddit, and 1000 additional posts from the Reddit frontpage. All posts in our sample appeared between January 2007 and March 2015, and to control for length effects, contain between 300 and 400 characters. This results in a total training dataset of 5000 posts. Building a useful computational model requires labeled training data.",
-      "We labeled the Reddit dataset using crowdworkers on Amazon Mechanical Turk (AMT), creating the first public corpus annotated with levels of dogmatism. We asked crowdworkers to rate levels of dogmatism on a 5-point Likert scale, as supported by similar annotation tasks in prior work BIBREF2 . Concretely, we gave crowdworkers the following task: Given a comment, imagine you hold a well-informed, different opinion from the commenter in question. We'd like you to tell us how likely that commenter would be to engage you in a constructive conversation about your disagreement, where you each are able to explore the other's beliefs. The options are: (5): It's unlikely you'll be able to engage in any substantive conversation. When you respectfully express your disagreement, they are likely to ignore you or insult you or otherwise lower the level of discourse.",
-      "(4): They are deeply rooted in their opinion, but you are able to exchange your views without the conversation degenerating too much. (3): It's not likely you'll be able to change their mind, but you're easily able to talk and understand each other's point of view. (2): They may have a clear opinion about the subject, but would likely be open to discussing alternative viewpoints. (1): They are not set in their opinion, and it's possible you might change their mind. If the comment does not convey an opinion of any kind, you may also select this option. To ensure quality work, we restricted the task to Masters workers and provided examples corresponding to each point on the scale. Including examples in a task has been shown to significantly increase the agreement and quality of crowdwork BIBREF3 .",
-      "For instance, here is an example of a highly dogmatic (5) comment: I won't be happy until I see the executive suite of BofA, Wells, and all the others, frog-marched into waiting squad cars. It's ALREADY BEEN ESTABLISHED that... And a minimally dogmatic (1) comment: I agree. I would like to compile a playlist for us trance yogi's, even if you just would like to experiment with it. Is there any preference on which platform to use? Each comment has been annotated by three independent workers on AMT, which is enough to produce reliable results in most labeling tasks BIBREF4 . To compute an aggregate measure of dogmatism for each comment, we summed the scores of all three workers. We show the resulting distribution of annotations in Figure 1 .",
-      "To evaluate the reliability of annotations we compute Krippendorff's $\\alpha $ , a measure of agreement designed for variable levels of measurement such as a Likert scale BIBREF5 . An $\\alpha $ of 0 indicates agreement indistinguishable from chance, while an $\\alpha $ of 1 indicates perfect agreement. Across all annotations we find $\\alpha =0.44$ . While workers agree much more than chance, clearly dogmatism is also subjective. In fact, when we examine only the middle two quartiles of the dogmatism annotations, we find agreement is no better than chance. Alternatively, when we measure agreement only among the top and bottom quartiles of annotations, we find agreement of $\\alpha =0.69$ . This suggests comments with scores that are only slightly dogmatic are unreliable and often subject to human disagreement. For this reason, we use only the top and bottom quartiles of comments when training our model."
+      "\u201cI'm supposed to trust the opinion of a MS minion? The people that produced Windows ME, Vista and 8? They don't even understand people, yet they think they can predict the behavior of new, self-guiding AI?\u201d \u2013anonymous \u201cI think an AI would make it easier for Patients to confide their information because by nature, a robot cannot judge them. :D\u201d' \u2013anonymous Dogmatism describes the tendency to lay down opinions as incontrovertibly true, without respect for conflicting evidence or the opinions of others BIBREF0 . Which user is more dogmatic in the examples above? This question is simple for humans. Phrases like \u201cthey think\u201d and \u201cthey don't even understand,\u201d suggest an intractability of opinion, while \u201cI think\u201d and \u201cwin-win?\u201d suggest the opposite. Can we train computers to draw similar distinctions?",
+      "Work in psychology has called out many aspects of dogmatism that can be modeled computationally via natural language, such as over-confidence and strong emotions BIBREF1 . We present a statistical model of dogmatism that addresses two complementary goals. First, we validate psychological theories by examining the predictive power of feature sets that guide the model's predictions. For example, do linguistic signals of certainty help to predict a post is dogmatic, as theory would suggest? Second, we apply our model to answer four questions: R1: What kinds of topics (e.g., guns, LGBT) attract the highest levels of dogmatism? R2: How do dogmatic beliefs cluster? R3: How does dogmatism influence a conversation on social media? R4: How do other user behaviors (e.g., frequency and breadth of posts) relate to dogmatism? We train a predictive model to classify dogmatic posts from Reddit, one of the most popular discussion communities on the web.",
+      "Posts on Reddit capture discussion and debate across a diverse set of domains and topics \u2013 users talk about everything from climate change and abortion, to world news and relationship advice, to the future of artificial intelligence. As a prerequisite to training our model, we have created a corpus of 5,000 Reddit posts annotated with levels of dogmatism, which we are releasing to share with other researchers. Using the model, we operationalize key domain-independent aspects of psychological theories of dogmatism drawn from the literature. We find these features have predictive power that largely supports the underlying theory. For example, posts that use less confident language tend to be less dogmatic. We also discover evidence for new attributes of dogmatism.",
+      "For example, dogmatic posts tend not to verbalize cognition, through terms such as \u201cI think,\u201d \u201cpossibly,\u201d or \u201cmight be.\u201d Our model is trained on only 5,000 annotated posts, but once trained, we use it to analyze millions of other Reddit posts to answer our research questions. We find a diverse set of topics are colored by dogmatic language (e.g., people are dogmatic about religion, but also about LGBT issues). Further, we find some evidence for dogmatism as a deeper personality trait \u2013 people who are strongly dogmatic about one topic are more likely to express dogmatic views about others as well. Finally, in conversation, we discover that one user's dogmatism tends to bring out dogmatism in their conversational partner, forming a vicious cycle.",
+      "A natural starting point for analyzing dogmatism on Reddit is to examine how it characterizes the site's sub-communities. For example, we might expect to see that subreddits oriented around topics such as abortion or climate change are more dogmatic, and subreddits about cooking are less so. To answer this question, we randomly sample 1.6 million posts from the entire Reddit community between 2007 and 2015. We then annotate each of these posts with dogmatism using our classifier, and compute the average dogmatism level for each subreddit in the sample with at least 100 posts. We present the results of this analysis in Table 3 . The subreddits with the highest levels of dogmatism tend to be oriented around politics and religion (DebateAChristian or ukpolitics), while those with the lowest levels tend to focus on hobbies (photography or homebrewing).",
+      "The subreddit with the highest average dogmatism level, cringepics, is a place to make fun of socially awkward messages, often from would-be romantic partners. Dogmatism here tends to take the form of \u201chow could someone be that stupid\u201d and is directed at the subject of the post, as opposed to other members of the community. Similarly, SubredditDrama is a community where people come to talk about fights on the internet or social media. These fights are often then extended in discussion, for example: \u201cIf the best you can come up with is that something you did was legal, it's probably time to own up to being an ass.\u201d The presence of this subreddit in our analysis provides a further sanity check that our model is capturing a robust signal of dogmatism."
     ],
-    "nav_thinking": "Section 2 explicitly lists the specific subreddits (politics, business, science, AskReddit) from which the data was sampled to ensure topical variety.",
+    "nav_thinking": "The introduction explicitly lists specific topics like climate change and abortion used in the corpus, while the section on subreddit analysis (R1) identifies the specific communities (subreddits) where these topics were discussed.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 5,
-      "matched_spans": 5,
+      "total_spans": 13,
+      "matched_spans": 13,
       "matched_list": [
+        "guns",
+        "LGBT issues",
+        "climate change",
+        "abortion",
+        "world news",
+        "relationship advice",
+        "the future of artificial intelligence",
+        "religion",
         "politics",
-        "business",
-        "science",
-        "AskReddit",
-        "Reddit frontpage"
+        "cooking",
+        "hobbies such as photography and homebrewing",
+        "socially awkward messages",
+        "internet or social media fights"
       ],
       "unmatched_list": [],
       "context_spans": [
+        "guns",
+        "LGBT",
+        "climate change",
+        "abortion",
+        "world news",
+        "relationship advice",
+        "future of artificial intelligence",
+        "religion",
         "politics",
-        "business",
-        "science",
-        "AskReddit",
-        "Reddit frontpage"
+        "cooking",
+        "photography",
+        "homebrewing",
+        "socially awkward messages",
+        "fights on the internet or social media"
       ],
-      "explanation": "The answer accurately lists the specific subreddits and the frontpage source mentioned in the context as the origin of the sampled posts.",
+      "explanation": "The answer is fully grounded as all listed topics are explicitly mentioned in the context passages as examples of Reddit content or research subjects.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.1778,
+      "avg_sensitivity": 0.0809,
       "most_influential_idx": 0,
-      "baseline_f1": 0.75,
+      "baseline_f1": 0.1887,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.863,
-          "similarity": 0.137,
-          "answer_without": "Not found in context.",
-          "chunk_preview": "Posts on Reddit capture debate and discussion across a diverse set of topics, making them a natural ..."
+          "sensitivity": 0.098,
+          "similarity": 0.902,
+          "answer_without": "The topics pulled from Reddit include:\n*   **Social and political issues:** Guns, LGBT issues, climate change, abortion, world news, and politics (e.g., ukpolitics).\n*   **Personal and philosophical:** Religion (e.g., DebateAChristian), relationship advice, and the future of artificial intelligence.\n*   **Hobbies and interests:** Cooking, photography, and homebrewing.\n*   **Community-specific content:** Socially awkward messages (cringepics) and internet/social media fights (SubredditDrama).",
+          "chunk_preview": "\u201cI'm supposed to trust the opinion of a MS minion? The people that produced Windows ME, Vista and 8?..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "The topics pulled from Reddit are politics, business, science, AskReddit, and the Reddit frontpage.",
-          "chunk_preview": "We labeled the Reddit dataset using crowdworkers on Amazon Mechanical Turk (AMT), creating the first..."
+          "sensitivity": 0.0756,
+          "similarity": 0.9244,
+          "answer_without": "The topics pulled from Reddit include:\n*   Climate change\n*   Abortion\n*   World news\n*   Relationship advice\n*   The future of artificial intelligence\n*   Religion (e.g., DebateAChristian)\n*   LGBT issues\n*   Cooking\n*   Politics (e.g., ukpolitics)\n*   Hobbies (e.g., photography and homebrewing)\n*   Socially awkward messages/romantic partners (cringepics)\n*   Internet or social media fights (SubredditDrama)",
+          "chunk_preview": "Work in psychology has called out many aspects of dogmatism that can be modeled computationally via ..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.026,
-          "similarity": 0.974,
-          "answer_without": "The topics pulled from Reddit are politics, business, science, and AskReddit, as well as content from the Reddit frontpage.",
-          "chunk_preview": "(4): They are deeply rooted in their opinion, but you are able to exchange your views without the co..."
+          "sensitivity": 0.0843,
+          "similarity": 0.9157,
+          "answer_without": "Topics pulled from Reddit include:\n*   **Politics and Religion** (e.g., ukpolitics, DebateAChristian)\n*   **Social Issues:** LGBT issues, abortion, and climate change\n*   **Hobbies:** Cooking, photography, and homebrewing\n*   **Other:** Guns, socially awkward messages (cringepics), and internet/social media fights (SubredditDrama).",
+          "chunk_preview": "Posts on Reddit capture discussion and debate across a diverse set of domains and topics \u2013 users tal..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "The topics pulled from Reddit are politics, business, science, AskReddit, and the Reddit frontpage.",
-          "chunk_preview": "For instance, here is an example of a highly dogmatic (5) comment: I won't be happy until I see the ..."
+          "sensitivity": 0.0746,
+          "similarity": 0.9254,
+          "answer_without": "The topics pulled from Reddit include:\n*   Guns and LGBT\n*   Climate change and abortion\n*   World news and relationship advice\n*   The future of artificial intelligence\n*   Cooking\n*   Politics and religion (e.g., DebateAChristian, ukpolitics)\n*   Hobbies (e.g., photography, homebrewing)\n*   Socially awkward messages/romantic partners (cringepics)\n*   Internet or social media fights (SubredditDrama)",
+          "chunk_preview": "For example, dogmatic posts tend not to verbalize cognition, through terms such as \u201cI think,\u201d \u201cpossi..."
         },
         {
           "chunk_idx": 4,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "The topics pulled from Reddit are politics, business, science, AskReddit, and the Reddit frontpage.",
-          "chunk_preview": "To evaluate the reliability of annotations we compute Krippendorff's $\\alpha $ , a measure of agreem..."
+          "sensitivity": 0.0744,
+          "similarity": 0.9256,
+          "answer_without": "The topics pulled from Reddit include guns, LGBT issues, climate change, abortion, world news, relationship advice, the future of artificial intelligence, religion, socially awkward messages, and internet or social media fights.",
+          "chunk_preview": "A natural starting point for analyzing dogmatism on Reddit is to examine how it characterizes the si..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.0782,
+          "similarity": 0.9218,
+          "answer_without": "Topics pulled from Reddit include guns, LGBT issues, climate change, abortion, world news, relationship advice, the future of artificial intelligence, religion (e.g., DebateAChristian), politics (e.g., ukpolitics), cooking, and hobbies such as photography and homebrewing.",
+          "chunk_preview": "The subreddit with the highest average dogmatism level, cringepics, is a place to make fun of social..."
         }
       ]
     },
-    "f1": 0.75,
+    "f1": 0.1887,
     "exact_match": 0.0,
-    "gemini_calls": 7,
+    "gemini_calls": 8,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "Posts on Reddit capture debate and discussion across a diverse set of topics, making them a natural starting point for untangling domain-independent linguistic features of dogmatism. Subreddits are sub-communities on Reddit oriented around specific interests or topics, such as technology or politics. Sampling from Reddit as a whole would bias the model towards the most commonly discussed content. But by sampling posts from individual subreddits, we can control the kinds of posts we use to train our model. To collect a diverse training dataset, we have randomly sampled 1000 posts each from the subreddits politics, business, science, and AskReddit, and 1000 additional posts from the Reddit frontpage. All posts in our sample appeared between January 2007 and March 2015, and to control for length effects, contain between 300 and 400 characters. This results in a total training dataset of 5000 posts. Building a useful computational model requires labeled training data.",
-          "We labeled the Reddit dataset using crowdworkers on Amazon Mechanical Turk (AMT), creating the first public corpus annotated with levels of dogmatism. We asked crowdworkers to rate levels of dogmatism on a 5-point Likert scale, as supported by similar annotation tasks in prior work BIBREF2 . Concretely, we gave crowdworkers the following task: Given a comment, imagine you hold a well-informed, different opinion from the commenter in question. We'd like you to tell us how likely that commenter would be to engage you in a constructive conversation about your disagreement, where you each are able to explore the other's beliefs. The options are: (5): It's unlikely you'll be able to engage in any substantive conversation. When you respectfully express your disagreement, they are likely to ignore you or insult you or otherwise lower the level of discourse.",
-          "(4): They are deeply rooted in their opinion, but you are able to exchange your views without the conversation degenerating too much. (3): It's not likely you'll be able to change their mind, but you're easily able to talk and understand each other's point of view. (2): They may have a clear opinion about the subject, but would likely be open to discussing alternative viewpoints. (1): They are not set in their opinion, and it's possible you might change their mind. If the comment does not convey an opinion of any kind, you may also select this option. To ensure quality work, we restricted the task to Masters workers and provided examples corresponding to each point on the scale. Including examples in a task has been shown to significantly increase the agreement and quality of crowdwork BIBREF3 .",
-          "For instance, here is an example of a highly dogmatic (5) comment: I won't be happy until I see the executive suite of BofA, Wells, and all the others, frog-marched into waiting squad cars. It's ALREADY BEEN ESTABLISHED that... And a minimally dogmatic (1) comment: I agree. I would like to compile a playlist for us trance yogi's, even if you just would like to experiment with it. Is there any preference on which platform to use? Each comment has been annotated by three independent workers on AMT, which is enough to produce reliable results in most labeling tasks BIBREF4 . To compute an aggregate measure of dogmatism for each comment, we summed the scores of all three workers. We show the resulting distribution of annotations in Figure 1 .",
-          "To evaluate the reliability of annotations we compute Krippendorff's $\\alpha $ , a measure of agreement designed for variable levels of measurement such as a Likert scale BIBREF5 . An $\\alpha $ of 0 indicates agreement indistinguishable from chance, while an $\\alpha $ of 1 indicates perfect agreement. Across all annotations we find $\\alpha =0.44$ . While workers agree much more than chance, clearly dogmatism is also subjective. In fact, when we examine only the middle two quartiles of the dogmatism annotations, we find agreement is no better than chance. Alternatively, when we measure agreement only among the top and bottom quartiles of annotations, we find agreement of $\\alpha =0.69$ . This suggests comments with scores that are only slightly dogmatic are unreliable and often subject to human disagreement. For this reason, we use only the top and bottom quartiles of comments when training our model."
+          "\u201cI'm supposed to trust the opinion of a MS minion? The people that produced Windows ME, Vista and 8? They don't even understand people, yet they think they can predict the behavior of new, self-guiding AI?\u201d \u2013anonymous \u201cI think an AI would make it easier for Patients to confide their information because by nature, a robot cannot judge them. :D\u201d' \u2013anonymous Dogmatism describes the tendency to lay down opinions as incontrovertibly true, without respect for conflicting evidence or the opinions of others BIBREF0 . Which user is more dogmatic in the examples above? This question is simple for humans. Phrases like \u201cthey think\u201d and \u201cthey don't even understand,\u201d suggest an intractability of opinion, while \u201cI think\u201d and \u201cwin-win?\u201d suggest the opposite. Can we train computers to draw similar distinctions?",
+          "Work in psychology has called out many aspects of dogmatism that can be modeled computationally via natural language, such as over-confidence and strong emotions BIBREF1 . We present a statistical model of dogmatism that addresses two complementary goals. First, we validate psychological theories by examining the predictive power of feature sets that guide the model's predictions. For example, do linguistic signals of certainty help to predict a post is dogmatic, as theory would suggest? Second, we apply our model to answer four questions: R1: What kinds of topics (e.g., guns, LGBT) attract the highest levels of dogmatism? R2: How do dogmatic beliefs cluster? R3: How does dogmatism influence a conversation on social media? R4: How do other user behaviors (e.g., frequency and breadth of posts) relate to dogmatism? We train a predictive model to classify dogmatic posts from Reddit, one of the most popular discussion communities on the web.",
+          "Posts on Reddit capture discussion and debate across a diverse set of domains and topics \u2013 users talk about everything from climate change and abortion, to world news and relationship advice, to the future of artificial intelligence. As a prerequisite to training our model, we have created a corpus of 5,000 Reddit posts annotated with levels of dogmatism, which we are releasing to share with other researchers. Using the model, we operationalize key domain-independent aspects of psychological theories of dogmatism drawn from the literature. We find these features have predictive power that largely supports the underlying theory. For example, posts that use less confident language tend to be less dogmatic. We also discover evidence for new attributes of dogmatism.",
+          "For example, dogmatic posts tend not to verbalize cognition, through terms such as \u201cI think,\u201d \u201cpossibly,\u201d or \u201cmight be.\u201d Our model is trained on only 5,000 annotated posts, but once trained, we use it to analyze millions of other Reddit posts to answer our research questions. We find a diverse set of topics are colored by dogmatic language (e.g., people are dogmatic about religion, but also about LGBT issues). Further, we find some evidence for dogmatism as a deeper personality trait \u2013 people who are strongly dogmatic about one topic are more likely to express dogmatic views about others as well. Finally, in conversation, we discover that one user's dogmatism tends to bring out dogmatism in their conversational partner, forming a vicious cycle.",
+          "A natural starting point for analyzing dogmatism on Reddit is to examine how it characterizes the site's sub-communities. For example, we might expect to see that subreddits oriented around topics such as abortion or climate change are more dogmatic, and subreddits about cooking are less so. To answer this question, we randomly sample 1.6 million posts from the entire Reddit community between 2007 and 2015. We then annotate each of these posts with dogmatism using our classifier, and compute the average dogmatism level for each subreddit in the sample with at least 100 posts. We present the results of this analysis in Table 3 . The subreddits with the highest levels of dogmatism tend to be oriented around politics and religion (DebateAChristian or ukpolitics), while those with the lowest levels tend to focus on hobbies (photography or homebrewing).",
+          "The subreddit with the highest average dogmatism level, cringepics, is a place to make fun of socially awkward messages, often from would-be romantic partners. Dogmatism here tends to take the form of \u201chow could someone be that stupid\u201d and is directed at the subject of the post, as opposed to other members of the community. Similarly, SubredditDrama is a community where people come to talk about fights on the internet or social media. These fights are often then extended in discussion, for example: \u201cIf the best you can come up with is that something you did was legal, it's probably time to own up to being an ass.\u201d The presence of this subreddit in our analysis provides a further sanity check that our model is capturing a robust signal of dogmatism."
         ],
-        "answer": "The topics pulled from Reddit are politics, business, science, AskReddit, and the Reddit frontpage.",
+        "answer": "Topics pulled from Reddit include guns, LGBT issues, climate change, abortion, world news, relationship advice, the future of artificial intelligence, religion, politics, cooking, and hobbies such as photography and homebrewing. Other specific areas of discussion include socially awkward messages and internet or social media fights.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 5,
-          "matched_spans": 5,
+          "total_spans": 13,
+          "matched_spans": 13,
           "matched_list": [
+            "guns",
+            "LGBT issues",
+            "climate change",
+            "abortion",
+            "world news",
+            "relationship advice",
+            "the future of artificial intelligence",
+            "religion",
             "politics",
-            "business",
-            "science",
-            "AskReddit",
-            "Reddit frontpage"
+            "cooking",
+            "hobbies such as photography and homebrewing",
+            "socially awkward messages",
+            "internet or social media fights"
           ],
           "unmatched_list": [],
           "context_spans": [
+            "guns",
+            "LGBT",
+            "climate change",
+            "abortion",
+            "world news",
+            "relationship advice",
+            "future of artificial intelligence",
+            "religion",
             "politics",
-            "business",
-            "science",
-            "AskReddit",
-            "Reddit frontpage"
+            "cooking",
+            "photography",
+            "homebrewing",
+            "socially awkward messages",
+            "fights on the internet or social media"
           ],
-          "explanation": "The answer accurately lists the specific subreddits and the frontpage source mentioned in the context as the origin of the sampled posts.",
+          "explanation": "The answer is fully grounded as all listed topics are explicitly mentioned in the context passages as examples of Reddit content or research subjects.",
           "passes": true,
           "uncertain": false
         },
@@ -121,110 +164,149 @@
   },
   {
     "question": "What predictive model do they build?",
-    "answer": "They build a classifier that predicts dogmatism in comments, specifically utilizing logistic regression models based on unigram bag-of-words features (BOW), sentiment signals (SENT), linguistic features (LING), and combinations thereof. The final model applied to larger datasets is the BOW+LING model.",
+    "answer": "The researchers built a statistical classifier using **logistic regression** to predict dogmatism in comments, specifically classifying them as **dogmatic or non-dogmatic**. The model utilizes feature sets including unigram bag-of-words (BOW), sentiment signals (SENT), and linguistic features (LING).",
     "ground_truth": "logistic regression models",
     "tier_used": "primary",
     "retrieved_chunks": [
+      "\u201cI'm supposed to trust the opinion of a MS minion? The people that produced Windows ME, Vista and 8? They don't even understand people, yet they think they can predict the behavior of new, self-guiding AI?\u201d \u2013anonymous \u201cI think an AI would make it easier for Patients to confide their information because by nature, a robot cannot judge them. :D\u201d' \u2013anonymous Dogmatism describes the tendency to lay down opinions as incontrovertibly true, without respect for conflicting evidence or the opinions of others BIBREF0 . Which user is more dogmatic in the examples above? This question is simple for humans. Phrases like \u201cthey think\u201d and \u201cthey don't even understand,\u201d suggest an intractability of opinion, while \u201cI think\u201d and \u201cwin-win?\u201d suggest the opposite. Can we train computers to draw similar distinctions?",
+      "Work in psychology has called out many aspects of dogmatism that can be modeled computationally via natural language, such as over-confidence and strong emotions BIBREF1 . We present a statistical model of dogmatism that addresses two complementary goals. First, we validate psychological theories by examining the predictive power of feature sets that guide the model's predictions. For example, do linguistic signals of certainty help to predict a post is dogmatic, as theory would suggest? Second, we apply our model to answer four questions: R1: What kinds of topics (e.g., guns, LGBT) attract the highest levels of dogmatism? R2: How do dogmatic beliefs cluster? R3: How does dogmatism influence a conversation on social media? R4: How do other user behaviors (e.g., frequency and breadth of posts) relate to dogmatism? We train a predictive model to classify dogmatic posts from Reddit, one of the most popular discussion communities on the web.",
+      "Posts on Reddit capture discussion and debate across a diverse set of domains and topics \u2013 users talk about everything from climate change and abortion, to world news and relationship advice, to the future of artificial intelligence. As a prerequisite to training our model, we have created a corpus of 5,000 Reddit posts annotated with levels of dogmatism, which we are releasing to share with other researchers. Using the model, we operationalize key domain-independent aspects of psychological theories of dogmatism drawn from the literature. We find these features have predictive power that largely supports the underlying theory. For example, posts that use less confident language tend to be less dogmatic. We also discover evidence for new attributes of dogmatism.",
+      "For example, dogmatic posts tend not to verbalize cognition, through terms such as \u201cI think,\u201d \u201cpossibly,\u201d or \u201cmight be.\u201d Our model is trained on only 5,000 annotated posts, but once trained, we use it to analyze millions of other Reddit posts to answer our research questions. We find a diverse set of topics are colored by dogmatic language (e.g., people are dogmatic about religion, but also about LGBT issues). Further, we find some evidence for dogmatism as a deeper personality trait \u2013 people who are strongly dogmatic about one topic are more likely to express dogmatic views about others as well. Finally, in conversation, we discover that one user's dogmatism tends to bring out dogmatism in their conversational partner, forming a vicious cycle.",
       "We now show how we can use the linguistic feature sets we have described to build a classifier that predicts dogmatism in comments. A predictive model further validates our feature sets, and also allows us to analyze dogmatism in millions of other Reddit comments in a scalable way, with multiple uses in ongoing, downstream analyses. Our goal is (1) to understand how well we can use the strategies in Section 3 to predict dogmatism, and (2) to test the domain-independence of these strategies. First, we test the performance of our model under cross-validation within the Reddit comment dataset. We then evaluate the Reddit-based model on a held out corpus of New York Times comments annotated using the technique in Section 2. We did not refer to this second dataset during feature construction. For classification, we consider two classes of comments: dogmatic and non-dogmatic.",
       "As in the prior analysis, we draw these comments from the top and bottom quartiles of the dogmatism distribution. This means the classes are balanced, with 2,500 total comments in the Reddit training data and 500 total comments in the New York Times testing data. We compare the predictions of logistic regression models based on unigram bag-of-words features (BOW), sentiment signals (SENT), the linguistic features from our earlier analyses (LING), and combinations of these features. BOW and SENT provide baselines for the task. We compute BOW features using term frequency-inverse document frequency (TF-IDF) and category-based features by normalizing counts for each category by the number of words in each document. The BOW classifiers are trained with regularization (L2 penalties of 1.5). We present classification accuracy in Table 2 . BOW shows an AUC of 0.853 within Reddit and 0.776 on the held out New York Times comments.",
-      "The linguistic features boost classification results within Reddit (0.881) and on the held out New York Times comments (0.791). While linguistic signals by themselves provide strong predictive power (0.801 AUC within domain), sentiment signals are much less predictive. These results suggest that linguistic features inspired by prior efforts in psychology are useful for predicting dogmatism in practice and generalize across new domains.",
-      "We now apply our dogmatism classifier to a larger dataset of posts, examining how dogmatic language shapes the Reddit community. Concretely, we apply the BOW+LING model trained on the full Reddit dataset to millions of new unannotated posts, labeling these posts with a probability of dogmatism according to the classifier (0=non-dogmatic, 1=dogmatic). We then use these dogmatism annotations to address four research questions."
+      "The linguistic features boost classification results within Reddit (0.881) and on the held out New York Times comments (0.791). While linguistic signals by themselves provide strong predictive power (0.801 AUC within domain), sentiment signals are much less predictive. These results suggest that linguistic features inspired by prior efforts in psychology are useful for predicting dogmatism in practice and generalize across new domains."
     ],
-    "nav_thinking": "Section 4 explicitly discusses the development of a classifier to predict dogmatism, while Section 5 mentions the specific 'BOW+LING' model used for large-scale analysis.",
+    "nav_thinking": "Section 4 explicitly describes the development, features, and performance of the dogmatism classifier, while Section 1 introduces the model's goals and research questions.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 3,
-      "matched_spans": 3,
+      "total_spans": 7,
+      "matched_spans": 7,
       "matched_list": [
-        "classifier that predicts dogmatism in comments",
-        "logistic regression models based on unigram bag-of-words features (BOW), sentiment signals (SENT), linguistic features (LING), and combinations thereof",
-        "final model applied to larger datasets is the BOW+LING model"
+        "statistical classifier",
+        "logistic regression",
+        "predict dogmatism in comments",
+        "dogmatic or non-dogmatic",
+        "unigram bag-of-words (BOW)",
+        "sentiment signals (SENT)",
+        "linguistic features (LING)"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "classifier that predicts dogmatism in comments",
+        "statistical model of dogmatism",
+        "predictive model to classify dogmatic posts",
+        "two classes of comments: dogmatic and non-dogmatic",
         "logistic regression models",
         "unigram bag-of-words features (BOW)",
         "sentiment signals (SENT)",
         "linguistic features (LING)",
-        "combinations of these features",
-        "BOW+LING model",
-        "applied the BOW+LING model trained on the full Reddit dataset to millions of new unannotated posts"
+        "Reddit",
+        "New York Times",
+        "AUC of 0.853"
       ],
-      "explanation": "The generated answer accurately reflects the model types, feature sets, and the specific model configuration used for large-scale application as described in the context.",
+      "explanation": "The answer is fully grounded in the context, correctly identifying the use of logistic regression, the binary classification task, and the specific feature sets (BOW, SENT, LING) mentioned in the text.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.1658,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.1463,
+      "avg_sensitivity": 0.1057,
+      "most_influential_idx": 6,
+      "baseline_f1": 0.0976,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.2223,
-          "similarity": 0.7777,
-          "answer_without": "They build logistic regression models based on unigram bag-of-words features (BOW), sentiment signals (SENT), linguistic features (LING), and combinations of these features (specifically mentioning a BOW+LING model).",
-          "chunk_preview": "We now show how we can use the linguistic feature sets we have described to build a classifier that ..."
+          "sensitivity": 0.0953,
+          "similarity": 0.9047,
+          "answer_without": "The researchers build a **logistic regression classifier** to predict whether social media comments are **dogmatic or non-dogmatic**. The model utilizes feature sets including unigram bag-of-words (BOW), sentiment signals (SENT), and linguistic features (LING) derived from psychological theories.",
+          "chunk_preview": "\u201cI'm supposed to trust the opinion of a MS minion? The people that produced Windows ME, Vista and 8?..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.1084,
-          "similarity": 0.8916,
-          "answer_without": "They build a classifier (specifically the BOW+LING model) that predicts dogmatism in comments.",
-          "chunk_preview": "As in the prior analysis, we draw these comments from the top and bottom quartiles of the dogmatism ..."
+          "sensitivity": 0.0769,
+          "similarity": 0.9231,
+          "answer_without": "The researchers build a **logistic regression classifier** to predict whether comments are **dogmatic or non-dogmatic**. The model utilizes unigram bag-of-words features (BOW), sentiment signals (SENT), and linguistic features (LING) to analyze comments from Reddit and the New York Times.",
+          "chunk_preview": "Work in psychology has called out many aspects of dogmatism that can be modeled computationally via ..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.1662,
-          "similarity": 0.8338,
-          "answer_without": "They build a classifier that predicts dogmatism in comments.",
-          "chunk_preview": "The linguistic features boost classification results within Reddit (0.881) and on the held out New Y..."
+          "sensitivity": 0.0641,
+          "similarity": 0.9359,
+          "answer_without": "The researchers build a statistical predictive model\u2014specifically a **logistic regression classifier**\u2014to distinguish between **dogmatic and non-dogmatic** comments. The model uses feature sets including unigram bag-of-words (BOW), sentiment signals (SENT), and linguistic features (LING).",
+          "chunk_preview": "Posts on Reddit capture discussion and debate across a diverse set of domains and topics \u2013 users tal..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.1662,
-          "similarity": 0.8338,
-          "answer_without": "They build a classifier that predicts dogmatism in comments.",
-          "chunk_preview": "We now apply our dogmatism classifier to a larger dataset of posts, examining how dogmatic language ..."
+          "sensitivity": 0.0335,
+          "similarity": 0.9665,
+          "answer_without": "The researchers build a statistical classifier (specifically logistic regression models) to predict dogmatism in social media comments, classifying them as either dogmatic or non-dogmatic. The model utilizes feature sets including unigram bag-of-words (BOW), sentiment signals (SENT), and linguistic features (LING).",
+          "chunk_preview": "For example, dogmatic posts tend not to verbalize cognition, through terms such as \u201cI think,\u201d \u201cpossi..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.1741,
+          "similarity": 0.8259,
+          "answer_without": "The researchers build a statistical predictive model to classify dogmatic posts. Specifically, they use logistic regression models based on unigram bag-of-words features (BOW), sentiment signals (SENT), and linguistic features (LING).",
+          "chunk_preview": "We now show how we can use the linguistic feature sets we have described to build a classifier that ..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.1184,
+          "similarity": 0.8816,
+          "answer_without": "The researchers build a statistical model (specifically a classifier) to predict dogmatism in social media comments, distinguishing between dogmatic and non-dogmatic posts using linguistic features.",
+          "chunk_preview": "As in the prior analysis, we draw these comments from the top and bottom quartiles of the dogmatism ..."
+        },
+        {
+          "chunk_idx": 6,
+          "sensitivity": 0.1779,
+          "similarity": 0.8221,
+          "answer_without": "The researchers build a statistical predictive model (specifically a logistic regression classifier) to categorize posts as dogmatic or non-dogmatic. The model uses feature sets including unigram bag-of-words (BOW), sentiment signals (SENT), and linguistic features (LING).",
+          "chunk_preview": "The linguistic features boost classification results within Reddit (0.881) and on the held out New Y..."
         }
       ]
     },
-    "f1": 0.1463,
+    "f1": 0.0976,
     "exact_match": 0.0,
-    "gemini_calls": 6,
+    "gemini_calls": 9,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
+          "\u201cI'm supposed to trust the opinion of a MS minion? The people that produced Windows ME, Vista and 8? They don't even understand people, yet they think they can predict the behavior of new, self-guiding AI?\u201d \u2013anonymous \u201cI think an AI would make it easier for Patients to confide their information because by nature, a robot cannot judge them. :D\u201d' \u2013anonymous Dogmatism describes the tendency to lay down opinions as incontrovertibly true, without respect for conflicting evidence or the opinions of others BIBREF0 . Which user is more dogmatic in the examples above? This question is simple for humans. Phrases like \u201cthey think\u201d and \u201cthey don't even understand,\u201d suggest an intractability of opinion, while \u201cI think\u201d and \u201cwin-win?\u201d suggest the opposite. Can we train computers to draw similar distinctions?",
+          "Work in psychology has called out many aspects of dogmatism that can be modeled computationally via natural language, such as over-confidence and strong emotions BIBREF1 . We present a statistical model of dogmatism that addresses two complementary goals. First, we validate psychological theories by examining the predictive power of feature sets that guide the model's predictions. For example, do linguistic signals of certainty help to predict a post is dogmatic, as theory would suggest? Second, we apply our model to answer four questions: R1: What kinds of topics (e.g., guns, LGBT) attract the highest levels of dogmatism? R2: How do dogmatic beliefs cluster? R3: How does dogmatism influence a conversation on social media? R4: How do other user behaviors (e.g., frequency and breadth of posts) relate to dogmatism? We train a predictive model to classify dogmatic posts from Reddit, one of the most popular discussion communities on the web.",
+          "Posts on Reddit capture discussion and debate across a diverse set of domains and topics \u2013 users talk about everything from climate change and abortion, to world news and relationship advice, to the future of artificial intelligence. As a prerequisite to training our model, we have created a corpus of 5,000 Reddit posts annotated with levels of dogmatism, which we are releasing to share with other researchers. Using the model, we operationalize key domain-independent aspects of psychological theories of dogmatism drawn from the literature. We find these features have predictive power that largely supports the underlying theory. For example, posts that use less confident language tend to be less dogmatic. We also discover evidence for new attributes of dogmatism.",
+          "For example, dogmatic posts tend not to verbalize cognition, through terms such as \u201cI think,\u201d \u201cpossibly,\u201d or \u201cmight be.\u201d Our model is trained on only 5,000 annotated posts, but once trained, we use it to analyze millions of other Reddit posts to answer our research questions. We find a diverse set of topics are colored by dogmatic language (e.g., people are dogmatic about religion, but also about LGBT issues). Further, we find some evidence for dogmatism as a deeper personality trait \u2013 people who are strongly dogmatic about one topic are more likely to express dogmatic views about others as well. Finally, in conversation, we discover that one user's dogmatism tends to bring out dogmatism in their conversational partner, forming a vicious cycle.",
           "We now show how we can use the linguistic feature sets we have described to build a classifier that predicts dogmatism in comments. A predictive model further validates our feature sets, and also allows us to analyze dogmatism in millions of other Reddit comments in a scalable way, with multiple uses in ongoing, downstream analyses. Our goal is (1) to understand how well we can use the strategies in Section 3 to predict dogmatism, and (2) to test the domain-independence of these strategies. First, we test the performance of our model under cross-validation within the Reddit comment dataset. We then evaluate the Reddit-based model on a held out corpus of New York Times comments annotated using the technique in Section 2. We did not refer to this second dataset during feature construction. For classification, we consider two classes of comments: dogmatic and non-dogmatic.",
           "As in the prior analysis, we draw these comments from the top and bottom quartiles of the dogmatism distribution. This means the classes are balanced, with 2,500 total comments in the Reddit training data and 500 total comments in the New York Times testing data. We compare the predictions of logistic regression models based on unigram bag-of-words features (BOW), sentiment signals (SENT), the linguistic features from our earlier analyses (LING), and combinations of these features. BOW and SENT provide baselines for the task. We compute BOW features using term frequency-inverse document frequency (TF-IDF) and category-based features by normalizing counts for each category by the number of words in each document. The BOW classifiers are trained with regularization (L2 penalties of 1.5). We present classification accuracy in Table 2 . BOW shows an AUC of 0.853 within Reddit and 0.776 on the held out New York Times comments.",
-          "The linguistic features boost classification results within Reddit (0.881) and on the held out New York Times comments (0.791). While linguistic signals by themselves provide strong predictive power (0.801 AUC within domain), sentiment signals are much less predictive. These results suggest that linguistic features inspired by prior efforts in psychology are useful for predicting dogmatism in practice and generalize across new domains.",
-          "We now apply our dogmatism classifier to a larger dataset of posts, examining how dogmatic language shapes the Reddit community. Concretely, we apply the BOW+LING model trained on the full Reddit dataset to millions of new unannotated posts, labeling these posts with a probability of dogmatism according to the classifier (0=non-dogmatic, 1=dogmatic). We then use these dogmatism annotations to address four research questions."
+          "The linguistic features boost classification results within Reddit (0.881) and on the held out New York Times comments (0.791). While linguistic signals by themselves provide strong predictive power (0.801 AUC within domain), sentiment signals are much less predictive. These results suggest that linguistic features inspired by prior efforts in psychology are useful for predicting dogmatism in practice and generalize across new domains."
         ],
-        "answer": "They build a classifier that predicts dogmatism in comments, specifically utilizing logistic regression models based on unigram bag-of-words features (BOW), sentiment signals (SENT), linguistic features (LING), and combinations thereof. The final model applied to larger datasets is the BOW+LING model.",
+        "answer": "The researchers built a statistical classifier using **logistic regression** to predict dogmatism in comments, specifically classifying them as **dogmatic or non-dogmatic**. The model utilizes feature sets including unigram bag-of-words (BOW), sentiment signals (SENT), and linguistic features (LING).",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 3,
-          "matched_spans": 3,
+          "total_spans": 7,
+          "matched_spans": 7,
           "matched_list": [
-            "classifier that predicts dogmatism in comments",
-            "logistic regression models based on unigram bag-of-words features (BOW), sentiment signals (SENT), linguistic features (LING), and combinations thereof",
-            "final model applied to larger datasets is the BOW+LING model"
+            "statistical classifier",
+            "logistic regression",
+            "predict dogmatism in comments",
+            "dogmatic or non-dogmatic",
+            "unigram bag-of-words (BOW)",
+            "sentiment signals (SENT)",
+            "linguistic features (LING)"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "classifier that predicts dogmatism in comments",
+            "statistical model of dogmatism",
+            "predictive model to classify dogmatic posts",
+            "two classes of comments: dogmatic and non-dogmatic",
             "logistic regression models",
             "unigram bag-of-words features (BOW)",
             "sentiment signals (SENT)",
             "linguistic features (LING)",
-            "combinations of these features",
-            "BOW+LING model",
-            "applied the BOW+LING model trained on the full Reddit dataset to millions of new unannotated posts"
+            "Reddit",
+            "New York Times",
+            "AUC of 0.853"
           ],
-          "explanation": "The generated answer accurately reflects the model types, feature sets, and the specific model configuration used for large-scale application as described in the context.",
+          "explanation": "The answer is fully grounded in the context, correctly identifying the use of logistic regression, the binary classification task, and the specific feature sets (BOW, SENT, LING) mentioned in the text.",
           "passes": true,
           "uncertain": false
         },

@@ -1,78 +1,94 @@
 [
   {
     "question": "What datasets did they use for evaluation?",
-    "answer": "The datasets used for evaluation are the CSAT dataset, 20 newsgroups, and the Fisher Phase 1 corpus.",
+    "answer": "The models were evaluated on three datasets:\n1. **CSAT dataset** (for CSAT prediction)\n2. **20 newsgroups** (for topic identification)\n3. **Fisher Phase 1 corpus** (for topic identification)",
     "ground_truth": "CSAT dataset 20 newsgroups Fisher Phase 1 corpus",
     "tier_used": "primary",
     "retrieved_chunks": [
-      "We evaluated our models on 3 different datasets: CSAT dataset for CSAT prediction, consisting of spoken transcripts (automatic via ASR). 20 newsgroups for topic identification task, consisting of written text; Fisher Phase 1 corpus for topic identification task, consisting of spoken transcripts (manual);"
+      "We evaluated our models on 3 different datasets: CSAT dataset for CSAT prediction, consisting of spoken transcripts (automatic via ASR). 20 newsgroups for topic identification task, consisting of written text; Fisher Phase 1 corpus for topic identification task, consisting of spoken transcripts (manual);",
+      "Table TABREF22 shows statistics of our datasets. It can be observed that average length of Fisher is much higher than 20 newsgroups and CSAT. Cumulative distribution of document lengths for each dataset is shown in Fig. It can be observed that almost all of the documents in Fisher dataset have length more than 1000 words. For CSAT, more than 50% of the documents have length greater than 500 and for 20newsgroups only 10% of the documents have length greater than 500. Note that, for CSAT and 20newsgroups, there are few documents with length more than 5000."
     ],
-    "nav_thinking": "Section 6 explicitly lists the three datasets used for evaluation, while sections 7, 8, and 9 provide detailed descriptions of each specific dataset.",
+    "nav_thinking": "Section 6 explicitly lists the three datasets used for evaluation (CSAT, 20 newsgroups, and Fisher), while Section 10 provides a comparative statistical analysis of these datasets.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 3,
-      "matched_spans": 3,
+      "total_spans": 4,
+      "matched_spans": 4,
       "matched_list": [
-        "CSAT dataset",
-        "20 newsgroups",
-        "Fisher Phase 1 corpus"
+        "evaluated on three datasets",
+        "CSAT dataset (for CSAT prediction)",
+        "20 newsgroups (for topic identification)",
+        "Fisher Phase 1 corpus (for topic identification)"
       ],
       "unmatched_list": [],
       "context_spans": [
+        "3 different datasets",
         "CSAT dataset",
         "CSAT prediction",
         "20 newsgroups",
         "topic identification task",
-        "Fisher Phase 1 corpus"
+        "Fisher Phase 1 corpus",
+        "spoken transcripts",
+        "written text"
       ],
-      "explanation": "All datasets mentioned in the answer are explicitly listed in the provided context passages.",
+      "explanation": "The answer accurately identifies the three datasets and their respective tasks as explicitly stated in the context.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 1.0,
+      "avg_sensitivity": 0.4118,
       "most_influential_idx": 0,
-      "baseline_f1": 0.6957,
+      "baseline_f1": 0.5517,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 1.0,
-          "similarity": 0.0,
-          "answer_without": "",
-          "chunk_preview": "We evaluated our models on 3 different datasets: CSAT dataset for CSAT prediction, consisting of spo...",
-          "note": "single chunk \u2014 sensitivity trivially 1.0"
+          "sensitivity": 0.532,
+          "similarity": 0.468,
+          "answer_without": "Fisher, 20 newsgroups, and CSAT.",
+          "chunk_preview": "We evaluated our models on 3 different datasets: CSAT dataset for CSAT prediction, consisting of spo..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.2916,
+          "similarity": 0.7084,
+          "answer_without": "CSAT dataset, 20 newsgroups, and Fisher Phase 1 corpus.",
+          "chunk_preview": "Table TABREF22 shows statistics of our datasets. It can be observed that average length of Fisher is..."
         }
       ]
     },
-    "f1": 0.6957,
+    "f1": 0.5517,
     "exact_match": 0.0,
-    "gemini_calls": 3,
+    "gemini_calls": 4,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "We evaluated our models on 3 different datasets: CSAT dataset for CSAT prediction, consisting of spoken transcripts (automatic via ASR). 20 newsgroups for topic identification task, consisting of written text; Fisher Phase 1 corpus for topic identification task, consisting of spoken transcripts (manual);"
+          "We evaluated our models on 3 different datasets: CSAT dataset for CSAT prediction, consisting of spoken transcripts (automatic via ASR). 20 newsgroups for topic identification task, consisting of written text; Fisher Phase 1 corpus for topic identification task, consisting of spoken transcripts (manual);",
+          "Table TABREF22 shows statistics of our datasets. It can be observed that average length of Fisher is much higher than 20 newsgroups and CSAT. Cumulative distribution of document lengths for each dataset is shown in Fig. It can be observed that almost all of the documents in Fisher dataset have length more than 1000 words. For CSAT, more than 50% of the documents have length greater than 500 and for 20newsgroups only 10% of the documents have length greater than 500. Note that, for CSAT and 20newsgroups, there are few documents with length more than 5000."
         ],
-        "answer": "The datasets used for evaluation are the CSAT dataset, 20 newsgroups, and the Fisher Phase 1 corpus.",
+        "answer": "The models were evaluated on three datasets:\n1. **CSAT dataset** (for CSAT prediction)\n2. **20 newsgroups** (for topic identification)\n3. **Fisher Phase 1 corpus** (for topic identification)",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 3,
-          "matched_spans": 3,
+          "total_spans": 4,
+          "matched_spans": 4,
           "matched_list": [
-            "CSAT dataset",
-            "20 newsgroups",
-            "Fisher Phase 1 corpus"
+            "evaluated on three datasets",
+            "CSAT dataset (for CSAT prediction)",
+            "20 newsgroups (for topic identification)",
+            "Fisher Phase 1 corpus (for topic identification)"
           ],
           "unmatched_list": [],
           "context_spans": [
+            "3 different datasets",
             "CSAT dataset",
             "CSAT prediction",
             "20 newsgroups",
             "topic identification task",
-            "Fisher Phase 1 corpus"
+            "Fisher Phase 1 corpus",
+            "spoken transcripts",
+            "written text"
           ],
-          "explanation": "All datasets mentioned in the answer are explicitly listed in the provided context passages.",
+          "explanation": "The answer accurately identifies the three datasets and their respective tasks as explicitly stated in the context.",
           "passes": true,
           "uncertain": false
         },
@@ -82,7 +98,7 @@
   },
   {
     "question": "On top of BERT does the RNN layer work better or the transformer layer?",
-    "answer": "Not found in context.",
+    "answer": "The transformer layer (**ToBERT**) generally works better than the RNN layer (**RoBERT**). According to the context, ToBERT outperforms RoBERT on both pre-trained and fine-tuned BERT features for all tasks, specifically showing improvements of 13.63% on the Fisher dataset and 0.81% on the 20newsgroups dataset. While RoBERT performed slightly better on the CSAT dataset, the difference was not statistically significant.",
     "ground_truth": "Transformer over BERT (ToBERT)",
     "tier_used": "flat",
     "retrieved_chunks": [
@@ -112,22 +128,40 @@
       "In this paper, we presented two methods for long documents using BERT model: RoBERT and ToBERT. We evaluated our experiments on two classification tasks - customer satisfaction prediction and topic identification - using 3 datasets: CSAT, 20newsgroups and Fisher. We observed that ToBERT outperforms RoBERT on pre-trained BERT features and fine-tuned BERT features for all our tasks. Also, we noticed that fine-tuned BERT performs better than pre-trained BERT. We have shown that both RoBERT and ToBERT improved the simple baselines of taking an average (or the most frequent) of segment-wise predictions for long documents to obtain final prediction. Position embeddings did not significantly affect our models performance, but slightly improved the accuracy on the CSAT task. We obtained the best results on Fisher dataset and good improvements for CSAT task compared to the CNN baseline.",
       "It is interesting to note that the longer the average input in a given task, the bigger improvement we observe w.r.t. the baseline for that task. Our results confirm that both RoBERT and ToBERT can be used for long sequences with competitive performance and quick fine-tuning procedure. For future work, we shall focus on training models on long documents directly (i.e. in an end-to-end manner)."
     ],
-    "nav_thinking": "The Results section directly compares the performance of RoBERT (RNN) and ToBERT (Transformer) on the datasets, while the Conclusions section summarizes that ToBERT consistently outperforms RoBERT.",
+    "nav_thinking": "The question asks for a comparison between the RNN (RoBERT) and Transformer (ToBERT) layers on top of BERT. The 'Results' and 'Conclusions' sections explicitly state which model performed better across the tested datasets.",
     "groundedness": {
-      "score": 0.0,
-      "total_spans": 0,
-      "matched_spans": 0,
-      "matched_list": [],
+      "score": 1.0,
+      "total_spans": 6,
+      "matched_spans": 6,
+      "matched_list": [
+        "The transformer layer (ToBERT) generally works better than the RNN layer (RoBERT)",
+        "ToBERT outperforms RoBERT on both pre-trained and fine-tuned BERT features for all tasks",
+        "showing improvements of 13.63% on the Fisher dataset",
+        "showing improvements of 0.81% on the 20newsgroups dataset",
+        "RoBERT performed slightly better on the CSAT dataset",
+        "the difference was not statistically significant"
+      ],
       "unmatched_list": [],
-      "context_spans": [],
-      "explanation": "Answer explicitly states the context contains no answer.",
-      "passes": false,
+      "context_spans": [
+        "ToBERT",
+        "RoBERT",
+        "pre-trained BERT features",
+        "fine-tuned BERT features",
+        "13.63% on the Fisher dataset",
+        "0.81% on the 20newsgroups dataset",
+        "CSAT dataset",
+        "not statistically significant",
+        "ToBERT outperforms RoBERT on pre-trained BERT features and fine-tuned BERT features for all our tasks",
+        "ToBERT performs slightly worse than RoBERT"
+      ],
+      "explanation": "The answer is fully supported by the context, which explicitly states that ToBERT outperforms RoBERT in most scenarios and provides the specific percentage improvements and statistical context for the CSAT dataset.",
+      "passes": true,
       "uncertain": false
     },
     "sensitivity": {
       "avg_sensitivity": -1.0,
       "most_influential_idx": -1,
-      "baseline_f1": 0.0,
+      "baseline_f1": 0.12,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
@@ -135,7 +169,7 @@
         }
       ]
     },
-    "f1": 0.0,
+    "f1": 0.12,
     "exact_match": 0.0,
     "gemini_calls": 4,
     "trial_history": [
@@ -212,19 +246,37 @@
           "In this paper, we presented two methods for long documents using BERT model: RoBERT and ToBERT. We evaluated our experiments on two classification tasks - customer satisfaction prediction and topic identification - using 3 datasets: CSAT, 20newsgroups and Fisher. We observed that ToBERT outperforms RoBERT on pre-trained BERT features and fine-tuned BERT features for all our tasks. Also, we noticed that fine-tuned BERT performs better than pre-trained BERT. We have shown that both RoBERT and ToBERT improved the simple baselines of taking an average (or the most frequent) of segment-wise predictions for long documents to obtain final prediction. Position embeddings did not significantly affect our models performance, but slightly improved the accuracy on the CSAT task. We obtained the best results on Fisher dataset and good improvements for CSAT task compared to the CNN baseline.",
           "It is interesting to note that the longer the average input in a given task, the bigger improvement we observe w.r.t. the baseline for that task. Our results confirm that both RoBERT and ToBERT can be used for long sequences with competitive performance and quick fine-tuning procedure. For future work, we shall focus on training models on long documents directly (i.e. in an end-to-end manner)."
         ],
-        "answer": "Not found in context.",
+        "answer": "The transformer layer (**ToBERT**) generally works better than the RNN layer (**RoBERT**). According to the context, ToBERT outperforms RoBERT on both pre-trained and fine-tuned BERT features for all tasks, specifically showing improvements of 13.63% on the Fisher dataset and 0.81% on the 20newsgroups dataset. While RoBERT performed slightly better on the CSAT dataset, the difference was not statistically significant.",
         "groundedness": {
-          "score": 0.0,
-          "total_spans": 0,
-          "matched_spans": 0,
-          "matched_list": [],
+          "score": 1.0,
+          "total_spans": 6,
+          "matched_spans": 6,
+          "matched_list": [
+            "The transformer layer (ToBERT) generally works better than the RNN layer (RoBERT)",
+            "ToBERT outperforms RoBERT on both pre-trained and fine-tuned BERT features for all tasks",
+            "showing improvements of 13.63% on the Fisher dataset",
+            "showing improvements of 0.81% on the 20newsgroups dataset",
+            "RoBERT performed slightly better on the CSAT dataset",
+            "the difference was not statistically significant"
+          ],
           "unmatched_list": [],
-          "context_spans": [],
-          "explanation": "Answer explicitly states the context contains no answer.",
-          "passes": false,
+          "context_spans": [
+            "ToBERT",
+            "RoBERT",
+            "pre-trained BERT features",
+            "fine-tuned BERT features",
+            "13.63% on the Fisher dataset",
+            "0.81% on the 20newsgroups dataset",
+            "CSAT dataset",
+            "not statistically significant",
+            "ToBERT outperforms RoBERT on pre-trained BERT features and fine-tuned BERT features for all our tasks",
+            "ToBERT performs slightly worse than RoBERT"
+          ],
+          "explanation": "The answer is fully supported by the context, which explicitly states that ToBERT outperforms RoBERT in most scenarios and provides the specific percentage improvements and statistical context for the CSAT dataset.",
+          "passes": true,
           "uncertain": false
         },
-        "passed": false
+        "passed": true
       }
     ]
   }

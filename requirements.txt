@@ -1,8 +1,7 @@
 # HierRAG dependencies
 # Install with: pip install -r requirements.txt
-# After install, also run: python -m spacy download en_core_web_sm
 
-# Gemini API
+# Gemini API (via Vertex AI)
 google-genai
 
 # Environment variables (.env file support)
@@ -11,10 +10,10 @@ python-dotenv
 # HuggingFace datasets (QASPER loading)
 datasets
 
-# Sentence embeddings (sensitivity tester cosine similarity)
+# Sentence embeddings (sensitivity tester — cosine similarity between answers)
 sentence-transformers
 
-# Numerical computing
+# Numerical computing (sensitivity aggregation, tier correlation)
 numpy
 
 # Progress bars

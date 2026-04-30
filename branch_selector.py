@@ -2,13 +2,15 @@
 branch_selector.py
 LLM-guided tree navigation for HierRAG. Fully vectorless.
 
-Gemini sees the tree map (section IDs + summaries) and picks which
-sections to retrieve from. No cosine similarity anywhere.
+Instead of embedding-based retrieval, this module asks Gemini to look at
+the paper's section map (section IDs + summaries) and pick which sections
+most likely contain the answer. This is the "navigation" step in the
+HierRAG pipeline.
 
-Returns:
-    primary_chunks  — all leaf chunks from Gemini-selected primary sections
-    fallback_chunks — all leaf chunks from Gemini-selected fallback section
-    flat_chunks     — all leaf chunks in the entire tree (tier 3 fallback)
+Returns three sets of chunks to the pipeline:
+    primary_chunks  — leaf chunks from Gemini's top 1-2 section picks
+    fallback_chunks — leaf chunks from a backup section (used if primary fails groundedness)
+    flat_chunks     — every leaf chunk in the tree (tier 3 last-resort fallback)
 """
 
 import json
@@ -16,6 +18,7 @@ from hierarchical_index import HierarchicalIndex, TreeNode
 from gemini_client import call_gemini_json, sleep_between_calls
 
 
+# navigation prompt — tells Gemini to pick sections, not generate an answer
 _NAV_PROMPT = """You are navigating a research paper to find the answer to a question.
 You are given a map of the paper's sections — each with an ID and a summary.
 
@@ -42,23 +45,26 @@ Rules:
 
 
 class BranchSelector:
+    """Routes questions to the right sections using Gemini as a navigator.
+
+    Wraps a HierarchicalIndex and provides select_chunks() as the main
+    entry point. The pipeline calls this once per question.
+    """
 
     def __init__(self, index: HierarchicalIndex):
         self.index = index
 
     def select_chunks(self, query: str, root: TreeNode) -> dict:
-        """
-        Run Gemini navigation and return primary + fallback chunks.
+        """Ask Gemini which sections to retrieve from, then collect their chunks.
 
         Returns:
-            {
+            dict with keys:
                 primary_chunks  : [TreeNode, ...]  all chunks from primary sections
                 fallback_chunks : [TreeNode, ...]  all chunks from fallback section
-                primary_ids     : [str, ...]
-                fallback_ids    : [str, ...]
-                thinking        : str
-                nav_response    : dict
-            }
+                primary_ids     : [str, ...]       selected primary section IDs
+                fallback_ids    : [str, ...]       selected fallback section IDs
+                thinking        : str              Gemini's reasoning (useful for debugging)
+                nav_response    : dict             raw Gemini response
         """
         tree_map   = self.index.get_tree_map(root)
         nav_result = self._call_gemini_navigation(query, tree_map)
@@ -67,6 +73,7 @@ class BranchSelector:
         primary_ids  = nav_result.get("primary",  [])
         fallback_ids = nav_result.get("fallback", [])
 
+        # grab all leaf chunks from the selected sections
         primary_chunks  = self.index.get_chunks_from_sections(primary_ids, root)
         fallback_chunks = self.index.get_chunks_from_sections(fallback_ids, root)
 
@@ -80,11 +87,22 @@ class BranchSelector:
         }
 
     def flat_chunks(self, root: TreeNode) -> list:
-        """All leaf chunks in the tree — tier 3 fallback. No navigation."""
+        """Return every leaf chunk in the tree — tier 3 last-resort fallback.
+
+        No navigation involved. The pipeline uses this when both tier 1 and
+        tier 2 fail groundedness and we need to try with all available context.
+        """
         return self.index.get_all_chunks(root)
 
     def _call_gemini_navigation(self, query: str, tree_map: dict) -> dict:
-        """Call Gemini with nav prompt, validate returned IDs, fallback gracefully."""
+        """Call Gemini with the navigation prompt, validate the returned IDs.
+
+        Handles several edge cases:
+        - Filters out section IDs that don't exist in the tree map
+        - Removes overlap between primary and fallback
+        - Fills in defaults if Gemini returned empty lists
+        - Falls back to first available sections if the call errors out entirely
+        """
         prompt = _NAV_PROMPT.format(
             query    = query,
             tree_map = json.dumps(tree_map, indent=2),
@@ -94,13 +112,14 @@ class BranchSelector:
             result    = call_gemini_json(prompt, temperature=0.0)
             valid_ids = {s["id"] for s in tree_map["sections"]}
 
+            # only keep IDs that actually exist in this paper
             result["primary"]  = [i for i in result.get("primary",  []) if i in valid_ids]
             result["fallback"] = [i for i in result.get("fallback", []) if i in valid_ids]
 
-            # ensure no overlap
+            # make sure primary and fallback don't overlap
             result["fallback"] = [i for i in result["fallback"] if i not in result["primary"]]
 
-            # fill empties with first available sections
+            # if Gemini returned nothing useful, default to the first sections
             secs = tree_map.get("sections", [])
             if not result["primary"] and secs:
                 result["primary"] = [secs[0]["id"]]
@@ -113,6 +132,7 @@ class BranchSelector:
             return result
 
         except Exception as e:
+            # total failure — just use the first two sections and move on
             print(f"  [selector] navigation failed: {e} — using first sections")
             secs = tree_map.get("sections", [])
             return {

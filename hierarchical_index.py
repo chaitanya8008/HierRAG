@@ -1,23 +1,26 @@
 """
 hierarchical_index.py
 Builds a 3-level document tree from the universal document format.
-No embeddings — fully vectorless following PageIndex approach.
+Fully vectorless — no embeddings anywhere (follows the PageIndex approach).
 
 Tree structure:
     Level 0 — Root      (title + abstract, 1 per document)
-    Level 1 — Section   (one per section, batch Gemini summary)
-    Level 2 — Chunk     (sentence-boundary splits of paragraphs, leaf nodes)
+    Level 1 — Section   (one per section, Gemini-generated summary)
+    Level 2 — Chunk     (sentence-boundary splits of section text, leaf nodes)
 
-Summaries:
-    L0 + L1: generated in ONE Gemini call per paper (batch, 3-5 sentences each)
+Summary generation:
+    All L1 summaries are produced in ONE Gemini call per paper (batch prompt).
+    Each summary is 3-5 sentences, dense with names/numbers/terms so the
+    branch_selector can route questions to the right section without embeddings.
 
-Chunking:
+Chunking strategy:
     Sentence-boundary splitting — never cuts mid-sentence.
-    Chunks accumulate sentences until ~150 words then start a new chunk.
+    Sentences accumulate until ~150 words, then a new chunk starts.
+    Fragments under 10 words are discarded to keep chunk quality high.
 
 Caching:
-    Trees serialized to data/qasper/tree_cache/{doc_id}.json after building.
-    Loaded from cache on subsequent runs — no rebuild, no Gemini calls.
+    Built trees are serialised to data/qasper/tree_cache/{doc_id}.json.
+    On subsequent runs the cache is loaded directly — no rebuild, no Gemini calls.
 """
 
 import os
@@ -27,6 +30,7 @@ from dataclasses import dataclass, field
 from typing import List, Optional
 from gemini_client import call_gemini_json, sleep_between_calls
 
+# max words per leaf chunk — controls granularity of the retrieval units
 CHUNK_MAX_WORDS = 150
 CACHE_DIR       = "data/qasper/tree_cache"
 
@@ -34,17 +38,25 @@ CACHE_DIR       = "data/qasper/tree_cache"
 # ── dataclass ──────────────────────────────────────────────────────────────────
 @dataclass
 class TreeNode:
+    """A single node in the hierarchical document tree.
+
+    Levels:
+        0 = root (one per document)
+        1 = section
+        2 = chunk (leaf node with actual text)
+    """
     node_id   : str
     level     : int
-    content   : str
-    summary   : str
+    content   : str            # full or truncated text of this node
+    summary   : str            # Gemini-generated summary (L0/L1) or raw text (L2)
     children  : List["TreeNode"] = field(default_factory=list)
     parent_id : Optional[str]    = None
     metadata  : dict             = field(default_factory=dict)
 
 
-# ── serialization ──────────────────────────────────────────────────────────────
+# ── serialization helpers ─────────────────────────────────────────────────────
 def _node_to_dict(node: TreeNode) -> dict:
+    """Recursively convert a TreeNode tree into a plain dict for JSON caching."""
     return {
         "node_id"   : node.node_id,
         "level"     : node.level,
@@ -57,6 +69,7 @@ def _node_to_dict(node: TreeNode) -> dict:
 
 
 def _dict_to_node(d: dict) -> TreeNode:
+    """Recursively rebuild a TreeNode tree from a cached dict."""
     node = TreeNode(
         node_id   = d["node_id"],
         level     = d["level"],
@@ -71,11 +84,17 @@ def _dict_to_node(d: dict) -> TreeNode:
 
 # ── sentence-boundary chunker ──────────────────────────────────────────────────
 def _split_into_chunks(text: str, max_words: int = CHUNK_MAX_WORDS) -> list:
+    """Split text into chunks on sentence boundaries.
+
+    Accumulates sentences until the word count hits `max_words`, then starts
+    a new chunk. Never cuts mid-sentence. Drops trailing fragments under
+    10 words to avoid noisy micro-chunks.
+
+    Returns at least one chunk (the original text) if splitting produces nothing.
     """
-    Split text into chunks on sentence boundaries.
-    Never cuts mid-sentence. Skips fragments under 10 words.
-    """
+    # split on sentence-ending punctuation followed by whitespace
     sentences = re.split(r'(?<=[.!?])\s+', text.strip())
+    # drop very short fragments (< 3 words) — these are usually artefacts
     sentences = [s.strip() for s in sentences if len(s.strip().split()) >= 3]
 
     chunks        = []
@@ -85,6 +104,7 @@ def _split_into_chunks(text: str, max_words: int = CHUNK_MAX_WORDS) -> list:
     for sentence in sentences:
         s_words = len(sentence.split())
         if current_words + s_words > max_words and current:
+            # flush the current chunk and start a new one
             chunks.append(" ".join(current))
             current       = [sentence]
             current_words = s_words
@@ -92,29 +112,45 @@ def _split_into_chunks(text: str, max_words: int = CHUNK_MAX_WORDS) -> list:
             current.append(sentence)
             current_words += s_words
 
+    # flush whatever is left, but only if it's substantial enough
     if current:
         chunk = " ".join(current)
         if len(chunk.split()) >= 10:
             chunks.append(chunk)
 
+    # safety net — always return at least the raw text
     return chunks if chunks else [text]
 
 
 # ── extractive fallback summary ────────────────────────────────────────────────
 def _extractive_summary(text: str, n_sentences: int = 3) -> str:
+    """Grab the first N sentences as a crude fallback when Gemini fails.
+
+    Used when the batch summary call errors out or returns junk for a section.
+    Not great, but better than having no summary at all.
+    """
     sentences = [s.strip() for s in text.split(".") if len(s.strip()) > 20]
     return ". ".join(sentences[:n_sentences]) + "." if sentences else text[:300]
 
 
 # ── batch summary generation ───────────────────────────────────────────────────
 def _generate_all_summaries(title: str, sections: list) -> dict:
+    """Generate 3-5 sentence summaries for ALL sections in one Gemini call.
+
+    This is the main cost-saving trick — instead of one call per section,
+    we pack every section into a single prompt and ask for a JSON dict
+    mapping section_id → summary.
+
+    Falls back to extractive summaries (first 3 sentences) if the call fails.
+
+    Returns:
+        dict mapping section_id → summary string
     """
-    Generate 3-5 sentence summaries for ALL sections in one Gemini call.
-    Returns dict mapping section_id -> summary string.
-    """
+    # build a text block with all sections for the prompt
     sections_block = ""
     for sec in sections:
-        sec_text = " ".join(b["text"] for b in sec["content_blocks"])[:800]
+        # truncate each section to 2500 chars to stay within context limits
+        sec_text = " ".join(b["text"] for b in sec["content_blocks"])[:2500]
         sections_block += f"\nSection ID: {sec['section_id']}\nTitle: {sec['title']}\nText: {sec_text}\n---"
 
     prompt = f"""You are summarizing sections of a research paper to help a retrieval system
@@ -148,9 +184,11 @@ Example: {{"sec_0": "summary...", "sec_1": "summary..."}}"""
         summaries = {}
         for sec in sections:
             sid = sec["section_id"]
+            # only accept summaries that are actually useful (> 20 chars)
             if sid in result and isinstance(result[sid], str) and len(result[sid]) > 20:
                 summaries[sid] = result[sid].strip()
             else:
+                # Gemini didn't return a good summary for this section — fall back
                 sec_text = " ".join(b["text"] for b in sec["content_blocks"])
                 summaries[sid] = _extractive_summary(sec_text)
 
@@ -167,19 +205,33 @@ Example: {{"sec_0": "summary...", "sec_1": "summary..."}}"""
 
 # ── main index class ───────────────────────────────────────────────────────────
 class HierarchicalIndex:
+    """Manages building, caching, and querying document trees.
+
+    Each document is represented as a 3-level tree (root → sections → chunks).
+    Trees are built lazily on first access and cached to disk as JSON.
+    """
 
     def __init__(self, cache_dir: str = CACHE_DIR):
         self.cache_dir = cache_dir
-        self.trees     = {}
+        self.trees     = {}           # in-memory cache: doc_id → TreeNode
         os.makedirs(cache_dir, exist_ok=True)
 
     # ── public API ─────────────────────────────────────────────────────────────
     def get_or_build_tree(self, doc: dict) -> TreeNode:
+        """Return the tree for a document, building + caching it if needed.
+
+        Lookup order:
+            1. In-memory dict (fastest)
+            2. On-disk JSON cache (no Gemini calls)
+            3. Build from scratch (1 Gemini call for summaries)
+        """
         doc_id = doc["doc_id"]
 
+        # 1. already in memory this session
         if doc_id in self.trees:
             return self.trees[doc_id]
 
+        # 2. check disk cache
         cache_path = os.path.join(self.cache_dir, f"{doc_id}.json")
         if os.path.exists(cache_path):
             print(f"  [index] loading tree from cache: {doc_id}")
@@ -187,6 +239,7 @@ class HierarchicalIndex:
             self.trees[doc_id] = root
             return root
 
+        # 3. build from scratch — costs 1 Gemini call (batch summaries)
         print(f"  [index] building tree: {doc_id}")
         root = self._build_tree(doc)
         self.trees[doc_id] = root
@@ -194,7 +247,11 @@ class HierarchicalIndex:
         return root
 
     def get_tree_map(self, root: TreeNode) -> dict:
-        """Compact map of L1 nodes sent to Gemini for navigation."""
+        """Build a compact map of L1 nodes for the branch_selector prompt.
+
+        The selector doesn't need full text — just section IDs, titles,
+        and summaries. This keeps the navigation prompt short.
+        """
         sections = []
         for child in root.children:
             if child.level == 1:
@@ -209,7 +266,7 @@ class HierarchicalIndex:
         }
 
     def get_all_chunks(self, root: TreeNode) -> list:
-        """All leaf chunks in the tree (used for flat fallback)."""
+        """Collect every leaf chunk in the tree. Used for tier 3 flat retrieval."""
         leaves = []
         self._collect_leaves(root, leaves)
         return leaves
@@ -219,9 +276,12 @@ class HierarchicalIndex:
         section_ids : list,
         root        : TreeNode,
     ) -> list:
-        """
-        Return ALL leaf chunks from the given section IDs.
-        No cosine ranking — Gemini gets everything from selected sections.
+        """Return ALL leaf chunks from the specified sections.
+
+        No ranking or filtering — the full text of each selected section
+        goes to Gemini for answer generation. This is intentional: the
+        branch_selector already narrowed down to 1-2 sections, so we can
+        afford to send everything.
         """
         target_sections = [
             c for c in root.children
@@ -236,15 +296,20 @@ class HierarchicalIndex:
 
     # ── tree building ───────────────────────────────────────────────────────────
     def _build_tree(self, doc: dict) -> TreeNode:
+        """Construct the full 3-level tree for one document.
+
+        Makes exactly 1 Gemini call to generate all section summaries in batch.
+        Then builds the tree purely in-memory: root → section nodes → chunk nodes.
+        """
         doc_id = doc["doc_id"]
         title  = doc.get("title", "Untitled")
 
-        # generate all summaries in one Gemini call
+        # generate all L1 summaries in one shot
         print(f"    generating summaries (1 Gemini call for all sections)...")
         summaries = _generate_all_summaries(title, doc["sections"])
         sleep_between_calls(0.5)
 
-        # L0: root
+        # L0: root node — holds the paper title and first section text as content
         first_text   = doc["sections"][0]["content_blocks"][0]["text"] if doc["sections"] else ""
         root_summary = f"{title}. {summaries.get('sec_0', _extractive_summary(first_text))}"
 
@@ -257,7 +322,7 @@ class HierarchicalIndex:
             metadata  = {"title": title, "doc_id": doc_id},
         )
 
-        # L1 + L2
+        # L1 + L2: iterate over document sections
         for sec in doc["sections"]:
             sec_id    = sec["section_id"]
             sec_title = sec["title"]
@@ -266,6 +331,7 @@ class HierarchicalIndex:
             if not sec_text.strip():
                 continue
 
+            # L1: section node — stores a truncated preview + Gemini summary
             sec_node = TreeNode(
                 node_id   = f"{doc_id}_{sec_id}",
                 level     = 1,
@@ -275,8 +341,9 @@ class HierarchicalIndex:
                 metadata  = {"section_title": sec_title, "section_id": sec_id},
             )
 
-            # L2: sentence-boundary chunks across all paragraphs in section
-            # join all paragraphs then chunk — avoids orphan fragments from tiny paras
+            # L2: chunk the entire section text on sentence boundaries
+            # we join all paragraphs first, then chunk — this avoids orphan
+            # fragments from very short paragraphs
             all_para_text = " ".join(
                 b["text"].strip() for b in sec["content_blocks"]
                 if len(b["text"].strip()) >= 20
@@ -288,7 +355,7 @@ class HierarchicalIndex:
                     node_id   = f"{doc_id}_{sec_id}_chunk{c_idx}",
                     level     = 2,
                     content   = chunk_text,
-                    summary   = chunk_text,
+                    summary   = chunk_text,     # leaf chunks use raw text as "summary"
                     parent_id = sec_node.node_id,
                     metadata  = {
                         "section_title" : sec_title,
@@ -298,6 +365,7 @@ class HierarchicalIndex:
                 )
                 sec_node.children.append(chunk_node)
 
+            # only add the section if it produced at least one valid chunk
             if sec_node.children:
                 root.children.append(sec_node)
 
@@ -305,15 +373,18 @@ class HierarchicalIndex:
 
     # ── cache ───────────────────────────────────────────────────────────────────
     def _save_to_cache(self, root: TreeNode, path: str):
+        """Write the tree to disk as JSON for future reuse."""
         with open(path, "w") as f:
             json.dump(_node_to_dict(root), f)
         print(f"    [index] cached to {path}")
 
     def _load_from_cache(self, path: str) -> TreeNode:
+        """Reconstruct a TreeNode tree from a cached JSON file."""
         with open(path) as f:
             return _dict_to_node(json.load(f))
 
     def _collect_leaves(self, node: TreeNode, result: list):
+        """Recursively walk the tree and collect all leaf nodes (is_leaf=True)."""
         if node.metadata.get("is_leaf"):
             result.append(node)
             return

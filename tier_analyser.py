@@ -1,30 +1,31 @@
 """
 tier_analyser.py
-Post-hoc tier transition analysis for HierRAG.
+Post-hoc analysis of tier transitions in HierRAG results.
 
-After the pipeline has finished processing a paper and saved results to JSON,
-run this analyser to understand WHY tier transitions happened.
+After the pipeline has finished processing papers and saved results to JSON,
+run this analyser to understand WHY tier transitions happened — i.e., why
+the primary retrieval failed and whether the fallback actually helped.
 
 What it does:
-    1. Loads a results JSON produced by the pipeline
-    2. For every question where tier 2 or tier 3 was used (i.e. tier 1 failed),
-       runs ONE Gemini call to explain:
+    1. Loads a results JSON produced by run_experiment.py or hierrag_pipeline.py
+    2. For every question where tier 2 or tier 3 was used (primary failed),
+       asks Gemini to explain:
            - Why did tier 1's answer fail groundedness?
-           - What was wrong / missing in the primary chunks?
-           - Why did the fallback tier produce a better (or still failing) answer?
+           - What was wrong or missing in the primary chunks?
+           - Did the fallback tier produce a better answer?
     3. Computes aggregate stats:
-           - How often each tier was used
+           - How often each tier was used (primary vs fallback vs flat)
            - Average F1 / groundedness score per tier
            - Correlation between groundedness score and tier used
-    4. Collects examples where tier 2/3 actually recovered a better answer
-       (F1 improved after fallback)
+    4. Identifies "recovery examples" — questions where the fallback tier
+       actually improved F1 over the primary attempt
     5. Writes a full analysis JSON and prints a human-readable summary
 
 Usage:
-    python tier_analyser.py --results path/to/results.json
-                            --output  path/to/analysis.json   (optional)
+    python tier_analyser.py --results data/qasper/results_all.json
+    python tier_analyser.py --results data/qasper/results_all.json --output analysis.json
 
-    Or import and call analyse() directly in another script.
+    Or import and call analyse() directly from another script.
 """
 
 import json
@@ -84,21 +85,24 @@ Reply with JSON only, no markdown fences:
 # ── result dataclass ──────────────────────────────────────────────────────────
 @dataclass
 class TierAnalysis:
-    # per-question explanations (only for questions that triggered fallback)
-    explanations     : list  = field(default_factory=list)
+    """Holds the complete tier analysis output.
 
-    # aggregate stats
-    tier_counts      : dict  = field(default_factory=dict)   # {"primary": N, ...}
+    explanations:      per-question LLM explanations (only for fallback questions)
+    tier_counts:       {"primary": N, "fallback": M, "flat": K}
+    avg_f1_per_tier:   {"primary": 0.XX, ...}
+    avg_g_per_tier:    {"primary": 0.XX, ...}
+    recovery_examples: questions where fallback improved F1 over primary
+    g_tier_correlation: Pearson correlation between groundedness and tier ordinal
+    """
+    explanations     : list  = field(default_factory=list)
+    tier_counts      : dict  = field(default_factory=dict)
     avg_f1_per_tier  : dict  = field(default_factory=dict)
     avg_g_per_tier   : dict  = field(default_factory=dict)
-
-    # recovery examples — questions where fallback improved F1
     recovery_examples: list  = field(default_factory=list)
-
-    # groundedness-tier correlation
     g_tier_correlation: float = 0.0
 
     def to_dict(self) -> dict:
+        """Serialise to a plain dict for JSON output."""
         return {
             "tier_counts"        : self.tier_counts,
             "avg_f1_per_tier"    : self.avg_f1_per_tier,
@@ -111,16 +115,15 @@ class TierAnalysis:
 
 # ── main analyser ─────────────────────────────────────────────────────────────
 def analyse(results: list, max_explanations: int = 20) -> TierAnalysis:
-    """
-    Analyse a list of pipeline result dicts.
+    """Analyse a list of pipeline result dicts.
 
     Args:
-        results           : list of dicts from process_question()
-        max_explanations  : cap on LLM explanation calls to control cost
-                            (fallback questions are analysed in order until cap)
+        results:          list of dicts from process_question()
+        max_explanations: cap on LLM explanation calls to control API cost
+                          (fallback questions are analysed in order until cap)
 
     Returns:
-        TierAnalysis dataclass
+        TierAnalysis dataclass with all stats and explanations.
     """
     analysis = TierAnalysis()
 
@@ -143,17 +146,17 @@ def analyse(results: list, max_explanations: int = 20) -> TierAnalysis:
 
     # ── 2. groundedness-tier correlation ──────────────────────────────────────
     # encode tier as ordinal: primary=0, fallback=1, flat=2
+    # a negative correlation means higher tier = lower groundedness (expected)
     tier_order = {"primary": 0, "fallback": 1, "flat": 2}
     tier_vals  = [tier_order.get(r["tier_used"], 0) for r in results]
     g_vals     = [r["groundedness"]["score"] for r in results]
     if len(set(tier_vals)) > 1:
         analysis.g_tier_correlation = float(np.corrcoef(g_vals, tier_vals)[0, 1])
 
-    # ── 3. recovery examples ──────────────────────────────────────────────────
+    # ── 3. recovery examples — did the fallback actually improve F1? ──────────
     for r in results:
         if r["tier_used"] in ("fallback", "flat") and len(r["trial_history"]) >= 2:
-            tier1_attempt = r["trial_history"][0]   # primary attempt
-            # F1 of the primary answer vs ground truth
+            tier1_attempt = r["trial_history"][0]   # the primary attempt
             from sensitivity_tester import compute_f1
             f1_primary = compute_f1(tier1_attempt["answer"], r["ground_truth"])
             f1_final   = r["f1"]
@@ -169,7 +172,7 @@ def analyse(results: list, max_explanations: int = 20) -> TierAnalysis:
                     "final_answer"  : r["answer"],
                 })
 
-    # sort by biggest improvement first
+    # sort by biggest F1 improvement first — most interesting cases on top
     analysis.recovery_examples.sort(key=lambda x: x["f1_improvement"], reverse=True)
 
     # ── 4. LLM explanations for fallback questions ────────────────────────────
@@ -184,15 +187,15 @@ def analyse(results: list, max_explanations: int = 20) -> TierAnalysis:
         if explain_count >= max_explanations:
             break
 
-        # find the tier 1 attempt in history
+        # find the tier 1 attempt in trial history
         tier1 = next(
             (t for t in r["trial_history"] if t["tier"] == "primary"),
             None
         )
         if tier1 is None:
-            continue   # no primary attempt recorded — skip
+            continue   # no primary attempt recorded — nothing to explain
 
-        # find the fallback attempt
+        # find whichever fallback attempt was used
         fallback_attempt = next(
             (t for t in r["trial_history"] if t["tier"] != "primary"),
             None
@@ -202,7 +205,7 @@ def analyse(results: list, max_explanations: int = 20) -> TierAnalysis:
 
         prompt = _EXPLAIN_PROMPT.format(
             question        = r["question"],
-            primary_chunks  = "\n---\n".join(tier1["chunks"])[:1500],
+            primary_chunks  = "\n---\n".join(tier1["chunks"])[:1500],  # truncate to fit context
             primary_answer  = tier1["answer"],
             primary_g_score = tier1["groundedness"]["score"],
             primary_matched = tier1["groundedness"]["matched_list"],
@@ -236,39 +239,40 @@ def analyse(results: list, max_explanations: int = 20) -> TierAnalysis:
 
 # ── pretty print summary ──────────────────────────────────────────────────────
 def print_summary(analysis: TierAnalysis):
+    """Print a human-readable summary of the tier analysis to stdout."""
     print("\n" + "=" * 60)
     print("TIER ANALYSIS SUMMARY")
     print("=" * 60)
 
-    print("\n── Tier usage ──")
+    print("\n-- Tier usage --")
     total = sum(analysis.tier_counts.values())
     for tier, count in sorted(analysis.tier_counts.items()):
         pct = 100 * count / total if total else 0
         print(f"  {tier:<10} : {count:>4} questions  ({pct:.1f}%)")
 
-    print("\n── Average F1 per tier ──")
+    print("\n-- Average F1 per tier --")
     for tier, avg in sorted(analysis.avg_f1_per_tier.items()):
         print(f"  {tier:<10} : {avg:.4f}")
 
-    print("\n── Average groundedness score per tier ──")
+    print("\n-- Average groundedness score per tier --")
     for tier, avg in sorted(analysis.avg_g_per_tier.items()):
         print(f"  {tier:<10} : {avg:.4f}")
 
-    print(f"\n── Groundedness-tier correlation ──")
+    print(f"\n-- Groundedness-tier correlation --")
     print(f"  {analysis.g_tier_correlation:.4f}")
     print(f"  (higher tier = lower groundedness: negative correlation expected)")
 
-    print(f"\n── Recovery examples (fallback improved F1) ──")
+    print(f"\n-- Recovery examples (fallback improved F1) --")
     if analysis.recovery_examples:
         for ex in analysis.recovery_examples[:5]:
             print(f"  Q: {ex['question'][:70]}")
             print(f"     tier={ex['tier_used']}  "
-                  f"F1: {ex['f1_primary']:.3f} → {ex['f1_final']:.3f}  "
+                  f"F1: {ex['f1_primary']:.3f} -> {ex['f1_final']:.3f}  "
                   f"(+{ex['f1_improvement']:.3f})")
     else:
         print("  None — fallback did not improve F1 on any question")
 
-    print(f"\n── LLM explanations generated: {len(analysis.explanations)} ──")
+    print(f"\n-- LLM explanations generated: {len(analysis.explanations)} --")
     for ex in analysis.explanations[:3]:
         print(f"\n  Q: {ex['question'][:70]}")
         print(f"  Tier: {ex['tier_used']}  |  primary_g={ex['primary_g_score']:.3f}")

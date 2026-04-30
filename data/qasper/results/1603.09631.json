@@ -1,58 +1,67 @@
 [
   {
     "question": "How was this data collected?",
-    "answer": "The data was collected using the crowdsourcing platform CrowdFlower (CF), where workers were instructed to use a chat-like interface to help a system answer questions randomly selected from the Simple questions BIBREF7 dataset.",
+    "answer": "The data was collected using the crowdsourcing platform CrowdFlower (CF). CF workers from English-speaking countries used a chat-like interface to engage in a three-phase dialog (discussing question paraphrase, explanation, and answer) regarding questions randomly selected from the Simple questions BIBREF7 dataset. The resulting dialogs were then annotated by expert annotators.",
     "ground_truth": "CrowdFlower",
     "tier_used": "primary",
     "retrieved_chunks": [
       "A perfect data collection scenario for our dataset would use real running dialog system providing general information from the knowledge base to real users. This system could then ask for explanations and answers for questions which it is not able to answer. However, getting access to systems with real users is usually hard. Therefore, we used the crowdsourcing platform CrowdFlower (CF) for our data collection. A CF worker gets a task instructing them to use our chat-like interface to help the system with a question which is randomly selected from training examples of Simple questions BIBREF7 dataset. To complete the task user has to communicate with the system through the three phase dialog discussing question paraphrase (see Section \"Interactive Learning Evaluation\" ), explanation (see Section \"Future Work\" ) and answer of the question (see Section \"Conclusion\" ).",
       "To avoid poor English level of dialogs we involved CF workers from English speaking countries only. The collected dialogs has been annotated (see Section \"Acknowledgments\" ) by expert annotators afterwards. The described procedure leads to dialogs like the one shown in the Figure 2 ."
     ],
-    "nav_thinking": "Section 5 provides the high-level overview of the dataset collection process, while sections 6, 7, and 8 detail the specific phases of that process.",
+    "nav_thinking": "Section 5 is explicitly titled 'Dataset Collection Process' and describes the platform, participants, and tasks used to gather the data. Section 16 (Conclusion) provides a high-level summary of the collection and annotation methods.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 4,
-      "matched_spans": 4,
+      "total_spans": 7,
+      "matched_spans": 7,
       "matched_list": [
         "collected using the crowdsourcing platform CrowdFlower (CF)",
-        "workers were instructed to use a chat-like interface",
-        "help a system answer questions",
-        "randomly selected from the Simple questions BIBREF7 dataset"
+        "CF workers from English-speaking countries",
+        "used a chat-like interface",
+        "engage in a three-phase dialog",
+        "discussing question paraphrase, explanation, and answer",
+        "questions randomly selected from the Simple questions BIBREF7 dataset",
+        "dialogs were then annotated by expert annotators"
       ],
       "unmatched_list": [],
       "context_spans": [
         "crowdsourcing platform CrowdFlower (CF)",
         "chat-like interface",
-        "help the system with a question",
-        "randomly selected from training examples of Simple questions BIBREF7 dataset"
+        "Simple questions BIBREF7 dataset",
+        "three phase dialog",
+        "question paraphrase",
+        "explanation",
+        "answer of the question",
+        "English speaking countries",
+        "expert annotators",
+        "randomly selected"
       ],
-      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "explanation": "The answer is fully supported by the context, accurately detailing the platform, participant demographics, interface, dialog phases, source dataset, and annotation.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.4468,
+      "avg_sensitivity": 0.2413,
       "most_influential_idx": 0,
-      "baseline_f1": 0.069,
+      "baseline_f1": 0.0435,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.8615,
-          "similarity": 0.1385,
-          "answer_without": "Not found in context.",
+          "sensitivity": 0.4249,
+          "similarity": 0.5751,
+          "answer_without": "The data was collected by involving CF workers from English-speaking countries and subsequently annotated by expert annotators.",
           "chunk_preview": "A perfect data collection scenario for our dataset would use real running dialog system providing ge..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.0321,
-          "similarity": 0.9679,
-          "answer_without": "The data was collected using the crowdsourcing platform CrowdFlower (CF), where workers used a chat-like interface to communicate with the system regarding questions randomly selected from the Simple questions BIBREF7 dataset.",
+          "sensitivity": 0.0577,
+          "similarity": 0.9423,
+          "answer_without": "The data was collected using the crowdsourcing platform CrowdFlower (CF). Workers used a chat-like interface to complete a three-phase dialog (discussing question paraphrase, explanation, and answer) for questions randomly selected from the Simple questions BIBREF7 dataset.",
           "chunk_preview": "To avoid poor English level of dialogs we involved CF workers from English speaking countries only. ..."
         }
       ]
     },
-    "f1": 0.069,
+    "f1": 0.0435,
     "exact_match": 0.0,
     "gemini_calls": 4,
     "trial_history": [
@@ -62,25 +71,34 @@
           "A perfect data collection scenario for our dataset would use real running dialog system providing general information from the knowledge base to real users. This system could then ask for explanations and answers for questions which it is not able to answer. However, getting access to systems with real users is usually hard. Therefore, we used the crowdsourcing platform CrowdFlower (CF) for our data collection. A CF worker gets a task instructing them to use our chat-like interface to help the system with a question which is randomly selected from training examples of Simple questions BIBREF7 dataset. To complete the task user has to communicate with the system through the three phase dialog discussing question paraphrase (see Section \"Interactive Learning Evaluation\" ), explanation (see Section \"Future Work\" ) and answer of the question (see Section \"Conclusion\" ).",
           "To avoid poor English level of dialogs we involved CF workers from English speaking countries only. The collected dialogs has been annotated (see Section \"Acknowledgments\" ) by expert annotators afterwards. The described procedure leads to dialogs like the one shown in the Figure 2 ."
         ],
-        "answer": "The data was collected using the crowdsourcing platform CrowdFlower (CF), where workers were instructed to use a chat-like interface to help a system answer questions randomly selected from the Simple questions BIBREF7 dataset.",
+        "answer": "The data was collected using the crowdsourcing platform CrowdFlower (CF). CF workers from English-speaking countries used a chat-like interface to engage in a three-phase dialog (discussing question paraphrase, explanation, and answer) regarding questions randomly selected from the Simple questions BIBREF7 dataset. The resulting dialogs were then annotated by expert annotators.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 4,
-          "matched_spans": 4,
+          "total_spans": 7,
+          "matched_spans": 7,
           "matched_list": [
             "collected using the crowdsourcing platform CrowdFlower (CF)",
-            "workers were instructed to use a chat-like interface",
-            "help a system answer questions",
-            "randomly selected from the Simple questions BIBREF7 dataset"
+            "CF workers from English-speaking countries",
+            "used a chat-like interface",
+            "engage in a three-phase dialog",
+            "discussing question paraphrase, explanation, and answer",
+            "questions randomly selected from the Simple questions BIBREF7 dataset",
+            "dialogs were then annotated by expert annotators"
           ],
           "unmatched_list": [],
           "context_spans": [
             "crowdsourcing platform CrowdFlower (CF)",
             "chat-like interface",
-            "help the system with a question",
-            "randomly selected from training examples of Simple questions BIBREF7 dataset"
+            "Simple questions BIBREF7 dataset",
+            "three phase dialog",
+            "question paraphrase",
+            "explanation",
+            "answer of the question",
+            "English speaking countries",
+            "expert annotators",
+            "randomly selected"
           ],
-          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "explanation": "The answer is fully supported by the context, accurately detailing the platform, participant demographics, interface, dialog phases, source dataset, and annotation.",
           "passes": true,
           "uncertain": false
         },
@@ -90,65 +108,66 @@
   },
   {
     "question": "What is the average length of dialog?",
-    "answer": "The average length of dialog is approximately 4.49 turns (8533 turns divided by 1900 dialogs).",
+    "answer": "Not found in context.",
     "ground_truth": "4.49 turns",
-    "tier_used": "primary",
+    "tier_used": "flat",
     "retrieved_chunks": [
+      "This paper presents a dataset collected from natural dialogs which enables to test the ability of dialog systems to learn new facts from user utterances throughout the dialog. This interactive learning will help with one of the most prevailing problems of open domain dialog system, which is the sparsity of facts a dialog system can reason about. The proposed dataset, consisting of 1900 collected dialogs, allows simulation of an interactive gaining of denotations and questions explanations from users which can be used for the interactive learning.",
+      "Nowadays, dialog systems are usually designed for a single domain BIBREF0 . They store data in a well-defined format with a fixed number of attributes for entities that the system can provide. Because data in this format can be stored as a two-dimensional table within a relational database, we call the data flat. This data representation allows the system to query the database in a simple and efficient way. It also allows to keep the dialog state in the form of slots (which usually correspond to columns in the table) and track it through the dialog using probabilistic belief tracking BIBREF1 , BIBREF2 . However, the well-defined structure of the database of a typical dialog system comes with a high cost of extending it as every piece of new information has to fit the format.",
+      "This is especially a problem when we one is adapting the system for a new domain because its entities could have different attributes. A dialog system based on knowledge bases offers many advantages. First, the knowledge base, which can be represented as knowledge graph containing entities connected by relations, is much more flexible than the relational database. Second, freely available knowledge bases, such as Freebase, Wikidata, etc. contain an enormous amount of structured information, and are still growing. A dialog system which is capable of working with this type of information would be therefore very useful. In this paper we propose a dataset aiming to help develop and evaluate dialog systems based on knowledge bases by interactive learning motivated in Section \"Motivation\" Section \"Dialog policies\" describes policies that can be used for retrieving information from knowledge bases.",
+      "In Section \"Dialog Simulation\" is introduced a dialog simulation from natural conversations which we use for evaluation of interactive learning. The dataset collection process allowing the dialog simulation is described in Section \"Dataset Collection Process\" and is followed by properties of the resulting dataset in Section \"Dataset Properties\" Evaluation guidelines with proposed metrics can be found in Section \"Interactive Learning Evaluation\" The planned future work is summarized in Section \"Future Work\" We conclude the paper with Section \"Conclusion\"",
+      "From the point of view of dialog systems providing general information from a knowledge base, the most limiting factor is that a large portion of the questions is understood poorly. Current approaches BIBREF3 , BIBREF4 can only achieve around 50% accuracy on some question answering datasets. Therefore, we think that there is a room for improvements which can be achieved by interactively asking for additional information in conversational dialogs with users. This extra information can be used for improving policies of dialog systems. We call this approach the interactive learning from dialogs. We can improve dialog systems in several aspects through interactive learning in a direct interaction with users. First, the most straightforward way obviously is getting the correct answer for questions that the system does not know.",
+      "We can try to ask users for answers on questions that the system encountered in a conversation with a different user and did not understand it. Second, the system can ask the user for a broader explanation of a question. This explanation could help the system to understand the question and provide the correct answer. In addition, the system can learn correct policy for the question which allows providing answers without asking any extra information for similar questions next time. We hypothesize that users are willing to give such explanations because it could help them to find answers for their own questions. The last source of information that we consider for interactive learning is rephrasing, which could help when the system does know the concept but does not know the correct wording. This area is extensively studied for the purposes of information retrieval BIBREF5 , BIBREF6 .",
+      "The main purpose of the collected dataset is to enable interactive learning using the steps proposed above and potentially to evaluate how different systems perform on this task.",
+      "The obvious difficulty when developing a dialog system is finding a way how to identify the piece of information that the user is interested in. This is especially a problem for dialog systems based on knowledge graphs containing a large amount of complex structured information. While a similar problem is being solved in a task of question answering, dialog systems have more possibilities of identifying the real intention of the user. For example, a dialog system can ask for additional information during the dialog. We distinguish three different basic approaches to requesting knowledge bases: A combination of the above approaches is also possible. For example, we can imagine scenarios where the dialog system starts with hand-crafted rules, which are subsequently interactively improved through dialogs with its users.",
+      "With a growing demand for open domain dialog systems, it shows that creating hand-crafted policies does not scale well - therefore, machine learning approaches are gaining on popularity. Many public datasets for offline learning have been published BIBREF8 , BIBREF7 . However, to our knowledge, no public datasets for interactive learning are available. To fill this gap, we collected a dataset which enables to train interactively learned policies through a simulated interaction with users.",
+      "Offline evaluation of interactive dialogs on real data is difficult because different policies can lead to different variants of the dialog. Our solution to this issue is to collect data in a way that allows us to simulate all dialog variants possible according to any policy. The dialog variants we are considering for interactive learning differ only in presence of several parts of the dialog. Therefore, we can collect dialogs containing all information used for interactive learning and omit those parts that were not requested by the policy. We collected the dataset (see Section \"Dataset Collection Process\" ) that enables simulation where the policy can decide how much extra information to the question it requests. If the question is clear to the system it can attempt to answer the question without any other information. It can also ask for a broader explanation with a possibility to answer the question afterwards.",
+      "If the system decides not to answer the question, we can simulate rerouting the question to another user, to try to obtain the answer from them. The principle of simulated user's answer is shown in the Figure 1 . Note that the simulated user\u2019s answer can be incorrect because human users naturally made mistakes. We intentionally keep these mistakes in the dataset because real systems must address them as well.",
+      "A perfect data collection scenario for our dataset would use real running dialog system providing general information from the knowledge base to real users. This system could then ask for explanations and answers for questions which it is not able to answer. However, getting access to systems with real users is usually hard. Therefore, we used the crowdsourcing platform CrowdFlower (CF) for our data collection. A CF worker gets a task instructing them to use our chat-like interface to help the system with a question which is randomly selected from training examples of Simple questions BIBREF7 dataset. To complete the task user has to communicate with the system through the three phase dialog discussing question paraphrase (see Section \"Interactive Learning Evaluation\" ), explanation (see Section \"Future Work\" ) and answer of the question (see Section \"Conclusion\" ).",
+      "To avoid poor English level of dialogs we involved CF workers from English speaking countries only. The collected dialogs has been annotated (see Section \"Acknowledgments\" ) by expert annotators afterwards. The described procedure leads to dialogs like the one shown in the Figure 2 .",
+      "At beginning of the dialog, the system is requesting the user to paraphrase question that the system does not understand. The main goal of this first phase is to let the user get familiar with the presented question and to get alternative wordings of the posed question.",
+      "In the second phase, the user is asked for an explanation of the question. We expect the explanation to be different enough from the original question (in terms of the number of common words between the question and the explanation). If the explanation is too similar to the question, the user is notified that their explanation is not broad enough and they must provide a better one.",
+      "With the valid explanation the dialog turns into the last phase where the user is asked for a correct answer to the original question. The system requires the user to answer with a full sentence. In practical experiments this has shown as a useful decision because it improves system's ability to reveal cheaters. We can simply measure the connection (in terms of common words ) between question and the answer sentence. This allows to reject completely irrelevant answers.",
+      "The correct answer for question in each dialog is available from Simple questions dataset. Answers are in form of Freebase entities identified by unique id. For evaluation purposes we need information whether dialog contains the answer which is consistent with the entity from Simple questions, the answer with another entity or whether the dialog does not contain any answer. While the annotation process is quite simple, we did not need crowdsourcing for the process.",
+      "The collection system needs to recognize following dialog acts from user utterances during all phases of the dialog: \u2013 user does not want to provide requested information, \u2013 user agrees to provide requested information, \u2013 user does not know the requested information, \u2013 user tries chit chat with the system (hello, bye, who are you...), \u2013 none of the above, interpreted as user is giving information requested by the system. Parsing of the dialog acts is made by hand written rules using templates and keyword spotting. The templates and keywords were manually collected from frequent expressions used by CF workers during preparation runs of the dataset collection process (google it, check wikipedia, I would need... $\\rightarrow $ Negate).",
       "We collected the dataset with 1900 dialogs and 8533 turns. Topics discussed in dialogs are questions randomly chosen from training examples of Simple questions BIBREF7 dataset. From this dataset we also took the correct answers in form of Freebase entities. Our dataset consists of standard data split into training, development and test files. The basic properties of those files are as follows: Each file contains complete dialogs enriched by outputs of NLU (see Section \"Natural Language Understanding (NLU)\" ) that were used during the data collection. On top of that, each dialog is labeled by the correct answer for the question and expert annotation of the user answer hint which tells whether the hint points to the correct answer, incorrect answer, or no answer at all. 351 of all collected dialogs contain correct answer provided by users and 702 dialogs have incorrect answer.",
       "In the remaining 847 dialogs users did not want to answer the question. The collected dialogs also contain 1828 paraphrases and 1539 explanations for 1870 questions. An answer for a question was labeled as correct by annotators only when it was evident to them that the answer points to the same Freebase entity that was present in Simple questions dataset for that particular question. However, a large amount of questions from that dataset is quite general - with many possible answers. Therefore lot of answers from users were labeled as incorrect even though those answers perfectly fit the question. Our annotators identified that 285 of the incorrect answers were answers for such general questions.",
-      "Example of this situation can be demonstrated by question 'Name an actor' which was correctly answered by 'Brad Pitt is an actor', however, to be consistent with Simple questions annotation, which is 'Kelly Atwood', annotators were forced to mark it as an incorrect answer."
+      "Example of this situation can be demonstrated by question 'Name an actor' which was correctly answered by 'Brad Pitt is an actor', however, to be consistent with Simple questions annotation, which is 'Kelly Atwood', annotators were forced to mark it as an incorrect answer.",
+      "A perfect interactive learning model would be able to learn anything interactively from test dialogs during testing, which would allow us to measure progress of the model from scratch over the course of time. However, a development of such model would be unnecessarily hard, therefore we provide training dialogs which can be used for feature extraction and other engineering related to interactive learning from dialogs in natural language. Model development is further supported with labeled validation data for parameter tuning. We propose two evaluation metrics for comparing interactive learning models. First metric (see Section \"Efficiency Score\" ) scores amount of information required by the model, second metric (see Section \"Answer Extraction Accuracy\" ) is accuracy of answer extraction from user utterances.",
+      "All models must base their answers only on information gained from training dialogs and testing dialogs seen during the simulation so far, to ensure that the score will reflect the interactive learning of the model instead of general question answering.",
+      "The simulation of dialogs from our dataset allows to evaluate how efficient a dialog system is in using information gained from users. The dialog system should maximize the number of correctly answered questions without requesting too many explanations and answers from users. To evaluate different systems using the collected data, we propose the following evaluation measure: $$ \nS_D = \\frac{n_c - w_i n_i - w_e n_e - w_a n_a}{|D|}$$   (Eq. 20) Here, $n_c$ denotes the number of correctly answered questions, $n_i$ denotes the number of incorrectly answered questions, $n_e$ denotes the number of requested explanations, $n_a$ denotes the number of requested answers and $|D|$ denotes the number of simulated dialogs in the dataset. $w_i$ , $w_e$ , $w_a$ are penalization weights. The penalization weights are used to compensate for different costs of obtaining different types of information from the user.",
+      "For example, gaining broader explanation from the user is relatively simple because it is in their favor to cooperate with the system on a question they are interested in. However, obtaining correct answers from users is significantly more difficult because the system does not always have the chance to ask the question and the user does not have to know the correct answer for it. To make the evaluations comparable between different systems we recommend using our evaluation scripts included with the dataset with following penalization weights that reflect our intuition for gaining information from users: \u2013 incorrect answers are penalized significantly, \u2013 explanations are quite cheap; therefore, we will penalize them just slightly, \u2013 gaining question\u2019s answer from users is harder than gaining explanations.",
+      "It is quite challenging to find appropriate entity in the knowledge base even though the user provided the correct answer. Therefore, we propose another metric relevant to our dataset. This metric is the accuracy of entity extraction which measures how many times was extracted a correct answer from answer hints provided by the user in dialogs annotated as correctly answered.",
+      "Our future work will be mainly focused on providing a baseline system for interactive learning which will be evaluated on the dataset. We are also planning improvements for dialog management that is used to gain explanations during the data collection. We believe that with conversation about specific aspects of the discussed question it will be possible to gain even more interesting information from users. The other area of our interest is in possibilities to improve question answering accuracy on test questions of Simple question dataset with the extra information contained in the collected dialogs.",
+      "In this paper, we presented a novel way how to evaluate different interactive learning approaches for dialog models. The evaluation covers two challenging aspects of interactive learning. First, it scores efficiency of using information gained from users in simulated question answering dialogs. Second, it measures accuracy on answer hints understanding. For purposes of evaluation we collected a dataset from conversational dialogs with workers on crowdsourcing platform CrowdFlower. Those dialogs were annotated with expert annotators and published under Creative Commons 4.0 BY-SA license on lindat. We also provide evaluation scripts with the dataset that should ensure comparable evaluation of different interactive learning approaches.",
+      "This work was funded by the Ministry of Education, Youth and Sports of the Czech Republic under the grant agreement LK11221 and core research funding, SVV project 260 224, and GAUK grant 1170516 of Charles University in Prague. It used language resources stored and distributed by the LINDAT/CLARIN project of the Ministry of Education, Youth and Sports of the Czech Republic (project LM2015071)."
     ],
-    "nav_thinking": "The section 'Dataset Properties' explicitly mentions the total number of dialogs and turns, which allows for the calculation of the average length of a dialog.",
+    "nav_thinking": "The question asks for the average length of dialog, which is a statistical property of the dataset. Section 11 (Dataset Properties) explicitly mentions statistics like the number of dialogs and turns, which are necessary to calculate or find the average length.",
     "groundedness": {
-      "score": 0.5,
-      "total_spans": 2,
-      "matched_spans": 1,
-      "matched_list": [
-        "8533 turns divided by 1900 dialogs"
-      ],
-      "unmatched_list": [
-        "average length of dialog is approximately 4.49 turns"
-      ],
-      "context_spans": [
-        "1900 dialogs",
-        "8533 turns"
-      ],
-      "explanation": "While the math is correct based on the provided numbers, the context does not explicitly state that the average length is 4.49 turns, making the claim an inference rather than a direct fact from the text.",
-      "passes": true,
+      "score": 0.0,
+      "total_spans": 0,
+      "matched_spans": 0,
+      "matched_list": [],
+      "unmatched_list": [],
+      "context_spans": [],
+      "explanation": "Answer explicitly states the context contains no answer.",
+      "passes": false,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.3138,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.3333,
+      "avg_sensitivity": -1.0,
+      "most_influential_idx": -1,
+      "baseline_f1": 0.0,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
-          "chunk_idx": 0,
-          "sensitivity": 0.9396,
-          "similarity": 0.0604,
-          "answer_without": "Not found in context.",
-          "chunk_preview": "We collected the dataset with 1900 dialogs and 8533 turns. Topics discussed in dialogs are questions..."
-        },
-        {
-          "chunk_idx": 1,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "The average length of dialog is approximately 4.49 turns (8533 turns divided by 1900 dialogs).",
-          "chunk_preview": "In the remaining 847 dialogs users did not want to answer the question. The collected dialogs also c..."
-        },
-        {
-          "chunk_idx": 2,
-          "sensitivity": 0.0017,
-          "similarity": 0.9983,
-          "answer_without": "The average length of a dialog is approximately 4.49 turns (8533 turns divided by 1900 dialogs).",
-          "chunk_preview": "Example of this situation can be demonstrated by question 'Name an actor' which was correctly answer..."
+          "note": "skipped on flat retrieval \u2014 too many chunks"
         }
       ]
     },
-    "f1": 0.3333,
+    "f1": 0.0,
     "exact_match": 0.0,
-    "gemini_calls": 5,
+    "gemini_calls": 4,
     "trial_history": [
       {
         "tier": "primary",
@@ -157,26 +176,86 @@
           "In the remaining 847 dialogs users did not want to answer the question. The collected dialogs also contain 1828 paraphrases and 1539 explanations for 1870 questions. An answer for a question was labeled as correct by annotators only when it was evident to them that the answer points to the same Freebase entity that was present in Simple questions dataset for that particular question. However, a large amount of questions from that dataset is quite general - with many possible answers. Therefore lot of answers from users were labeled as incorrect even though those answers perfectly fit the question. Our annotators identified that 285 of the incorrect answers were answers for such general questions.",
           "Example of this situation can be demonstrated by question 'Name an actor' which was correctly answered by 'Brad Pitt is an actor', however, to be consistent with Simple questions annotation, which is 'Kelly Atwood', annotators were forced to mark it as an incorrect answer."
         ],
-        "answer": "The average length of dialog is approximately 4.49 turns (8533 turns divided by 1900 dialogs).",
+        "answer": "Not found in context.",
         "groundedness": {
-          "score": 0.5,
-          "total_spans": 2,
-          "matched_spans": 1,
-          "matched_list": [
-            "8533 turns divided by 1900 dialogs"
-          ],
-          "unmatched_list": [
-            "average length of dialog is approximately 4.49 turns"
-          ],
-          "context_spans": [
-            "1900 dialogs",
-            "8533 turns"
-          ],
-          "explanation": "While the math is correct based on the provided numbers, the context does not explicitly state that the average length is 4.49 turns, making the claim an inference rather than a direct fact from the text.",
-          "passes": true,
+          "score": 0.0,
+          "total_spans": 0,
+          "matched_spans": 0,
+          "matched_list": [],
+          "unmatched_list": [],
+          "context_spans": [],
+          "explanation": "Answer explicitly states the context contains no answer.",
+          "passes": false,
           "uncertain": false
         },
-        "passed": true
+        "passed": false
+      },
+      {
+        "tier": "fallback",
+        "chunks": [
+          "A perfect data collection scenario for our dataset would use real running dialog system providing general information from the knowledge base to real users. This system could then ask for explanations and answers for questions which it is not able to answer. However, getting access to systems with real users is usually hard. Therefore, we used the crowdsourcing platform CrowdFlower (CF) for our data collection. A CF worker gets a task instructing them to use our chat-like interface to help the system with a question which is randomly selected from training examples of Simple questions BIBREF7 dataset. To complete the task user has to communicate with the system through the three phase dialog discussing question paraphrase (see Section \"Interactive Learning Evaluation\" ), explanation (see Section \"Future Work\" ) and answer of the question (see Section \"Conclusion\" ).",
+          "To avoid poor English level of dialogs we involved CF workers from English speaking countries only. The collected dialogs has been annotated (see Section \"Acknowledgments\" ) by expert annotators afterwards. The described procedure leads to dialogs like the one shown in the Figure 2 ."
+        ],
+        "answer": "Not found in context.",
+        "groundedness": {
+          "score": 0.0,
+          "total_spans": 0,
+          "matched_spans": 0,
+          "matched_list": [],
+          "unmatched_list": [],
+          "context_spans": [],
+          "explanation": "Answer explicitly states the context contains no answer.",
+          "passes": false,
+          "uncertain": false
+        },
+        "passed": false
+      },
+      {
+        "tier": "flat",
+        "chunks": [
+          "This paper presents a dataset collected from natural dialogs which enables to test the ability of dialog systems to learn new facts from user utterances throughout the dialog. This interactive learning will help with one of the most prevailing problems of open domain dialog system, which is the sparsity of facts a dialog system can reason about. The proposed dataset, consisting of 1900 collected dialogs, allows simulation of an interactive gaining of denotations and questions explanations from users which can be used for the interactive learning.",
+          "Nowadays, dialog systems are usually designed for a single domain BIBREF0 . They store data in a well-defined format with a fixed number of attributes for entities that the system can provide. Because data in this format can be stored as a two-dimensional table within a relational database, we call the data flat. This data representation allows the system to query the database in a simple and efficient way. It also allows to keep the dialog state in the form of slots (which usually correspond to columns in the table) and track it through the dialog using probabilistic belief tracking BIBREF1 , BIBREF2 . However, the well-defined structure of the database of a typical dialog system comes with a high cost of extending it as every piece of new information has to fit the format.",
+          "This is especially a problem when we one is adapting the system for a new domain because its entities could have different attributes. A dialog system based on knowledge bases offers many advantages. First, the knowledge base, which can be represented as knowledge graph containing entities connected by relations, is much more flexible than the relational database. Second, freely available knowledge bases, such as Freebase, Wikidata, etc. contain an enormous amount of structured information, and are still growing. A dialog system which is capable of working with this type of information would be therefore very useful. In this paper we propose a dataset aiming to help develop and evaluate dialog systems based on knowledge bases by interactive learning motivated in Section \"Motivation\" Section \"Dialog policies\" describes policies that can be used for retrieving information from knowledge bases.",
+          "In Section \"Dialog Simulation\" is introduced a dialog simulation from natural conversations which we use for evaluation of interactive learning. The dataset collection process allowing the dialog simulation is described in Section \"Dataset Collection Process\" and is followed by properties of the resulting dataset in Section \"Dataset Properties\" Evaluation guidelines with proposed metrics can be found in Section \"Interactive Learning Evaluation\" The planned future work is summarized in Section \"Future Work\" We conclude the paper with Section \"Conclusion\"",
+          "From the point of view of dialog systems providing general information from a knowledge base, the most limiting factor is that a large portion of the questions is understood poorly. Current approaches BIBREF3 , BIBREF4 can only achieve around 50% accuracy on some question answering datasets. Therefore, we think that there is a room for improvements which can be achieved by interactively asking for additional information in conversational dialogs with users. This extra information can be used for improving policies of dialog systems. We call this approach the interactive learning from dialogs. We can improve dialog systems in several aspects through interactive learning in a direct interaction with users. First, the most straightforward way obviously is getting the correct answer for questions that the system does not know.",
+          "We can try to ask users for answers on questions that the system encountered in a conversation with a different user and did not understand it. Second, the system can ask the user for a broader explanation of a question. This explanation could help the system to understand the question and provide the correct answer. In addition, the system can learn correct policy for the question which allows providing answers without asking any extra information for similar questions next time. We hypothesize that users are willing to give such explanations because it could help them to find answers for their own questions. The last source of information that we consider for interactive learning is rephrasing, which could help when the system does know the concept but does not know the correct wording. This area is extensively studied for the purposes of information retrieval BIBREF5 , BIBREF6 .",
+          "The main purpose of the collected dataset is to enable interactive learning using the steps proposed above and potentially to evaluate how different systems perform on this task.",
+          "The obvious difficulty when developing a dialog system is finding a way how to identify the piece of information that the user is interested in. This is especially a problem for dialog systems based on knowledge graphs containing a large amount of complex structured information. While a similar problem is being solved in a task of question answering, dialog systems have more possibilities of identifying the real intention of the user. For example, a dialog system can ask for additional information during the dialog. We distinguish three different basic approaches to requesting knowledge bases: A combination of the above approaches is also possible. For example, we can imagine scenarios where the dialog system starts with hand-crafted rules, which are subsequently interactively improved through dialogs with its users.",
+          "With a growing demand for open domain dialog systems, it shows that creating hand-crafted policies does not scale well - therefore, machine learning approaches are gaining on popularity. Many public datasets for offline learning have been published BIBREF8 , BIBREF7 . However, to our knowledge, no public datasets for interactive learning are available. To fill this gap, we collected a dataset which enables to train interactively learned policies through a simulated interaction with users.",
+          "Offline evaluation of interactive dialogs on real data is difficult because different policies can lead to different variants of the dialog. Our solution to this issue is to collect data in a way that allows us to simulate all dialog variants possible according to any policy. The dialog variants we are considering for interactive learning differ only in presence of several parts of the dialog. Therefore, we can collect dialogs containing all information used for interactive learning and omit those parts that were not requested by the policy. We collected the dataset (see Section \"Dataset Collection Process\" ) that enables simulation where the policy can decide how much extra information to the question it requests. If the question is clear to the system it can attempt to answer the question without any other information. It can also ask for a broader explanation with a possibility to answer the question afterwards.",
+          "If the system decides not to answer the question, we can simulate rerouting the question to another user, to try to obtain the answer from them. The principle of simulated user's answer is shown in the Figure 1 . Note that the simulated user\u2019s answer can be incorrect because human users naturally made mistakes. We intentionally keep these mistakes in the dataset because real systems must address them as well.",
+          "A perfect data collection scenario for our dataset would use real running dialog system providing general information from the knowledge base to real users. This system could then ask for explanations and answers for questions which it is not able to answer. However, getting access to systems with real users is usually hard. Therefore, we used the crowdsourcing platform CrowdFlower (CF) for our data collection. A CF worker gets a task instructing them to use our chat-like interface to help the system with a question which is randomly selected from training examples of Simple questions BIBREF7 dataset. To complete the task user has to communicate with the system through the three phase dialog discussing question paraphrase (see Section \"Interactive Learning Evaluation\" ), explanation (see Section \"Future Work\" ) and answer of the question (see Section \"Conclusion\" ).",
+          "To avoid poor English level of dialogs we involved CF workers from English speaking countries only. The collected dialogs has been annotated (see Section \"Acknowledgments\" ) by expert annotators afterwards. The described procedure leads to dialogs like the one shown in the Figure 2 .",
+          "At beginning of the dialog, the system is requesting the user to paraphrase question that the system does not understand. The main goal of this first phase is to let the user get familiar with the presented question and to get alternative wordings of the posed question.",
+          "In the second phase, the user is asked for an explanation of the question. We expect the explanation to be different enough from the original question (in terms of the number of common words between the question and the explanation). If the explanation is too similar to the question, the user is notified that their explanation is not broad enough and they must provide a better one.",
+          "With the valid explanation the dialog turns into the last phase where the user is asked for a correct answer to the original question. The system requires the user to answer with a full sentence. In practical experiments this has shown as a useful decision because it improves system's ability to reveal cheaters. We can simply measure the connection (in terms of common words ) between question and the answer sentence. This allows to reject completely irrelevant answers.",
+          "The correct answer for question in each dialog is available from Simple questions dataset. Answers are in form of Freebase entities identified by unique id. For evaluation purposes we need information whether dialog contains the answer which is consistent with the entity from Simple questions, the answer with another entity or whether the dialog does not contain any answer. While the annotation process is quite simple, we did not need crowdsourcing for the process.",
+          "The collection system needs to recognize following dialog acts from user utterances during all phases of the dialog: \u2013 user does not want to provide requested information, \u2013 user agrees to provide requested information, \u2013 user does not know the requested information, \u2013 user tries chit chat with the system (hello, bye, who are you...), \u2013 none of the above, interpreted as user is giving information requested by the system. Parsing of the dialog acts is made by hand written rules using templates and keyword spotting. The templates and keywords were manually collected from frequent expressions used by CF workers during preparation runs of the dataset collection process (google it, check wikipedia, I would need... $\\rightarrow $ Negate).",
+          "We collected the dataset with 1900 dialogs and 8533 turns. Topics discussed in dialogs are questions randomly chosen from training examples of Simple questions BIBREF7 dataset. From this dataset we also took the correct answers in form of Freebase entities. Our dataset consists of standard data split into training, development and test files. The basic properties of those files are as follows: Each file contains complete dialogs enriched by outputs of NLU (see Section \"Natural Language Understanding (NLU)\" ) that were used during the data collection. On top of that, each dialog is labeled by the correct answer for the question and expert annotation of the user answer hint which tells whether the hint points to the correct answer, incorrect answer, or no answer at all. 351 of all collected dialogs contain correct answer provided by users and 702 dialogs have incorrect answer.",
+          "In the remaining 847 dialogs users did not want to answer the question. The collected dialogs also contain 1828 paraphrases and 1539 explanations for 1870 questions. An answer for a question was labeled as correct by annotators only when it was evident to them that the answer points to the same Freebase entity that was present in Simple questions dataset for that particular question. However, a large amount of questions from that dataset is quite general - with many possible answers. Therefore lot of answers from users were labeled as incorrect even though those answers perfectly fit the question. Our annotators identified that 285 of the incorrect answers were answers for such general questions.",
+          "Example of this situation can be demonstrated by question 'Name an actor' which was correctly answered by 'Brad Pitt is an actor', however, to be consistent with Simple questions annotation, which is 'Kelly Atwood', annotators were forced to mark it as an incorrect answer.",
+          "A perfect interactive learning model would be able to learn anything interactively from test dialogs during testing, which would allow us to measure progress of the model from scratch over the course of time. However, a development of such model would be unnecessarily hard, therefore we provide training dialogs which can be used for feature extraction and other engineering related to interactive learning from dialogs in natural language. Model development is further supported with labeled validation data for parameter tuning. We propose two evaluation metrics for comparing interactive learning models. First metric (see Section \"Efficiency Score\" ) scores amount of information required by the model, second metric (see Section \"Answer Extraction Accuracy\" ) is accuracy of answer extraction from user utterances.",
+          "All models must base their answers only on information gained from training dialogs and testing dialogs seen during the simulation so far, to ensure that the score will reflect the interactive learning of the model instead of general question answering.",
+          "The simulation of dialogs from our dataset allows to evaluate how efficient a dialog system is in using information gained from users. The dialog system should maximize the number of correctly answered questions without requesting too many explanations and answers from users. To evaluate different systems using the collected data, we propose the following evaluation measure: $$ \nS_D = \\frac{n_c - w_i n_i - w_e n_e - w_a n_a}{|D|}$$   (Eq. 20) Here, $n_c$ denotes the number of correctly answered questions, $n_i$ denotes the number of incorrectly answered questions, $n_e$ denotes the number of requested explanations, $n_a$ denotes the number of requested answers and $|D|$ denotes the number of simulated dialogs in the dataset. $w_i$ , $w_e$ , $w_a$ are penalization weights. The penalization weights are used to compensate for different costs of obtaining different types of information from the user.",
+          "For example, gaining broader explanation from the user is relatively simple because it is in their favor to cooperate with the system on a question they are interested in. However, obtaining correct answers from users is significantly more difficult because the system does not always have the chance to ask the question and the user does not have to know the correct answer for it. To make the evaluations comparable between different systems we recommend using our evaluation scripts included with the dataset with following penalization weights that reflect our intuition for gaining information from users: \u2013 incorrect answers are penalized significantly, \u2013 explanations are quite cheap; therefore, we will penalize them just slightly, \u2013 gaining question\u2019s answer from users is harder than gaining explanations.",
+          "It is quite challenging to find appropriate entity in the knowledge base even though the user provided the correct answer. Therefore, we propose another metric relevant to our dataset. This metric is the accuracy of entity extraction which measures how many times was extracted a correct answer from answer hints provided by the user in dialogs annotated as correctly answered.",
+          "Our future work will be mainly focused on providing a baseline system for interactive learning which will be evaluated on the dataset. We are also planning improvements for dialog management that is used to gain explanations during the data collection. We believe that with conversation about specific aspects of the discussed question it will be possible to gain even more interesting information from users. The other area of our interest is in possibilities to improve question answering accuracy on test questions of Simple question dataset with the extra information contained in the collected dialogs.",
+          "In this paper, we presented a novel way how to evaluate different interactive learning approaches for dialog models. The evaluation covers two challenging aspects of interactive learning. First, it scores efficiency of using information gained from users in simulated question answering dialogs. Second, it measures accuracy on answer hints understanding. For purposes of evaluation we collected a dataset from conversational dialogs with workers on crowdsourcing platform CrowdFlower. Those dialogs were annotated with expert annotators and published under Creative Commons 4.0 BY-SA license on lindat. We also provide evaluation scripts with the dataset that should ensure comparable evaluation of different interactive learning approaches.",
+          "This work was funded by the Ministry of Education, Youth and Sports of the Czech Republic under the grant agreement LK11221 and core research funding, SVV project 260 224, and GAUK grant 1170516 of Charles University in Prague. It used language resources stored and distributed by the LINDAT/CLARIN project of the Ministry of Education, Youth and Sports of the Czech Republic (project LM2015071)."
+        ],
+        "answer": "Not found in context.",
+        "groundedness": {
+          "score": 0.0,
+          "total_spans": 0,
+          "matched_spans": 0,
+          "matched_list": [],
+          "unmatched_list": [],
+          "context_spans": [],
+          "explanation": "Answer explicitly states the context contains no answer.",
+          "passes": false,
+          "uncertain": false
+        },
+        "passed": false
       }
     ]
   }

@@ -39,7 +39,7 @@
       "We tokenize every question-context pair $(Q, C)$ with $\\mathcal {T} = \\mathcal {T}_\\mathrm {LM}$ or $\\mathcal {T} = \\hat{\\mathcal {T}}_\\mathrm {LM}$, which yields $(\\mathcal {T}(Q), \\mathcal {T}(C))$. Since $\\mathcal {T}(C)$ is usually too long to be digested in a single forward pass, we define a sliding window with width and stride $N = \\mathrm {floor}(\\frac{509 - |\\mathcal {T}(Q)|}{2})$. At step $n$, the \u201cactive\u201d window is between $a^{(l)}_n = nN$ and $a^{(r)}_n = \\mathrm {min}(|C|, nN+N)$. The input is defined as: $p^{(l)}_n$ and $p^{(r)}_n$ are chosen such that $|X^{(n)}| = 512$, and such that the active window is in the center of the input (if possible).",
       "Feeding $X^{(n)}$ into the pretrained QA model yields start logits $\\mathbf {h^{\\prime }}^{(\\mathrm {start}, n)} \\in \\mathbb {R}^{|X^{(n)}|}$ and end logits $\\mathbf {h^{\\prime }}^{(\\mathrm {end},n)} \\in \\mathbb {R}^{|X^{(n)}|}$. We extract and concatenate the slices that correspond to the active windows of all steps: Next, we map the logits from the wordpiece level to the word level. This allows us to mean-pool the outputs of $\\mathcal {T}_\\mathrm {LM}$ and $\\hat{\\mathcal {T}}_\\mathrm {LM}$ even when $|\\mathcal {T}_\\mathrm {LM}(C)| \\ne |\\hat{\\mathcal {T}}_\\mathrm {LM}(C)|$. Let $c_i$ be a whitespace-delimited word in $C$. Let $\\mathcal {T}(C)_{j:j+|\\mathcal {T}(c_i)|}$ be the corresponding wordpieces. The start and end logits of $c_i$ are derived as: Finally, we return the answer span $C_{k:k^{\\prime }}$ that maximizes $o^{(\\mathrm {start})}_k + o^{(\\mathrm {end})}_{k^{\\prime }}$, subject to the constraints that $k^{\\prime }$ does not precede $k$ and the answer span is not longer than 500 characters."
     ],
-    "nav_thinking": "The paper mentions evaluating on eight biomedical NER tasks in the abstract and Experiment 1 sections. The appendix section regarding Experiment 1 data is the most likely place to list the specific datasets used for these tasks.",
+    "nav_thinking": "The question asks for the specific names of the eight NER tasks used for evaluation. Section 12 and 13 describe the finetuning and results for these eight tasks, while Section 20 explicitly mentions the data sources and refers to the original BioBERT paper for statistics.",
     "groundedness": {
       "score": 0.0,
       "total_spans": 0,
@@ -69,7 +69,8 @@
       {
         "tier": "primary",
         "chunks": [
-          "We downloaded the NER datasets by following instructions on https://github.com/dmis-lab/biobert#Datasets. For detailed dataset statistics, see BIBREF2."
+          "We finetune GreenBioBERT on the eight publicly available NER tasks used in BIBREF2. We also do reproduction experiments with general-domain BERT and BioBERTv1.0, using the same setup as our model. We average results over eight random seeds. See Appendix for details on preprocessing, training and hyperparameters.",
+          "Table TABREF7 (bottom) shows entity-level precision, recall and F1. For ease of visualization, Figure FIGREF13 shows what portion of the BioBERT \u2013 BERT F1 delta is covered. We improve over general-domain BERT on all tasks with varying effect sizes. Depending on the points of reference, we cover an average 52% to 60% of the BioBERT \u2013 BERT F1 delta (54% for BioBERTv1.0, 60% for BioBERTv1.1 and 52% for our reproduction experiments). Table TABREF17 (top) shows the importance of vector space alignment: If we replace the aligned Word2Vec vectors with their non-aligned counterparts (by setting $\\mathbf {W} = \\mathbf {1}$) or with randomly initialized vectors, F1 drops on all tasks."
         ],
         "answer": "Not found in context.",
         "groundedness": {
@@ -88,7 +89,7 @@
       {
         "tier": "fallback",
         "chunks": [
-          "We finetune GreenBioBERT on the eight publicly available NER tasks used in BIBREF2. We also do reproduction experiments with general-domain BERT and BioBERTv1.0, using the same setup as our model. We average results over eight random seeds. See Appendix for details on preprocessing, training and hyperparameters."
+          "We downloaded the NER datasets by following instructions on https://github.com/dmis-lab/biobert#Datasets. For detailed dataset statistics, see BIBREF2."
         ],
         "answer": "Not found in context.",
         "groundedness": {
@@ -159,82 +160,118 @@
   },
   {
     "question": "What in-domain text did they use?",
-    "answer": "PubMed+PMC and CORD-19 (Covid-19 Open Research Dataset).",
+    "answer": "PubMed, PMC, and CORD-19 (Covid-19 Open Research Dataset).",
     "ground_truth": "PubMed+PMC",
     "tier_used": "primary",
     "retrieved_chunks": [
-      "We train Word2Vec with vector size $d_\\mathrm {W2V} = d_\\mathrm {LM} = 768$ on PubMed+PMC (see Appendix for details). Then, we follow the procedure described in Section SECREF3 to update the wordpiece embedding layer and tokenizer of general-domain BERT.",
-      "We train Word2Vec with vector size $d_\\mathrm {W2V} = d_\\mathrm {LM} = 1024$ on CORD-19 (Covid-19 Open Research Dataset) and/or PubMed+PMC. The process takes less than an hour on CORD-19 and about one day on the combined corpus, again without the need for a GPU. Then, we update SQuADBERT's wordpiece embedding layer and tokenizer, as described in Section SECREF3. We refer to the resulting model as GreenCovidSQuADBERT."
+      "Pretrained Language Models (PTLMs) such as BERT BIBREF1 have spearheaded advances on many NLP tasks. Usually, PTLMs are pretrained on unlabeled general-domain and/or mixed-domain text, such as Wikipedia, digital books or the Common Crawl corpus. When applying PTLMs to specific domains, it can be useful to domain-adapt them. Domain adaptation of PTLMs has typically been achieved by pretraining on target-domain text. One such model is BioBERT BIBREF2, which was initialized from general-domain BERT and then pretrained on biomedical scientific publications. The domain adaptation is shown to be helpful for target-domain tasks such as biomedical Named Entity Recognition (NER) or Question Answering (QA). On the downside, the computational cost of pretraining can be considerable: BioBERTv1.0 was adapted for ten days on eight large GPUs (see Table TABREF1), which is expensive, environmentally unfriendly, prohibitive for small research labs and students, and may delay prototyping on emerging domains.",
+      "We therefore propose a fast, CPU-only domain-adaptation method for PTLMs: We train Word2Vec BIBREF3 on target-domain text and align the resulting word vectors with the wordpiece vectors of an existing general-domain PTLM. The PTLM thus gains domain-specific lexical knowledge in the form of additional word vectors, but its deeper layers remain unchanged. Since Word2Vec and the vector space alignment are efficient models, the process requires a fraction of the resources associated with pretraining the PTLM itself, and it can be done on CPU. In Section SECREF4, we use the proposed method to domain-adapt BERT on PubMed+PMC (the data used for BioBERTv1.0) and/or CORD-19 (Covid-19 Open Research Dataset). We improve over general-domain BERT on eight out of eight biomedical NER tasks, using a fraction of the compute cost associated with BioBERT.",
+      "In Section SECREF5, we show how to quickly adapt an existing Question Answering model to text about the Covid-19 pandemic, without any target-domain Language Model pretraining or finetuning.",
+      "We downloaded the PubMed, PMC and CORD-19 corpora from: https://ftp.ncbi.nlm.nih.gov/pub/pmc/oa_bulk/ [20 January 2020, 68GB raw text] https://ftp.ncbi.nlm.nih.gov/pubmed/baseline/ [20 January 2020, 24GB raw text] https://pages.semanticscholar.org/coronavirus-research [17 April 2020, 2GB raw text] We extract all abstracts and text bodies and apply the BERT basic tokenizer (a word tokenizer that standard BERT uses before wordpiece tokenization). Then, we train CBOW Word2Vec with negative sampling. We use default parameters except for the vector size (which we set to $d_\\mathrm {W2V} = d_\\mathrm {LM}$)."
     ],
-    "nav_thinking": "The paper uses PubMed and PMC corpora for the biomedical NER experiments and CORD-19 and PubMed/PMC for the Covid-19 QA experiments. These sources are explicitly mentioned in the experiment sections and the appendix.",
+    "nav_thinking": "The question asks for the in-domain text used for adaptation. The summaries for the Introduction, Experiment 1, Experiment 2, and the Appendix all mention specific corpora like PubMed, PMC, and CORD-19.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 3,
-      "matched_spans": 3,
+      "total_spans": 4,
+      "matched_spans": 4,
       "matched_list": [
-        "PubMed+PMC",
+        "PubMed",
+        "PMC",
         "CORD-19",
         "Covid-19 Open Research Dataset"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "PubMed+PMC",
+        "PubMed",
+        "PMC",
         "CORD-19",
-        "Covid-19 Open Research Dataset"
+        "Covid-19 Open Research Dataset",
+        "BioBERT",
+        "biomedical scientific publications",
+        "Wikipedia",
+        "digital books",
+        "Common Crawl corpus",
+        "BERT",
+        "Word2Vec"
       ],
-      "explanation": "The answer correctly identifies the datasets mentioned in the context passages as being used for training.",
+      "explanation": "The answer correctly identifies the three in-domain corpora mentioned in the context as being used for domain adaptation.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.2327,
+      "avg_sensitivity": 0.1055,
       "most_influential_idx": 1,
       "baseline_f1": 0.3636,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.0344,
-          "similarity": 0.9656,
-          "answer_without": "CORD-19 (Covid-19 Open Research Dataset) and/or PubMed+PMC.",
-          "chunk_preview": "We train Word2Vec with vector size $d_\\mathrm {W2V} = d_\\mathrm {LM} = 768$ on PubMed+PMC (see Appen..."
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "PubMed, PMC, and CORD-19 (Covid-19 Open Research Dataset).",
+          "chunk_preview": "Pretrained Language Models (PTLMs) such as BERT BIBREF1 have spearheaded advances on many NLP tasks...."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.431,
-          "similarity": 0.569,
-          "answer_without": "PubMed+PMC",
-          "chunk_preview": "We train Word2Vec with vector size $d_\\mathrm {W2V} = d_\\mathrm {LM} = 1024$ on CORD-19 (Covid-19 Op..."
+          "sensitivity": 0.3951,
+          "similarity": 0.6049,
+          "answer_without": "The PubMed, PMC, and CORD-19 corpora.",
+          "chunk_preview": "We therefore propose a fast, CPU-only domain-adaptation method for PTLMs: We train Word2Vec BIBREF3 ..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "PubMed, PMC, and CORD-19 (Covid-19 Open Research Dataset).",
+          "chunk_preview": "In Section SECREF5, we show how to quickly adapt an existing Question Answering model to text about ..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0269,
+          "similarity": 0.9731,
+          "answer_without": "PubMed+PMC and CORD-19 (Covid-19 Open Research Dataset).",
+          "chunk_preview": "We downloaded the PubMed, PMC and CORD-19 corpora from: https://ftp.ncbi.nlm.nih.gov/pub/pmc/oa_bulk..."
         }
       ]
     },
     "f1": 0.3636,
     "exact_match": 0.0,
-    "gemini_calls": 4,
+    "gemini_calls": 6,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "We train Word2Vec with vector size $d_\\mathrm {W2V} = d_\\mathrm {LM} = 768$ on PubMed+PMC (see Appendix for details). Then, we follow the procedure described in Section SECREF3 to update the wordpiece embedding layer and tokenizer of general-domain BERT.",
-          "We train Word2Vec with vector size $d_\\mathrm {W2V} = d_\\mathrm {LM} = 1024$ on CORD-19 (Covid-19 Open Research Dataset) and/or PubMed+PMC. The process takes less than an hour on CORD-19 and about one day on the combined corpus, again without the need for a GPU. Then, we update SQuADBERT's wordpiece embedding layer and tokenizer, as described in Section SECREF3. We refer to the resulting model as GreenCovidSQuADBERT."
+          "Pretrained Language Models (PTLMs) such as BERT BIBREF1 have spearheaded advances on many NLP tasks. Usually, PTLMs are pretrained on unlabeled general-domain and/or mixed-domain text, such as Wikipedia, digital books or the Common Crawl corpus. When applying PTLMs to specific domains, it can be useful to domain-adapt them. Domain adaptation of PTLMs has typically been achieved by pretraining on target-domain text. One such model is BioBERT BIBREF2, which was initialized from general-domain BERT and then pretrained on biomedical scientific publications. The domain adaptation is shown to be helpful for target-domain tasks such as biomedical Named Entity Recognition (NER) or Question Answering (QA). On the downside, the computational cost of pretraining can be considerable: BioBERTv1.0 was adapted for ten days on eight large GPUs (see Table TABREF1), which is expensive, environmentally unfriendly, prohibitive for small research labs and students, and may delay prototyping on emerging domains.",
+          "We therefore propose a fast, CPU-only domain-adaptation method for PTLMs: We train Word2Vec BIBREF3 on target-domain text and align the resulting word vectors with the wordpiece vectors of an existing general-domain PTLM. The PTLM thus gains domain-specific lexical knowledge in the form of additional word vectors, but its deeper layers remain unchanged. Since Word2Vec and the vector space alignment are efficient models, the process requires a fraction of the resources associated with pretraining the PTLM itself, and it can be done on CPU. In Section SECREF4, we use the proposed method to domain-adapt BERT on PubMed+PMC (the data used for BioBERTv1.0) and/or CORD-19 (Covid-19 Open Research Dataset). We improve over general-domain BERT on eight out of eight biomedical NER tasks, using a fraction of the compute cost associated with BioBERT.",
+          "In Section SECREF5, we show how to quickly adapt an existing Question Answering model to text about the Covid-19 pandemic, without any target-domain Language Model pretraining or finetuning.",
+          "We downloaded the PubMed, PMC and CORD-19 corpora from: https://ftp.ncbi.nlm.nih.gov/pub/pmc/oa_bulk/ [20 January 2020, 68GB raw text] https://ftp.ncbi.nlm.nih.gov/pubmed/baseline/ [20 January 2020, 24GB raw text] https://pages.semanticscholar.org/coronavirus-research [17 April 2020, 2GB raw text] We extract all abstracts and text bodies and apply the BERT basic tokenizer (a word tokenizer that standard BERT uses before wordpiece tokenization). Then, we train CBOW Word2Vec with negative sampling. We use default parameters except for the vector size (which we set to $d_\\mathrm {W2V} = d_\\mathrm {LM}$)."
         ],
-        "answer": "PubMed+PMC and CORD-19 (Covid-19 Open Research Dataset).",
+        "answer": "PubMed, PMC, and CORD-19 (Covid-19 Open Research Dataset).",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 3,
-          "matched_spans": 3,
+          "total_spans": 4,
+          "matched_spans": 4,
           "matched_list": [
-            "PubMed+PMC",
+            "PubMed",
+            "PMC",
             "CORD-19",
             "Covid-19 Open Research Dataset"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "PubMed+PMC",
+            "PubMed",
+            "PMC",
             "CORD-19",
-            "Covid-19 Open Research Dataset"
+            "Covid-19 Open Research Dataset",
+            "BioBERT",
+            "biomedical scientific publications",
+            "Wikipedia",
+            "digital books",
+            "Common Crawl corpus",
+            "BERT",
+            "Word2Vec"
           ],
-          "explanation": "The answer correctly identifies the datasets mentioned in the context passages as being used for training.",
+          "explanation": "The answer correctly identifies the three in-domain corpora mentioned in the context as being used for domain adaptation.",
           "passes": true,
           "uncertain": false
         },

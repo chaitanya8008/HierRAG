@@ -1,39 +1,38 @@
 """
 groundedness_scorer.py
-LLM-based two-call groundedness scoring for HierRAG.
+Two-call LLM-based groundedness scoring for HierRAG.
 
-WHY TWO CALLS:
-    The generating LLM cannot reliably verify its own output in the same
-    forward pass — it anchors on what it just said and selectively pulls
-    supporting spans from context (self-confirmation bias). By passing the
-    already-generated answer to a SEPARATE verification call, the model is
-    in an auditor role, not a defender role.
+Why two separate LLM calls?
+    The LLM that generated the answer can't reliably audit itself in the same
+    pass — it anchors on what it just said and selectively pulls supporting
+    evidence (self-confirmation bias). By using a SEPARATE verification call,
+    the model acts as an impartial auditor, not a defender.
 
     This follows the same separation used in FActScore (Min et al., 2023)
     and RAGAS faithfulness scoring.
 
-WHAT THE VERIFICATION CALL DOES:
+What the verification call does:
     Given: question + context chunks + generated answer
     Returns:
         context_spans  — key verifiable facts in the context
         answer_spans   — verifiable claims made in the answer
-        matched        — answer_spans supported by context_spans
+        matched        — answer_spans that are supported by context_spans
         unmatched      — answer_spans with no support (potential hallucinations)
         score          — len(matched) / len(answer_spans)
-        explanation    — one sentence: why the answer passes or fails
+        explanation    — one sentence explaining why the answer passes or fails
 
-FUZZY MATCHING:
-    Exact set intersection misses paraphrases ("AdaGrad optimizer" vs
-    "AdaGrad"). A fuzzy match with SequenceMatcher ratio >= 0.8 catches
-    these without being too loose.
+Fuzzy matching:
+    Exact set intersection misses paraphrases ("AdaGrad optimizer" vs "AdaGrad").
+    A fuzzy match with SequenceMatcher ratio >= 0.8 catches these without being
+    too permissive. Applied on top of the LLM's own matching to fix misses.
 
-THRESHOLD:
-    >= 0.5  → passes  (acceptable groundedness)
-    < 0.5   → fails   (too many ungrounded claims, trigger tier backtrack)
+Scoring threshold:
+    >= 0.5 → passes (acceptable groundedness)
+    < 0.5  → fails  (too many ungrounded claims, triggers tier backtrack)
+
     Special cases:
         answer is "Not found in context" → score 0.0, fails
-        no answer_spans extracted        → score marked as UNCERTAIN,
-                                           passes=True but flagged in result
+        no answer_spans extracted        → score 1.0 but uncertain=True,
                                            so caller knows it was unverifiable
 """
 
@@ -43,7 +42,7 @@ from difflib import SequenceMatcher
 from gemini_client import call_gemini_json, sleep_between_calls
 
 GROUNDEDNESS_THRESHOLD  = 0.5
-FUZZY_MATCH_THRESHOLD   = 0.8   # SequenceMatcher ratio for span matching
+FUZZY_MATCH_THRESHOLD   = 0.8   # SequenceMatcher ratio cutoff for span matching
 
 # ── verification prompt ────────────────────────────────────────────────────────
 _VERIFY_PROMPT = """You are auditing a generated answer for factual grounding.
@@ -92,15 +91,17 @@ _NOT_FOUND_PHRASES = [
 ]
 
 def _is_not_found(answer: str) -> bool:
+    """Check if the answer is basically saying 'I couldn't find anything.'"""
     a = answer.lower()
     return any(p in a for p in _NOT_FOUND_PHRASES)
 
 
 # ── fuzzy span matching ────────────────────────────────────────────────────────
 def _fuzzy_match(span: str, candidates: list, threshold: float = FUZZY_MATCH_THRESHOLD) -> bool:
-    """
-    Return True if span fuzzy-matches any candidate at >= threshold ratio.
-    Catches paraphrases like "AdaGrad optimizer" vs "AdaGrad".
+    """Return True if `span` fuzzy-matches any candidate at >= threshold ratio.
+
+    This catches paraphrases the LLM's own matching might miss,
+    e.g. "AdaGrad optimizer" vs "AdaGrad" (ratio ~0.82).
     """
     span_norm = span.lower().strip()
     for c in candidates:
@@ -113,6 +114,13 @@ def _fuzzy_match(span: str, candidates: list, threshold: float = FUZZY_MATCH_THR
 # ── result dataclass ───────────────────────────────────────────────────────────
 @dataclass
 class GroundednessResult:
+    """Holds the outcome of a groundedness check.
+
+    Key fields:
+        score:     fraction of answer_spans that are grounded (0.0 to 1.0)
+        passes:    True if score >= GROUNDEDNESS_THRESHOLD
+        uncertain: True if no verifiable claims could be extracted at all
+    """
     score          : float
     total_spans    : int
     matched_spans  : int
@@ -124,6 +132,7 @@ class GroundednessResult:
     uncertain      : bool = False   # True when no answer_spans were extractable
 
     def to_dict(self) -> dict:
+        """Serialise to a plain dict for JSON output."""
         return {
             "score"         : round(self.score, 4),
             "total_spans"   : self.total_spans,
@@ -139,11 +148,13 @@ class GroundednessResult:
 
 # ── main scorer ────────────────────────────────────────────────────────────────
 class GroundednessScorer:
-    """
-    Two-call LLM groundedness scorer.
+    """Two-call LLM groundedness scorer.
 
-    Call 1 (pipeline): generates the answer  — happens BEFORE score() is called
-    Call 2 (here)    : verifies the answer   — separate auditor role call
+    Call 1 (in the pipeline): generates the answer — happens before score() is called.
+    Call 2 (here in score()): verifies the answer — separate auditor role call.
+
+    The pipeline calls score() after every generation attempt to decide
+    whether to accept the answer or fall back to the next tier.
     """
 
     def score(
@@ -152,16 +163,15 @@ class GroundednessScorer:
         chunks : list[str],
         question: str = "",
     ) -> GroundednessResult:
-        """
-        Verify how many claims in `answer` are supported by `chunks`.
+        """Verify how many claims in `answer` are supported by `chunks`.
 
         Args:
-            answer   : the generated answer string (already produced by pipeline)
-            chunks   : list of retrieved context chunk strings
-            question : the original question (helps LLM understand relevance)
+            answer:   the generated answer string (already produced by pipeline)
+            chunks:   list of retrieved context chunk strings
+            question: the original question (helps the auditor LLM understand relevance)
 
         Returns:
-            GroundednessResult
+            GroundednessResult with score, matched/unmatched spans, and pass/fail.
         """
         # fast path — answer explicitly says nothing was found
         if _is_not_found(answer):
@@ -174,23 +184,24 @@ class GroundednessScorer:
                 uncertain   = False,
             )
 
+        # join chunks with separators for the verification prompt
         context = "\n\n---\n\n".join(chunks)
 
         prompt = _VERIFY_PROMPT.format(
             question = question or "Not provided",
-            context  = context[:3000],
+            context  = context,
             answer   = answer,
         )
 
         try:
             result = call_gemini_json(prompt, temperature=0.0)
             sleep_between_calls(2.0)
-            # debug — shows what LLM extracted (remove after confirming works)
+            # debug logging — shows what the auditor extracted
             print(f"  [groundedness] context_spans={result.get('context_spans',[])} ")
             print(f"  [groundedness] answer_spans={result.get('answer_spans',[])} ")
         except Exception as e:
-            # if verification call fails, fall back to uncertain pass
-            # so pipeline is not blocked — but flag it clearly
+            # if verification call fails, we let the answer through with uncertain=True
+            # so the pipeline isn't blocked — but it's clearly flagged
             print(f"  [groundedness] verification call failed: {e} — marking uncertain")
             return GroundednessResult(
                 score       = 1.0,
@@ -201,14 +212,14 @@ class GroundednessScorer:
                 uncertain   = True,
             )
 
-        # parse LLM response
+        # parse the auditor's JSON response
         context_spans  = result.get("context_spans", [])
         answer_spans   = result.get("answer_spans",  [])
         llm_matched    = result.get("matched",        [])
         llm_unmatched  = result.get("unmatched",      [])
         explanation    = result.get("explanation",    "")
 
-        # edge case — LLM found no verifiable claims in the answer
+        # edge case — auditor found no verifiable claims in the answer
         if not answer_spans:
             return GroundednessResult(
                 score         = 1.0,
@@ -217,16 +228,16 @@ class GroundednessScorer:
                 context_spans = context_spans,
                 explanation   = explanation or "No verifiable claims found in answer.",
                 passes        = True,
-                uncertain     = True,   # ← flagged: we didn't actually verify anything
+                uncertain     = True,   # flagged: we didn't actually verify anything
             )
 
-        # re-verify matched/unmatched with fuzzy matching on top of LLM output
-        # LLM sometimes misses paraphrase matches — fuzzy catches them
+        # re-verify matched/unmatched with fuzzy matching on top of LLM output.
+        # the LLM sometimes misses paraphrase matches — fuzzy catches them.
         verified_matched   = []
         verified_unmatched = []
 
         for span in answer_spans:
-            # check LLM's matched list first, then fuzzy against context_spans
+            # check LLM's matched list first, then try fuzzy against context_spans
             if span in llm_matched or _fuzzy_match(span, context_spans):
                 verified_matched.append(span)
             else:

@@ -1,7 +1,7 @@
 [
   {
     "question": "What is masked document generation?",
-    "answer": "Masked Document Generation (MDG) is a task that learns to recover a document that has a masked span of tokens.",
+    "answer": "Masked Document Generation (MDG) is a pre-training task where a model learns to recover a document from a version containing a masked span of tokens. In this task, a continuous sub-sequence of tokens is selected and processed using three strategies: 80% are replaced with a [MASK] token, 10% are replaced with a random token, and 10% remain unchanged.",
     "ground_truth": "A task for seq2seq model pra-training that recovers a masked document to its original form.",
     "tier_used": "primary",
     "retrieved_chunks": [
@@ -9,60 +9,66 @@
       "Second, entirely masking a continuous sub-sequence of $X$ may make the whole document incomprehensible, which might be too challenging for our model to learn. Third, similar to SR, avoiding replacing every token with [MASK] also helps our model learn the ability of copying tokens from the input while preserving the ability of generating novel tokens. In the sub-sequence $\\mathcal {M}$, each token is processed with one of the three strategies: 1) replaced with the [MASK] token; 2) replaced with a random token; 3) remain unchanged. Inspired by BERT BIBREF2, for 80% tokens, we follow strategy 1). In 10% of cases, we employ strategy 2) and we use strategy 3) for the remaining 10% of cases. Let $\\hat{X}_M$ denote the document after the application of our masking strategy. We could create infinite amount of $\\langle \\hat{X}_M,X\\rangle $ pairs to train Step.",
       "During pre-training, we could also employ all the three tasks (i.e., SR, NSG, MDG) together. For each training batch, we randomly choose one task and each task is used for $1/3$ of the time."
     ],
-    "nav_thinking": "The section titled 'Masked Document Generation' explicitly describes the definition and methodology of the MDG task, making it the direct source for the answer.",
+    "nav_thinking": "The question asks for a definition or explanation of 'masked document generation'. Section 2004.01853_sec_11 is explicitly titled 'Masked Document Generation' and its summary describes the task in detail.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 1,
-      "matched_spans": 1,
+      "total_spans": 6,
+      "matched_spans": 6,
       "matched_list": [
-        "Masked Document Generation (MDG) is a task that learns to recover a document that has a masked span of tokens"
+        "Masked Document Generation (MDG) is a pre-training task",
+        "model learns to recover a document from a version containing a masked span of tokens",
+        "continuous sub-sequence of tokens is selected",
+        "80% are replaced with a [MASK] token",
+        "10% are replaced with a random token",
+        "10% remain unchanged"
       ],
       "unmatched_list": [],
       "context_spans": [
         "Masked Document Generation (MDG)",
-        "learns to recover a document with a masked span of tokens",
-        "document consisting of a sequence of tokens",
-        "randomly sample the length of the span l",
-        "span start position k",
-        "text span to be masked",
+        "recover a document with a masked span of tokens",
+        "discrete uniform distribution",
+        "continuous sub-sequence of X",
         "replaced with the [MASK] token",
         "replaced with a random token",
-        "remain unchanged"
+        "remain unchanged",
+        "80% tokens",
+        "10% of cases",
+        "pre-training"
       ],
-      "explanation": "The generated answer accurately reflects the definition of Masked Document Generation provided in the first sentence of the context.",
+      "explanation": "The answer is fully supported by the context, which defines MDG as a pre-training task involving recovering a document from a masked continuous sub-sequence using the specific 80/10/10 percentage split for token strategies.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.3071,
+      "avg_sensitivity": 0.3175,
       "most_influential_idx": 0,
-      "baseline_f1": 0.4,
+      "baseline_f1": 0.25,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.9169,
-          "similarity": 0.0831,
+          "sensitivity": 0.8562,
+          "similarity": 0.1438,
           "answer_without": "Not found in context.",
           "chunk_preview": "The third task we consider is Masked Document Generation (MDG) that learns to recover a document wit..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.0006,
-          "similarity": 0.9994,
-          "answer_without": "Masked Document Generation (MDG) is a task that learns to recover a document with a masked span of tokens.",
+          "sensitivity": 0.0723,
+          "similarity": 0.9277,
+          "answer_without": "Masked Document Generation (MDG) is a task that learns to recover a document with a masked span of tokens. The length and start position of the span are randomly sampled from discrete uniform distributions.",
           "chunk_preview": "Second, entirely masking a continuous sub-sequence of $X$ may make the whole document incomprehensib..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.0037,
-          "similarity": 0.9963,
-          "answer_without": "Masked Document Generation (MDG) is a task that learns to recover a document after a span of its tokens has been masked.",
+          "sensitivity": 0.024,
+          "similarity": 0.976,
+          "answer_without": "Masked Document Generation (MDG) is a task where a model learns to recover a document from a version containing a masked span of tokens. The masking strategy involves selecting a random span and processing each token within it by either replacing it with a [MASK] token (80%), replacing it with a random token (10%), or leaving it unchanged (10%).",
           "chunk_preview": "During pre-training, we could also employ all the three tasks (i.e., SR, NSG, MDG) together. For eac..."
         }
       ]
     },
-    "f1": 0.4,
+    "f1": 0.25,
     "exact_match": 0.0,
     "gemini_calls": 5,
     "trial_history": [
@@ -73,27 +79,33 @@
           "Second, entirely masking a continuous sub-sequence of $X$ may make the whole document incomprehensible, which might be too challenging for our model to learn. Third, similar to SR, avoiding replacing every token with [MASK] also helps our model learn the ability of copying tokens from the input while preserving the ability of generating novel tokens. In the sub-sequence $\\mathcal {M}$, each token is processed with one of the three strategies: 1) replaced with the [MASK] token; 2) replaced with a random token; 3) remain unchanged. Inspired by BERT BIBREF2, for 80% tokens, we follow strategy 1). In 10% of cases, we employ strategy 2) and we use strategy 3) for the remaining 10% of cases. Let $\\hat{X}_M$ denote the document after the application of our masking strategy. We could create infinite amount of $\\langle \\hat{X}_M,X\\rangle $ pairs to train Step.",
           "During pre-training, we could also employ all the three tasks (i.e., SR, NSG, MDG) together. For each training batch, we randomly choose one task and each task is used for $1/3$ of the time."
         ],
-        "answer": "Masked Document Generation (MDG) is a task that learns to recover a document that has a masked span of tokens.",
+        "answer": "Masked Document Generation (MDG) is a pre-training task where a model learns to recover a document from a version containing a masked span of tokens. In this task, a continuous sub-sequence of tokens is selected and processed using three strategies: 80% are replaced with a [MASK] token, 10% are replaced with a random token, and 10% remain unchanged.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 1,
-          "matched_spans": 1,
+          "total_spans": 6,
+          "matched_spans": 6,
           "matched_list": [
-            "Masked Document Generation (MDG) is a task that learns to recover a document that has a masked span of tokens"
+            "Masked Document Generation (MDG) is a pre-training task",
+            "model learns to recover a document from a version containing a masked span of tokens",
+            "continuous sub-sequence of tokens is selected",
+            "80% are replaced with a [MASK] token",
+            "10% are replaced with a random token",
+            "10% remain unchanged"
           ],
           "unmatched_list": [],
           "context_spans": [
             "Masked Document Generation (MDG)",
-            "learns to recover a document with a masked span of tokens",
-            "document consisting of a sequence of tokens",
-            "randomly sample the length of the span l",
-            "span start position k",
-            "text span to be masked",
+            "recover a document with a masked span of tokens",
+            "discrete uniform distribution",
+            "continuous sub-sequence of X",
             "replaced with the [MASK] token",
             "replaced with a random token",
-            "remain unchanged"
+            "remain unchanged",
+            "80% tokens",
+            "10% of cases",
+            "pre-training"
           ],
-          "explanation": "The generated answer accurately reflects the definition of Masked Document Generation provided in the first sentence of the context.",
+          "explanation": "The answer is fully supported by the context, which defines MDG as a pre-training task involving recovering a document from a masked continuous sub-sequence using the specific 80/10/10 percentage split for token strategies.",
           "passes": true,
           "uncertain": false
         },
@@ -103,73 +115,95 @@
   },
   {
     "question": "Which of the three pretraining tasks is the most helpful?",
-    "answer": "SR (Sentence Reordering) works slightly better than the other two tasks (NSG and MDG).",
+    "answer": "Sentence Reordering (SR) is the most effective task. It works slightly better than Next Sentence Generation (NSG) and Masked Document Generation (MDG), and consistently achieves the highest ROUGE-2 scores when more data is added.",
     "ground_truth": "SR",
     "tier_used": "primary",
     "retrieved_chunks": [
       "The results on the CNNDM are summarized in Table TABREF25. The first and second blocks show results of previous extractive and abstractive models, respectively. Results of Step are all listed in the third block. Lead3 is a baseline which simply takes the first three sentences of a document as its summary. BERTExt BIBREF23 is an extractive model fine-tuning on BERT BIBREF2 that outperforms other extractive systems. PTGen BIBREF11, DRM BIBREF26, and DCA BIBREF42 are sequence-to-sequence learning based models extended with copy and coverage mechanism, reinforcement learning, and deep communicating agents individually. BottomUp BIBREF29 assisted summary generation with a word prediction model. BERTAbs BIBREF23 and UniLM BIBREF43 are both pre-training based seq2seq summarization models. We also implemented three abstractive models as our baselines. Transformer-S2S is 6-layer seq2seq Transformer BIBREF9 with random initialization.",
       "When we replaced the encoder of Transformer-S2S with $\\text{RoBERTa}_\\text{BASE}$ BIBREF4, $\\text{RoBERTa}_\\text{BASE}$-S2S outperforms Transformer-S2S by nearly 2 ROUGE, which demonstrates the effectiveness of pre-trained models. With even larger pre-trained model $\\text{RoBERTa}_\\text{LARGE}$, $\\text{RoBERTa}$-S2S is comparable with the best published abstractive model UniLM BIBREF43. Based on $\\text{RoBERTa}$-S2S (the sizes of Step and $\\text{RoBERTa}$-S2S are identical), we study the effect of different pre-training tasks (see Section SECREF9). We first pre-train Step on unlabeled documents of CNNDM training split to get quick feedback, denoted as Step (in-domain). From the top part of the third block in Table TABREF25, we can see that Sentence Reordering (SR), Next Sentence Generation (NSG) and Masked Document Generation (MDG) can all improve $\\text{RoBERTa}$-S2S significantly measured by the ROUGE script. Note that according to the ROUGE script, $\\pm 0.22$ ROUGE almost always means a significant difference with $p < 0.05$.",
       "Interesting, even Step is pre-trained on 230 million words, it outperforms UniLM that is pre-trained on 3,000 million words BIBREF43. When we pre-train Step on even larger dataset (i.e., GIGA-CM), the results are further improved and Step outperforms all models in comparison, as listed in the bottom part of Table TABREF25. Table TABREF26 presents results on NYT dataset. Following the same evaluation protocol as BIBREF36, we adopted the limited-length recall based ROUGE, where we truncated the predicted summaries to the length of the gold ones. Again, the first and second blocks show results of previous extractive and abstractive models, respectively. Results of Step are listed in the third block. Similar to the trends in CNNDM, Step leads significant performance gains (with $p<0.05$) compared to all other models in Table TABREF26. Among all three pre-training tasks, SR works slightly better than the other two tasks (i.e., NSG and MDG).",
-      "We also tried to randomly use all the three tasks during training with 1/3 probability each (indicated as ALL). Interesting, we observed that, in general, All outperforms all three tasks when employing unlabeled documents of training splits of CNNDM or NYT, which might be due to limited number of unlabeled documents of the training splits. After adding more data (i.e., GIAG-CM) to pre-training, SR consistently achieves highest ROUGE-2 on both CNNDM and NYT. We conclude that SR is the most effective task for pre-training since sentence reordering task requires comprehensively understanding a document in a wide coverage, going beyond individual words and sentences, which is highly close to the essense of abstractive document summarization."
+      "We also tried to randomly use all the three tasks during training with 1/3 probability each (indicated as ALL). Interesting, we observed that, in general, All outperforms all three tasks when employing unlabeled documents of training splits of CNNDM or NYT, which might be due to limited number of unlabeled documents of the training splits. After adding more data (i.e., GIAG-CM) to pre-training, SR consistently achieves highest ROUGE-2 on both CNNDM and NYT. We conclude that SR is the most effective task for pre-training since sentence reordering task requires comprehensively understanding a document in a wide coverage, going beyond individual words and sentences, which is highly close to the essense of abstractive document summarization.",
+      "We also conducted human evaluation with 20 documents randomly sampled from the test split of CNNDM. We compared the best preforming Step model (i.e., pre-training on the GIGA-CM dataset using SR task) with human references (denoted as Gold), $\\text{RoBERTa}$-S2S, and two pre-training based models, BERTAbs BIBREF23 and UniLM BIBREF43. Participants were asked to rank the outputs of these systems from best to worst. We report the proportions of system rankings and mean rank (lower is better) in Table TABREF29. The output of Step is selected as the best for the 25% of cases and we obtained lower mean rank than all systems except for Gold, which shows the participants' preference for our model. Then we converted ranking numbers into ratings (i.e., rank $i$ is converted into $6-i$) and applied the student $t$-test on the ratings. Step is significantly better than all other systems in comparison with $p<0.05$.",
+      "But it still lags behind human. One possible reason is that Step (as well as other systems) only takes the first 512 tokens of a long document as input and thus may lose information residing in the following tokens."
     ],
-    "nav_thinking": "The results sections typically contain the comparative analysis of the different pre-training tasks to determine which is most effective. Section 20 is the most likely place to find the ablation study or performance breakdown of the individual tasks.",
+    "nav_thinking": "The question asks which of the three pretraining tasks is most helpful. Section 20 (Automatic Evaluation) and Section 21 (Human Evaluation) are the most likely to contain comparative results and analysis of the different tasks, while the Conclusion (Section 22) often summarizes such findings.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 1,
-      "matched_spans": 1,
+      "total_spans": 3,
+      "matched_spans": 3,
       "matched_list": [
-        "SR (Sentence Reordering) works slightly better than the other two tasks (NSG and MDG)"
+        "Sentence Reordering (SR) is the most effective task",
+        "It works slightly better than Next Sentence Generation (NSG) and Masked Document Generation (MDG)",
+        "consistently achieves the highest ROUGE-2 scores when more data is added"
       ],
       "unmatched_list": [],
       "context_spans": [
         "Sentence Reordering (SR)",
         "Next Sentence Generation (NSG)",
         "Masked Document Generation (MDG)",
-        "Among all three pre-training tasks, SR works slightly better than the other two tasks"
+        "SR works slightly better than the other two tasks",
+        "SR consistently achieves highest ROUGE-2 on both CNNDM and NYT",
+        "SR is the most effective task for pre-training",
+        "GIGA-CM",
+        "ROUGE-2"
       ],
-      "explanation": "The generated answer is directly supported by the final sentence of the third context passage.",
+      "explanation": "The answer is fully supported by the context, which explicitly identifies SR as the most effective task and describes its performance relative to other tasks and metrics.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.2398,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.1333,
+      "avg_sensitivity": 0.1916,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.0645,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.2883,
-          "similarity": 0.7117,
-          "answer_without": "Sentence Reordering (SR) is the most effective task for pre-training.",
+          "sensitivity": 0.0263,
+          "similarity": 0.9737,
+          "answer_without": "Sentence Reordering (SR) is the most effective task, as it consistently achieves the highest ROUGE-2 scores and works slightly better than Next Sentence Generation (NSG) and Masked Document Generation (MDG).",
           "chunk_preview": "The results on the CNNDM are summarized in Table TABREF25. The first and second blocks show results ..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.2617,
-          "similarity": 0.7383,
-          "answer_without": "SR (sentence reordering) is the most effective task for pre-training.",
+          "sensitivity": 0.2969,
+          "similarity": 0.7031,
+          "answer_without": "SR (Sentence Reordering) is the most helpful task, as it consistently achieves the highest ROUGE-2 scores and is described as the most effective task for pre-training.",
           "chunk_preview": "When we replaced the encoder of Transformer-S2S with $\\text{RoBERTa}_\\text{BASE}$ BIBREF4, $\\text{Ro..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.2883,
-          "similarity": 0.7117,
+          "sensitivity": 0.2561,
+          "similarity": 0.7439,
           "answer_without": "Sentence Reordering (SR) is the most effective task for pre-training.",
           "chunk_preview": "Interesting, even Step is pre-trained on 230 million words, it outperforms UniLM that is pre-trained..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.121,
-          "similarity": 0.879,
-          "answer_without": "SR (Sentence Reordering) works slightly better than the other two tasks.",
+          "sensitivity": 0.1673,
+          "similarity": 0.8327,
+          "answer_without": "Sentence Reordering (SR) works slightly better than the other two tasks (Next Sentence Generation and Masked Document Generation).",
           "chunk_preview": "We also tried to randomly use all the three tasks during training with 1/3 probability each (indicat..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.1871,
+          "similarity": 0.8129,
+          "answer_without": "Sentence Reordering (SR) is the most effective task.",
+          "chunk_preview": "We also conducted human evaluation with 20 documents randomly sampled from the test split of CNNDM. ..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.2161,
+          "similarity": 0.7839,
+          "answer_without": "Sentence Reordering (SR) is the most helpful task. The context states that SR works slightly better than the other two tasks (NSG and MDG), consistently achieves the highest ROUGE-2 scores on both CNNDM and NYT datasets, and is concluded to be the most effective task for pre-training.",
+          "chunk_preview": "But it still lags behind human. One possible reason is that Step (as well as other systems) only tak..."
         }
       ]
     },
-    "f1": 0.1333,
+    "f1": 0.0645,
     "exact_match": 0.0,
-    "gemini_calls": 6,
+    "gemini_calls": 8,
     "trial_history": [
       {
         "tier": "primary",
@@ -177,24 +211,32 @@
           "The results on the CNNDM are summarized in Table TABREF25. The first and second blocks show results of previous extractive and abstractive models, respectively. Results of Step are all listed in the third block. Lead3 is a baseline which simply takes the first three sentences of a document as its summary. BERTExt BIBREF23 is an extractive model fine-tuning on BERT BIBREF2 that outperforms other extractive systems. PTGen BIBREF11, DRM BIBREF26, and DCA BIBREF42 are sequence-to-sequence learning based models extended with copy and coverage mechanism, reinforcement learning, and deep communicating agents individually. BottomUp BIBREF29 assisted summary generation with a word prediction model. BERTAbs BIBREF23 and UniLM BIBREF43 are both pre-training based seq2seq summarization models. We also implemented three abstractive models as our baselines. Transformer-S2S is 6-layer seq2seq Transformer BIBREF9 with random initialization.",
           "When we replaced the encoder of Transformer-S2S with $\\text{RoBERTa}_\\text{BASE}$ BIBREF4, $\\text{RoBERTa}_\\text{BASE}$-S2S outperforms Transformer-S2S by nearly 2 ROUGE, which demonstrates the effectiveness of pre-trained models. With even larger pre-trained model $\\text{RoBERTa}_\\text{LARGE}$, $\\text{RoBERTa}$-S2S is comparable with the best published abstractive model UniLM BIBREF43. Based on $\\text{RoBERTa}$-S2S (the sizes of Step and $\\text{RoBERTa}$-S2S are identical), we study the effect of different pre-training tasks (see Section SECREF9). We first pre-train Step on unlabeled documents of CNNDM training split to get quick feedback, denoted as Step (in-domain). From the top part of the third block in Table TABREF25, we can see that Sentence Reordering (SR), Next Sentence Generation (NSG) and Masked Document Generation (MDG) can all improve $\\text{RoBERTa}$-S2S significantly measured by the ROUGE script. Note that according to the ROUGE script, $\\pm 0.22$ ROUGE almost always means a significant difference with $p < 0.05$.",
           "Interesting, even Step is pre-trained on 230 million words, it outperforms UniLM that is pre-trained on 3,000 million words BIBREF43. When we pre-train Step on even larger dataset (i.e., GIGA-CM), the results are further improved and Step outperforms all models in comparison, as listed in the bottom part of Table TABREF25. Table TABREF26 presents results on NYT dataset. Following the same evaluation protocol as BIBREF36, we adopted the limited-length recall based ROUGE, where we truncated the predicted summaries to the length of the gold ones. Again, the first and second blocks show results of previous extractive and abstractive models, respectively. Results of Step are listed in the third block. Similar to the trends in CNNDM, Step leads significant performance gains (with $p<0.05$) compared to all other models in Table TABREF26. Among all three pre-training tasks, SR works slightly better than the other two tasks (i.e., NSG and MDG).",
-          "We also tried to randomly use all the three tasks during training with 1/3 probability each (indicated as ALL). Interesting, we observed that, in general, All outperforms all three tasks when employing unlabeled documents of training splits of CNNDM or NYT, which might be due to limited number of unlabeled documents of the training splits. After adding more data (i.e., GIAG-CM) to pre-training, SR consistently achieves highest ROUGE-2 on both CNNDM and NYT. We conclude that SR is the most effective task for pre-training since sentence reordering task requires comprehensively understanding a document in a wide coverage, going beyond individual words and sentences, which is highly close to the essense of abstractive document summarization."
+          "We also tried to randomly use all the three tasks during training with 1/3 probability each (indicated as ALL). Interesting, we observed that, in general, All outperforms all three tasks when employing unlabeled documents of training splits of CNNDM or NYT, which might be due to limited number of unlabeled documents of the training splits. After adding more data (i.e., GIAG-CM) to pre-training, SR consistently achieves highest ROUGE-2 on both CNNDM and NYT. We conclude that SR is the most effective task for pre-training since sentence reordering task requires comprehensively understanding a document in a wide coverage, going beyond individual words and sentences, which is highly close to the essense of abstractive document summarization.",
+          "We also conducted human evaluation with 20 documents randomly sampled from the test split of CNNDM. We compared the best preforming Step model (i.e., pre-training on the GIGA-CM dataset using SR task) with human references (denoted as Gold), $\\text{RoBERTa}$-S2S, and two pre-training based models, BERTAbs BIBREF23 and UniLM BIBREF43. Participants were asked to rank the outputs of these systems from best to worst. We report the proportions of system rankings and mean rank (lower is better) in Table TABREF29. The output of Step is selected as the best for the 25% of cases and we obtained lower mean rank than all systems except for Gold, which shows the participants' preference for our model. Then we converted ranking numbers into ratings (i.e., rank $i$ is converted into $6-i$) and applied the student $t$-test on the ratings. Step is significantly better than all other systems in comparison with $p<0.05$.",
+          "But it still lags behind human. One possible reason is that Step (as well as other systems) only takes the first 512 tokens of a long document as input and thus may lose information residing in the following tokens."
         ],
-        "answer": "SR (Sentence Reordering) works slightly better than the other two tasks (NSG and MDG).",
+        "answer": "Sentence Reordering (SR) is the most effective task. It works slightly better than Next Sentence Generation (NSG) and Masked Document Generation (MDG), and consistently achieves the highest ROUGE-2 scores when more data is added.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 1,
-          "matched_spans": 1,
+          "total_spans": 3,
+          "matched_spans": 3,
           "matched_list": [
-            "SR (Sentence Reordering) works slightly better than the other two tasks (NSG and MDG)"
+            "Sentence Reordering (SR) is the most effective task",
+            "It works slightly better than Next Sentence Generation (NSG) and Masked Document Generation (MDG)",
+            "consistently achieves the highest ROUGE-2 scores when more data is added"
           ],
           "unmatched_list": [],
           "context_spans": [
             "Sentence Reordering (SR)",
             "Next Sentence Generation (NSG)",
             "Masked Document Generation (MDG)",
-            "Among all three pre-training tasks, SR works slightly better than the other two tasks"
+            "SR works slightly better than the other two tasks",
+            "SR consistently achieves highest ROUGE-2 on both CNNDM and NYT",
+            "SR is the most effective task for pre-training",
+            "GIGA-CM",
+            "ROUGE-2"
           ],
-          "explanation": "The generated answer is directly supported by the final sentence of the third context passage.",
+          "explanation": "The answer is fully supported by the context, which explicitly identifies SR as the most effective task and describes its performance relative to other tasks and metrics.",
           "passes": true,
           "uncertain": false
         },

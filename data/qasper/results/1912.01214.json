@@ -1,95 +1,92 @@
 [
   {
     "question": "what are the pivot-based baselines?",
-    "answer": "The pivot-based baselines are divided into two categories: pivoting, which translates a source language into a pivot language before translating it to the target language, and pivot-synthetic, which trains a source-to-target model using pseudo data generated from source-pivot or pivot-target parallel data.",
+    "answer": "The pivot-based baseline (pivoting) translates from source to pivot and then to target in two steps. It is described as a strong baseline in zero-shot scenarios.",
     "ground_truth": "pivoting pivoting$_{\\rm m}$",
     "tier_used": "primary",
     "retrieved_chunks": [
-      "In recent years, zero-shot translation in NMT has attracted widespread attention in academic research. Existing methods are mainly divided into four categories: pivot-based method, transfer learning, multilingual NMT, and unsupervised NMT. Pivot-based Method is a common strategy to obtain a source$\\rightarrow $target model by introducing a pivot language. This approach is further divided into pivoting and pivot-synthetic. While the former firstly translates a source language into the pivot language which is later translated to the target language BIBREF4, BIBREF5, BIBREF12, the latter trains a source$\\rightarrow $target model with pseudo data generated from source-pivot or pivot-target parallel data BIBREF13, BIBREF14. Although the pivot-based methods can achieve not bad performance, it always falls into a computation-expensive and parameter-vast dilemma of quadratic growth in the number of source languages, and suffers from the error propagation problem BIBREF15.",
-      "Transfer Learning is firstly introduced for NMT by BIBREF6, which leverages a high-resource parent model to initialize the low-resource child model. On this basis, BIBREF7 and BIBREF8 use shared vocabularies for source/target language to improve transfer learning, while BIBREF16 relieve the vocabulary mismatch by mainly using cross-lingual word embedding. Although these methods are successful in the low-resource scene, they have limited effects in zero-shot translation. Multilingual NMT (MNMT) enables training a single model that supports translation from multiple source languages into multiple target languages, even those unseen language pairs BIBREF17, BIBREF18, BIBREF19, BIBREF20, BIBREF21. Aside from simpler deployment, MNMT benefits from transfer learning where low-resource language pairs are trained together with high-resource ones. However, BIBREF22 point out that MNMT for zero-shot translation easily fails, and is sensitive to the hyper-parameter setting. Also, MNMT usually performs worse than the pivot-based method in zero-shot translation setting BIBREF23.",
-      "Unsupervised NMT (UNMT) considers a harder setting, in which only large-scale monolingual corpora are available for training. Recently, many methods have been proposed to improve the performance of UNMT, including using denoising auto-encoder, statistic machine translation (SMT) and unsupervised pre-training BIBREF24, BIBREF25, BIBREF26, BIBREF11. Since UNMT performs well between similar languages (e.g., English-German translation), its performance between distant languages is still far from expectation. Our proposed method belongs to the transfer learning, but it is different from traditional transfer methods which train a parent model as starting point. Before training a parent model, our approach fully leverages cross-lingual pre-training methods to make all source languages share the same feature space and thus enables a smooth transition for zero-shot translation."
+      "We evaluate our cross-lingual pre-training based transfer approach against several strong baselines on two public datatsets, Europarl BIBREF31 and MultiUN BIBREF32, which contain multi-parallel evaluation data to assess the zero-shot performance. In all experiments, we use BLEU as the automatic metric for translation evaluation.",
+      "Table TABREF19 and TABREF26 report zero-shot results on Europarl and Multi-UN evaluation sets, respectively. We compare our approaches with related approaches of pivoting, multilingual NMT (MNMT) BIBREF19, and cross-lingual transfer without pretraining BIBREF16. The results show that our approaches consistently outperform other approaches across languages and datasets, especially surpass pivoting, which is a strong baseline in the zero-shot scenario that multilingual NMT systems often fail to beat BIBREF19, BIBREF20, BIBREF23. Pivoting translates source to pivot then to target in two steps, causing inefficient translation process. Our approaches use one encoder-decoder model to translate between any zero-shot directions, which is more efficient than pivoting. Regarding the comparison between transfer approaches, our cross-lingual pretraining based transfer outperforms transfer method that does not use pretraining by a large margin."
     ],
-    "nav_thinking": "Section 2 provides a categorization and definition of pivot-based methods as a baseline, while Section 1 introduces the traditional pivot-based translation method and its drawbacks.",
+    "nav_thinking": "The question asks for the pivot-based baselines used in the paper. The 'Experiments ::: Setup' and 'Experiments ::: Main Results' sections are the most likely to define and compare these baselines.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 3,
-      "matched_spans": 3,
+      "total_spans": 2,
+      "matched_spans": 2,
       "matched_list": [
-        "The pivot-based baselines are divided into two categories: pivoting",
-        "pivoting translates a source language into a pivot language before translating it to the target language",
-        "pivot-synthetic trains a source-to-target model using pseudo data generated from source-pivot or pivot-target parallel data"
+        "pivoting translates from source to pivot and then to target in two steps",
+        "pivoting is a strong baseline in zero-shot scenarios"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "pivot-based method",
+        "Europarl BIBREF31",
+        "MultiUN BIBREF32",
+        "BLEU",
         "pivoting",
-        "pivot-synthetic",
-        "translates a source language into the pivot language which is later translated to the target language",
-        "trains a source->target model with pseudo data generated from source-pivot or pivot-target parallel data"
+        "multilingual NMT (MNMT) BIBREF19",
+        "cross-lingual transfer without pretraining BIBREF16",
+        "strong baseline in the zero-shot scenario",
+        "translates source to pivot then to target in two steps",
+        "inefficient translation process"
       ],
-      "explanation": "The generated answer accurately reflects the definitions and categorization of pivot-based methods provided in the context.",
+      "explanation": "The answer is fully supported by the context, which explicitly defines pivoting and its status as a strong baseline in zero-shot scenarios.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.3383,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.0588,
+      "avg_sensitivity": 0.6237,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.0741,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.9424,
-          "similarity": 0.0576,
-          "answer_without": "Not found in context.",
-          "chunk_preview": "In recent years, zero-shot translation in NMT has attracted widespread attention in academic researc..."
+          "sensitivity": 0.3384,
+          "similarity": 0.6616,
+          "answer_without": "Pivoting is a baseline that translates from a source language to a pivot language and then to a target language in two steps.",
+          "chunk_preview": "We evaluate our cross-lingual pre-training based transfer approach against several strong baselines ..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.0379,
-          "similarity": 0.9621,
-          "answer_without": "Pivot-based baselines are a strategy to obtain a source-to-target model by introducing a pivot language. They are divided into two types: pivoting, which translates the source language into the pivot language and then into the target language, and pivot-synthetic, which trains a model using pseudo data generated from source-pivot or pivot-target parallel data.",
-          "chunk_preview": "Transfer Learning is firstly introduced for NMT by BIBREF6, which leverages a high-resource parent m..."
-        },
-        {
-          "chunk_idx": 2,
-          "sensitivity": 0.0345,
-          "similarity": 0.9655,
-          "answer_without": "The pivot-based baselines are divided into two approaches: pivoting, which translates a source language into a pivot language before translating to the target language, and pivot-synthetic, which trains a source-to-target model using pseudo data generated from source-pivot or pivot-target parallel data.",
-          "chunk_preview": "Unsupervised NMT (UNMT) considers a harder setting, in which only large-scale monolingual corpora ar..."
+          "sensitivity": 0.9089,
+          "similarity": 0.0911,
+          "answer_without": "Not found in context.",
+          "chunk_preview": "Table TABREF19 and TABREF26 report zero-shot results on Europarl and Multi-UN evaluation sets, respe..."
         }
       ]
     },
-    "f1": 0.0588,
+    "f1": 0.0741,
     "exact_match": 0.0,
-    "gemini_calls": 5,
+    "gemini_calls": 4,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "In recent years, zero-shot translation in NMT has attracted widespread attention in academic research. Existing methods are mainly divided into four categories: pivot-based method, transfer learning, multilingual NMT, and unsupervised NMT. Pivot-based Method is a common strategy to obtain a source$\\rightarrow $target model by introducing a pivot language. This approach is further divided into pivoting and pivot-synthetic. While the former firstly translates a source language into the pivot language which is later translated to the target language BIBREF4, BIBREF5, BIBREF12, the latter trains a source$\\rightarrow $target model with pseudo data generated from source-pivot or pivot-target parallel data BIBREF13, BIBREF14. Although the pivot-based methods can achieve not bad performance, it always falls into a computation-expensive and parameter-vast dilemma of quadratic growth in the number of source languages, and suffers from the error propagation problem BIBREF15.",
-          "Transfer Learning is firstly introduced for NMT by BIBREF6, which leverages a high-resource parent model to initialize the low-resource child model. On this basis, BIBREF7 and BIBREF8 use shared vocabularies for source/target language to improve transfer learning, while BIBREF16 relieve the vocabulary mismatch by mainly using cross-lingual word embedding. Although these methods are successful in the low-resource scene, they have limited effects in zero-shot translation. Multilingual NMT (MNMT) enables training a single model that supports translation from multiple source languages into multiple target languages, even those unseen language pairs BIBREF17, BIBREF18, BIBREF19, BIBREF20, BIBREF21. Aside from simpler deployment, MNMT benefits from transfer learning where low-resource language pairs are trained together with high-resource ones. However, BIBREF22 point out that MNMT for zero-shot translation easily fails, and is sensitive to the hyper-parameter setting. Also, MNMT usually performs worse than the pivot-based method in zero-shot translation setting BIBREF23.",
-          "Unsupervised NMT (UNMT) considers a harder setting, in which only large-scale monolingual corpora are available for training. Recently, many methods have been proposed to improve the performance of UNMT, including using denoising auto-encoder, statistic machine translation (SMT) and unsupervised pre-training BIBREF24, BIBREF25, BIBREF26, BIBREF11. Since UNMT performs well between similar languages (e.g., English-German translation), its performance between distant languages is still far from expectation. Our proposed method belongs to the transfer learning, but it is different from traditional transfer methods which train a parent model as starting point. Before training a parent model, our approach fully leverages cross-lingual pre-training methods to make all source languages share the same feature space and thus enables a smooth transition for zero-shot translation."
+          "We evaluate our cross-lingual pre-training based transfer approach against several strong baselines on two public datatsets, Europarl BIBREF31 and MultiUN BIBREF32, which contain multi-parallel evaluation data to assess the zero-shot performance. In all experiments, we use BLEU as the automatic metric for translation evaluation.",
+          "Table TABREF19 and TABREF26 report zero-shot results on Europarl and Multi-UN evaluation sets, respectively. We compare our approaches with related approaches of pivoting, multilingual NMT (MNMT) BIBREF19, and cross-lingual transfer without pretraining BIBREF16. The results show that our approaches consistently outperform other approaches across languages and datasets, especially surpass pivoting, which is a strong baseline in the zero-shot scenario that multilingual NMT systems often fail to beat BIBREF19, BIBREF20, BIBREF23. Pivoting translates source to pivot then to target in two steps, causing inefficient translation process. Our approaches use one encoder-decoder model to translate between any zero-shot directions, which is more efficient than pivoting. Regarding the comparison between transfer approaches, our cross-lingual pretraining based transfer outperforms transfer method that does not use pretraining by a large margin."
         ],
-        "answer": "The pivot-based baselines are divided into two categories: pivoting, which translates a source language into a pivot language before translating it to the target language, and pivot-synthetic, which trains a source-to-target model using pseudo data generated from source-pivot or pivot-target parallel data.",
+        "answer": "The pivot-based baseline (pivoting) translates from source to pivot and then to target in two steps. It is described as a strong baseline in zero-shot scenarios.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 3,
-          "matched_spans": 3,
+          "total_spans": 2,
+          "matched_spans": 2,
           "matched_list": [
-            "The pivot-based baselines are divided into two categories: pivoting",
-            "pivoting translates a source language into a pivot language before translating it to the target language",
-            "pivot-synthetic trains a source-to-target model using pseudo data generated from source-pivot or pivot-target parallel data"
+            "pivoting translates from source to pivot and then to target in two steps",
+            "pivoting is a strong baseline in zero-shot scenarios"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "pivot-based method",
+            "Europarl BIBREF31",
+            "MultiUN BIBREF32",
+            "BLEU",
             "pivoting",
-            "pivot-synthetic",
-            "translates a source language into the pivot language which is later translated to the target language",
-            "trains a source->target model with pseudo data generated from source-pivot or pivot-target parallel data"
+            "multilingual NMT (MNMT) BIBREF19",
+            "cross-lingual transfer without pretraining BIBREF16",
+            "strong baseline in the zero-shot scenario",
+            "translates source to pivot then to target in two steps",
+            "inefficient translation process"
           ],
-          "explanation": "The generated answer accurately reflects the definitions and categorization of pivot-based methods provided in the context.",
+          "explanation": "The answer is fully supported by the context, which explicitly defines pivoting and its status as a strong baseline in zero-shot scenarios.",
           "passes": true,
           "uncertain": false
         },
@@ -99,14 +96,15 @@
   },
   {
     "question": "which datasets did they experiment with?",
-    "answer": "They experimented with the Europarl and MultiUN corpora.",
+    "answer": "Europarl and MultiUN.",
     "ground_truth": "Europarl MultiUN",
     "tier_used": "primary",
     "retrieved_chunks": [
+      "We evaluate our cross-lingual pre-training based transfer approach against several strong baselines on two public datatsets, Europarl BIBREF31 and MultiUN BIBREF32, which contain multi-parallel evaluation data to assess the zero-shot performance. In all experiments, we use BLEU as the automatic metric for translation evaluation.",
       "The statistics of Europarl and MultiUN corpora are summarized in Table TABREF18. For Europarl corpus, we evaluate on French-English-Spanish (Fr-En-Es), German-English-French (De-En-Fr) and Romanian-English-German (Ro-En-De), where English acts as the pivot language, its left side is the source language, and its right side is the target language. We remove the multi-parallel sentences between different training corpora to ensure zero-shot settings. We use the devtest2006 as the validation set and the test2006 as the test set for Fr$\\rightarrow $Es and De$\\rightarrow $Fr. For distant language pair Ro$\\rightarrow $De, we extract 1,000 overlapping sentences from newstest2016 as the test set and the 2,000 overlapping sentences split from the training set as the validation set since there is no official validation and test sets. For vocabulary, we use 60K sub-word tokens based on Byte Pair Encoding (BPE) BIBREF33.",
       "For MultiUN corpus, we use four languages: English (En) is set as the pivot language, which has parallel data with other three languages which do not have parallel data between each other. The three languages are Arabic (Ar), Spanish (Es), and Russian (Ru), and mutual translation between themselves constitutes six zero-shot translation direction for evaluation. We use 80K BPE splits as the vocabulary. Note that all sentences are tokenized by the tokenize.perl script, and we lowercase all data to avoid a large vocabulary for the MultiUN corpus."
     ],
-    "nav_thinking": "Section 8 is explicitly titled 'Experiments ::: Setup ::: Datasets' and contains the details and statistics for the datasets used. Section 7 provides a high-level overview of the experimental setup including the datasets.",
+    "nav_thinking": "The question asks for the datasets used in the experiments. Section 1912.01214_sec_8 is specifically titled 'Datasets' and provides detailed information about Europarl and MultiUN, while Section 1912.01214_sec_7 introduces the experimental setup and mentions these datasets.",
     "groundedness": {
       "score": 1.0,
       "total_spans": 2,
@@ -117,53 +115,66 @@
       ],
       "unmatched_list": [],
       "context_spans": [
-        "Europarl",
-        "MultiUN",
-        "Fr-En-Es",
-        "De-En-Fr",
-        "Ro-En-De",
+        "Europarl BIBREF31",
+        "MultiUN BIBREF32",
+        "French-English-Spanish (Fr-En-Es)",
+        "German-English-French (De-En-Fr)",
+        "Romanian-English-German (Ro-En-De)",
+        "devtest2006",
+        "test2006",
+        "newstest2016",
         "Arabic (Ar)",
         "Spanish (Es)",
         "Russian (Ru)",
-        "English (En)"
+        "English (En)",
+        "BLEU",
+        "Byte Pair Encoding (BPE)"
       ],
-      "explanation": "The answer correctly identifies the two corpora mentioned in the context passages.",
+      "explanation": "The answer correctly identifies the two datasets, Europarl and MultiUN, which are explicitly mentioned in the context as the datasets used for evaluation.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.3051,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.4,
+      "avg_sensitivity": 0.3163,
+      "most_influential_idx": 2,
+      "baseline_f1": 0.8,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.6103,
-          "similarity": 0.3897,
-          "answer_without": "The MultiUN corpus.",
-          "chunk_preview": "The statistics of Europarl and MultiUN corpora are summarized in Table TABREF18. For Europarl corpus..."
+          "sensitivity": 0.445,
+          "similarity": 0.555,
+          "answer_without": "The datasets used are the Europarl and MultiUN corpora.",
+          "chunk_preview": "We evaluate our cross-lingual pre-training based transfer approach against several strong baselines ..."
         },
         {
           "chunk_idx": 1,
           "sensitivity": 0.0,
           "similarity": 1.0,
-          "answer_without": "They experimented with the Europarl and MultiUN corpora.",
+          "answer_without": "Europarl and MultiUN.",
+          "chunk_preview": "The statistics of Europarl and MultiUN corpora are summarized in Table TABREF18. For Europarl corpus..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.5039,
+          "similarity": 0.4961,
+          "answer_without": "The datasets used are Europarl and MultiUN. Specific evaluation sets include devtest2006, test2006, and newstest2016.",
           "chunk_preview": "For MultiUN corpus, we use four languages: English (En) is set as the pivot language, which has para..."
         }
       ]
     },
-    "f1": 0.4,
+    "f1": 0.8,
     "exact_match": 0.0,
-    "gemini_calls": 4,
+    "gemini_calls": 5,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
+          "We evaluate our cross-lingual pre-training based transfer approach against several strong baselines on two public datatsets, Europarl BIBREF31 and MultiUN BIBREF32, which contain multi-parallel evaluation data to assess the zero-shot performance. In all experiments, we use BLEU as the automatic metric for translation evaluation.",
           "The statistics of Europarl and MultiUN corpora are summarized in Table TABREF18. For Europarl corpus, we evaluate on French-English-Spanish (Fr-En-Es), German-English-French (De-En-Fr) and Romanian-English-German (Ro-En-De), where English acts as the pivot language, its left side is the source language, and its right side is the target language. We remove the multi-parallel sentences between different training corpora to ensure zero-shot settings. We use the devtest2006 as the validation set and the test2006 as the test set for Fr$\\rightarrow $Es and De$\\rightarrow $Fr. For distant language pair Ro$\\rightarrow $De, we extract 1,000 overlapping sentences from newstest2016 as the test set and the 2,000 overlapping sentences split from the training set as the validation set since there is no official validation and test sets. For vocabulary, we use 60K sub-word tokens based on Byte Pair Encoding (BPE) BIBREF33.",
           "For MultiUN corpus, we use four languages: English (En) is set as the pivot language, which has parallel data with other three languages which do not have parallel data between each other. The three languages are Arabic (Ar), Spanish (Es), and Russian (Ru), and mutual translation between themselves constitutes six zero-shot translation direction for evaluation. We use 80K BPE splits as the vocabulary. Note that all sentences are tokenized by the tokenize.perl script, and we lowercase all data to avoid a large vocabulary for the MultiUN corpus."
         ],
-        "answer": "They experimented with the Europarl and MultiUN corpora.",
+        "answer": "Europarl and MultiUN.",
         "groundedness": {
           "score": 1.0,
           "total_spans": 2,
@@ -174,17 +185,22 @@
           ],
           "unmatched_list": [],
           "context_spans": [
-            "Europarl",
-            "MultiUN",
-            "Fr-En-Es",
-            "De-En-Fr",
-            "Ro-En-De",
+            "Europarl BIBREF31",
+            "MultiUN BIBREF32",
+            "French-English-Spanish (Fr-En-Es)",
+            "German-English-French (De-En-Fr)",
+            "Romanian-English-German (Ro-En-De)",
+            "devtest2006",
+            "test2006",
+            "newstest2016",
             "Arabic (Ar)",
             "Spanish (Es)",
             "Russian (Ru)",
-            "English (En)"
+            "English (En)",
+            "BLEU",
+            "Byte Pair Encoding (BPE)"
           ],
-          "explanation": "The answer correctly identifies the two corpora mentioned in the context passages.",
+          "explanation": "The answer correctly identifies the two datasets, Europarl and MultiUN, which are explicitly mentioned in the context as the datasets used for evaluation.",
           "passes": true,
           "uncertain": false
         },
@@ -194,59 +210,69 @@
   },
   {
     "question": "what language pairs are explored?",
-    "answer": "The language pairs explored are:\n\n*   **Europarl:** French-English-Spanish (Fr-En-Es), German-English-French (De-En-Fr), and Romanian-English-German (Ro-En-De).\n*   **MultiUN:** Arabic (Ar), Spanish (Es), and Russian (Ru) paired with English (En) as the pivot, and the six zero-shot translation directions between Ar, Es, and Ru.",
+    "answer": "Based on the context, the language pairs explored are:\n\n*   **Europarl corpus:** French-English-Spanish (Fr-En-Es), German-English-French (De-En-Fr), and Romanian-English-German (Ro-En-De). Specific evaluation directions include Fr$\\rightarrow$Es, De$\\rightarrow$Fr, and Ro$\\rightarrow$De.\n*   **MultiUN corpus:** English (En) as the pivot language with Arabic (Ar), Spanish (Es), and Russian (Ru). This includes six zero-shot translation directions between Ar, Es, and Ru.",
     "ground_truth": "De-En, En-Fr, Fr-En, En-Es, Ro-En, En-De, Ar-En, En-Ru",
     "tier_used": "primary",
     "retrieved_chunks": [
       "The statistics of Europarl and MultiUN corpora are summarized in Table TABREF18. For Europarl corpus, we evaluate on French-English-Spanish (Fr-En-Es), German-English-French (De-En-Fr) and Romanian-English-German (Ro-En-De), where English acts as the pivot language, its left side is the source language, and its right side is the target language. We remove the multi-parallel sentences between different training corpora to ensure zero-shot settings. We use the devtest2006 as the validation set and the test2006 as the test set for Fr$\\rightarrow $Es and De$\\rightarrow $Fr. For distant language pair Ro$\\rightarrow $De, we extract 1,000 overlapping sentences from newstest2016 as the test set and the 2,000 overlapping sentences split from the training set as the validation set since there is no official validation and test sets. For vocabulary, we use 60K sub-word tokens based on Byte Pair Encoding (BPE) BIBREF33.",
       "For MultiUN corpus, we use four languages: English (En) is set as the pivot language, which has parallel data with other three languages which do not have parallel data between each other. The three languages are Arabic (Ar), Spanish (Es), and Russian (Ru), and mutual translation between themselves constitutes six zero-shot translation direction for evaluation. We use 80K BPE splits as the vocabulary. Note that all sentences are tokenized by the tokenize.perl script, and we lowercase all data to avoid a large vocabulary for the MultiUN corpus."
     ],
-    "nav_thinking": "Section 8 explicitly lists the language pairs used in the experiments, such as French-English-Spanish and Romanian-English-German, which directly answers the question.",
+    "nav_thinking": "The question asks for the language pairs explored in the paper. Section 8 (Experiments ::: Setup ::: Datasets) explicitly lists the language triplets and zero-shot directions for both the Europarl and MultiUN datasets.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 3,
-      "matched_spans": 3,
+      "total_spans": 5,
+      "matched_spans": 5,
       "matched_list": [
-        "Europarl: French-English-Spanish (Fr-En-Es), German-English-French (De-En-Fr), and Romanian-English-German (Ro-En-De)",
-        "MultiUN: Arabic (Ar), Spanish (Es), and Russian (Ru) paired with English (En) as the pivot",
+        "Europarl corpus: French-English-Spanish (Fr-En-Es), German-English-French (De-En-Fr), and Romanian-English-German (Ro-En-De)",
+        "evaluation directions include Fr$\rightarrow$Es, De$\rightarrow$Fr, and Ro$\rightarrow$De",
+        "MultiUN corpus: English (En) as the pivot language",
+        "Arabic (Ar), Spanish (Es), and Russian (Ru)",
         "six zero-shot translation directions between Ar, Es, and Ru"
       ],
       "unmatched_list": [],
       "context_spans": [
+        "Europarl corpus",
         "French-English-Spanish (Fr-En-Es)",
         "German-English-French (De-En-Fr)",
         "Romanian-English-German (Ro-En-De)",
+        "English acts as the pivot language",
+        "Fr$\rightarrow $Es",
+        "De$\rightarrow $Fr",
+        "Ro$\rightarrow $De",
+        "MultiUN corpus",
         "English (En) is set as the pivot language",
-        "Arabic (Ar), Spanish (Es), and Russian (Ru)",
-        "mutual translation between themselves constitutes six zero-shot translation direction"
+        "Arabic (Ar)",
+        "Spanish (Es)",
+        "Russian (Ru)",
+        "six zero-shot translation direction"
       ],
-      "explanation": "The generated answer accurately reflects the language pairs and translation directions described in the provided context passages.",
+      "explanation": "The answer correctly identifies all language pairs, pivot languages, and translation directions for both the Europarl and MultiUN corpora as described in the context.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.2004,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.359,
+      "avg_sensitivity": 0.3003,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.2917,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.2304,
-          "similarity": 0.7696,
-          "answer_without": "The language pairs explored are English-Arabic, English-Spanish, English-Russian, Arabic-Spanish, Arabic-Russian, and Spanish-Russian.",
+          "sensitivity": 0.2668,
+          "similarity": 0.7332,
+          "answer_without": "English-Arabic, English-Spanish, English-Russian, and six zero-shot directions between Arabic, Spanish, and Russian (Ar-Es, Es-Ar, Ar-Ru, Ru-Ar, Es-Ru, and Ru-Es).",
           "chunk_preview": "The statistics of Europarl and MultiUN corpora are summarized in Table TABREF18. For Europarl corpus..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.1704,
-          "similarity": 0.8296,
-          "answer_without": "The language pairs explored are French-English-Spanish (Fr-En-Es), German-English-French (De-En-Fr), and Romanian-English-German (Ro-En-De).",
+          "sensitivity": 0.3338,
+          "similarity": 0.6662,
+          "answer_without": "The language pairs explored are French-Spanish (Fr$\\rightarrow$Es), German-French (De$\\rightarrow$Fr), and Romanian-German (Ro$\\rightarrow$De).",
           "chunk_preview": "For MultiUN corpus, we use four languages: English (En) is set as the pivot language, which has para..."
         }
       ]
     },
-    "f1": 0.359,
+    "f1": 0.2917,
     "exact_match": 0.0,
     "gemini_calls": 4,
     "trial_history": [
@@ -256,26 +282,36 @@
           "The statistics of Europarl and MultiUN corpora are summarized in Table TABREF18. For Europarl corpus, we evaluate on French-English-Spanish (Fr-En-Es), German-English-French (De-En-Fr) and Romanian-English-German (Ro-En-De), where English acts as the pivot language, its left side is the source language, and its right side is the target language. We remove the multi-parallel sentences between different training corpora to ensure zero-shot settings. We use the devtest2006 as the validation set and the test2006 as the test set for Fr$\\rightarrow $Es and De$\\rightarrow $Fr. For distant language pair Ro$\\rightarrow $De, we extract 1,000 overlapping sentences from newstest2016 as the test set and the 2,000 overlapping sentences split from the training set as the validation set since there is no official validation and test sets. For vocabulary, we use 60K sub-word tokens based on Byte Pair Encoding (BPE) BIBREF33.",
           "For MultiUN corpus, we use four languages: English (En) is set as the pivot language, which has parallel data with other three languages which do not have parallel data between each other. The three languages are Arabic (Ar), Spanish (Es), and Russian (Ru), and mutual translation between themselves constitutes six zero-shot translation direction for evaluation. We use 80K BPE splits as the vocabulary. Note that all sentences are tokenized by the tokenize.perl script, and we lowercase all data to avoid a large vocabulary for the MultiUN corpus."
         ],
-        "answer": "The language pairs explored are:\n\n*   **Europarl:** French-English-Spanish (Fr-En-Es), German-English-French (De-En-Fr), and Romanian-English-German (Ro-En-De).\n*   **MultiUN:** Arabic (Ar), Spanish (Es), and Russian (Ru) paired with English (En) as the pivot, and the six zero-shot translation directions between Ar, Es, and Ru.",
+        "answer": "Based on the context, the language pairs explored are:\n\n*   **Europarl corpus:** French-English-Spanish (Fr-En-Es), German-English-French (De-En-Fr), and Romanian-English-German (Ro-En-De). Specific evaluation directions include Fr$\\rightarrow$Es, De$\\rightarrow$Fr, and Ro$\\rightarrow$De.\n*   **MultiUN corpus:** English (En) as the pivot language with Arabic (Ar), Spanish (Es), and Russian (Ru). This includes six zero-shot translation directions between Ar, Es, and Ru.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 3,
-          "matched_spans": 3,
+          "total_spans": 5,
+          "matched_spans": 5,
           "matched_list": [
-            "Europarl: French-English-Spanish (Fr-En-Es), German-English-French (De-En-Fr), and Romanian-English-German (Ro-En-De)",
-            "MultiUN: Arabic (Ar), Spanish (Es), and Russian (Ru) paired with English (En) as the pivot",
+            "Europarl corpus: French-English-Spanish (Fr-En-Es), German-English-French (De-En-Fr), and Romanian-English-German (Ro-En-De)",
+            "evaluation directions include Fr$\rightarrow$Es, De$\rightarrow$Fr, and Ro$\rightarrow$De",
+            "MultiUN corpus: English (En) as the pivot language",
+            "Arabic (Ar), Spanish (Es), and Russian (Ru)",
             "six zero-shot translation directions between Ar, Es, and Ru"
           ],
           "unmatched_list": [],
           "context_spans": [
+            "Europarl corpus",
             "French-English-Spanish (Fr-En-Es)",
             "German-English-French (De-En-Fr)",
             "Romanian-English-German (Ro-En-De)",
+            "English acts as the pivot language",
+            "Fr$\rightarrow $Es",
+            "De$\rightarrow $Fr",
+            "Ro$\rightarrow $De",
+            "MultiUN corpus",
             "English (En) is set as the pivot language",
-            "Arabic (Ar), Spanish (Es), and Russian (Ru)",
-            "mutual translation between themselves constitutes six zero-shot translation direction"
+            "Arabic (Ar)",
+            "Spanish (Es)",
+            "Russian (Ru)",
+            "six zero-shot translation direction"
           ],
-          "explanation": "The generated answer accurately reflects the language pairs and translation directions described in the provided context passages.",
+          "explanation": "The answer correctly identifies all language pairs, pivot languages, and translation directions for both the Europarl and MultiUN corpora as described in the context.",
           "passes": true,
           "uncertain": false
         },

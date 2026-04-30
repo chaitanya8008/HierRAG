@@ -1,57 +1,68 @@
 [
   {
     "question": "What are the language pairs explored in this paper?",
-    "answer": "The language pairs explored are De-En (German-English), Ja-En (Japanese-English), and Ro-En (Romanian-English).",
+    "answer": "The language pairs explored are De-En, Ja-En, and Ro-En.",
     "ground_truth": "De-En Ja-En Ro-En",
     "tier_used": "primary",
     "retrieved_chunks": [
       "We evaluated our attention transformations on three language pairs. We focused on small datasets, as they are the most affected by coverage mistakes. We use the IWSLT 2014 corpus for De-En, the KFTT corpus for Ja-En BIBREF19 , and the WMT 2016 dataset for Ro-En. The training sets have 153,326, 329,882, and 560,767 parallel sentences, respectively. Our reason to prefer smaller datasets is that this regime is what brings more adequacy issues and demands more structural biases, hence it is a good test bed for our methods. We tokenized the data using the Moses scripts and preprocessed it with subword units BIBREF20 with a joint vocabulary and 32k merge operations. Our implementation was done on a fork of the OpenNMT-py toolkit BIBREF21 with the default parameters . We used a validation set to tune hyperparameters introduced by our model.",
       "Even though our attention implementations are CPU-based using NumPy (unlike the rest of the computation which is done on the GPU), we did not observe any noticeable slowdown using multiple devices. As baselines, we use softmax attention, as well as two recently proposed coverage models: We also experimented combining the strategies above with the sparsemax transformation. As evaluation metrics, we report tokenized BLEU, METEOR ( BIBREF22 , as well as two new metrics that we describe next to account for over and under-translation."
     ],
-    "nav_thinking": "The Experiments section explicitly lists the datasets used, which include the language pairs (De-En, Ja-En, Ro-En). The Abstract provides a high-level mention that the approach was evaluated across three language pairs.",
+    "nav_thinking": "Section 5 (Experiments) explicitly lists the three language pairs (De-En, Ja-En, and Ro-En) and their corresponding datasets, while Section 12 provides specific translation examples for one of these pairs.",
     "groundedness": {
       "score": 1.0,
       "total_spans": 3,
       "matched_spans": 3,
       "matched_list": [
-        "De-En (German-English)",
-        "Ja-En (Japanese-English)",
-        "Ro-En (Romanian-English)"
+        "De-En",
+        "Ja-En",
+        "Ro-En"
       ],
       "unmatched_list": [],
       "context_spans": [
+        "three language pairs",
+        "IWSLT 2014 corpus",
         "De-En",
-        "KFTT corpus for Ja-En",
-        "WMT 2016 dataset for Ro-En",
-        "IWSLT 2014 corpus for De-En"
+        "KFTT corpus",
+        "Ja-En",
+        "WMT 2016 dataset",
+        "Ro-En",
+        "153,326",
+        "329,882",
+        "560,767",
+        "OpenNMT-py toolkit",
+        "softmax attention",
+        "sparsemax transformation",
+        "BLEU",
+        "METEOR"
       ],
-      "explanation": "The context explicitly lists the language pairs De-En, Ja-En, and Ro-En, and the expansion of these abbreviations into their respective languages is standard and supported by the context's mention of the specific corpora (IWSLT, KFTT, WMT) associated with those language pairs.",
+      "explanation": "The answer accurately lists the three language pairs explicitly mentioned in the context as being evaluated.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.5213,
+      "avg_sensitivity": 0.4611,
       "most_influential_idx": 0,
-      "baseline_f1": 0.4444,
+      "baseline_f1": 0.5714,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.9632,
-          "similarity": 0.0368,
+          "sensitivity": 0.9221,
+          "similarity": 0.0779,
           "answer_without": "Not found in context.",
           "chunk_preview": "We evaluated our attention transformations on three language pairs. We focused on small datasets, as..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.0795,
-          "similarity": 0.9205,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
           "answer_without": "The language pairs explored are De-En, Ja-En, and Ro-En.",
           "chunk_preview": "Even though our attention implementations are CPU-based using NumPy (unlike the rest of the computat..."
         }
       ]
     },
-    "f1": 0.4444,
+    "f1": 0.5714,
     "exact_match": 0.0,
     "gemini_calls": 4,
     "trial_history": [
@@ -61,24 +72,35 @@
           "We evaluated our attention transformations on three language pairs. We focused on small datasets, as they are the most affected by coverage mistakes. We use the IWSLT 2014 corpus for De-En, the KFTT corpus for Ja-En BIBREF19 , and the WMT 2016 dataset for Ro-En. The training sets have 153,326, 329,882, and 560,767 parallel sentences, respectively. Our reason to prefer smaller datasets is that this regime is what brings more adequacy issues and demands more structural biases, hence it is a good test bed for our methods. We tokenized the data using the Moses scripts and preprocessed it with subword units BIBREF20 with a joint vocabulary and 32k merge operations. Our implementation was done on a fork of the OpenNMT-py toolkit BIBREF21 with the default parameters . We used a validation set to tune hyperparameters introduced by our model.",
           "Even though our attention implementations are CPU-based using NumPy (unlike the rest of the computation which is done on the GPU), we did not observe any noticeable slowdown using multiple devices. As baselines, we use softmax attention, as well as two recently proposed coverage models: We also experimented combining the strategies above with the sparsemax transformation. As evaluation metrics, we report tokenized BLEU, METEOR ( BIBREF22 , as well as two new metrics that we describe next to account for over and under-translation."
         ],
-        "answer": "The language pairs explored are De-En (German-English), Ja-En (Japanese-English), and Ro-En (Romanian-English).",
+        "answer": "The language pairs explored are De-En, Ja-En, and Ro-En.",
         "groundedness": {
           "score": 1.0,
           "total_spans": 3,
           "matched_spans": 3,
           "matched_list": [
-            "De-En (German-English)",
-            "Ja-En (Japanese-English)",
-            "Ro-En (Romanian-English)"
+            "De-En",
+            "Ja-En",
+            "Ro-En"
           ],
           "unmatched_list": [],
           "context_spans": [
+            "three language pairs",
+            "IWSLT 2014 corpus",
             "De-En",
-            "KFTT corpus for Ja-En",
-            "WMT 2016 dataset for Ro-En",
-            "IWSLT 2014 corpus for De-En"
+            "KFTT corpus",
+            "Ja-En",
+            "WMT 2016 dataset",
+            "Ro-En",
+            "153,326",
+            "329,882",
+            "560,767",
+            "OpenNMT-py toolkit",
+            "softmax attention",
+            "sparsemax transformation",
+            "BLEU",
+            "METEOR"
           ],
-          "explanation": "The context explicitly lists the language pairs De-En, Ja-En, and Ro-En, and the expansion of these abbreviations into their respective languages is standard and supported by the context's mention of the specific corpora (IWSLT, KFTT, WMT) associated with those language pairs.",
+          "explanation": "The answer accurately lists the three language pairs explicitly mentioned in the context as being evaluated.",
           "passes": true,
           "uncertain": false
         },

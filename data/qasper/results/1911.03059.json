@@ -1,57 +1,64 @@
 [
   {
     "question": "what datasets did they use?",
-    "answer": "They used a collected corpus of 3500 questions from the Internet and other sources such as books of general knowledge and history.",
+    "answer": "The researchers used a self-collected corpus of 3,500 questions gathered from the Internet and other sources, such as general knowledge and history books.",
     "ground_truth": "Dataset of total 3500 questions from the Internet and other sources such as books of general knowledge questions, history, etc.",
     "tier_used": "primary",
     "retrieved_chunks": [
       "Though Bengali is the seventh most spoken language in terms of number of native speakers BIBREF23, there is no standard corpus of questions available BIBREF0. We have collected total 3500 questions from the Internet and other sources such as books of general knowledge questions, history etc. The corpus contains the questions and the classes each question belongs to. The set of question categories is known as question taxonomy BIBREF0. We have used two layer taxonomy which was proposed by Xin Li, Dan Roth BIBREF24. This two layer taxonomy is made up of two classes which are Coarse Class and Finer Class. There are six coarse classes such as Numeric, Location, Entity, Description, Human and Abbreviation and fifty finer classes such as city, state, mountain, distance, count, definition, group, expression, substance, creative, vehicle etc as shown in the Table I BIBREF0.",
       "A coarse-grained description of a system denotes large components while a fine-grained description denotes smaller sub-components of which the larger ones are composed of."
     ],
-    "nav_thinking": "Section 7 explicitly discusses the collection of the 3500 questions used as the dataset, while Section 6 provides a brief overview of the dataset size and cross-validation methodology.",
+    "nav_thinking": "Section 7 specifically describes the collection of 3500 questions from various sources and the lack of a standard corpus, while Section 6 provides details on the dataset size and split used in the methodology.",
     "groundedness": {
       "score": 1.0,
       "total_spans": 3,
       "matched_spans": 3,
       "matched_list": [
-        "collected corpus of 3500 questions",
-        "from the Internet",
-        "other sources such as books of general knowledge and history"
+        "self-collected corpus of 3,500 questions",
+        "gathered from the Internet",
+        "other sources, such as general knowledge and history books"
       ],
       "unmatched_list": [],
       "context_spans": [
+        "Bengali",
+        "no standard corpus",
         "3500 questions",
         "Internet",
         "books of general knowledge questions",
-        "history"
+        "history",
+        "two layer taxonomy",
+        "Xin Li, Dan Roth",
+        "six coarse classes",
+        "Numeric, Location, Entity, Description, Human and Abbreviation",
+        "fifty finer classes"
       ],
-      "explanation": "The generated answer accurately reflects the information provided in the context regarding the size and sources of the collected question corpus.",
+      "explanation": "The answer accurately reflects the dataset size and sources mentioned in the context passage.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.4597,
+      "avg_sensitivity": 0.5208,
       "most_influential_idx": 0,
-      "baseline_f1": 0.7895,
+      "baseline_f1": 0.6829,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.9153,
-          "similarity": 0.0847,
+          "sensitivity": 0.9278,
+          "similarity": 0.0722,
           "answer_without": "Not found in context.",
           "chunk_preview": "Though Bengali is the seventh most spoken language in terms of number of native speakers BIBREF23, t..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.0041,
-          "similarity": 0.9959,
-          "answer_without": "They used a corpus of 3500 questions collected from the Internet and other sources such as books of general knowledge and history.",
+          "sensitivity": 0.1138,
+          "similarity": 0.8862,
+          "answer_without": "A self-collected corpus of 3500 questions from the Internet and books (general knowledge, history, etc.).",
           "chunk_preview": "A coarse-grained description of a system denotes large components while a fine-grained description d..."
         }
       ]
     },
-    "f1": 0.7895,
+    "f1": 0.6829,
     "exact_match": 0.0,
     "gemini_calls": 4,
     "trial_history": [
@@ -61,24 +68,31 @@
           "Though Bengali is the seventh most spoken language in terms of number of native speakers BIBREF23, there is no standard corpus of questions available BIBREF0. We have collected total 3500 questions from the Internet and other sources such as books of general knowledge questions, history etc. The corpus contains the questions and the classes each question belongs to. The set of question categories is known as question taxonomy BIBREF0. We have used two layer taxonomy which was proposed by Xin Li, Dan Roth BIBREF24. This two layer taxonomy is made up of two classes which are Coarse Class and Finer Class. There are six coarse classes such as Numeric, Location, Entity, Description, Human and Abbreviation and fifty finer classes such as city, state, mountain, distance, count, definition, group, expression, substance, creative, vehicle etc as shown in the Table I BIBREF0.",
           "A coarse-grained description of a system denotes large components while a fine-grained description denotes smaller sub-components of which the larger ones are composed of."
         ],
-        "answer": "They used a collected corpus of 3500 questions from the Internet and other sources such as books of general knowledge and history.",
+        "answer": "The researchers used a self-collected corpus of 3,500 questions gathered from the Internet and other sources, such as general knowledge and history books.",
         "groundedness": {
           "score": 1.0,
           "total_spans": 3,
           "matched_spans": 3,
           "matched_list": [
-            "collected corpus of 3500 questions",
-            "from the Internet",
-            "other sources such as books of general knowledge and history"
+            "self-collected corpus of 3,500 questions",
+            "gathered from the Internet",
+            "other sources, such as general knowledge and history books"
           ],
           "unmatched_list": [],
           "context_spans": [
+            "Bengali",
+            "no standard corpus",
             "3500 questions",
             "Internet",
             "books of general knowledge questions",
-            "history"
+            "history",
+            "two layer taxonomy",
+            "Xin Li, Dan Roth",
+            "six coarse classes",
+            "Numeric, Location, Entity, Description, Human and Abbreviation",
+            "fifty finer classes"
           ],
-          "explanation": "The generated answer accurately reflects the information provided in the context regarding the size and sources of the collected question corpus.",
+          "explanation": "The answer accurately reflects the dataset size and sources mentioned in the context passage.",
           "passes": true,
           "uncertain": false
         },
@@ -88,143 +102,115 @@
   },
   {
     "question": "what ml based approaches were compared?",
-    "answer": "The ML-based approaches compared are: MLP (Multilayer Perceptron), SVM (Support Vector Machine), NBC (Naive Bayes Classifier), Stochastic gradient descent, Gradient Boosting Classifier, K-NN (K-Nearest Neighbors), and RF (Random Forest).",
+    "answer": "The ML-based approaches compared are:\n*   Stochastic Gradient Descent (SGD)\n*   K-Nearest Neighbors (K-NN)\n*   Multi-Layer Perceptron (MLP)\n*   Support Vector Machine (SVM)\n*   Gradient Boosting Classifier (GBC)\n*   Random Forest (RF)\n*   Naive Bayesian Classifier (NBC)",
     "ground_truth": "Multi-Layer Perceptron (MLP), Naive Bayes Classifier (NBC), Support Vector Machine (SVM), Gradient Boosting Classifier (GBC), Stochastic Gradient Descent (SGD), K Nearest Neighbour (K-NN) and Random Forest (RF)",
     "tier_used": "primary",
     "retrieved_chunks": [
-      "MLP contains three layers - an input layer, an output layer and some hidden layers. Input layer receives the signal, the output layer gives a decision or prediction about the input and the computation of the MLP is conducted in the hidden layers. In our system, we use 100 layers. For weight optimization, we use Limited-memory Broyden\u2013Fletcher\u2013Goldfarb\u2013Shanno (LBFGS) optimization algorithm.",
-      "SVM gives an optimal hyper-plane and it maximizes the margin between classes. We use Radial Basis Function (RBF) kernel in our system to make decision boundary curve-shaped. For decision function shape, we use the original one-vs-one (ovo) decision function.",
-      "NBC is based on Bayes' Theorem which gives probability of an event occurrence based on some conditions related to that event. We use Multinomial Naive Bayes Classifier with smoothing parameter equals to 0.1. A zero probability cancels the effects of all the other probabilities.",
-      "Stochastic gradient descent optimizes an objective function with suitable smoothness properties BIBREF27. It selects few examples randomly instead of whole data for each iteration. We use 'L2' regularization for reduction of overfitting.",
-      "Gradient Boosting Classifier produces a prediction model consisting of weak prediction models. Gradient boosting uses decision trees. We use 100 boosting stages in this work.",
-      "K-NN is a supervised classification and regression algorithm. It uses the neighbours of the given sample to identify its class. K determines the number of neighbours needed to be considered. We set the value of K equals to 13 in this work.",
-      "RF is an ensemble learning technique. It constructs large number of decision trees during training and then predicts the majority class. We use 500 decision trees in the forest and \"entropy\" function to measure the quality of a split."
+      "We use different types of classifiers for QA type classification. We separate our methodology into two sections similar to BIBREF0 - one is training section and another is validation section shown in Figure FIGREF5. We use 10 fold cross validation where we have 3150 and 350 questions in our training set and validation set respectively. During training, after selecting the possible class labels, the system extracts the features of the questions and creates a model by passing through a classifier algorithm with the extracted features and class labels. During validation, the system extracts the features of the question and passes it into the model created during training and predicts the answer type.",
+      "Table II shows the accuracy and F1 score for different classifiers with and without eliminating stop words while extracting features. Figure FIGREF21 shows the average results of different classifiers in a bar chart with and without eliminating stop words from the questions. Overall, SGD has shown the best performance on our dataset as it introduces non-linearity and uses back-propagation for updating parameter weights using loss function calculated on training set into classification. K-NN has shown the weakest performance overall, as this algorithm has a bad reputation of not working well in high dimensional data BIBREF28. MLP and SVM have shown similar performance. MLP takes advantage of multiple hidden layers in order to take non-linearly separable samples in a linearly separable condition. SVM accomplishes this same feat by taking the samples to a higher dimensional hyperplane where the samples are linearly separable.",
+      "Gradient Boosting Classifier (GBC) and Random Forest (RF) both utilize a set of decision trees and achieve similar results (RF performs slightly without eliminating stop words). Naive Bayesian Classifier (NBC) shows performance on per with GBC and RF algorithms. The overall better performance of all the algorithms when provided with stop words show the importance of stop words in Bengali QA classification. Figure FIGREF22 shows the predictions of some particular questions by each of the classifiers. The input is a full question and the output is the class of the question."
     ],
-    "nav_thinking": "The paper explicitly lists the machine learning algorithms implemented and compared in sections 12 through 18. Section 3 provides additional context on classifiers commonly used in literature.",
+    "nav_thinking": "The paper explicitly lists the machine learning algorithms used in the 'Classification Algorithms' subsections (12-18) and compares their performance in the 'Results and Discussion' section.",
     "groundedness": {
       "score": 1.0,
       "total_spans": 7,
       "matched_spans": 7,
       "matched_list": [
-        "MLP (Multilayer Perceptron)",
-        "SVM (Support Vector Machine)",
-        "NBC (Naive Bayes Classifier)",
-        "Stochastic gradient descent",
-        "Gradient Boosting Classifier",
-        "K-NN (K-Nearest Neighbors)",
-        "RF (Random Forest)"
+        "Stochastic Gradient Descent (SGD)",
+        "K-Nearest Neighbors (K-NN)",
+        "Multi-Layer Perceptron (MLP)",
+        "Support Vector Machine (SVM)",
+        "Gradient Boosting Classifier (GBC)",
+        "Random Forest (RF)",
+        "Naive Bayesian Classifier (NBC)"
       ],
       "unmatched_list": [],
       "context_spans": [
+        "SGD",
+        "K-NN",
         "MLP",
         "SVM",
-        "NBC",
-        "Stochastic gradient descent",
-        "Gradient Boosting Classifier",
-        "K-NN",
-        "RF"
+        "Gradient Boosting Classifier (GBC)",
+        "Random Forest (RF)",
+        "Naive Bayesian Classifier (NBC)",
+        "10 fold cross validation",
+        "3150 and 350 questions",
+        "Bengali QA classification",
+        "accuracy and F1 score"
       ],
-      "explanation": "All ML-based approaches listed in the answer are explicitly mentioned in the provided context passages.",
+      "explanation": "The answer correctly identifies and lists all seven machine learning classifiers mentioned and compared in the provided context passages.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.0397,
-      "most_influential_idx": 1,
-      "baseline_f1": 0.7636,
+      "avg_sensitivity": 0.1218,
+      "most_influential_idx": 2,
+      "baseline_f1": 0.807,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.0592,
-          "similarity": 0.9408,
-          "answer_without": "The ML-based approaches compared are SVM, NBC (Multinomial Naive Bayes Classifier), Stochastic gradient descent, Gradient Boosting Classifier, K-NN, and RF (Random Forest).",
-          "chunk_preview": "MLP contains three layers - an input layer, an output layer and some hidden layers. Input layer rece..."
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The ML-based approaches compared are:\n*   Stochastic Gradient Descent (SGD)\n*   K-Nearest Neighbors (K-NN)\n*   Multi-Layer Perceptron (MLP)\n*   Support Vector Machine (SVM)\n*   Gradient Boosting Classifier (GBC)\n*   Random Forest (RF)\n*   Naive Bayesian Classifier (NBC)",
+          "chunk_preview": "We use different types of classifiers for QA type classification. We separate our methodology into t..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.0828,
-          "similarity": 0.9172,
-          "answer_without": "The ML-based approaches compared are:\n*   MLP (Multilayer Perceptron)\n*   NBC (Multinomial Naive Bayes Classifier)\n*   Stochastic gradient descent\n*   Gradient Boosting Classifier\n*   K-NN (K-Nearest Neighbours)\n*   RF (Random Forest)",
-          "chunk_preview": "SVM gives an optimal hyper-plane and it maximizes the margin between classes. We use Radial Basis Fu..."
+          "sensitivity": 0.1223,
+          "similarity": 0.8777,
+          "answer_without": "The ML-based approaches compared were:\n* Gradient Boosting Classifier (GBC)\n* Random Forest (RF)\n* Naive Bayesian Classifier (NBC)",
+          "chunk_preview": "Table II shows the accuracy and F1 score for different classifiers with and without eliminating stop..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.0814,
-          "similarity": 0.9186,
-          "answer_without": "The ML-based approaches compared are MLP, SVM, Stochastic gradient descent, Gradient Boosting Classifier, K-NN, and RF.",
-          "chunk_preview": "NBC is based on Bayes' Theorem which gives probability of an event occurrence based on some conditio..."
-        },
-        {
-          "chunk_idx": 3,
-          "sensitivity": 0.0153,
-          "similarity": 0.9847,
-          "answer_without": "The ML-based approaches compared are MLP (Multi-Layer Perceptron), SVM (Support Vector Machine), NBC (Naive Bayes Classifier), Gradient Boosting Classifier, K-NN (K-Nearest Neighbors), and RF (Random Forest).",
-          "chunk_preview": "Stochastic gradient descent optimizes an objective function with suitable smoothness properties BIBR..."
-        },
-        {
-          "chunk_idx": 4,
-          "sensitivity": 0.0172,
-          "similarity": 0.9828,
-          "answer_without": "The ML-based approaches compared are MLP (Multilayer Perceptron), SVM (Support Vector Machine), NBC (Naive Bayes Classifier), Stochastic gradient descent, K-NN (K-Nearest Neighbors), and RF (Random Forest).",
-          "chunk_preview": "Gradient Boosting Classifier produces a prediction model consisting of weak prediction models. Gradi..."
-        },
-        {
-          "chunk_idx": 5,
-          "sensitivity": 0.0071,
-          "similarity": 0.9929,
-          "answer_without": "The ML-based approaches compared are: MLP (Multilayer Perceptron), SVM (Support Vector Machine), NBC (Naive Bayes Classifier), Stochastic gradient descent, Gradient Boosting Classifier, and RF (Random Forest).",
-          "chunk_preview": "K-NN is a supervised classification and regression algorithm. It uses the neighbours of the given sa..."
-        },
-        {
-          "chunk_idx": 6,
-          "sensitivity": 0.0146,
-          "similarity": 0.9854,
-          "answer_without": "The ML-based approaches compared are: MLP (Multilayer Perceptron), SVM (Support Vector Machine), NBC (Naive Bayes Classifier), Stochastic gradient descent, Gradient Boosting Classifier, and K-NN (K-Nearest Neighbors).",
-          "chunk_preview": "RF is an ensemble learning technique. It constructs large number of decision trees during training a..."
+          "sensitivity": 0.243,
+          "similarity": 0.757,
+          "answer_without": "The ML-based approaches compared are SGD, K-NN, MLP, and SVM.",
+          "chunk_preview": "Gradient Boosting Classifier (GBC) and Random Forest (RF) both utilize a set of decision trees and a..."
         }
       ]
     },
-    "f1": 0.7636,
+    "f1": 0.807,
     "exact_match": 0.0,
-    "gemini_calls": 9,
+    "gemini_calls": 5,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "MLP contains three layers - an input layer, an output layer and some hidden layers. Input layer receives the signal, the output layer gives a decision or prediction about the input and the computation of the MLP is conducted in the hidden layers. In our system, we use 100 layers. For weight optimization, we use Limited-memory Broyden\u2013Fletcher\u2013Goldfarb\u2013Shanno (LBFGS) optimization algorithm.",
-          "SVM gives an optimal hyper-plane and it maximizes the margin between classes. We use Radial Basis Function (RBF) kernel in our system to make decision boundary curve-shaped. For decision function shape, we use the original one-vs-one (ovo) decision function.",
-          "NBC is based on Bayes' Theorem which gives probability of an event occurrence based on some conditions related to that event. We use Multinomial Naive Bayes Classifier with smoothing parameter equals to 0.1. A zero probability cancels the effects of all the other probabilities.",
-          "Stochastic gradient descent optimizes an objective function with suitable smoothness properties BIBREF27. It selects few examples randomly instead of whole data for each iteration. We use 'L2' regularization for reduction of overfitting.",
-          "Gradient Boosting Classifier produces a prediction model consisting of weak prediction models. Gradient boosting uses decision trees. We use 100 boosting stages in this work.",
-          "K-NN is a supervised classification and regression algorithm. It uses the neighbours of the given sample to identify its class. K determines the number of neighbours needed to be considered. We set the value of K equals to 13 in this work.",
-          "RF is an ensemble learning technique. It constructs large number of decision trees during training and then predicts the majority class. We use 500 decision trees in the forest and \"entropy\" function to measure the quality of a split."
+          "We use different types of classifiers for QA type classification. We separate our methodology into two sections similar to BIBREF0 - one is training section and another is validation section shown in Figure FIGREF5. We use 10 fold cross validation where we have 3150 and 350 questions in our training set and validation set respectively. During training, after selecting the possible class labels, the system extracts the features of the questions and creates a model by passing through a classifier algorithm with the extracted features and class labels. During validation, the system extracts the features of the question and passes it into the model created during training and predicts the answer type.",
+          "Table II shows the accuracy and F1 score for different classifiers with and without eliminating stop words while extracting features. Figure FIGREF21 shows the average results of different classifiers in a bar chart with and without eliminating stop words from the questions. Overall, SGD has shown the best performance on our dataset as it introduces non-linearity and uses back-propagation for updating parameter weights using loss function calculated on training set into classification. K-NN has shown the weakest performance overall, as this algorithm has a bad reputation of not working well in high dimensional data BIBREF28. MLP and SVM have shown similar performance. MLP takes advantage of multiple hidden layers in order to take non-linearly separable samples in a linearly separable condition. SVM accomplishes this same feat by taking the samples to a higher dimensional hyperplane where the samples are linearly separable.",
+          "Gradient Boosting Classifier (GBC) and Random Forest (RF) both utilize a set of decision trees and achieve similar results (RF performs slightly without eliminating stop words). Naive Bayesian Classifier (NBC) shows performance on per with GBC and RF algorithms. The overall better performance of all the algorithms when provided with stop words show the importance of stop words in Bengali QA classification. Figure FIGREF22 shows the predictions of some particular questions by each of the classifiers. The input is a full question and the output is the class of the question."
         ],
-        "answer": "The ML-based approaches compared are: MLP (Multilayer Perceptron), SVM (Support Vector Machine), NBC (Naive Bayes Classifier), Stochastic gradient descent, Gradient Boosting Classifier, K-NN (K-Nearest Neighbors), and RF (Random Forest).",
+        "answer": "The ML-based approaches compared are:\n*   Stochastic Gradient Descent (SGD)\n*   K-Nearest Neighbors (K-NN)\n*   Multi-Layer Perceptron (MLP)\n*   Support Vector Machine (SVM)\n*   Gradient Boosting Classifier (GBC)\n*   Random Forest (RF)\n*   Naive Bayesian Classifier (NBC)",
         "groundedness": {
           "score": 1.0,
           "total_spans": 7,
           "matched_spans": 7,
           "matched_list": [
-            "MLP (Multilayer Perceptron)",
-            "SVM (Support Vector Machine)",
-            "NBC (Naive Bayes Classifier)",
-            "Stochastic gradient descent",
-            "Gradient Boosting Classifier",
-            "K-NN (K-Nearest Neighbors)",
-            "RF (Random Forest)"
+            "Stochastic Gradient Descent (SGD)",
+            "K-Nearest Neighbors (K-NN)",
+            "Multi-Layer Perceptron (MLP)",
+            "Support Vector Machine (SVM)",
+            "Gradient Boosting Classifier (GBC)",
+            "Random Forest (RF)",
+            "Naive Bayesian Classifier (NBC)"
           ],
           "unmatched_list": [],
           "context_spans": [
+            "SGD",
+            "K-NN",
             "MLP",
             "SVM",
-            "NBC",
-            "Stochastic gradient descent",
-            "Gradient Boosting Classifier",
-            "K-NN",
-            "RF"
+            "Gradient Boosting Classifier (GBC)",
+            "Random Forest (RF)",
+            "Naive Bayesian Classifier (NBC)",
+            "10 fold cross validation",
+            "3150 and 350 questions",
+            "Bengali QA classification",
+            "accuracy and F1 score"
           ],
-          "explanation": "All ML-based approaches listed in the answer are explicitly mentioned in the provided context passages.",
+          "explanation": "The answer correctly identifies and lists all seven machine learning classifiers mentioned and compared in the provided context passages.",
           "passes": true,
           "uncertain": false
         },

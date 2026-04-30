@@ -22,7 +22,7 @@
       "These particular samples consist of short utterances containing silence (with background noise) or filler words. Further investigation is required to understand whether these samples are noisy outliers or whether they are in fact important for training end-to-end speech recognition systems.",
       "We formally explained EGL from a variance reduction perspective and experimentally tested its performance on end-to-end speech recognition systems. Initial experiments show a notable gain over random selection, and that it outperforms confidence score methods used in the ASR community. We also show EGL measures sample informativeness in a very different way from confidence scores, giving rise to open research questions. All the experiments reported here query all samples in a single batch. It is also worth considering the effects of querying samples in a sequential manner. In the future, we will further validate the approach with sequential queries and seek to make the informativeness measure robust to outliers."
     ],
-    "nav_thinking": "The question asks for the calculation of variance from model outputs, which is theoretically grounded in the Fisher Information Matrix and variance reduction analysis described in the section dedicated to the theoretical derivation.",
+    "nav_thinking": "The question asks how variance is calculated from model outputs. Section 5 ('Variance in the Asymptote') explicitly mentions deriving EGL from statistical theory to minimize asymptotic variance and details the practical implementation using squared gradient norms and marginalization over probable labelings.",
     "groundedness": {
       "score": 0.0,
       "total_spans": 0,
@@ -127,7 +127,7 @@
   },
   {
     "question": "How much data samples do they start with before obtaining the initial model labels?",
-    "answer": "They start with 100K instances (190 hours) of transcribed speech data.",
+    "answer": "190 hours (100K instances) of transcribed speech data.",
     "ground_truth": "1,700-hour ( INLINEFORM2 1.1M instances) unlabeled dataset",
     "tier_used": "primary",
     "retrieved_chunks": [
@@ -135,15 +135,13 @@
       "The trained model is then tested on a 156-hour ( INLINEFORM3 100K instances) test set and we report CTC loss, Character Error Rate (CER) and Word Error Rate (WER). The confidence score methods BIBREF1 , BIBREF2 can be easily extended to our setup. Specifically, from the probabilities over the characters, we can compute an entropy per timestep and then average them. This method is denoted as entropy. We could also take the most likely prediction and calculate its CTC loss, normalized by number of timesteps. This method is denoted as pCTC (predicted CTC) in the following sections. We implement EGL by marginalizing over the most likely 100 labels, and compare it with: 1) a random selection baseline, 2) entropy, and 3) pCTC. Using the same base model, each method queries a variable percentage of the unlabeled dataset.",
       "The queries are then included into training set, and the model continues training until convergence. FIGREF9 reports the metrics (Exact values are reported in Table TABREF12 in the Appendix) on the test set as the query percentage varies. All the active learning methods outperform the random baseline. Moreover, EGL shows a steeper, more rapid reduction in error than all other approaches. Specifically, when querying 20% of the unlabeled dataset, EGL has 11.58% lower CER and 11.09% lower WER relative to random. The performance of EGL at querying 20% is on par with random at 40%, suggesting that using EGL can lead to an approximate 50% decrease in data labeling."
     ],
-    "nav_thinking": "The experimental setup, including the initial training data size used to bootstrap the model before active learning begins, is typically described in the 'Experiments' section.",
+    "nav_thinking": "The question asks for the initial amount of data used before active learning begins. Section 6 (Experiments) describes the experimental setup, including the training data and the unlabeled dataset, which is where the initial model training details are typically found.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 3,
-      "matched_spans": 3,
+      "total_spans": 1,
+      "matched_spans": 1,
       "matched_list": [
-        "100K instances",
-        "190 hours",
-        "transcribed speech data"
+        "190 hours (100K instances) of transcribed speech data"
       ],
       "unmatched_list": [],
       "context_spans": [
@@ -151,22 +149,29 @@
         "100K instances",
         "transcribed speech data",
         "base model",
-        "INLINEFORM0"
+        "1,700-hour",
+        "1.1M instances",
+        "unlabeled dataset",
+        "2048 instances",
+        "156-hour",
+        "CTC loss",
+        "Character Error Rate (CER)",
+        "Word Error Rate (WER)"
       ],
-      "explanation": "The answer accurately reflects the information provided in the context regarding the initial training data size.",
+      "explanation": "The answer is directly supported by the context which states that the base model is trained on 190 hours (100K instances) of transcribed speech data before selecting from the unlabeled dataset.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.2944,
+      "avg_sensitivity": 0.293,
       "most_influential_idx": 0,
-      "baseline_f1": 0.1053,
+      "baseline_f1": 0.125,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.8832,
-          "similarity": 0.1168,
+          "sensitivity": 0.879,
+          "similarity": 0.121,
           "answer_without": "Not found in context.",
           "chunk_preview": "We empirically validate EGL on speech recognition tasks. In our experiments, the RNN takes in spectr..."
         },
@@ -174,19 +179,19 @@
           "chunk_idx": 1,
           "sensitivity": 0.0,
           "similarity": 1.0,
-          "answer_without": "They start with 100K instances (190 hours) of transcribed speech data.",
+          "answer_without": "190 hours (100K instances) of transcribed speech data.",
           "chunk_preview": "The trained model is then tested on a 156-hour ( INLINEFORM3 100K instances) test set and we report ..."
         },
         {
           "chunk_idx": 2,
           "sensitivity": 0.0,
           "similarity": 1.0,
-          "answer_without": "They start with 100K instances (190 hours) of transcribed speech data.",
+          "answer_without": "190 hours (100K instances) of transcribed speech data.",
           "chunk_preview": "The queries are then included into training set, and the model continues training until convergence...."
         }
       ]
     },
-    "f1": 0.1053,
+    "f1": 0.125,
     "exact_match": 0.0,
     "gemini_calls": 5,
     "trial_history": [
@@ -197,15 +202,13 @@
           "The trained model is then tested on a 156-hour ( INLINEFORM3 100K instances) test set and we report CTC loss, Character Error Rate (CER) and Word Error Rate (WER). The confidence score methods BIBREF1 , BIBREF2 can be easily extended to our setup. Specifically, from the probabilities over the characters, we can compute an entropy per timestep and then average them. This method is denoted as entropy. We could also take the most likely prediction and calculate its CTC loss, normalized by number of timesteps. This method is denoted as pCTC (predicted CTC) in the following sections. We implement EGL by marginalizing over the most likely 100 labels, and compare it with: 1) a random selection baseline, 2) entropy, and 3) pCTC. Using the same base model, each method queries a variable percentage of the unlabeled dataset.",
           "The queries are then included into training set, and the model continues training until convergence. FIGREF9 reports the metrics (Exact values are reported in Table TABREF12 in the Appendix) on the test set as the query percentage varies. All the active learning methods outperform the random baseline. Moreover, EGL shows a steeper, more rapid reduction in error than all other approaches. Specifically, when querying 20% of the unlabeled dataset, EGL has 11.58% lower CER and 11.09% lower WER relative to random. The performance of EGL at querying 20% is on par with random at 40%, suggesting that using EGL can lead to an approximate 50% decrease in data labeling."
         ],
-        "answer": "They start with 100K instances (190 hours) of transcribed speech data.",
+        "answer": "190 hours (100K instances) of transcribed speech data.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 3,
-          "matched_spans": 3,
+          "total_spans": 1,
+          "matched_spans": 1,
           "matched_list": [
-            "100K instances",
-            "190 hours",
-            "transcribed speech data"
+            "190 hours (100K instances) of transcribed speech data"
           ],
           "unmatched_list": [],
           "context_spans": [
@@ -213,9 +216,16 @@
             "100K instances",
             "transcribed speech data",
             "base model",
-            "INLINEFORM0"
+            "1,700-hour",
+            "1.1M instances",
+            "unlabeled dataset",
+            "2048 instances",
+            "156-hour",
+            "CTC loss",
+            "Character Error Rate (CER)",
+            "Word Error Rate (WER)"
           ],
-          "explanation": "The answer accurately reflects the information provided in the context regarding the initial training data size.",
+          "explanation": "The answer is directly supported by the context which states that the base model is trained on 190 hours (100K instances) of transcribed speech data before selecting from the unlabeled dataset.",
           "passes": true,
           "uncertain": false
         },
@@ -225,95 +235,118 @@
   },
   {
     "question": "Which model do they use for end-to-end speech recognition?",
-    "answer": "The base model used is INLINEFORM0, which consists of two 2D-convolutional layers, seven bi-directional recurrent layers, and a fully-connected layer with softmax activation.",
+    "answer": "The model is a Recurrent Neural Network (RNN) consisting of two 2D-convolutional layers, seven bi-directional recurrent layers, and a fully-connected layer with softmax activation, trained using CTC loss.",
     "ground_truth": "RNN",
     "tier_used": "primary",
     "retrieved_chunks": [
+      "Denote INLINEFORM0 as an utterance and INLINEFORM1 the corresponding label (transcription). A speech recognition system models the conditional distribution INLINEFORM2 , where INLINEFORM3 are the parameters in the model, and INLINEFORM4 is typically implemented by a Recurrent Neural Network (RNN). A training set is a collection of INLINEFORM5 pairs, denoted as INLINEFORM6 . The parameters of the model are estimated by minimizing the negative log-likelihood on the training set: DISPLAYFORM0 Active learning seeks to augment the training set with a new set of utterances and labels INLINEFORM0 in order to achieve good generalization on a held-out test dataset. In many applications, there is an unlabeled pool INLINEFORM1 which is costly to label in its entirety. INLINEFORM2 is queried for the \u201cmost informative\u201d instance(s) INLINEFORM3 , for which the label(s) INLINEFORM4 are then obtained. We discuss several such query strategies below.",
       "We empirically validate EGL on speech recognition tasks. In our experiments, the RNN takes in spectrograms of utterances, passing them through two 2D-convolutional layers, followed by seven bi-directional recurrent layers and a fully-connected layer with softmax activation. All recurrent layers are batch normalized. At each timestep, the softmax activations give a probability distribution over the characters. CTC loss BIBREF8 is then computed from the timestep-wise probabilities. A base model, INLINEFORM0 , is trained on 190 hours ( INLINEFORM1 100K instances) of transcribed speech data. Then, it selects a subset of a 1,700-hour ( INLINEFORM2 1.1M instances) unlabeled dataset. We query labels for the selected subset and incorporate them into training. Learning rates are tuned on a small validation set of 2048 instances.",
       "The trained model is then tested on a 156-hour ( INLINEFORM3 100K instances) test set and we report CTC loss, Character Error Rate (CER) and Word Error Rate (WER). The confidence score methods BIBREF1 , BIBREF2 can be easily extended to our setup. Specifically, from the probabilities over the characters, we can compute an entropy per timestep and then average them. This method is denoted as entropy. We could also take the most likely prediction and calculate its CTC loss, normalized by number of timesteps. This method is denoted as pCTC (predicted CTC) in the following sections. We implement EGL by marginalizing over the most likely 100 labels, and compare it with: 1) a random selection baseline, 2) entropy, and 3) pCTC. Using the same base model, each method queries a variable percentage of the unlabeled dataset.",
       "The queries are then included into training set, and the model continues training until convergence. FIGREF9 reports the metrics (Exact values are reported in Table TABREF12 in the Appendix) on the test set as the query percentage varies. All the active learning methods outperform the random baseline. Moreover, EGL shows a steeper, more rapid reduction in error than all other approaches. Specifically, when querying 20% of the unlabeled dataset, EGL has 11.58% lower CER and 11.09% lower WER relative to random. The performance of EGL at querying 20% is on par with random at 40%, suggesting that using EGL can lead to an approximate 50% decrease in data labeling."
     ],
-    "nav_thinking": "Section 6 explicitly details the experimental setup, including the specific RNN architecture used for the end-to-end speech recognition task. Section 2 provides the initial problem formulation, which also mentions the use of RNNs.",
+    "nav_thinking": "Section 6 (Experiments) provides the most detailed description of the model architecture, including specific layers and loss functions, while Section 2 introduces the general RNN framework used.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 4,
-      "matched_spans": 4,
+      "total_spans": 5,
+      "matched_spans": 5,
       "matched_list": [
-        "base model used is INLINEFORM0",
-        "consists of two 2D-convolutional layers",
+        "Recurrent Neural Network (RNN)",
+        "two 2D-convolutional layers",
         "seven bi-directional recurrent layers",
-        "fully-connected layer with softmax activation"
+        "fully-connected layer with softmax activation",
+        "trained using CTC loss"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "base model, INLINEFORM0",
+        "Recurrent Neural Network (RNN)",
         "two 2D-convolutional layers",
         "seven bi-directional recurrent layers",
-        "fully-connected layer with softmax activation"
+        "fully-connected layer with softmax activation",
+        "CTC loss",
+        "spectrograms of utterances",
+        "batch normalized",
+        "190 hours",
+        "1,700-hour",
+        "EGL"
       ],
-      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "explanation": "The answer is fully supported by the context, which describes the RNN architecture and the use of CTC loss for speech recognition.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.5209,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.0,
+      "avg_sensitivity": 0.1158,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.069,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.9196,
-          "similarity": 0.0804,
-          "answer_without": "Not found in context.",
-          "chunk_preview": "We empirically validate EGL on speech recognition tasks. In our experiments, the RNN takes in spectr..."
+          "sensitivity": 0.0378,
+          "similarity": 0.9622,
+          "answer_without": "The model used is an RNN consisting of two 2D-convolutional layers, seven bi-directional recurrent layers, and a fully-connected layer with softmax activation, trained using CTC loss.",
+          "chunk_preview": "Denote INLINEFORM0 as an utterance and INLINEFORM1 the corresponding label (transcription). A speech..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.3216,
-          "similarity": 0.6784,
-          "answer_without": "The base model used is INLINEFORM0.",
-          "chunk_preview": "The trained model is then tested on a 156-hour ( INLINEFORM3 100K instances) test set and we report ..."
+          "sensitivity": 0.3603,
+          "similarity": 0.6397,
+          "answer_without": "A Recurrent Neural Network (RNN).",
+          "chunk_preview": "We empirically validate EGL on speech recognition tasks. In our experiments, the RNN takes in spectr..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.3216,
-          "similarity": 0.6784,
-          "answer_without": "The base model used is INLINEFORM0.",
+          "sensitivity": 0.0325,
+          "similarity": 0.9675,
+          "answer_without": "The model used is a **Recurrent Neural Network (RNN)** consisting of two 2D-convolutional layers, seven bi-directional recurrent layers, and a fully-connected layer with softmax activation, trained using **CTC loss**.",
+          "chunk_preview": "The trained model is then tested on a 156-hour ( INLINEFORM3 100K instances) test set and we report ..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0325,
+          "similarity": 0.9675,
+          "answer_without": "The model used is a **Recurrent Neural Network (RNN)** consisting of two 2D-convolutional layers, seven bi-directional recurrent layers, and a fully-connected layer with softmax activation, trained using **CTC loss**.",
           "chunk_preview": "The queries are then included into training set, and the model continues training until convergence...."
         }
       ]
     },
-    "f1": 0.0,
+    "f1": 0.069,
     "exact_match": 0.0,
-    "gemini_calls": 5,
+    "gemini_calls": 6,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
+          "Denote INLINEFORM0 as an utterance and INLINEFORM1 the corresponding label (transcription). A speech recognition system models the conditional distribution INLINEFORM2 , where INLINEFORM3 are the parameters in the model, and INLINEFORM4 is typically implemented by a Recurrent Neural Network (RNN). A training set is a collection of INLINEFORM5 pairs, denoted as INLINEFORM6 . The parameters of the model are estimated by minimizing the negative log-likelihood on the training set: DISPLAYFORM0 Active learning seeks to augment the training set with a new set of utterances and labels INLINEFORM0 in order to achieve good generalization on a held-out test dataset. In many applications, there is an unlabeled pool INLINEFORM1 which is costly to label in its entirety. INLINEFORM2 is queried for the \u201cmost informative\u201d instance(s) INLINEFORM3 , for which the label(s) INLINEFORM4 are then obtained. We discuss several such query strategies below.",
           "We empirically validate EGL on speech recognition tasks. In our experiments, the RNN takes in spectrograms of utterances, passing them through two 2D-convolutional layers, followed by seven bi-directional recurrent layers and a fully-connected layer with softmax activation. All recurrent layers are batch normalized. At each timestep, the softmax activations give a probability distribution over the characters. CTC loss BIBREF8 is then computed from the timestep-wise probabilities. A base model, INLINEFORM0 , is trained on 190 hours ( INLINEFORM1 100K instances) of transcribed speech data. Then, it selects a subset of a 1,700-hour ( INLINEFORM2 1.1M instances) unlabeled dataset. We query labels for the selected subset and incorporate them into training. Learning rates are tuned on a small validation set of 2048 instances.",
           "The trained model is then tested on a 156-hour ( INLINEFORM3 100K instances) test set and we report CTC loss, Character Error Rate (CER) and Word Error Rate (WER). The confidence score methods BIBREF1 , BIBREF2 can be easily extended to our setup. Specifically, from the probabilities over the characters, we can compute an entropy per timestep and then average them. This method is denoted as entropy. We could also take the most likely prediction and calculate its CTC loss, normalized by number of timesteps. This method is denoted as pCTC (predicted CTC) in the following sections. We implement EGL by marginalizing over the most likely 100 labels, and compare it with: 1) a random selection baseline, 2) entropy, and 3) pCTC. Using the same base model, each method queries a variable percentage of the unlabeled dataset.",
           "The queries are then included into training set, and the model continues training until convergence. FIGREF9 reports the metrics (Exact values are reported in Table TABREF12 in the Appendix) on the test set as the query percentage varies. All the active learning methods outperform the random baseline. Moreover, EGL shows a steeper, more rapid reduction in error than all other approaches. Specifically, when querying 20% of the unlabeled dataset, EGL has 11.58% lower CER and 11.09% lower WER relative to random. The performance of EGL at querying 20% is on par with random at 40%, suggesting that using EGL can lead to an approximate 50% decrease in data labeling."
         ],
-        "answer": "The base model used is INLINEFORM0, which consists of two 2D-convolutional layers, seven bi-directional recurrent layers, and a fully-connected layer with softmax activation.",
+        "answer": "The model is a Recurrent Neural Network (RNN) consisting of two 2D-convolutional layers, seven bi-directional recurrent layers, and a fully-connected layer with softmax activation, trained using CTC loss.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 4,
-          "matched_spans": 4,
+          "total_spans": 5,
+          "matched_spans": 5,
           "matched_list": [
-            "base model used is INLINEFORM0",
-            "consists of two 2D-convolutional layers",
+            "Recurrent Neural Network (RNN)",
+            "two 2D-convolutional layers",
             "seven bi-directional recurrent layers",
-            "fully-connected layer with softmax activation"
+            "fully-connected layer with softmax activation",
+            "trained using CTC loss"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "base model, INLINEFORM0",
+            "Recurrent Neural Network (RNN)",
             "two 2D-convolutional layers",
             "seven bi-directional recurrent layers",
-            "fully-connected layer with softmax activation"
+            "fully-connected layer with softmax activation",
+            "CTC loss",
+            "spectrograms of utterances",
+            "batch normalized",
+            "190 hours",
+            "1,700-hour",
+            "EGL"
           ],
-          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "explanation": "The answer is fully supported by the context, which describes the RNN architecture and the use of CTC loss for speech recognition.",
           "passes": true,
           "uncertain": false
         },

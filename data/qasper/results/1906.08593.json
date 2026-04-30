@@ -1,78 +1,94 @@
 [
   {
     "question": "Which neural architecture do they use as a base for their attention conflict mechanisms?",
-    "answer": "Two stacked GRU layers.",
+    "answer": "The model uses **two stacked GRU layers** for the encoder and **stacked fully-connected layers** for the classifier. The interaction mechanism itself is described as being similar to a **2-head attention model**.",
     "ground_truth": "GRU-based encoder, interaction block, and classifier consisting of stacked fully-connected layers.",
     "tier_used": "primary",
     "retrieved_chunks": [
+      "Multi-head attention, as introduced in BIBREF3 , computes multiple identical attention mechanism parallelly on multiple linear projections of same inputs. The parameters of each attention and projections are different in each head. Finally, they concatenate all the attentions which is similar to how we concatenate conflict and attention. However, they use dot-product to compute each of the attention. Our combined model that contains both attention and conflict can be thought of as a 2-head attention model but both heads are different. Our conflict head explicitly captures difference between the inputs.",
       "We create two models both of which constitutes of three main parts: encoder, interaction and classifier and take two sequences as input. Except interaction, all the other parts are exactly identical between the two models. The encoder is shared among the sequences simply uses two stacked GRU layers. The interaction part consists of only attention for one model while for the another one it consists of attention and conflict combined as shown in (eqn.11) . The classifier part is simply stacked fully-connected layers. Figure 3 shows a block diagram of how our model looks like."
     ],
-    "nav_thinking": "Section 9 explicitly describes the model architecture, including the encoder, which is the base component used for the interaction layer where the attention and conflict mechanisms are applied.",
+    "nav_thinking": "Section 9 describes the experimental architecture, including the shared encoder (GRU layers) and the interaction layer where the attention and conflict mechanisms are applied. Section 7 discusses the relationship to Multi-Head attention and Transformers, which provides architectural context.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 1,
-      "matched_spans": 1,
+      "total_spans": 3,
+      "matched_spans": 3,
       "matched_list": [
-        "Two stacked GRU layers"
+        "two stacked GRU layers for the encoder",
+        "stacked fully-connected layers for the classifier",
+        "interaction mechanism is similar to a 2-head attention model"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "two stacked GRU layers",
+        "Multi-head attention",
+        "2-head attention model",
+        "conflict head",
         "encoder",
         "interaction",
         "classifier",
-        "attention",
-        "conflict",
-        "fully-connected layers"
+        "two stacked GRU layers",
+        "stacked fully-connected layers",
+        "attention and conflict combined"
       ],
-      "explanation": "The context explicitly states that the encoder, which serves as the base for the model, uses two stacked GRU layers.",
+      "explanation": "The answer is fully supported by the context, which explicitly mentions the GRU layers, fully-connected layers, and the comparison to a 2-head attention model.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 1.0,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.3529,
+      "avg_sensitivity": 0.4738,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.4615,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 1.0,
-          "similarity": 0.0,
-          "answer_without": "",
-          "chunk_preview": "We create two models both of which constitutes of three main parts: encoder, interaction and classif...",
-          "note": "single chunk \u2014 sensitivity trivially 1.0"
+          "sensitivity": 0.4227,
+          "similarity": 0.5773,
+          "answer_without": "Two stacked GRU layers.",
+          "chunk_preview": "Multi-head attention, as introduced in BIBREF3 , computes multiple identical attention mechanism par..."
+        },
+        {
+          "chunk_idx": 1,
+          "sensitivity": 0.525,
+          "similarity": 0.475,
+          "answer_without": "Multi-head attention (specifically as introduced in BIBREF3).",
+          "chunk_preview": "We create two models both of which constitutes of three main parts: encoder, interaction and classif..."
         }
       ]
     },
-    "f1": 0.3529,
+    "f1": 0.4615,
     "exact_match": 0.0,
-    "gemini_calls": 3,
+    "gemini_calls": 4,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
+          "Multi-head attention, as introduced in BIBREF3 , computes multiple identical attention mechanism parallelly on multiple linear projections of same inputs. The parameters of each attention and projections are different in each head. Finally, they concatenate all the attentions which is similar to how we concatenate conflict and attention. However, they use dot-product to compute each of the attention. Our combined model that contains both attention and conflict can be thought of as a 2-head attention model but both heads are different. Our conflict head explicitly captures difference between the inputs.",
           "We create two models both of which constitutes of three main parts: encoder, interaction and classifier and take two sequences as input. Except interaction, all the other parts are exactly identical between the two models. The encoder is shared among the sequences simply uses two stacked GRU layers. The interaction part consists of only attention for one model while for the another one it consists of attention and conflict combined as shown in (eqn.11) . The classifier part is simply stacked fully-connected layers. Figure 3 shows a block diagram of how our model looks like."
         ],
-        "answer": "Two stacked GRU layers.",
+        "answer": "The model uses **two stacked GRU layers** for the encoder and **stacked fully-connected layers** for the classifier. The interaction mechanism itself is described as being similar to a **2-head attention model**.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 1,
-          "matched_spans": 1,
+          "total_spans": 3,
+          "matched_spans": 3,
           "matched_list": [
-            "Two stacked GRU layers"
+            "two stacked GRU layers for the encoder",
+            "stacked fully-connected layers for the classifier",
+            "interaction mechanism is similar to a 2-head attention model"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "two stacked GRU layers",
+            "Multi-head attention",
+            "2-head attention model",
+            "conflict head",
             "encoder",
             "interaction",
             "classifier",
-            "attention",
-            "conflict",
-            "fully-connected layers"
+            "two stacked GRU layers",
+            "stacked fully-connected layers",
+            "attention and conflict combined"
           ],
-          "explanation": "The context explicitly states that the encoder, which serves as the base for the model, uses two stacked GRU layers.",
+          "explanation": "The answer is fully supported by the context, which explicitly mentions the GRU layers, fully-connected layers, and the comparison to a 2-head attention model.",
           "passes": true,
           "uncertain": false
         },
@@ -82,13 +98,13 @@
   },
   {
     "question": "On which tasks do they test their conflict method?",
-    "answer": "They test their conflict method on Task 1 and Task 2.",
+    "answer": "Task 1 and Task 2.",
     "ground_truth": "Task 1: Quora Duplicate Question Pair Detection Task 2: Ranking questions",
     "tier_used": "fallback",
     "retrieved_chunks": [
       "For both tasks, we compute classification accuracy using three model variants and report the results in Table 1 and Table 2. We observe that model with both attention and conflict combined gives the best results. We also show the training loss curve for both the models having attention and attention combined with conflict respectively. Figure 4 and 5 shows these curves for Task 1 and Task 2 respectively. The curves are smoothed using moving average having an window size of 8. We notice that the conflict model has much steeper slope and converges to a much better minima in both the tasks. It can also be noticed that in the training procedure for the model which has both attention and conflict, the updates are much smoother."
     ],
-    "nav_thinking": "The paper explicitly lists the tasks used for evaluation in sections titled 'Task 1' and 'Task 2'.",
+    "nav_thinking": "The question asks for the specific tasks used to test the conflict method. Sections 10 and 11 are explicitly titled 'Task 1' and 'Task 2', describing the Quora and Bing datasets respectively.",
     "groundedness": {
       "score": 1.0,
       "total_spans": 2,
@@ -101,19 +117,25 @@
       "context_spans": [
         "Task 1",
         "Task 2",
-        "conflict method",
+        "classification accuracy",
+        "attention",
+        "conflict",
+        "Table 1",
+        "Table 2",
         "training loss curve",
         "Figure 4",
-        "Figure 5"
+        "Figure 5",
+        "moving average",
+        "window size of 8"
       ],
-      "explanation": "The context explicitly mentions Task 1 and Task 2 in relation to the conflict model's training curves and performance, confirming the answer is fully grounded.",
+      "explanation": "The answer correctly identifies Task 1 and Task 2 as the tasks mentioned in the context where the conflict method was tested.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
       "avg_sensitivity": 1.0,
       "most_influential_idx": 0,
-      "baseline_f1": 0.3,
+      "baseline_f1": 0.4286,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
@@ -126,7 +148,7 @@
         }
       ]
     },
-    "f1": 0.3,
+    "f1": 0.4286,
     "exact_match": 0.0,
     "gemini_calls": 4,
     "trial_history": [
@@ -157,7 +179,7 @@
         "chunks": [
           "For both tasks, we compute classification accuracy using three model variants and report the results in Table 1 and Table 2. We observe that model with both attention and conflict combined gives the best results. We also show the training loss curve for both the models having attention and attention combined with conflict respectively. Figure 4 and 5 shows these curves for Task 1 and Task 2 respectively. The curves are smoothed using moving average having an window size of 8. We notice that the conflict model has much steeper slope and converges to a much better minima in both the tasks. It can also be noticed that in the training procedure for the model which has both attention and conflict, the updates are much smoother."
         ],
-        "answer": "They test their conflict method on Task 1 and Task 2.",
+        "answer": "Task 1 and Task 2.",
         "groundedness": {
           "score": 1.0,
           "total_spans": 2,
@@ -170,12 +192,18 @@
           "context_spans": [
             "Task 1",
             "Task 2",
-            "conflict method",
+            "classification accuracy",
+            "attention",
+            "conflict",
+            "Table 1",
+            "Table 2",
             "training loss curve",
             "Figure 4",
-            "Figure 5"
+            "Figure 5",
+            "moving average",
+            "window size of 8"
           ],
-          "explanation": "The context explicitly mentions Task 1 and Task 2 in relation to the conflict model's training curves and performance, confirming the answer is fully grounded.",
+          "explanation": "The answer correctly identifies Task 1 and Task 2 as the tasks mentioned in the context where the conflict method was tested.",
           "passes": true,
           "uncertain": false
         },

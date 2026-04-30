@@ -44,7 +44,7 @@
       "Various beam sizes and length normalization penalties were applied for the table-to-text system, which are listed in the main paper. For the information extraction system, we found a beam size of 8 and no length penalty to produce the highest F-score on the dev set.",
       "Table TABREF55 shows some sample references and the corresponding predictions from the best performing model, PG-Net for WikiBio."
     ],
-    "nav_thinking": "The PARENT metric is defined in section 3, which describes its core mechanism, including how it evaluates n-grams. Section 8 provides further details on the variants of PARENT, which may specify the n-gram lengths used.",
+    "nav_thinking": "The question asks about the length of n-grams used in the PARENT metric. Section 3 (PARENT) describes the metric's design and calculation, while Section 2 (Table-to-Text Generation) defines the n-gram collections and notation used throughout the paper.",
     "groundedness": {
       "score": 0.0,
       "total_spans": 0,
@@ -74,6 +74,8 @@
       {
         "tier": "primary",
         "chunks": [
+          "We briefly review the task of generating natural language descriptions of semi-structured data, which we refer to as tables henceforth BIBREF11 , BIBREF12 . Tables can be expressed as set of records INLINEFORM0 , where each record is a tuple (entity, attribute, value). When all the records are about the same entity, we can truncate the records to (attribute, value) pairs. For example, for the table in Figure FIGREF2 , the records are {(Birth Name, Michael Dahlquist), (Born, December 22 1965), ...}. The task is to generate a text INLINEFORM1 which summarizes the records in a fluent and grammatical manner. For training and evaluation we further assume that we have a reference description INLINEFORM2 available for each table.",
+          "We let INLINEFORM3 denote an evaluation set of tables, references and texts generated from a model INLINEFORM4 , and INLINEFORM5 , INLINEFORM6 denote the collection of n-grams of order INLINEFORM7 in INLINEFORM8 and INLINEFORM9 , respectively. We use INLINEFORM10 to denote the count of n-gram INLINEFORM11 in INLINEFORM12 , and INLINEFORM13 to denote the minimum of its counts in INLINEFORM14 and INLINEFORM15 . Our goal is to assign a score to the model, which correlates highly with human judgments of the quality of that model.",
           "PARENT evaluates each instance INLINEFORM0 separately, by computing the precision and recall of INLINEFORM1 against both INLINEFORM2 and INLINEFORM3 ."
         ],
         "answer": "Not found in context.",
@@ -169,59 +171,61 @@
   },
   {
     "question": "How many people participated in their evaluation study of table-to-text models?",
-    "answer": "In total, around 500 different workers were involved in the annotation.",
+    "answer": "Around 500 different workers.",
     "ground_truth": "about 500",
     "tier_used": "primary",
     "retrieved_chunks": [
       "We collected human judgments on the quality of the 16 models trained for WikiBio, plus the reference texts. Workers on a crowd-sourcing platform, proficient in English, were shown a table with pairs of generated texts, or a generated text and the reference, and asked to select the one they prefer. Figure FIGREF34 shows the instructions they were given. Paired comparisons have been shown to be superior to rating scales for comparing generated texts BIBREF24 . However, for measuring correlation the comparisons need to be aggregated into real-valued scores, INLINEFORM0 , for each of the INLINEFORM1 models. For this, we use Thurstone's method BIBREF22 , which assigns a score to each model based on how many times it was preferred over an alternative. The data collection was performed separately for models in the WikiBio-Systems and WikiBio-Hyperparams categories.",
       "1100 tables were sampled from the development set, and for each table we got 8 different sentence pairs annotated across the two categories, resulting in a total of 8800 pairwise comparisons. Each pair was judged by one worker only which means there may be noise at the instance-level, but the aggregated system-level scores had low variance (cf. Table TABREF32 ). In total around 500 different workers were involved in the annotation. References were also included in the evaluation, and they received a lower score than PG-Net, highlighting the divergence in WikiBio."
     ],
-    "nav_thinking": "The human evaluation process, including details about crowd-sourced workers and the methodology used for evaluation, is specifically described in the 'Human Evaluation' section. The 'Experiments & Results' section is a logical fallback as it discusses the methodology for validating metrics against human judgments.",
+    "nav_thinking": "The question asks for the number of participants in the evaluation study. Section 7 (Human Evaluation) explicitly mentions collecting human judgments via crowd-sourcing and details the number of comparisons, making it the most likely place for participant counts.",
     "groundedness": {
       "score": 1.0,
       "total_spans": 1,
       "matched_spans": 1,
       "matched_list": [
-        "500 different workers"
+        "Around 500 different workers"
       ],
       "unmatched_list": [],
       "context_spans": [
         "16 models",
         "WikiBio",
+        "crowd-sourcing platform",
+        "Thurstone's method",
+        "WikiBio-Systems",
+        "WikiBio-Hyperparams",
         "1100 tables",
-        "8 different sentence pairs",
         "8800 pairwise comparisons",
         "500 different workers",
-        "WikiBio-Systems",
-        "WikiBio-Hyperparams"
+        "PG-Net"
       ],
-      "explanation": "The generated answer accurately reflects the information provided in the context regarding the number of workers involved in the annotation.",
+      "explanation": "The answer is directly supported by the context which explicitly states that around 500 different workers were involved in the annotation.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.6062,
+      "avg_sensitivity": 0.4915,
       "most_influential_idx": 1,
-      "baseline_f1": 0.1667,
+      "baseline_f1": 0.3333,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.3074,
-          "similarity": 0.6926,
-          "answer_without": "Around 500 different workers.",
+          "sensitivity": 0.0403,
+          "similarity": 0.9597,
+          "answer_without": "Around 500 workers.",
           "chunk_preview": "We collected human judgments on the quality of the 16 models trained for WikiBio, plus the reference..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.9051,
-          "similarity": 0.0949,
+          "sensitivity": 0.9428,
+          "similarity": 0.0572,
           "answer_without": "Not found in context.",
           "chunk_preview": "1100 tables were sampled from the development set, and for each table we got 8 different sentence pa..."
         }
       ]
     },
-    "f1": 0.1667,
+    "f1": 0.3333,
     "exact_match": 0.0,
     "gemini_calls": 4,
     "trial_history": [
@@ -231,26 +235,28 @@
           "We collected human judgments on the quality of the 16 models trained for WikiBio, plus the reference texts. Workers on a crowd-sourcing platform, proficient in English, were shown a table with pairs of generated texts, or a generated text and the reference, and asked to select the one they prefer. Figure FIGREF34 shows the instructions they were given. Paired comparisons have been shown to be superior to rating scales for comparing generated texts BIBREF24 . However, for measuring correlation the comparisons need to be aggregated into real-valued scores, INLINEFORM0 , for each of the INLINEFORM1 models. For this, we use Thurstone's method BIBREF22 , which assigns a score to each model based on how many times it was preferred over an alternative. The data collection was performed separately for models in the WikiBio-Systems and WikiBio-Hyperparams categories.",
           "1100 tables were sampled from the development set, and for each table we got 8 different sentence pairs annotated across the two categories, resulting in a total of 8800 pairwise comparisons. Each pair was judged by one worker only which means there may be noise at the instance-level, but the aggregated system-level scores had low variance (cf. Table TABREF32 ). In total around 500 different workers were involved in the annotation. References were also included in the evaluation, and they received a lower score than PG-Net, highlighting the divergence in WikiBio."
         ],
-        "answer": "In total, around 500 different workers were involved in the annotation.",
+        "answer": "Around 500 different workers.",
         "groundedness": {
           "score": 1.0,
           "total_spans": 1,
           "matched_spans": 1,
           "matched_list": [
-            "500 different workers"
+            "Around 500 different workers"
           ],
           "unmatched_list": [],
           "context_spans": [
             "16 models",
             "WikiBio",
+            "crowd-sourcing platform",
+            "Thurstone's method",
+            "WikiBio-Systems",
+            "WikiBio-Hyperparams",
             "1100 tables",
-            "8 different sentence pairs",
             "8800 pairwise comparisons",
             "500 different workers",
-            "WikiBio-Systems",
-            "WikiBio-Hyperparams"
+            "PG-Net"
           ],
-          "explanation": "The generated answer accurately reflects the information provided in the context regarding the number of workers involved in the annotation.",
+          "explanation": "The answer is directly supported by the context which explicitly states that around 500 different workers were involved in the annotation.",
           "passes": true,
           "uncertain": false
         },
@@ -303,7 +309,7 @@
       "Various beam sizes and length normalization penalties were applied for the table-to-text system, which are listed in the main paper. For the information extraction system, we found a beam size of 8 and no length penalty to produce the highest F-score on the dev set.",
       "Table TABREF55 shows some sample references and the corresponding predictions from the best performing model, PG-Net for WikiBio."
     ],
-    "nav_thinking": "The question asks for a quantitative comparison of correlation scores between PARENT and other metrics, which would be presented in the results and statistical validation sections.",
+    "nav_thinking": "The question asks for a quantitative comparison of PARENT's correlation with human judgments against other metrics. Section 9 (Correlation Comparison) specifically discusses these results and identifies PARENT as significantly outperforming standard metrics like BLEU and ROUGE.",
     "groundedness": {
       "score": 0.0,
       "total_spans": 0,
@@ -333,7 +339,6 @@
       {
         "tier": "primary",
         "chunks": [
-          "In this section we compare several automatic evaluation metrics by checking their correlation with the scores assigned by humans to table-to-text models. Specifically, given INLINEFORM0 models INLINEFORM1 , and their outputs on an evaluation set, we show these generated texts to humans to judge their quality, and obtain aggregated human evaluation scores for all the models, INLINEFORM2 (\u00a7 SECREF33 ). Next, to evaluate an automatic metric, we compute the scores it assigns to each model, INLINEFORM3 , and check the Pearson correlation between INLINEFORM4 and INLINEFORM5 BIBREF21 .",
           "We use bootstrap sampling (500 iterations) over the 1100 tables for which we collected human annotations to get an idea of how the correlation of each metric varies with the underlying data. In each iteration, we sample with replacement, tables along with their references and all the generated texts for that table. Then we compute aggregated human evaluation and metric scores for each of the models and compute the correlation between the two. We report the average correlation across all bootstrap samples for each metric in Table TABREF37 . The distribution of correlations for the best performing metrics are shown in Figure FIGREF38 . Table TABREF37 also indicates whether PARENT is significantly better than a baseline metric. BIBREF21 suggest using the William's test for this purpose, but since we are computing correlations between only 4/13 systems at a time, this test has very weak power in our case.",
           "Hence, we use the bootstrap samples to obtain a INLINEFORM0 confidence interval of the difference in correlation between PARENT and any other metric and check whether this is above 0 BIBREF27 . Correlations are higher for the systems category than the hyperparams category. The latter is a more difficult setting since very similar models are compared, and hence the variance of the correlations is also high. Commonly used metrics which only rely on the reference (BLEU, ROUGE, METEOR, CIDEr) have only weak correlations with human judgments. In the hyperparams category, these are often negative, implying that tuning models based on these may lead to selecting worse models. BLEU performs the best among these, and adding n-grams from the table as references improves this further (BLEU-T). Among the extractive evaluation metrics, CS, which also only relies on the reference, has poor correlation in the hyperparams category.",
           "RG-F, and both variants of the PARENT metric achieve the highest correlation for both settings. There is no significant difference among these for the hyperparams category, but for systems, PARENT-W is significantly better than the other two. While RG-F needs a full information extraction pipeline in its implementation, PARENT-C only relies on co-occurrence counts, and PARENT-W can be used out-of-the-box for any dataset. To our knowledge, this is the first rigorous evaluation of using information extraction for generation evaluation. On this dataset, the word-overlap model showed higher correlation than the co-occurrence model for entailment. In \u00a7 SECREF47 we will show that for the WebNLG dataset, where more paraphrasing is involved between the table and text, the opposite is true.",
@@ -356,7 +361,7 @@
       {
         "tier": "fallback",
         "chunks": [
-          "We study the automatic evaluation of table-to-text systems when the references diverge from the table. We propose a new metric, PARENT, which shows the highest correlation with humans across a range of settings with divergent references in WikiBio. We also perform the first empirical evaluation of information extraction based metrics BIBREF1 , and find RG-F to be effective. Lastly, we show that PARENT is comparable to the best existing metrics when references are elicited by humans on the WebNLG data."
+          "In this section we compare several automatic evaluation metrics by checking their correlation with the scores assigned by humans to table-to-text models. Specifically, given INLINEFORM0 models INLINEFORM1 , and their outputs on an evaluation set, we show these generated texts to humans to judge their quality, and obtain aggregated human evaluation scores for all the models, INLINEFORM2 (\u00a7 SECREF33 ). Next, to evaluate an automatic metric, we compute the scores it assigns to each model, INLINEFORM3 , and check the Pearson correlation between INLINEFORM4 and INLINEFORM5 BIBREF21 ."
         ],
         "answer": "Not found in context.",
         "groundedness": {

@@ -1,95 +1,109 @@
 [
   {
     "question": "How do they deal with unknown distribution senses?",
-    "answer": "They deal with unknown distribution of senses by modifying the Bayesian model to omit the factor independent from observed features (the prior probability), so that when no context features are observed, every word sense is considered equally probable.",
+    "answer": "They modify the na\u00efve Bayesian classifier by omitting the factor representing a priori probabilities (INLINEFORM2), ensuring that every word sense is considered equally probable when no context features are observed.",
     "ground_truth": "The N\u00e4ive-Bayes classifier is corrected so it is not biased to most frequent classes",
     "tier_used": "primary",
     "retrieved_chunks": [
-      "In this paper, the problem of disambiguating a target word for Polish is approached by searching for related words with known meaning. These relatives are used to build a training corpus from unannotated text. This technique is improved by proposing new rich sources of replacements that substitute the traditional requirement of monosemy with heuristics based on wordnet relations. The na\\\"ive Bayesian classifier has been modified to account for an unknown distribution of senses. A corpus of 600 million web documents (594 billion tokens), gathered by the NEKST search engine allows us to assess the relationship between training set size and disambiguation accuracy. The classifier is evaluated using both a wordnet baseline and a corpus with 17,314 manually annotated occurrences of 54 ambiguous words.",
+      "The algorithm works as follows. First, a set of relatives is obtained for each sense of a target word using the Polish wordnet: plWordNet BIBREF18 . Some of the replacements may have multiple senses, however usually one of them covers most cases. Secondly, a set of context features is extracted from occurrences of relatives in the NEKST corpus. Finally, the aggregated feature values corresponding to target word senses are used to build a na\u00efve Bayesian classifier adjusted to a situation of unknown a priori probabilities.",
       "After gathering the values of features from occurrences of relatives, a na\u00efve Bayesian classification model is built. However, as many researchers in the field have noticed BIBREF13 , BIBREF9 , BIBREF11 , there is a major drawback of using relatives instead of a target word: the number of occurrences of relatives is usually not proportional to the frequency of the target word sense. To bypass this problem, we modify the Bayesian model in this study. The basic classifier chooses the class that maximises the following probability: INLINEFORM0 In the case of binary features, which represent the occurrence of a certain word in context, we have INLINEFORM0 and: INLINEFORM1 Which could be rewritten as: INLINEFORM0 The expression has been formulated as a product of two factors: INLINEFORM0 , independent from observed features and corresponding to empty word context, and INLINEFORM1 that depends on observed context.",
       "To weaken the influence of improper distribution of training cases, we omit INLINEFORM2 , so that when no context features are observed, every word sense is considered equally probable. Thus, for the given context features INLINEFORM0 , sense INLINEFORM1 is selected when: INLINEFORM2 The table with final results ( TABREF27 ) contains accuracies of both original and modified versions of the classifier."
     ],
-    "nav_thinking": "The abstract and the 'Classification' section explicitly mention the modification of the na\u00efve Bayesian classifier to handle unknown sense distributions and a priori probabilities. The 'Method' section also introduces this approach as a core component of the algorithm.",
+    "nav_thinking": "The abstract and method sections mention a modified naive Bayesian classifier designed to handle unknown sense distributions, but the classification section explicitly describes the modification: omitting the prior probability factor.",
     "groundedness": {
       "score": 1.0,
       "total_spans": 3,
       "matched_spans": 3,
       "matched_list": [
-        "modifying the Bayesian model",
-        "omit the factor independent from observed features (the prior probability)",
-        "when no context features are observed, every word sense is considered equally probable"
+        "modify the na\u00efve Bayesian classifier",
+        "omitting the factor representing a priori probabilities (INLINEFORM2)",
+        "every word sense is considered equally probable when no context features are observed"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "na\u00efve Bayesian classifier has been modified to account for an unknown distribution of senses",
-        "modify the Bayesian model",
+        "na\u00efve Bayesian classifier",
+        "Polish wordnet: plWordNet",
+        "NEKST corpus",
+        "unknown a priori probabilities",
+        "number of occurrences of relatives",
+        "frequency of the target word sense",
+        "binary features",
+        "empty word context",
+        "improper distribution of training cases",
         "omit INLINEFORM2",
-        "when no context features are observed, every word sense is considered equally probable",
-        "factor... independent from observed features and corresponding to empty word context"
+        "every word sense is considered equally probable",
+        "no context features are observed"
       ],
-      "explanation": "The answer accurately reflects the technical modifications described in the context to handle unknown sense distributions.",
+      "explanation": "The answer accurately describes the modification to the na\u00efve Bayesian classifier and the omission of the a priori probability factor as detailed in the context.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.2644,
+      "avg_sensitivity": 0.142,
       "most_influential_idx": 0,
-      "baseline_f1": 0.1633,
+      "baseline_f1": 0.1333,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.2958,
-          "similarity": 0.7042,
-          "answer_without": "To deal with unknown distribution senses, they omit the factor independent from observed features (INLINEFORM2), which ensures that every word sense is considered equally probable when no context features are observed.",
-          "chunk_preview": "In this paper, the problem of disambiguating a target word for Polish is approached by searching for..."
+          "sensitivity": 0.1934,
+          "similarity": 0.8066,
+          "answer_without": "They deal with the improper distribution of training cases by omitting the factor **INLINEFORM2** from the Bayesian model, so that every word sense is considered equally probable when no context features are observed.",
+          "chunk_preview": "The algorithm works as follows. First, a set of relatives is obtained for each sense of a target wor..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.2673,
-          "similarity": 0.7327,
-          "answer_without": "They omit the prior probability term (INLINEFORM2), so that when no context features are observed, every word sense is considered equally probable.",
+          "sensitivity": 0.0775,
+          "similarity": 0.9225,
+          "answer_without": "They use a na\u00efve Bayesian classifier adjusted for unknown a priori probabilities and omit the a priori probability (INLINEFORM2) so that every word sense is considered equally probable when no context features are observed.",
           "chunk_preview": "After gathering the values of features from occurrences of relatives, a na\u00efve Bayesian classificatio..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.2302,
-          "similarity": 0.7698,
-          "answer_without": "The na\u00efve Bayesian classifier is modified to account for an unknown distribution of senses by formulating the expression as a product of two factors: one independent from observed features (corresponding to empty word context) and one that depends on observed context.",
+          "sensitivity": 0.1551,
+          "similarity": 0.8449,
+          "answer_without": "They build a na\u00efve Bayesian classifier adjusted to a situation of unknown a priori probabilities by modifying the model to express the probability as a product of two factors: one independent from observed features (corresponding to empty word context) and one that depends on observed context.",
           "chunk_preview": "To weaken the influence of improper distribution of training cases, we omit INLINEFORM2 , so that wh..."
         }
       ]
     },
-    "f1": 0.1633,
+    "f1": 0.1333,
     "exact_match": 0.0,
     "gemini_calls": 5,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "In this paper, the problem of disambiguating a target word for Polish is approached by searching for related words with known meaning. These relatives are used to build a training corpus from unannotated text. This technique is improved by proposing new rich sources of replacements that substitute the traditional requirement of monosemy with heuristics based on wordnet relations. The na\\\"ive Bayesian classifier has been modified to account for an unknown distribution of senses. A corpus of 600 million web documents (594 billion tokens), gathered by the NEKST search engine allows us to assess the relationship between training set size and disambiguation accuracy. The classifier is evaluated using both a wordnet baseline and a corpus with 17,314 manually annotated occurrences of 54 ambiguous words.",
+          "The algorithm works as follows. First, a set of relatives is obtained for each sense of a target word using the Polish wordnet: plWordNet BIBREF18 . Some of the replacements may have multiple senses, however usually one of them covers most cases. Secondly, a set of context features is extracted from occurrences of relatives in the NEKST corpus. Finally, the aggregated feature values corresponding to target word senses are used to build a na\u00efve Bayesian classifier adjusted to a situation of unknown a priori probabilities.",
           "After gathering the values of features from occurrences of relatives, a na\u00efve Bayesian classification model is built. However, as many researchers in the field have noticed BIBREF13 , BIBREF9 , BIBREF11 , there is a major drawback of using relatives instead of a target word: the number of occurrences of relatives is usually not proportional to the frequency of the target word sense. To bypass this problem, we modify the Bayesian model in this study. The basic classifier chooses the class that maximises the following probability: INLINEFORM0 In the case of binary features, which represent the occurrence of a certain word in context, we have INLINEFORM0 and: INLINEFORM1 Which could be rewritten as: INLINEFORM0 The expression has been formulated as a product of two factors: INLINEFORM0 , independent from observed features and corresponding to empty word context, and INLINEFORM1 that depends on observed context.",
           "To weaken the influence of improper distribution of training cases, we omit INLINEFORM2 , so that when no context features are observed, every word sense is considered equally probable. Thus, for the given context features INLINEFORM0 , sense INLINEFORM1 is selected when: INLINEFORM2 The table with final results ( TABREF27 ) contains accuracies of both original and modified versions of the classifier."
         ],
-        "answer": "They deal with unknown distribution of senses by modifying the Bayesian model to omit the factor independent from observed features (the prior probability), so that when no context features are observed, every word sense is considered equally probable.",
+        "answer": "They modify the na\u00efve Bayesian classifier by omitting the factor representing a priori probabilities (INLINEFORM2), ensuring that every word sense is considered equally probable when no context features are observed.",
         "groundedness": {
           "score": 1.0,
           "total_spans": 3,
           "matched_spans": 3,
           "matched_list": [
-            "modifying the Bayesian model",
-            "omit the factor independent from observed features (the prior probability)",
-            "when no context features are observed, every word sense is considered equally probable"
+            "modify the na\u00efve Bayesian classifier",
+            "omitting the factor representing a priori probabilities (INLINEFORM2)",
+            "every word sense is considered equally probable when no context features are observed"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "na\u00efve Bayesian classifier has been modified to account for an unknown distribution of senses",
-            "modify the Bayesian model",
+            "na\u00efve Bayesian classifier",
+            "Polish wordnet: plWordNet",
+            "NEKST corpus",
+            "unknown a priori probabilities",
+            "number of occurrences of relatives",
+            "frequency of the target word sense",
+            "binary features",
+            "empty word context",
+            "improper distribution of training cases",
             "omit INLINEFORM2",
-            "when no context features are observed, every word sense is considered equally probable",
-            "factor... independent from observed features and corresponding to empty word context"
+            "every word sense is considered equally probable",
+            "no context features are observed"
           ],
-          "explanation": "The answer accurately reflects the technical modifications described in the context to handle unknown sense distributions.",
+          "explanation": "The answer accurately describes the modification to the na\u00efve Bayesian classifier and the omission of the a priori probability factor as detailed in the context.",
           "passes": true,
           "uncertain": false
         },

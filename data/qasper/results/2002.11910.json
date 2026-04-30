@@ -1,112 +1,112 @@
 [
   {
     "question": "What state-of-the-art deep neural network is used?",
-    "answer": "An LSTM module.",
+    "answer": "LSTM (Long Short-Term Memory) module.",
     "ground_truth": "LSTM model",
-    "tier_used": "fallback",
+    "tier_used": "primary",
     "retrieved_chunks": [
+      "Our model consists of three modules. A diagram of the model is shown in Figure FIGREF1. Characters in the input text for Chinese word segmentation are converted to vectors that are used to train the LSTM module. Output of the LSTM module are transformed by a biased-linear transformation to get likelihood scores of segmentation labeling, then passed through the boundary assembling module. The updated boundary information is used as feature input into the CRF for Chinese word segmentation (CWS), together with character-vector sequences. In each training epoch, CRF for CWS provides feedback into the LSTM hidden layer and the biased-linear transformation to update the hyper-parameters. Another corpus for NER is then used to train the LSTM again, the hidden vector of which (now contains segmentation information updated by the boundary assembling method) is taken as feature input to CRF for NER.",
+      "Lexical features extracted from the input text for NER, as well as the word embedding sequence, are also taken by the CRF module as input to generate NER labels. This section provides descriptions for each module.",
       "We choose an LSTM module for the CWS task. Raw input Chinese text is converted from characters to vectors with character-positional input embeddings pre-trained by BIBREF5 over 112,971,734 Weibo messages using word2vec BIBREF18. Detailed parameter settings can be found in BIBREF13. The embeddings contain 52,057 unique characters in a 100-dimension space. The LSTM module takes these vectors into a single layer that contains 150 nodes, and modifies them into likelihood scores for each segmentation label. A biased-linear transformation is carried out on these likelihood scores, generating predicted labels for segmentation. These labels are then modified by the Boundary Assembling module, which we will discuss in detail in the next section. Because labels are in sequence, and dependency may exist among adjacent labels, a transition probability matrix is introduced. The likelihood score together with the transition score are taken by a CRF module with a maximum-likelihood training objective.",
       "Feedbacks based on the loss function of the CRF are then given to the LSTM's hidden layer and the biased-linear transformation's parameters for update."
     ],
-    "nav_thinking": "The model architecture, which specifies the deep neural network components (LSTM and CRF), is detailed in the 'Model' section and its subsections.",
+    "nav_thinking": "The question asks for the specific deep neural network used in the paper. The abstract and model overview sections identify the core architecture as an LSTM integrated with a CRF, with section 3 providing the most technical details about the LSTM module itself.",
     "groundedness": {
       "score": 1.0,
       "total_spans": 1,
       "matched_spans": 1,
       "matched_list": [
-        "LSTM module"
+        "LSTM (Long Short-Term Memory) module"
       ],
       "unmatched_list": [],
       "context_spans": [
         "LSTM module",
-        "CWS task",
-        "BIBREF5",
-        "112,971,734 Weibo messages",
+        "Chinese word segmentation",
+        "CRF",
+        "biased-linear transformation",
+        "boundary assembling module",
+        "NER",
+        "character-positional input embeddings",
         "word2vec",
-        "52,057 unique characters",
-        "100-dimension space",
         "150 nodes",
-        "Boundary Assembling module",
-        "CRF module"
+        "100-dimension space",
+        "maximum-likelihood training objective"
       ],
-      "explanation": "The context explicitly states that an LSTM module is chosen for the CWS task, which directly supports the generated answer.",
+      "explanation": "The answer correctly identifies the LSTM module as the neural network used in the model described in the context.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.4422,
+      "avg_sensitivity": 0.0743,
       "most_influential_idx": 0,
-      "baseline_f1": 0.4,
+      "baseline_f1": 0.25,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.8844,
-          "similarity": 0.1156,
-          "answer_without": "Not found in context.",
-          "chunk_preview": "We choose an LSTM module for the CWS task. Raw input Chinese text is converted from characters to ve..."
+          "sensitivity": 0.1589,
+          "similarity": 0.8411,
+          "answer_without": "LSTM module",
+          "chunk_preview": "Our model consists of three modules. A diagram of the model is shown in Figure FIGREF1. Characters i..."
         },
         {
           "chunk_idx": 1,
           "sensitivity": 0.0,
           "similarity": 1.0,
-          "answer_without": "An LSTM module.",
+          "answer_without": "LSTM (Long Short-Term Memory) module.",
+          "chunk_preview": "Lexical features extracted from the input text for NER, as well as the word embedding sequence, are ..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.1383,
+          "similarity": 0.8617,
+          "answer_without": "LSTM (Long Short-Term Memory)",
+          "chunk_preview": "We choose an LSTM module for the CWS task. Raw input Chinese text is converted from characters to ve..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "LSTM (Long Short-Term Memory) module.",
           "chunk_preview": "Feedbacks based on the loss function of the CRF are then given to the LSTM's hidden layer and the bi..."
         }
       ]
     },
-    "f1": 0.4,
+    "f1": 0.25,
     "exact_match": 0.0,
-    "gemini_calls": 5,
+    "gemini_calls": 6,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
           "Our model consists of three modules. A diagram of the model is shown in Figure FIGREF1. Characters in the input text for Chinese word segmentation are converted to vectors that are used to train the LSTM module. Output of the LSTM module are transformed by a biased-linear transformation to get likelihood scores of segmentation labeling, then passed through the boundary assembling module. The updated boundary information is used as feature input into the CRF for Chinese word segmentation (CWS), together with character-vector sequences. In each training epoch, CRF for CWS provides feedback into the LSTM hidden layer and the biased-linear transformation to update the hyper-parameters. Another corpus for NER is then used to train the LSTM again, the hidden vector of which (now contains segmentation information updated by the boundary assembling method) is taken as feature input to CRF for NER.",
-          "Lexical features extracted from the input text for NER, as well as the word embedding sequence, are also taken by the CRF module as input to generate NER labels. This section provides descriptions for each module."
-        ],
-        "answer": "Not found in context.",
-        "groundedness": {
-          "score": 0.0,
-          "total_spans": 0,
-          "matched_spans": 0,
-          "matched_list": [],
-          "unmatched_list": [],
-          "context_spans": [],
-          "explanation": "Answer explicitly states the context contains no answer.",
-          "passes": false,
-          "uncertain": false
-        },
-        "passed": false
-      },
-      {
-        "tier": "fallback",
-        "chunks": [
+          "Lexical features extracted from the input text for NER, as well as the word embedding sequence, are also taken by the CRF module as input to generate NER labels. This section provides descriptions for each module.",
           "We choose an LSTM module for the CWS task. Raw input Chinese text is converted from characters to vectors with character-positional input embeddings pre-trained by BIBREF5 over 112,971,734 Weibo messages using word2vec BIBREF18. Detailed parameter settings can be found in BIBREF13. The embeddings contain 52,057 unique characters in a 100-dimension space. The LSTM module takes these vectors into a single layer that contains 150 nodes, and modifies them into likelihood scores for each segmentation label. A biased-linear transformation is carried out on these likelihood scores, generating predicted labels for segmentation. These labels are then modified by the Boundary Assembling module, which we will discuss in detail in the next section. Because labels are in sequence, and dependency may exist among adjacent labels, a transition probability matrix is introduced. The likelihood score together with the transition score are taken by a CRF module with a maximum-likelihood training objective.",
           "Feedbacks based on the loss function of the CRF are then given to the LSTM's hidden layer and the biased-linear transformation's parameters for update."
         ],
-        "answer": "An LSTM module.",
+        "answer": "LSTM (Long Short-Term Memory) module.",
         "groundedness": {
           "score": 1.0,
           "total_spans": 1,
           "matched_spans": 1,
           "matched_list": [
-            "LSTM module"
+            "LSTM (Long Short-Term Memory) module"
           ],
           "unmatched_list": [],
           "context_spans": [
             "LSTM module",
-            "CWS task",
-            "BIBREF5",
-            "112,971,734 Weibo messages",
+            "Chinese word segmentation",
+            "CRF",
+            "biased-linear transformation",
+            "boundary assembling module",
+            "NER",
+            "character-positional input embeddings",
             "word2vec",
-            "52,057 unique characters",
-            "100-dimension space",
             "150 nodes",
-            "Boundary Assembling module",
-            "CRF module"
+            "100-dimension space",
+            "maximum-likelihood training objective"
           ],
-          "explanation": "The context explicitly states that an LSTM module is chosen for the CWS task, which directly supports the generated answer.",
+          "explanation": "The answer correctly identifies the LSTM module as the neural network used in the model described in the context.",
           "passes": true,
           "uncertain": false
         },
@@ -116,39 +116,41 @@
   },
   {
     "question": "What boundary assembling method is used?",
-    "answer": "A backward greedy search is used to identify word boundaries, and if two adjacent words are identified as nouns, their boundaries are assembled to create a new word candidate.",
+    "answer": "A backward greedy search over each sentence's label sequence is used to identify boundaries, and the boundaries of two adjacent words identified as nouns are assembled.",
     "ground_truth": "This motivates us to carry out a backward greedy search over each sentence's label sequence to identify word boundaries. If two words segmented in a sentence are identified as nouns, and one word is immediately before the other, we assemble their boundaries, creating a new word candidate for entity recognition.",
     "tier_used": "primary",
     "retrieved_chunks": [
       "In each sentence, Chinese characters are labeled as either Begin, Inside, End, or Singleton (BIES labeling). The likelihood of individual Chinese characters being labeled as each type is calculated by the LSTM module described in the previous section. BIBREF12 found in a Chinese corpus that the word label \"End\" has a better performance than \"Begin\". This motivates us to carry out a backward greedy search over each sentence's label sequence to identify word boundaries. If two words segmented in a sentence are identified as nouns, and one word is immediately before the other, we assemble their boundaries, creating a new word candidate for entity recognition. This strategy has the advantage to find named entities with long word length. It also reduces the influence caused by different segmentation criteria."
     ],
-    "nav_thinking": "The section titled 'Model ::: Boundary Assembling Method' explicitly describes the methodology used for boundary assembling, making it the direct source for the answer.",
+    "nav_thinking": "The question asks for the specific boundary assembling method used. Section 2002.11910_sec_4 is explicitly titled 'Boundary Assembling Method' and describes the logic, labeling, and search strategy used.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 3,
-      "matched_spans": 3,
+      "total_spans": 2,
+      "matched_spans": 2,
       "matched_list": [
-        "backward greedy search is used to identify word boundaries",
-        "if two adjacent words are identified as nouns",
-        "their boundaries are assembled to create a new word candidate"
+        "backward greedy search over each sentence's label sequence is used to identify boundaries",
+        "boundaries of two adjacent words identified as nouns are assembled"
       ],
       "unmatched_list": [],
       "context_spans": [
+        "BIES labeling",
+        "LSTM module",
         "backward greedy search",
+        "sentence's label sequence",
         "identify word boundaries",
         "two words segmented in a sentence are identified as nouns",
         "one word is immediately before the other",
         "assemble their boundaries",
-        "creating a new word candidate"
+        "entity recognition"
       ],
-      "explanation": "The generated answer accurately reflects the boundary assembling method described in the context passages.",
+      "explanation": "The answer correctly identifies the backward greedy search and the noun-based boundary assembly method mentioned in the context.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
       "avg_sensitivity": 1.0,
       "most_influential_idx": 0,
-      "baseline_f1": 0.5882,
+      "baseline_f1": 0.6286,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
@@ -161,7 +163,7 @@
         }
       ]
     },
-    "f1": 0.5882,
+    "f1": 0.6286,
     "exact_match": 0.0,
     "gemini_calls": 3,
     "trial_history": [
@@ -170,26 +172,28 @@
         "chunks": [
           "In each sentence, Chinese characters are labeled as either Begin, Inside, End, or Singleton (BIES labeling). The likelihood of individual Chinese characters being labeled as each type is calculated by the LSTM module described in the previous section. BIBREF12 found in a Chinese corpus that the word label \"End\" has a better performance than \"Begin\". This motivates us to carry out a backward greedy search over each sentence's label sequence to identify word boundaries. If two words segmented in a sentence are identified as nouns, and one word is immediately before the other, we assemble their boundaries, creating a new word candidate for entity recognition. This strategy has the advantage to find named entities with long word length. It also reduces the influence caused by different segmentation criteria."
         ],
-        "answer": "A backward greedy search is used to identify word boundaries, and if two adjacent words are identified as nouns, their boundaries are assembled to create a new word candidate.",
+        "answer": "A backward greedy search over each sentence's label sequence is used to identify boundaries, and the boundaries of two adjacent words identified as nouns are assembled.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 3,
-          "matched_spans": 3,
+          "total_spans": 2,
+          "matched_spans": 2,
           "matched_list": [
-            "backward greedy search is used to identify word boundaries",
-            "if two adjacent words are identified as nouns",
-            "their boundaries are assembled to create a new word candidate"
+            "backward greedy search over each sentence's label sequence is used to identify boundaries",
+            "boundaries of two adjacent words identified as nouns are assembled"
           ],
           "unmatched_list": [],
           "context_spans": [
+            "BIES labeling",
+            "LSTM module",
             "backward greedy search",
+            "sentence's label sequence",
             "identify word boundaries",
             "two words segmented in a sentence are identified as nouns",
             "one word is immediately before the other",
             "assemble their boundaries",
-            "creating a new word candidate"
+            "entity recognition"
           ],
-          "explanation": "The generated answer accurately reflects the boundary assembling method described in the context passages.",
+          "explanation": "The answer correctly identifies the backward greedy search and the noun-based boundary assembly method mentioned in the context.",
           "passes": true,
           "uncertain": false
         },
@@ -221,7 +225,7 @@
       "In this paper we integrate a boundary assembling step with an LSTM module and a CRF module for Named Entity Recognition in Chinese social media text. With the abundance of social media information, our work is timely and desirable. The improvement in experiment results over existing methods clearly shows the effectiveness of our approach.",
       "This research was partially funded by the Engineering Directorate of the National Science Foundation (1820118)."
     ],
-    "nav_thinking": "The 'Results and Discussion' section typically compares the proposed model's performance against existing state-of-the-art benchmarks. The 'Introduction' section is a secondary source as it often contextualizes the current research by mentioning previous limitations and baseline models.",
+    "nav_thinking": "The question asks for previous state-of-the-art results. Section 8 (Results and Discussion) explicitly mentions a 2% improvement over specific state-of-the-art models (BIBREF15, BIBREF19, BIBREF20), while the Abstract provides a high-level mention of this improvement.",
     "groundedness": {
       "score": 0.0,
       "total_spans": 0,
@@ -251,6 +255,7 @@
       {
         "tier": "primary",
         "chunks": [
+          "Named entity recognition is a challenging task in Natural Language Processing, especially for informal and noisy social media text. Chinese word boundaries are also entity boundaries, therefore, named entity recognition for Chinese text can benefit from word boundary detection, outputted by Chinese word segmentation. Yet Chinese word segmentation poses its own difficulty because it is influenced by several factors, e.g., segmentation criteria, employed algorithm, etc. Dealt improperly, it may generate a cascading failure to the quality of named entity recognition followed. In this paper we integrate a boundary assembling method with the state-of-the-art deep neural network model, and incorporate the updated word boundary information into a conditional random field model for named entity recognition. Our method shows a 2% absolute improvement over previous state-of-the-art results.",
           "Our best model performance with its Precision, Recall, and F1 scores on named entity and nominal mention are shown in Table TABREF5. This best model performance is achieved with a dropout rate of 0.1, and a learning rate of 0.05. Our results are compared with state-of-the-art models BIBREF15, BIBREF19, BIBREF20 on the same Sina Weibo training and test datasets. Our model shows an absolute improvement of 2% for the overall F1 score. This significant improvement validates our method of applying boundary assembling to the segmented sentences, which results in more accurate word segmentation and better semantic understanding. Sentences in the PKU corpus are often segmented into the smallest word units. This results in too fragmented information and incorrect lexical units when input into a named entity recognition model, although this may benefit some other natural language process tasks.",
           "By applying the boundary assembling method, sense group in a sentence is better preserved. The downstream NER model can then take advantage of this, improving its result. The PKU corpus used for CWS module consists of mainly news articles, which are quite different from the social media Weibo corpus. Performance of an NLP task often drops when tested on a different domain or a corpus of different characteristics. Our improvement indicates that the boundary assembling method is not sensitive to the specific domain, and is a robust method for cross-domain scenarios. The identification of two nouns that are next to each other depends on the pre-trained lexical features. If our model is tested over out-of-vocabulary dataset, it may not perform well due to the lack of this lexical information."
         ],

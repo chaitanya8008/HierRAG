@@ -2,21 +2,23 @@
 run_experiment.py
 Full experiment runner for HierRAG — processes all papers in the dataset.
 
-Run this instead of hierrag_pipeline.py for the actual experiment.
+This is the main script you run for the actual experiment (not hierrag_pipeline.py,
+which is for single-paper testing).
 
 Features:
     - Processes every paper and every QA pair in prepared_data.json
-    - Saves results incrementally after each paper — crash-safe
-    - Skips papers already completed (resume from where you left off)
-    - Prints a running summary after each paper
+    - Saves results incrementally after each paper — crash-safe, so you don't
+      lose progress if the process dies halfway through
+    - Skips papers that already have a results file (resume from where you left off)
+    - Prints a running summary after each paper (F1, groundedness, tier usage)
     - Prints final aggregate stats at the end
-    - Calls print_key_status() every 50 Gemini calls to monitor key rotation
+    - Logs Gemini API usage every 50 calls for quota monitoring
 
 Usage:
     python run_experiment.py
 
 Output:
-    data/qasper/results/          ← one JSON file per paper
+    data/qasper/results/          ← one JSON file per paper (incremental)
     data/qasper/results_all.json  ← combined file for tier_analyser.py
 """
 
@@ -32,30 +34,33 @@ from gemini_client import print_key_status, KeysExhaustedError
 DATA_PATH       = "data/qasper/prepared_data.json"
 RESULTS_DIR     = "data/qasper/results"
 RESULTS_ALL     = "data/qasper/results_all.json"
-PRINT_KEY_EVERY = 50   # print key status every N gemini calls
+PRINT_KEY_EVERY = 50   # print Gemini usage stats every N calls
 
 
 def already_done(doc_id: str) -> bool:
-    """Check if this paper already has a results file."""
+    """Check if this paper already has a results file on disk."""
     return os.path.exists(os.path.join(RESULTS_DIR, f"{doc_id}.json"))
 
 
 def load_paper_results(doc_id: str) -> list:
-    """Load existing results for a paper."""
+    """Load existing results for a previously processed paper."""
     path = os.path.join(RESULTS_DIR, f"{doc_id}.json")
     with open(path) as f:
         return json.load(f)
 
 
 def save_paper_results(doc_id: str, results: list):
-    """Save results for one paper immediately after processing."""
+    """Save results for one paper immediately after processing.
+
+    Writing after each paper (not at the end) makes the experiment crash-safe.
+    """
     path = os.path.join(RESULTS_DIR, f"{doc_id}.json")
     with open(path, "w") as f:
         json.dump(results, f, indent=2)
 
 
 def combine_all_results() -> list:
-    """Combine all per-paper result files into one list."""
+    """Combine all per-paper result files into one flat list for analysis."""
     all_results = []
     for fname in sorted(os.listdir(RESULTS_DIR)):
         if fname.endswith(".json"):
@@ -65,12 +70,14 @@ def combine_all_results() -> list:
 
 
 def print_paper_summary(doc_title: str, results: list):
-    """Print a summary after each paper finishes."""
+    """Print a quick summary after each paper finishes processing."""
     if not results:
         return
     avg_f1    = sum(r["f1"]                       for r in results) / len(results)
     avg_g     = sum(r["groundedness"]["score"]     for r in results) / len(results)
     avg_sens  = sum(r["sensitivity"]["avg_sensitivity"] for r in results) / len(results)
+
+    # count how many questions ended up on each tier
     tier_counts = {}
     for r in results:
         tier_counts[r["tier_used"]] = tier_counts.get(r["tier_used"], 0) + 1
@@ -82,7 +89,7 @@ def print_paper_summary(doc_title: str, results: list):
 
 
 def print_final_summary(all_results: list):
-    """Print aggregate stats across the whole dataset."""
+    """Print aggregate stats across the whole dataset after all papers are done."""
     if not all_results:
         return
 
@@ -100,12 +107,13 @@ def print_final_summary(all_results: list):
         1 for r in all_results if r["groundedness"].get("uncertain", False)
     )
 
+    # tier usage breakdown
     tier_counts = {}
     for r in all_results:
         t = r["tier_used"]
         tier_counts[t] = tier_counts.get(t, 0) + 1
 
-    # avg F1 per tier
+    # average F1 per tier — helps assess whether fallback actually helps
     tier_f1s = {}
     for r in all_results:
         t = r["tier_used"]
@@ -127,15 +135,16 @@ def print_final_summary(all_results: list):
 
 # ── main ──────────────────────────────────────────────────────────────────────
 def run():
+    """Main experiment loop. Processes all papers, saves results incrementally."""
     os.makedirs(RESULTS_DIR, exist_ok=True)
 
-    # load dataset
+    # load the prepared dataset
     print(f"Loading dataset from {DATA_PATH}...")
     with open(DATA_PATH) as f:
         docs = json.load(f)
     print(f"  {len(docs)} papers loaded\n")
 
-    # check which papers are already done
+    # split into done vs pending using the on-disk result files
     done    = [d for d in docs if     already_done(d["doc_id"])]
     pending = [d for d in docs if not already_done(d["doc_id"])]
     print(f"  Already completed : {len(done)} papers")
@@ -171,12 +180,12 @@ def run():
                 results.append(r)
                 total_calls += r["gemini_calls"]
 
-                # print key status every N calls
+                # log Gemini usage periodically
                 if total_calls % PRINT_KEY_EVERY < r["gemini_calls"]:
                     print_key_status()
 
             except KeysExhaustedError as e:
-                # all keys exhausted — save what we have and stop
+                # all API quota exhausted — save partial progress and stop
                 print(f"\n  [runner] ALL KEYS EXHAUSTED: {e}")
                 print(f"  Saving partial results for {doc_id}...")
                 if results:
@@ -190,12 +199,12 @@ def run():
                 return
 
             except Exception as e:
-                # single QA pair failed — log and continue
+                # single QA pair failed — log it and keep going
                 print(f"  [runner] QA failed: '{qa['question'][:60]}': {e}")
                 traceback.print_exc()
                 continue
 
-        # save this paper's results immediately — crash-safe
+        # save this paper immediately — don't wait for the full run to finish
         if results:
             save_paper_results(doc_id, results)
             print_paper_summary(doc["title"], results)
@@ -203,7 +212,7 @@ def run():
             failed_papers.append(doc_id)
             print(f"  [runner] no results for {doc_id} — skipping save")
 
-    # all papers done — combine and write final file
+    # all papers done — combine per-paper files into one for tier_analyser.py
     print("\nAll papers processed. Combining results...")
     all_results = combine_all_results()
     with open(RESULTS_ALL, "w") as f:

@@ -1,7 +1,7 @@
 [
   {
     "question": "What evaluation metric do they use?",
-    "answer": "Not found in context.",
+    "answer": "The evaluation metrics used include:\n*   **Ratio of correct \u2018translations\u2019 (matches):** Used to evaluate the accuracy of the transformation matrices.\n*   **Percentage of incorrect assignments:** Used to evaluate the clustering of documents into topics.\n*   **@5 metric:** Used to evaluate the orthographic translation baseline.",
     "ground_truth": "Accuracy",
     "tier_used": "flat",
     "retrieved_chunks": [
@@ -28,22 +28,37 @@
       "The ratio of correct `translations' (matches) was used as an evaluation measure. It came out that regularization only worsened the results for both algorithms, so in the Table 1 we report the results without regularization. For reference, we also report the accuracy of `quazi-translation' via Damerau-Levenshtein edit distance BIBREF9 , as a sort of a baseline. As already stated, the two languages share many cognates, and a lot of Ukrainian words can be orthographically transformed into their Russian translations (and vice versa) by one or two character replacements. Thus, we extracted 50,000 most frequent nouns from our Russian corpora; then for each Ukrainian noun in the bilingual dictionary we found the closest Russian noun (or 5 closest nouns for @5 metric) by edit distance and calculated how often it turned out to be the correct translation.",
       "As the Table 1 shows, notwithstanding the orthographic similarity of the two languages, CBOW consistently outperforms this approach even on the test set. On the training set, its superiority is even more obvious."
     ],
-    "nav_thinking": "The abstract explicitly mentions that the method is evaluated against orthographic translation baselines using Levenshtein edit distance, making it the most direct source for the evaluation metric.",
+    "nav_thinking": "Section 3 describes the evaluation setup, including the selection of documents for testing, which is the most likely place to define the metrics used. The Abstract (Section 0) mentions that evaluation was performed and results were superior, often hinting at or naming the metric used.",
     "groundedness": {
-      "score": 0.0,
-      "total_spans": 0,
-      "matched_spans": 0,
-      "matched_list": [],
+      "score": 1.0,
+      "total_spans": 3,
+      "matched_spans": 3,
+      "matched_list": [
+        "Ratio of correct \u2018translations\u2019 (matches): Used to evaluate the accuracy of the transformation matrices.",
+        "Percentage of incorrect assignments: Used to evaluate the clustering of documents into topics.",
+        "@5 metric: Used to evaluate the orthographic translation baseline."
+      ],
       "unmatched_list": [],
-      "context_spans": [],
-      "explanation": "Answer explicitly states the context contains no answer.",
-      "passes": false,
+      "context_spans": [
+        "ratio of correct \u2018translations\u2019 (matches)",
+        "evaluation measure",
+        "5% of incorrect assignments",
+        "clustering according to document topics",
+        "@5 metric",
+        "orthographic translation",
+        "Damerau-Levenshtein edit distance",
+        "transformation matrices",
+        "bilingual dictionary",
+        "accuracy of \u2018quazi-translation\u2019"
+      ],
+      "explanation": "All claims regarding the evaluation metrics and their specific applications are directly supported by the context passages.",
+      "passes": true,
       "uncertain": false
     },
     "sensitivity": {
       "avg_sensitivity": -1.0,
       "most_influential_idx": -1,
-      "baseline_f1": 0.0,
+      "baseline_f1": 0.0714,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
@@ -51,14 +66,17 @@
         }
       ]
     },
-    "f1": 0.0,
+    "f1": 0.0714,
     "exact_match": 0.0,
     "gemini_calls": 4,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "We present our experience in applying distributional semantics (neural word embeddings) to the problem of representing and clustering documents in a bilingual comparable corpus. Our data is a collection of Russian and Ukrainian academic texts, for which topics are their academic fields. In order to build language-independent semantic representations of these documents, we train neural distributional models on monolingual corpora and learn the optimal linear transformation of vectors from one language to another. The resulting vectors are then used to produce `semantic fingerprints' of documents, serving as input to a clustering algorithm. The presented method is compared to several baselines including `orthographic translation' with Levenshtein edit distance and outperforms them by a large margin. We also show that language-independent `semantic fingerprints' are superior to multi-lingual clustering algorithms proposed in the previous work, at the same time requiring less linguistic resources."
+          "The Russian and Ukrainian languages are mainly spoken in Russian Federation and the Ukraine and belong to the East-Slavic group of the Indo-European language family. They share many common morphosyntactic features: both are SVO languages with free word order and rich morphology, both use the Cyrillic alphabet and share many common cognates. Both Russia and the Ukraine have common academic tradition that makes it easier to collect corpora, which are comparable in terms of both genre and strictly defined academic fields. We work with such a corpus of Russian and Ukrainian academic texts, initially collected for the purposes of cross-lingual plagiarism detection. This data is available online through a number of library services, but unfortunately cannot be republished due to copyright limitations. The Ukrainian subcorpus contains about 60 thousand extended summaries (Russian and Ukrainian russian`\u0430\u0432\u0442\u043e\u0440\u0435\u0444\u0435\u0440\u0430\u0442', `avtoreferat') of theses submitted between 1998 and 2011.",
+          "The Russian subcorpus is smaller in the number of documents (about 16 thousand, approximately the same time period), but the documents are full texts of theses, thus the total volume of the Russian subcorpus is notably larger: 830 million tokens versus 250 million tokens in the Ukrainian one. Generally, the texts belong to one genre that can be defined as post-Soviet expository academic prose, submitted for academic degree award process. The documents were converted to plain text files from MS Word format in the case of the Ukrainian subcorpus and mainly from OCRed PDF files in the case of the Russian subcorpus. Because of this, the Russian documents often suffer from OCR artifacts, such as words split with line breaks, incorrectly recognized characters and so on. However, it does not influence the resulting model much, as we show below.",
+          "Both Ukrainian and Russian documents come with meta data allowing to separate them into academic fields, with economics, medicine and law being most frequent topics for the Ukrainian data and economics, history and pedagogy dominating the Russian data. For evaluation, 3 topics were used, distant enough from each other and abundantly presented in both subcorpora: economics, law and history. We randomly selected 100 texts in each language for each topic. As an average length of Russian texts is significantly higher (them being full theses), we cropped them, leaving only the first 5 thousand words, to mimic the size of the Ukrainian summaries. These 600 documents in 3 classes are used as a test set (see Section \"Experiment Design and Evaluation\" for the description of the conducted experiments). The corpora (including test set) were PoS-tagged. Each word was replaced with its lemma followed by a PoS-tag (`russian\u0434\u0438\u0441\u0441\u0435\u0440\u0442\u0430\u0446\u0438\u044f_S', `russian\u0434\u0438\u0441\u0441\u0435\u0440\u0442\u0430\u0446i\u044f_N').",
+          "Functional parts of speech (conjunctions, pronouns, prepositions, etc.) and numerals were removed from the texts."
         ],
         "answer": "Not found in context.",
         "groundedness": {
@@ -77,8 +95,7 @@
       {
         "tier": "fallback",
         "chunks": [
-          "Clustering multi-lingual documents has received much attention in natural language processing. Among approaches not using some form of machine translation, one can mention BIBREF1 , who essentially employ a bilingual dictionary to bring some words in the documents to a language-independent form and then to perform clustering. In the section \"Experiment Design and Evaluation\" we show that our approach based on neural embeddings significantly outperforms their reported results. BIBREF2 proposed training joint multi-lingual neural embedding models. Theoretically, this can be used to achieve our aim of language-independent semantic representations for documents. Unfortunately, it demands a large word-aligned parallel corpus. This is not the case with the more recent Trans-gram approach introduced in BIBREF3 , also able to learn multi-lingual models. However, it still needs sentence-aligned corpora to train on (in the size of millions of paired sentences).",
-          "Large parallel corpora (whether word- or sentence-aligned) are often a scarce resource, especially in the case of under-represented languages. The approach described in this paper takes as an input only comparable monolingual corpora and bilingual dictionaries in the size of several thousand word pairs. Such resources are much easier to find and evaluate. We employ the idea of learning a linear transformation matrix to map or project word embeddings from the semantic space of one language to that of another. This idea was first proposed in BIBREF4 , who applied it to lexical translation between English, Spanish, Czech and Vietnamese. We extend it from continuous representations of single words or collocations to `semantic fingerprints' of documents as a whole."
+          "We present our experience in applying distributional semantics (neural word embeddings) to the problem of representing and clustering documents in a bilingual comparable corpus. Our data is a collection of Russian and Ukrainian academic texts, for which topics are their academic fields. In order to build language-independent semantic representations of these documents, we train neural distributional models on monolingual corpora and learn the optimal linear transformation of vectors from one language to another. The resulting vectors are then used to produce `semantic fingerprints' of documents, serving as input to a clustering algorithm. The presented method is compared to several baselines including `orthographic translation' with Levenshtein edit distance and outperforms them by a large margin. We also show that language-independent `semantic fingerprints' are superior to multi-lingual clustering algorithms proposed in the previous work, at the same time requiring less linguistic resources."
         ],
         "answer": "Not found in context.",
         "groundedness": {
@@ -120,19 +137,34 @@
           "The ratio of correct `translations' (matches) was used as an evaluation measure. It came out that regularization only worsened the results for both algorithms, so in the Table 1 we report the results without regularization. For reference, we also report the accuracy of `quazi-translation' via Damerau-Levenshtein edit distance BIBREF9 , as a sort of a baseline. As already stated, the two languages share many cognates, and a lot of Ukrainian words can be orthographically transformed into their Russian translations (and vice versa) by one or two character replacements. Thus, we extracted 50,000 most frequent nouns from our Russian corpora; then for each Ukrainian noun in the bilingual dictionary we found the closest Russian noun (or 5 closest nouns for @5 metric) by edit distance and calculated how often it turned out to be the correct translation.",
           "As the Table 1 shows, notwithstanding the orthographic similarity of the two languages, CBOW consistently outperforms this approach even on the test set. On the training set, its superiority is even more obvious."
         ],
-        "answer": "Not found in context.",
+        "answer": "The evaluation metrics used include:\n*   **Ratio of correct \u2018translations\u2019 (matches):** Used to evaluate the accuracy of the transformation matrices.\n*   **Percentage of incorrect assignments:** Used to evaluate the clustering of documents into topics.\n*   **@5 metric:** Used to evaluate the orthographic translation baseline.",
         "groundedness": {
-          "score": 0.0,
-          "total_spans": 0,
-          "matched_spans": 0,
-          "matched_list": [],
+          "score": 1.0,
+          "total_spans": 3,
+          "matched_spans": 3,
+          "matched_list": [
+            "Ratio of correct \u2018translations\u2019 (matches): Used to evaluate the accuracy of the transformation matrices.",
+            "Percentage of incorrect assignments: Used to evaluate the clustering of documents into topics.",
+            "@5 metric: Used to evaluate the orthographic translation baseline."
+          ],
           "unmatched_list": [],
-          "context_spans": [],
-          "explanation": "Answer explicitly states the context contains no answer.",
-          "passes": false,
+          "context_spans": [
+            "ratio of correct \u2018translations\u2019 (matches)",
+            "evaluation measure",
+            "5% of incorrect assignments",
+            "clustering according to document topics",
+            "@5 metric",
+            "orthographic translation",
+            "Damerau-Levenshtein edit distance",
+            "transformation matrices",
+            "bilingual dictionary",
+            "accuracy of \u2018quazi-translation\u2019"
+          ],
+          "explanation": "All claims regarding the evaluation metrics and their specific applications are directly supported by the context passages.",
+          "passes": true,
           "uncertain": false
         },
-        "passed": false
+        "passed": true
       }
     ]
   }

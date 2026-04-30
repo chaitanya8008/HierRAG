@@ -1,108 +1,141 @@
 [
   {
     "question": "What are the results from these proposed strategies?",
-    "answer": "Agents utilizing knowledge graphs with enhanced exploration methods (KG-A2C-chained and KG-A2C-Explore) outperform the baselines, successfully passing the bottleneck (entering the cellar and lighting the lamp) and reaching comparable scores. KG-A2C-chained is significantly more sample efficient and converges faster than KG-A2C-Explore. Conversely, A2C-Explore reaches the bottleneck but cannot surpass it, and A2C-chained fails to outperform the baseline A2C.",
+    "answer": "The results of the proposed strategies (KG-A2C-chained and KG-A2C-Explore) are as follows:\n\n*   **Performance:** Both strategies far outperform the A2C and KG-A2C baselines and successfully pass the bottleneck (a score of 40, corresponding to entering the cellar and lighting the lamp).\n*   **KG-A2C-chained:** This strategy is significantly more sample efficient, converges faster, and passes bottlenecks more quickly by explicitly detecting them and chaining policies.\n*   **KG-A2C-Explore:** While it takes longer to reach a high reward than A2C-Explore, it consistently passes the bottleneck, whereas A2C-Explore fails to surpass it.\n*   **Knowledge Graph Utility:** The knowledge graph representation was found to be critical for surpassing bottlenecks and providing a better indication of promising states than textual observations alone.",
     "ground_truth": "Reward of 11.8 for the A2C-chained model, 41.8 for the KG-A2C-chained model, 40 for A2C-Explore and 44 for KG-A2C-Explore.",
     "tier_used": "primary",
     "retrieved_chunks": [
+      "Text-based games -- in which an agent interacts with the world through textual natural language -- present us with the problem of combinatorially-sized action-spaces. Most current reinforcement learning algorithms are not capable of effectively handling such a large number of possible actions per turn. Poor sample efficiency, consequently, results in agents that are unable to pass bottleneck states, where they are unable to proceed because they do not see the right action sequence to pass the bottleneck enough times to be sufficiently reinforced. Building on prior work using knowledge graphs in reinforcement learning, we introduce two new game state exploration strategies. We compare our exploration strategies against strong baselines on the classic text-adventure game, Zork1, where prior agent have been unable to get past a bottleneck where the agent is eaten by a Grue.",
       "We compare our two exploration strategies to the following baselines and ablations: KG-A2C This is the exact same method presented in BIBREF6 with no modifications. A2C Represents the same approach as KG-A2C but with all the knowledge graph components removed. The state representation is text only encoded using recurrent networks. A2C-chained Is a variation on KG-A2C-chained where we use our policy chaining approach with the A2C method to train the agent instead of KG-A2C. A2C-Explore Uses A2C in addition to the exploration strategy seen in KG-A2C-Explore. The cell representations here are defined in terms of the recurrent network based encoding of the textual observation. Figure FIGREF10 shows that agents utilizing knowledge-graphs in addition to either enhanced exploration method far outperform the baseline A2C and KG-A2C. KG-A2C-chained and KG-A2C-Explore both pass the bottleneck of a score of 40, whereas A2C-Explore gets to the bottleneck but cannot surpass it.",
       "There are a couple of key insights that can be drawn from these results The first is that the knowledge graph appears to be critical; it is theorized to help with partial observability. However the knowledge graph representation isn't sufficient in that the knowledge graph representation without enhanced exploration methods cannot surpass the bottleneck. A2C-chained\u2014which explores without a knowledge graph\u2014fails to even outperform the baseline A2C. We hypothesize that this is due to the knowledge graph aiding implicitly in the sample efficiency of bottleneck detection and subsequent exploration. That is, exploring after backtracking from a potentially detected bottleneck is much more efficient in the knowledge graph based agent. The Go-Explore based exploration algorithm sees less of a difference between agents.",
       "A2C-Explore converges more quickly, but to a lower reward trajectory that fails to pass the bottleneck, whereas KG-A2C-Explore takes longer to reach a similar reward but consistently makes it through the bottleneck. The knowledge graph cell representation appears to thus be a better indication of what a promising state is as opposed to just the textual observation. Comparing the advanced exploration methods when using the knowledge graph, we see that both agents successfully pass the bottleneck corresponding to entering the cellar and lighting the lamp and reach comparable scores within a margin of error. KG-A2C-chained is significantly more sample efficient and converges faster. We can infer that chaining policies by explicitly detecting bottlenecks lets us pass it more quickly than attempting to find promising cell representations with Go-Explore.",
       "This form of chained exploration with backtracking is particularly suited to sequential decision making problems that can be represented as acyclic directed graphs as in Figure FIGREF1."
     ],
-    "nav_thinking": "The Evaluation section explicitly mentions that it presents the results and performance comparisons of the proposed strategies against baselines. The Abstract provides a high-level summary of these findings, making it a useful secondary source.",
+    "nav_thinking": "The question asks for the results of the proposed strategies. The Abstract and Evaluation sections both explicitly mention the results, with the Evaluation section providing a detailed comparison against baselines.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 5,
-      "matched_spans": 5,
+      "total_spans": 9,
+      "matched_spans": 9,
       "matched_list": [
-        "Agents utilizing knowledge graphs with enhanced exploration methods (KG-A2C-chained and KG-A2C-Explore) outperform the baselines",
-        "successfully passing the bottleneck (entering the cellar and lighting the lamp) and reaching comparable scores",
-        "KG-A2C-chained is significantly more sample efficient and converges faster than KG-A2C-Explore",
-        "A2C-Explore reaches the bottleneck but cannot surpass it",
-        "A2C-chained fails to outperform the baseline A2C"
+        "KG-A2C-chained and KG-A2C-Explore far outperform the A2C and KG-A2C baselines",
+        "successfully pass the bottleneck (a score of 40, corresponding to entering the cellar and lighting the lamp)",
+        "KG-A2C-chained is significantly more sample efficient, converges faster",
+        "passes bottlenecks more quickly by explicitly detecting them and chaining policies",
+        "KG-A2C-Explore takes longer to reach a high reward than A2C-Explore",
+        "KG-A2C-Explore consistently passes the bottleneck",
+        "A2C-Explore fails to surpass it",
+        "knowledge graph representation was found to be critical for surpassing bottlenecks",
+        "providing a better indication of promising states than textual observations alone"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "KG-A2C-chained and KG-A2C-Explore both pass the bottleneck of a score of 40",
-        "A2C-Explore gets to the bottleneck but cannot surpass it",
-        "A2C-chained\u2014which explores without a knowledge graph\u2014fails to even outperform the baseline A2C",
-        "KG-A2C-chained is significantly more sample efficient and converges faster",
-        "both agents successfully pass the bottleneck corresponding to entering the cellar and lighting the lamp"
+        "KG-A2C-chained",
+        "KG-A2C-Explore",
+        "A2C",
+        "KG-A2C",
+        "score of 40",
+        "entering the cellar and lighting the lamp",
+        "sample efficient",
+        "converges faster",
+        "explicitly detecting bottlenecks",
+        "chaining policies",
+        "A2C-Explore",
+        "knowledge graph representation",
+        "textual observations"
       ],
-      "explanation": "The generated answer accurately reflects the performance comparisons, bottleneck outcomes, and efficiency metrics provided in the context passages.",
+      "explanation": "All claims in the generated answer are directly supported by the provided context passages, including specific performance metrics and model comparisons.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.0639,
+      "avg_sensitivity": 0.201,
       "most_influential_idx": 0,
-      "baseline_f1": 0.2069,
+      "baseline_f1": 0.2151,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.181,
-          "similarity": 0.819,
-          "answer_without": "The results indicate that the knowledge graph is critical for addressing partial observability and improving sample efficiency in bottleneck detection. Specifically:\n\n*   **A2C-chained** fails to outperform the baseline A2C.\n*   **A2C-Explore** converges quickly but to a lower reward, failing to pass the bottleneck.\n*   **KG-A2C-Explore** takes longer to reach a similar reward but consistently passes the bottleneck.\n*   **KG-A2C-chained** is significantly more sample efficient and converges faster than Go-Explore methods, successfully passing the bottleneck and reaching comparable scores. \n*   **Go-Explore** shows less difference between agents.",
-          "chunk_preview": "We compare our two exploration strategies to the following baselines and ablations: KG-A2C This is t..."
+          "sensitivity": 0.2752,
+          "similarity": 0.7248,
+          "answer_without": "The results of the proposed strategies are as follows:\n\n*   **KG-A2C-chained and KG-A2C-Explore:** Both successfully pass the score 40 bottleneck (entering the cellar and lighting the lamp), outperforming baseline A2C and KG-A2C.\n*   **KG-A2C-chained:** This strategy is significantly more sample efficient and converges faster than KG-A2C-Explore.\n*   **KG-A2C-Explore:** Takes longer to reach a similar reward but consistently makes it through the bottleneck.\n*   **A2C-Explore:** Reaches the bottleneck but fails to surpass it, converging to a lower reward trajectory.\n*   **A2C-chained:** Fails to outperform the baseline A2C.",
+          "chunk_preview": "Text-based games -- in which an agent interacts with the world through textual natural language -- p..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.0267,
-          "similarity": 0.9733,
-          "answer_without": "Agents using knowledge graphs with enhanced exploration methods outperform the A2C and KG-A2C baselines. Both KG-A2C-chained and KG-A2C-Explore successfully pass the bottleneck (entering the cellar and lighting the lamp) and reach comparable scores. KG-A2C-chained is significantly more sample efficient and converges faster than KG-A2C-Explore. A2C-Explore reaches the bottleneck but fails to surpass it, converging to a lower reward trajectory.",
-          "chunk_preview": "There are a couple of key insights that can be drawn from these results The first is that the knowle..."
+          "sensitivity": 0.1178,
+          "similarity": 0.8822,
+          "answer_without": "The results of the proposed strategies are as follows:\n\n*   **KG-A2C-Explore:** Consistently passes the bottleneck (entering the cellar and lighting the lamp) but takes longer to reach rewards.\n*   **KG-A2C-chained:** Significantly more sample efficient, converges faster, and successfully passes the bottleneck.\n*   **Comparison:** Both knowledge graph-based agents reach comparable scores, but chaining policies by explicitly detecting bottlenecks is more efficient than using Go-Explore.\n*   **Baselines:** Strategies without a knowledge graph (A2C-Explore and A2C-chained) fail to pass the bottleneck or outperform the baseline A2C.",
+          "chunk_preview": "We compare our two exploration strategies to the following baselines and ablations: KG-A2C This is t..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.0479,
-          "similarity": 0.9521,
-          "answer_without": "Agents utilizing knowledge graphs with enhanced exploration methods (KG-A2C-chained and KG-A2C-Explore) outperform the baseline A2C and KG-A2C, successfully surpassing a score of 40. In contrast, A2C-Explore reaches the bottleneck but cannot surpass it, and A2C-chained fails to outperform the baseline A2C.",
-          "chunk_preview": "A2C-Explore converges more quickly, but to a lower reward trajectory that fails to pass the bottlene..."
+          "sensitivity": 0.218,
+          "similarity": 0.782,
+          "answer_without": "The proposed strategies, KG-A2C-chained and KG-A2C-Explore, yielded the following results:\n\n*   **Performance:** Both strategies far outperformed the A2C and KG-A2C baselines.\n*   **Bottleneck Success:** Both strategies successfully passed the bottleneck (a score of 40, corresponding to entering the cellar and lighting the lamp), which prior agents and the A2C-Explore baseline could not surpass.\n*   **KG-A2C-Explore:** Consistently makes it through the bottleneck, though it takes longer to reach the reward trajectory than A2C-Explore.\n*   **KG-A2C-chained:** Significantly more sample efficient and converges faster than KG-A2C-Explore by explicitly detecting bottlenecks and chaining policies.",
+          "chunk_preview": "There are a couple of key insights that can be drawn from these results The first is that the knowle..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "Agents utilizing knowledge graphs with enhanced exploration methods (KG-A2C-chained and KG-A2C-Explore) outperform the baselines, successfully passing the bottleneck (entering the cellar and lighting the lamp) and reaching comparable scores. KG-A2C-chained is significantly more sample efficient and converges faster than KG-A2C-Explore. Conversely, A2C-Explore reaches the bottleneck but cannot surpass it, and A2C-chained fails to outperform the baseline A2C.",
+          "sensitivity": 0.1729,
+          "similarity": 0.8271,
+          "answer_without": "The results of the proposed strategies (KG-A2C-chained and KG-A2C-Explore) are as follows:\n\n*   **Performance:** Both strategies far outperform the baseline A2C and KG-A2C methods.\n*   **Bottleneck Success:** Both KG-A2C-chained and KG-A2C-Explore successfully pass the game's bottleneck score of 40, which prior agents and the A2C-Explore baseline could not surpass.\n*   **Efficiency:** The strategies improve sample efficiency in bottleneck detection and subsequent exploration.\n*   **Dependency:** The results indicate that the knowledge graph is critical; without it, the exploration methods either fail to outperform the baseline (A2C-chained) or cannot surpass the bottleneck (A2C-Explore).",
+          "chunk_preview": "A2C-Explore converges more quickly, but to a lower reward trajectory that fails to pass the bottlene..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.2209,
+          "similarity": 0.7791,
+          "answer_without": "The results of the proposed strategies (KG-A2C-chained and KG-A2C-Explore) are as follows:\n\n*   **Performance:** Both strategies far outperform the A2C and KG-A2C baselines and successfully pass the score 40 bottleneck (entering the cellar and lighting the lamp).\n*   **Efficiency:** KG-A2C-chained is significantly more sample efficient and converges faster than KG-A2C-Explore.\n*   **Comparison to non-KG versions:** While A2C-Explore reaches the bottleneck, it cannot surpass it. A2C-chained fails to outperform the baseline A2C.\n*   **Consistency:** KG-A2C-Explore takes longer to reach a high reward than A2C-Explore but consistently makes it through the bottleneck.",
           "chunk_preview": "This form of chained exploration with backtracking is particularly suited to sequential decision mak..."
         }
       ]
     },
-    "f1": 0.2069,
+    "f1": 0.2151,
     "exact_match": 0.0,
-    "gemini_calls": 6,
+    "gemini_calls": 7,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
+          "Text-based games -- in which an agent interacts with the world through textual natural language -- present us with the problem of combinatorially-sized action-spaces. Most current reinforcement learning algorithms are not capable of effectively handling such a large number of possible actions per turn. Poor sample efficiency, consequently, results in agents that are unable to pass bottleneck states, where they are unable to proceed because they do not see the right action sequence to pass the bottleneck enough times to be sufficiently reinforced. Building on prior work using knowledge graphs in reinforcement learning, we introduce two new game state exploration strategies. We compare our exploration strategies against strong baselines on the classic text-adventure game, Zork1, where prior agent have been unable to get past a bottleneck where the agent is eaten by a Grue.",
           "We compare our two exploration strategies to the following baselines and ablations: KG-A2C This is the exact same method presented in BIBREF6 with no modifications. A2C Represents the same approach as KG-A2C but with all the knowledge graph components removed. The state representation is text only encoded using recurrent networks. A2C-chained Is a variation on KG-A2C-chained where we use our policy chaining approach with the A2C method to train the agent instead of KG-A2C. A2C-Explore Uses A2C in addition to the exploration strategy seen in KG-A2C-Explore. The cell representations here are defined in terms of the recurrent network based encoding of the textual observation. Figure FIGREF10 shows that agents utilizing knowledge-graphs in addition to either enhanced exploration method far outperform the baseline A2C and KG-A2C. KG-A2C-chained and KG-A2C-Explore both pass the bottleneck of a score of 40, whereas A2C-Explore gets to the bottleneck but cannot surpass it.",
           "There are a couple of key insights that can be drawn from these results The first is that the knowledge graph appears to be critical; it is theorized to help with partial observability. However the knowledge graph representation isn't sufficient in that the knowledge graph representation without enhanced exploration methods cannot surpass the bottleneck. A2C-chained\u2014which explores without a knowledge graph\u2014fails to even outperform the baseline A2C. We hypothesize that this is due to the knowledge graph aiding implicitly in the sample efficiency of bottleneck detection and subsequent exploration. That is, exploring after backtracking from a potentially detected bottleneck is much more efficient in the knowledge graph based agent. The Go-Explore based exploration algorithm sees less of a difference between agents.",
           "A2C-Explore converges more quickly, but to a lower reward trajectory that fails to pass the bottleneck, whereas KG-A2C-Explore takes longer to reach a similar reward but consistently makes it through the bottleneck. The knowledge graph cell representation appears to thus be a better indication of what a promising state is as opposed to just the textual observation. Comparing the advanced exploration methods when using the knowledge graph, we see that both agents successfully pass the bottleneck corresponding to entering the cellar and lighting the lamp and reach comparable scores within a margin of error. KG-A2C-chained is significantly more sample efficient and converges faster. We can infer that chaining policies by explicitly detecting bottlenecks lets us pass it more quickly than attempting to find promising cell representations with Go-Explore.",
           "This form of chained exploration with backtracking is particularly suited to sequential decision making problems that can be represented as acyclic directed graphs as in Figure FIGREF1."
         ],
-        "answer": "Agents utilizing knowledge graphs with enhanced exploration methods (KG-A2C-chained and KG-A2C-Explore) outperform the baselines, successfully passing the bottleneck (entering the cellar and lighting the lamp) and reaching comparable scores. KG-A2C-chained is significantly more sample efficient and converges faster than KG-A2C-Explore. Conversely, A2C-Explore reaches the bottleneck but cannot surpass it, and A2C-chained fails to outperform the baseline A2C.",
+        "answer": "The results of the proposed strategies (KG-A2C-chained and KG-A2C-Explore) are as follows:\n\n*   **Performance:** Both strategies far outperform the A2C and KG-A2C baselines and successfully pass the bottleneck (a score of 40, corresponding to entering the cellar and lighting the lamp).\n*   **KG-A2C-chained:** This strategy is significantly more sample efficient, converges faster, and passes bottlenecks more quickly by explicitly detecting them and chaining policies.\n*   **KG-A2C-Explore:** While it takes longer to reach a high reward than A2C-Explore, it consistently passes the bottleneck, whereas A2C-Explore fails to surpass it.\n*   **Knowledge Graph Utility:** The knowledge graph representation was found to be critical for surpassing bottlenecks and providing a better indication of promising states than textual observations alone.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 5,
-          "matched_spans": 5,
+          "total_spans": 9,
+          "matched_spans": 9,
           "matched_list": [
-            "Agents utilizing knowledge graphs with enhanced exploration methods (KG-A2C-chained and KG-A2C-Explore) outperform the baselines",
-            "successfully passing the bottleneck (entering the cellar and lighting the lamp) and reaching comparable scores",
-            "KG-A2C-chained is significantly more sample efficient and converges faster than KG-A2C-Explore",
-            "A2C-Explore reaches the bottleneck but cannot surpass it",
-            "A2C-chained fails to outperform the baseline A2C"
+            "KG-A2C-chained and KG-A2C-Explore far outperform the A2C and KG-A2C baselines",
+            "successfully pass the bottleneck (a score of 40, corresponding to entering the cellar and lighting the lamp)",
+            "KG-A2C-chained is significantly more sample efficient, converges faster",
+            "passes bottlenecks more quickly by explicitly detecting them and chaining policies",
+            "KG-A2C-Explore takes longer to reach a high reward than A2C-Explore",
+            "KG-A2C-Explore consistently passes the bottleneck",
+            "A2C-Explore fails to surpass it",
+            "knowledge graph representation was found to be critical for surpassing bottlenecks",
+            "providing a better indication of promising states than textual observations alone"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "KG-A2C-chained and KG-A2C-Explore both pass the bottleneck of a score of 40",
-            "A2C-Explore gets to the bottleneck but cannot surpass it",
-            "A2C-chained\u2014which explores without a knowledge graph\u2014fails to even outperform the baseline A2C",
-            "KG-A2C-chained is significantly more sample efficient and converges faster",
-            "both agents successfully pass the bottleneck corresponding to entering the cellar and lighting the lamp"
+            "KG-A2C-chained",
+            "KG-A2C-Explore",
+            "A2C",
+            "KG-A2C",
+            "score of 40",
+            "entering the cellar and lighting the lamp",
+            "sample efficient",
+            "converges faster",
+            "explicitly detecting bottlenecks",
+            "chaining policies",
+            "A2C-Explore",
+            "knowledge graph representation",
+            "textual observations"
           ],
-          "explanation": "The generated answer accurately reflects the performance comparisons, bottleneck outcomes, and efficiency metrics provided in the context passages.",
+          "explanation": "All claims in the generated answer are directly supported by the provided context passages, including specific performance metrics and model comparisons.",
           "passes": true,
           "uncertain": false
         },
@@ -112,7 +145,7 @@
   },
   {
     "question": "What are the baselines?",
-    "answer": "The baselines are:\n\n*   **KG-A2C:** The method presented in BIBREF6 with no modifications.\n*   **A2C:** The same approach as KG-A2C but with all knowledge graph components removed (using text-only state representation).\n*   **A2C-chained:** A variation of KG-A2C-chained that uses the policy chaining approach with the A2C method.\n*   **A2C-Explore:** Uses A2C in addition to the exploration strategy seen in KG-A2C-Explore, with cell representations defined by recurrent network-based encoding of textual observations.",
+    "answer": "The baselines and ablations are:\n*   **KG-A2C**: The method from BIBREF6 with no modifications.\n*   **A2C**: KG-A2C with all knowledge graph components removed, using text-only state representation.\n*   **A2C-chained**: A variation using policy chaining with the A2C method instead of KG-A2C.\n*   **A2C-Explore**: A2C combined with the exploration strategy used in KG-A2C-Explore.",
     "ground_truth": "a score of 40",
     "tier_used": "primary",
     "retrieved_chunks": [
@@ -121,67 +154,74 @@
       "A2C-Explore converges more quickly, but to a lower reward trajectory that fails to pass the bottleneck, whereas KG-A2C-Explore takes longer to reach a similar reward but consistently makes it through the bottleneck. The knowledge graph cell representation appears to thus be a better indication of what a promising state is as opposed to just the textual observation. Comparing the advanced exploration methods when using the knowledge graph, we see that both agents successfully pass the bottleneck corresponding to entering the cellar and lighting the lamp and reach comparable scores within a margin of error. KG-A2C-chained is significantly more sample efficient and converges faster. We can infer that chaining policies by explicitly detecting bottlenecks lets us pass it more quickly than attempting to find promising cell representations with Go-Explore.",
       "This form of chained exploration with backtracking is particularly suited to sequential decision making problems that can be represented as acyclic directed graphs as in Figure FIGREF1."
     ],
-    "nav_thinking": "The Evaluation section explicitly lists the baselines used for comparison, while the Hyperparameters appendix provides additional context on the base models used for those baselines.",
+    "nav_thinking": "Section 3 explicitly mentions comparing the new methods against baselines like A2C and the original KG-A2C, while Section 6 provides additional details on the hyperparameters for these baseline models.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 4,
-      "matched_spans": 4,
+      "total_spans": 5,
+      "matched_spans": 5,
       "matched_list": [
-        "KG-A2C: The method presented in BIBREF6 with no modifications.",
-        "A2C: The same approach as KG-A2C but with all knowledge graph components removed (using text-only state representation).",
-        "A2C-chained: A variation of KG-A2C-chained that uses the policy chaining approach with the A2C method.",
-        "A2C-Explore: Uses A2C in addition to the exploration strategy seen in KG-A2C-Explore, with cell representations defined by recurrent network-based encoding of textual observations."
+        "KG-A2C: The method from BIBREF6 with no modifications",
+        "A2C: KG-A2C with all knowledge graph components removed",
+        "A2C: using text-only state representation",
+        "A2C-chained: A variation using policy chaining with the A2C method instead of KG-A2C",
+        "A2C-Explore: A2C combined with the exploration strategy used in KG-A2C-Explore"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "KG-A2C: This is the exact same method presented in BIBREF6 with no modifications.",
-        "A2C: Represents the same approach as KG-A2C but with all the knowledge graph components removed.",
-        "The state representation is text only encoded using recurrent networks.",
-        "A2C-chained: Is a variation on KG-A2C-chained where we use our policy chaining approach with the A2C method",
-        "A2C-Explore: Uses A2C in addition to the exploration strategy seen in KG-A2C-Explore.",
-        "The cell representations here are defined in terms of the recurrent network based encoding of the textual observation."
+        "KG-A2C",
+        "BIBREF6",
+        "A2C",
+        "knowledge graph components removed",
+        "state representation is text only",
+        "recurrent networks",
+        "A2C-chained",
+        "KG-A2C-chained",
+        "policy chaining approach",
+        "A2C-Explore",
+        "exploration strategy seen in KG-A2C-Explore",
+        "cell representations"
       ],
-      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "explanation": "The answer accurately identifies and describes all four baselines and ablations mentioned in the context passage.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.2986,
+      "avg_sensitivity": 0.1638,
       "most_influential_idx": 0,
-      "baseline_f1": 0.0755,
+      "baseline_f1": 0.1026,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.4798,
-          "similarity": 0.5202,
-          "answer_without": "The baselines are A2C and Go-Explore.",
+          "sensitivity": 0.4559,
+          "similarity": 0.5441,
+          "answer_without": "Based on the context provided, the only explicitly mentioned baseline is **baseline A2C**. Other agents mentioned that explore without a knowledge graph include **A2C-chained** and **A2C-Explore**.",
           "chunk_preview": "We compare our two exploration strategies to the following baselines and ablations: KG-A2C This is t..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.3573,
-          "similarity": 0.6427,
-          "answer_without": "The baselines are KG-A2C, A2C, A2C-chained, and A2C-Explore.",
+          "sensitivity": 0.0315,
+          "similarity": 0.9685,
+          "answer_without": "The baselines and ablations are:\n*   **KG-A2C:** The method from BIBREF6 with no modifications.\n*   **A2C:** KG-A2C with all knowledge graph components removed, using only text-based state representation.\n*   **A2C-chained:** A variation of KG-A2C-chained that uses the A2C method for policy chaining instead of KG-A2C.\n*   **A2C-Explore:** A2C combined with the exploration strategy used in KG-A2C-Explore, with cell representations based on textual observation encodings.",
           "chunk_preview": "There are a couple of key insights that can be drawn from these results The first is that the knowle..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.3573,
-          "similarity": 0.6427,
-          "answer_without": "The baselines are KG-A2C, A2C, A2C-chained, and A2C-Explore.",
+          "sensitivity": 0.0072,
+          "similarity": 0.9928,
+          "answer_without": "The baselines and ablations are:\n*   **KG-A2C:** The method from BIBREF6 with no modifications.\n*   **A2C:** KG-A2C with all knowledge graph components removed, using text-only state representation.\n*   **A2C-chained:** A variation of KG-A2C-chained that uses policy chaining with the A2C method.\n*   **A2C-Explore:** A2C combined with the exploration strategy used in KG-A2C-Explore.",
           "chunk_preview": "A2C-Explore converges more quickly, but to a lower reward trajectory that fails to pass the bottlene..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "The baselines are:\n\n*   **KG-A2C:** The method presented in BIBREF6 with no modifications.\n*   **A2C:** The same approach as KG-A2C but with all knowledge graph components removed (using text-only state representation).\n*   **A2C-chained:** A variation of KG-A2C-chained that uses the policy chaining approach with the A2C method.\n*   **A2C-Explore:** Uses A2C in addition to the exploration strategy seen in KG-A2C-Explore, with cell representations defined by recurrent network-based encoding of textual observations.",
+          "sensitivity": 0.1608,
+          "similarity": 0.8392,
+          "answer_without": "The baselines and ablations are:\n\n*   **KG-A2C:** The method from BIBREF6 with no modifications.\n*   **A2C:** KG-A2C with all knowledge graph components removed, using text-only state representation encoded with recurrent networks.\n*   **A2C-chained:** A variation of KG-A2C-chained that uses policy chaining with the A2C method instead of KG-A2C.\n*   **A2C-Explore:** A2C combined with the exploration strategy from KG-A2C-Explore, using recurrent network-based encodings of textual observations for cell representations.",
           "chunk_preview": "This form of chained exploration with backtracking is particularly suited to sequential decision mak..."
         }
       ]
     },
-    "f1": 0.0755,
+    "f1": 0.1026,
     "exact_match": 0.0,
     "gemini_calls": 6,
     "trial_history": [
@@ -193,27 +233,34 @@
           "A2C-Explore converges more quickly, but to a lower reward trajectory that fails to pass the bottleneck, whereas KG-A2C-Explore takes longer to reach a similar reward but consistently makes it through the bottleneck. The knowledge graph cell representation appears to thus be a better indication of what a promising state is as opposed to just the textual observation. Comparing the advanced exploration methods when using the knowledge graph, we see that both agents successfully pass the bottleneck corresponding to entering the cellar and lighting the lamp and reach comparable scores within a margin of error. KG-A2C-chained is significantly more sample efficient and converges faster. We can infer that chaining policies by explicitly detecting bottlenecks lets us pass it more quickly than attempting to find promising cell representations with Go-Explore.",
           "This form of chained exploration with backtracking is particularly suited to sequential decision making problems that can be represented as acyclic directed graphs as in Figure FIGREF1."
         ],
-        "answer": "The baselines are:\n\n*   **KG-A2C:** The method presented in BIBREF6 with no modifications.\n*   **A2C:** The same approach as KG-A2C but with all knowledge graph components removed (using text-only state representation).\n*   **A2C-chained:** A variation of KG-A2C-chained that uses the policy chaining approach with the A2C method.\n*   **A2C-Explore:** Uses A2C in addition to the exploration strategy seen in KG-A2C-Explore, with cell representations defined by recurrent network-based encoding of textual observations.",
+        "answer": "The baselines and ablations are:\n*   **KG-A2C**: The method from BIBREF6 with no modifications.\n*   **A2C**: KG-A2C with all knowledge graph components removed, using text-only state representation.\n*   **A2C-chained**: A variation using policy chaining with the A2C method instead of KG-A2C.\n*   **A2C-Explore**: A2C combined with the exploration strategy used in KG-A2C-Explore.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 4,
-          "matched_spans": 4,
+          "total_spans": 5,
+          "matched_spans": 5,
           "matched_list": [
-            "KG-A2C: The method presented in BIBREF6 with no modifications.",
-            "A2C: The same approach as KG-A2C but with all knowledge graph components removed (using text-only state representation).",
-            "A2C-chained: A variation of KG-A2C-chained that uses the policy chaining approach with the A2C method.",
-            "A2C-Explore: Uses A2C in addition to the exploration strategy seen in KG-A2C-Explore, with cell representations defined by recurrent network-based encoding of textual observations."
+            "KG-A2C: The method from BIBREF6 with no modifications",
+            "A2C: KG-A2C with all knowledge graph components removed",
+            "A2C: using text-only state representation",
+            "A2C-chained: A variation using policy chaining with the A2C method instead of KG-A2C",
+            "A2C-Explore: A2C combined with the exploration strategy used in KG-A2C-Explore"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "KG-A2C: This is the exact same method presented in BIBREF6 with no modifications.",
-            "A2C: Represents the same approach as KG-A2C but with all the knowledge graph components removed.",
-            "The state representation is text only encoded using recurrent networks.",
-            "A2C-chained: Is a variation on KG-A2C-chained where we use our policy chaining approach with the A2C method",
-            "A2C-Explore: Uses A2C in addition to the exploration strategy seen in KG-A2C-Explore.",
-            "The cell representations here are defined in terms of the recurrent network based encoding of the textual observation."
+            "KG-A2C",
+            "BIBREF6",
+            "A2C",
+            "knowledge graph components removed",
+            "state representation is text only",
+            "recurrent networks",
+            "A2C-chained",
+            "KG-A2C-chained",
+            "policy chaining approach",
+            "A2C-Explore",
+            "exploration strategy seen in KG-A2C-Explore",
+            "cell representations"
           ],
-          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "explanation": "The answer accurately identifies and describes all four baselines and ablations mentioned in the context passage.",
           "passes": true,
           "uncertain": false
         },
@@ -223,10 +270,11 @@
   },
   {
     "question": "What are the two new strategies?",
-    "answer": "The two new strategies are:\n1. Detecting bottlenecks and freezing the policy that leads to the state with the highest score, then training a new policy from that state.\n2. A backtracking strategy that restarts exploration from each of the $n$ previous steps to search for a more optimal policy.",
+    "answer": "The two new strategies are:\n\n1.  **KG-A2C-chained**: This strategy detects bottlenecks (states where the agent cannot progress), freezes the policy that reached the bottleneck, and trains a new policy from that state using a backtracking strategy to find more optimal paths.\n2.  **KG-A2C-Explore**: This strategy integrates the Go-Explore algorithm with KG-A2C by using snapshots of the knowledge graph in conjunction with the game state to create cell representations for exploration.",
     "ground_truth": "a method that detects bottlenecks in text-games using the overall reward gained and the knowledge graph state to leverage knowledge graphs to improve existing exploration algorithms for dealing with combinatorial action-space",
     "tier_used": "primary",
     "retrieved_chunks": [
+      "Text-based games -- in which an agent interacts with the world through textual natural language -- present us with the problem of combinatorially-sized action-spaces. Most current reinforcement learning algorithms are not capable of effectively handling such a large number of possible actions per turn. Poor sample efficiency, consequently, results in agents that are unable to pass bottleneck states, where they are unable to proceed because they do not see the right action sequence to pass the bottleneck enough times to be sufficiently reinforced. Building on prior work using knowledge graphs in reinforcement learning, we introduce two new game state exploration strategies. We compare our exploration strategies against strong baselines on the classic text-adventure game, Zork1, where prior agent have been unable to get past a bottleneck where the agent is eaten by a Grue.",
       "In this section, we describe methods to explore combinatorially sized action spaces such as text-games\u2014focusing especially on methods that can deal with their inherent bottleneck structure. We first describe our method that explicitly attempts to detect bottlenecks and then describe how an exploration algorithm such as Go Explore BIBREF9 can leverage knowledge graphs. KG-A2C-chained An example of a bottleneck can be seen in Figure FIGREF1. We extend the KG-A2C algorithm as follows. First, we detect bottlenecks as states where the agent is unable to progress any further. We set a patience parameter and if the agent has not seen a higher score in patience steps, the agent assumes it has been limited by a bottleneck. Second, when a bottleneck is found, we freeze the policy that gets the agent to the state with the highest score. The agent then begins training a new policy from that particular state.",
       "Simply freezing the policy that led to the bottleneck, however, can potentially result in a policy one that is globally sub-optimal. We therefore employ a backtracking strategy that restarts exploration from each of the $n$ previous steps\u2014searching for a more optimal policy that reaches that bottleneck. At each step, we keep track of a buffer of $n$ states and admissible actions that led up to that locally optimal state. We force the agent to explore from this state to attempt to drive it out of the local optima. If it is further unable to find itself out of this local optima, we refresh the training process again, but starting at the state immediately before the agent reaches the local optima.",
       "If this continues to fail, we continue to iterate through this buffer of seen states states up to that local optima until we either find a more optimal state or we run out of states to refresh from, in which we terminate the training algorithm. KG-A2C-Explore Go-Explore BIBREF9 is an algorithm that is designed to keep track of sub-optimal and under-explored states in order to allow the agent to explore upon more optimal states that may be a result of sparse rewards. The Go-Explore algorithm consists of two phases, the first to continuously explore until a set of promising states and corresponding trajectories are found on the basis of total score, and the second to robustify this found policy against potential stochasticity in the game. Promising states are defined as those states when explored from will likely result in higher reward trajectories.",
@@ -234,84 +282,102 @@
       "BIBREF9 simply encodes each cell by keeping track of the agent's position and BIBREF10 use the textual observations encoded by recurrent neural network as a cell representation. We improve on this implementation by training the KG-A2C network in parallel, using the snapshot of the knowledge graph in conjunction with the game state to further encode the current state and use this as a cell representation. At each step, Go-Explore chooses a cell to explore at random (weighted by score to prefer more advanced cells). The KG-A2C will run for a number of steps, starting with the knowledge graph state and the last seen state of the game from the cell. This will generate a trajectory for the agent while further training the KG-A2C at each iteration, creating a new representation for the knowledge graph as well as a new game state for the cell.",
       "After expanding a cell, Go-Explore will continue to sample cells by weight to continue expanding its known states. At the same time, KG-A2C will benefit from the heuristics of selecting preferred cells and be trained on promising states more often."
     ],
-    "nav_thinking": "Section 2 explicitly details the exploration methods introduced in the paper, while the abstract provides a high-level introduction to the two strategies.",
+    "nav_thinking": "The Abstract and the Exploration Methods section explicitly name and describe the two new strategies, KG-A2C-chained and KG-A2C-Explore.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 2,
-      "matched_spans": 2,
+      "total_spans": 8,
+      "matched_spans": 8,
       "matched_list": [
-        "Detecting bottlenecks and freezing the policy that leads to the state with the highest score, then training a new policy from that state.",
-        "A backtracking strategy that restarts exploration from each of the n previous steps to search for a more optimal policy."
+        "KG-A2C-chained",
+        "detects bottlenecks (states where the agent cannot progress)",
+        "freezes the policy that reached the bottleneck",
+        "trains a new policy from that state",
+        "using a backtracking strategy to find more optimal paths",
+        "KG-A2C-Explore",
+        "integrates the Go-Explore algorithm with KG-A2C",
+        "using snapshots of the knowledge graph in conjunction with the game state to create cell representations for exploration"
       ],
       "unmatched_list": [],
       "context_spans": [
+        "two new game state exploration strategies",
+        "KG-A2C-chained",
         "detect bottlenecks as states where the agent is unable to progress any further",
         "freeze the policy that gets the agent to the state with the highest score",
-        "training a new policy from that particular state",
+        "agent then begins training a new policy from that particular state",
         "backtracking strategy that restarts exploration from each of the n previous steps",
-        "searching for a more optimal policy that reaches that bottleneck"
+        "KG-A2C-Explore",
+        "Go-Explore",
+        "using the snapshot of the knowledge graph in conjunction with the game state to further encode the current state and use this as a cell representation"
       ],
-      "explanation": "The generated answer accurately summarizes the two strategies described in the context passages regarding bottleneck detection and the backtracking exploration method.",
+      "explanation": "The answer correctly identifies and describes the two strategies, KG-A2C-chained and KG-A2C-Explore, using specific details provided in the context.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.2335,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.303,
+      "avg_sensitivity": 0.1007,
+      "most_influential_idx": 4,
+      "baseline_f1": 0.3571,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 1.0,
-          "similarity": 0.0,
-          "answer_without": "Not found in context.",
-          "chunk_preview": "In this section, we describe methods to explore combinatorially sized action spaces such as text-gam..."
+          "sensitivity": 0.0345,
+          "similarity": 0.9655,
+          "answer_without": "The two new strategies are:\n\n1.  **KG-A2C-chained**: This strategy detects bottlenecks (states where progress stops), freezes the policy that reached the bottleneck, and trains a new policy from that state while employing a **backtracking strategy** to restart exploration from previous steps.\n2.  **KG-A2C-Explore**: This strategy integrates the **Go-Explore** algorithm with KG-A2C by using knowledge graph snapshots and game states as cell representations to track and explore promising states.",
+          "chunk_preview": "Text-based games -- in which an agent interacts with the world through textual natural language -- p..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.287,
-          "similarity": 0.713,
-          "answer_without": "The two new strategies are:\n1. Detecting bottlenecks and training a new policy from the state where the agent was limited.\n2. Leveraging knowledge graphs within the Go-Explore algorithm to improve cell representation and exploration.",
-          "chunk_preview": "Simply freezing the policy that led to the bottleneck, however, can potentially result in a policy o..."
+          "sensitivity": 0.0831,
+          "similarity": 0.9169,
+          "answer_without": "The two new strategies are:\n\n1.  **Backtracking strategy**: Restarts exploration from each of the $n$ previous steps to find a more optimal policy and avoid local optima.\n2.  **KG-A2C-Explore**: An improvement on the Go-Explore algorithm that trains a KG-A2C network in parallel, using a knowledge graph and game state to encode cell representations for exploration.",
+          "chunk_preview": "In this section, we describe methods to explore combinatorially sized action spaces such as text-gam..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.0289,
-          "similarity": 0.9711,
-          "answer_without": "The two new strategies are:\n1. Detecting bottlenecks and freezing the policy to train a new policy from that state.\n2. A backtracking strategy that restarts exploration from each of the $n$ previous steps to search for a more optimal policy.",
-          "chunk_preview": "If this continues to fail, we continue to iterate through this buffer of seen states states up to th..."
+          "sensitivity": 0.1425,
+          "similarity": 0.8575,
+          "answer_without": "The two new strategies are **KG-A2C-chained**, which detects bottlenecks and trains new policies from those states, and **KG-A2C-Explore**, which leverages the Go-Explore algorithm using knowledge graphs to track and explore promising states.",
+          "chunk_preview": "Simply freezing the policy that led to the bottleneck, however, can potentially result in a policy o..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.0289,
-          "similarity": 0.9711,
-          "answer_without": "The two new strategies are:\n1. Detecting bottlenecks and freezing the policy to train a new policy from that state.\n2. A backtracking strategy that restarts exploration from each of the $n$ previous steps to search for a more optimal policy.",
-          "chunk_preview": "Since the text games we are dealing with are mostly deterministic, with the exception of Zork in lat..."
+          "sensitivity": 0.1072,
+          "similarity": 0.8928,
+          "answer_without": "The two new strategies are:\n\n1.  **KG-A2C-chained**: A method that detects bottlenecks, freezes the policy that reached the bottleneck, and trains a new policy from that state using a backtracking strategy.\n2.  **Go-Explore with Knowledge Graphs**: An exploration strategy that leverages knowledge graphs by using the KG-A2C network to encode game states and knowledge graph snapshots as cell representations.",
+          "chunk_preview": "If this continues to fail, we continue to iterate through this buffer of seen states states up to th..."
         },
         {
           "chunk_idx": 4,
-          "sensitivity": 0.0289,
-          "similarity": 0.9711,
-          "answer_without": "The two new strategies are:\n1. Detecting bottlenecks and freezing the policy to train a new policy from that state.\n2. A backtracking strategy that restarts exploration from each of the $n$ previous steps to search for a more optimal policy.",
-          "chunk_preview": "BIBREF9 simply encodes each cell by keeping track of the agent's position and BIBREF10 use the textu..."
+          "sensitivity": 0.1496,
+          "similarity": 0.8504,
+          "answer_without": "The two new strategies are **KG-A2C-chained** (which detects bottlenecks and freezes policies to train new ones from that state) and **KG-A2C-Explore** (which integrates knowledge graphs into the Go-Explore algorithm for state representation).",
+          "chunk_preview": "Since the text games we are dealing with are mostly deterministic, with the exception of Zork in lat..."
         },
         {
           "chunk_idx": 5,
-          "sensitivity": 0.0274,
-          "similarity": 0.9726,
-          "answer_without": "The two new strategies are:\n1. Detecting bottlenecks and freezing the policy to train a new one from that state.\n2. A backtracking strategy that restarts exploration from each of the $n$ previous steps to search for a more optimal policy.",
+          "sensitivity": 0.1198,
+          "similarity": 0.8802,
+          "answer_without": "The two new strategies are **KG-A2C-chained** (which detects bottlenecks, freezes policies, and uses backtracking) and **KG-A2C-Explore** (which leverages the Go-Explore algorithm using knowledge graphs).",
+          "chunk_preview": "BIBREF9 simply encodes each cell by keeping track of the agent's position and BIBREF10 use the textu..."
+        },
+        {
+          "chunk_idx": 6,
+          "sensitivity": 0.0685,
+          "similarity": 0.9315,
+          "answer_without": "The two new strategies are:\n\n1.  **KG-A2C-chained**: A method that detects bottlenecks (using a patience parameter), freezes the policy that reached the highest score, and employs a backtracking strategy to restart exploration from previous states.\n2.  **KG-A2C-Explore**: An adaptation of the Go-Explore algorithm that uses a knowledge graph snapshot in conjunction with the game state to create cell representations for tracking and exploring promising states.",
           "chunk_preview": "After expanding a cell, Go-Explore will continue to sample cells by weight to continue expanding its..."
         }
       ]
     },
-    "f1": 0.303,
+    "f1": 0.3571,
     "exact_match": 0.0,
-    "gemini_calls": 8,
+    "gemini_calls": 9,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
+          "Text-based games -- in which an agent interacts with the world through textual natural language -- present us with the problem of combinatorially-sized action-spaces. Most current reinforcement learning algorithms are not capable of effectively handling such a large number of possible actions per turn. Poor sample efficiency, consequently, results in agents that are unable to pass bottleneck states, where they are unable to proceed because they do not see the right action sequence to pass the bottleneck enough times to be sufficiently reinforced. Building on prior work using knowledge graphs in reinforcement learning, we introduce two new game state exploration strategies. We compare our exploration strategies against strong baselines on the classic text-adventure game, Zork1, where prior agent have been unable to get past a bottleneck where the agent is eaten by a Grue.",
           "In this section, we describe methods to explore combinatorially sized action spaces such as text-games\u2014focusing especially on methods that can deal with their inherent bottleneck structure. We first describe our method that explicitly attempts to detect bottlenecks and then describe how an exploration algorithm such as Go Explore BIBREF9 can leverage knowledge graphs. KG-A2C-chained An example of a bottleneck can be seen in Figure FIGREF1. We extend the KG-A2C algorithm as follows. First, we detect bottlenecks as states where the agent is unable to progress any further. We set a patience parameter and if the agent has not seen a higher score in patience steps, the agent assumes it has been limited by a bottleneck. Second, when a bottleneck is found, we freeze the policy that gets the agent to the state with the highest score. The agent then begins training a new policy from that particular state.",
           "Simply freezing the policy that led to the bottleneck, however, can potentially result in a policy one that is globally sub-optimal. We therefore employ a backtracking strategy that restarts exploration from each of the $n$ previous steps\u2014searching for a more optimal policy that reaches that bottleneck. At each step, we keep track of a buffer of $n$ states and admissible actions that led up to that locally optimal state. We force the agent to explore from this state to attempt to drive it out of the local optima. If it is further unable to find itself out of this local optima, we refresh the training process again, but starting at the state immediately before the agent reaches the local optima.",
           "If this continues to fail, we continue to iterate through this buffer of seen states states up to that local optima until we either find a more optimal state or we run out of states to refresh from, in which we terminate the training algorithm. KG-A2C-Explore Go-Explore BIBREF9 is an algorithm that is designed to keep track of sub-optimal and under-explored states in order to allow the agent to explore upon more optimal states that may be a result of sparse rewards. The Go-Explore algorithm consists of two phases, the first to continuously explore until a set of promising states and corresponding trajectories are found on the basis of total score, and the second to robustify this found policy against potential stochasticity in the game. Promising states are defined as those states when explored from will likely result in higher reward trajectories.",
@@ -319,24 +385,34 @@
           "BIBREF9 simply encodes each cell by keeping track of the agent's position and BIBREF10 use the textual observations encoded by recurrent neural network as a cell representation. We improve on this implementation by training the KG-A2C network in parallel, using the snapshot of the knowledge graph in conjunction with the game state to further encode the current state and use this as a cell representation. At each step, Go-Explore chooses a cell to explore at random (weighted by score to prefer more advanced cells). The KG-A2C will run for a number of steps, starting with the knowledge graph state and the last seen state of the game from the cell. This will generate a trajectory for the agent while further training the KG-A2C at each iteration, creating a new representation for the knowledge graph as well as a new game state for the cell.",
           "After expanding a cell, Go-Explore will continue to sample cells by weight to continue expanding its known states. At the same time, KG-A2C will benefit from the heuristics of selecting preferred cells and be trained on promising states more often."
         ],
-        "answer": "The two new strategies are:\n1. Detecting bottlenecks and freezing the policy that leads to the state with the highest score, then training a new policy from that state.\n2. A backtracking strategy that restarts exploration from each of the $n$ previous steps to search for a more optimal policy.",
+        "answer": "The two new strategies are:\n\n1.  **KG-A2C-chained**: This strategy detects bottlenecks (states where the agent cannot progress), freezes the policy that reached the bottleneck, and trains a new policy from that state using a backtracking strategy to find more optimal paths.\n2.  **KG-A2C-Explore**: This strategy integrates the Go-Explore algorithm with KG-A2C by using snapshots of the knowledge graph in conjunction with the game state to create cell representations for exploration.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 2,
-          "matched_spans": 2,
+          "total_spans": 8,
+          "matched_spans": 8,
           "matched_list": [
-            "Detecting bottlenecks and freezing the policy that leads to the state with the highest score, then training a new policy from that state.",
-            "A backtracking strategy that restarts exploration from each of the n previous steps to search for a more optimal policy."
+            "KG-A2C-chained",
+            "detects bottlenecks (states where the agent cannot progress)",
+            "freezes the policy that reached the bottleneck",
+            "trains a new policy from that state",
+            "using a backtracking strategy to find more optimal paths",
+            "KG-A2C-Explore",
+            "integrates the Go-Explore algorithm with KG-A2C",
+            "using snapshots of the knowledge graph in conjunction with the game state to create cell representations for exploration"
           ],
           "unmatched_list": [],
           "context_spans": [
+            "two new game state exploration strategies",
+            "KG-A2C-chained",
             "detect bottlenecks as states where the agent is unable to progress any further",
             "freeze the policy that gets the agent to the state with the highest score",
-            "training a new policy from that particular state",
+            "agent then begins training a new policy from that particular state",
             "backtracking strategy that restarts exploration from each of the n previous steps",
-            "searching for a more optimal policy that reaches that bottleneck"
+            "KG-A2C-Explore",
+            "Go-Explore",
+            "using the snapshot of the knowledge graph in conjunction with the game state to further encode the current state and use this as a cell representation"
           ],
-          "explanation": "The generated answer accurately summarizes the two strategies described in the context passages regarding bottleneck detection and the backtracking exploration method.",
+          "explanation": "The answer correctly identifies and describes the two strategies, KG-A2C-chained and KG-A2C-Explore, using specific details provided in the context.",
           "passes": true,
           "uncertain": false
         },

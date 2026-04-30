@@ -23,22 +23,30 @@ Universal document format (what the tree builder reads):
     ]
 }
 
-This format is format-agnostic — PDF and DOCX parsers will output the same
-structure so the tree builder never needs to know the source.
+This format is source-agnostic — PDF and DOCX parsers can output the same
+structure so the tree builder never needs to know where the data came from.
+
+Filters applied during conversion:
+    - Skips papers with no sections or no usable QA pairs
+    - Skips yes/no, "Unanswerable", and empty answers
+    - Skips answers that are purely BIBREF citation tokens
+    - Skips answers where > 50% of tokens are BIBREFs
+    - Drops paragraphs under 30 characters (noise)
 """
 
 import json
 import os
+import re
 from datasets import load_dataset
 from tqdm import tqdm
 
 
 # ── QASPER → universal adapter ─────────────────────────────────────────────────
 def qasper_paper_to_universal(paper: dict, paper_idx: int) -> dict | None:
-    """
-    Convert one raw QASPER paper dict into the universal document format.
+    """Convert one raw QASPER paper dict into the universal document format.
 
-    Returns None if the paper has no usable sections or QA pairs (skip it).
+    Returns None if the paper has no usable sections or QA pairs, so
+    the caller can skip it without crashing.
     """
     paper_id = paper.get("id") or f"paper_{paper_idx}"
     title    = paper.get("title", "Untitled")
@@ -47,7 +55,7 @@ def qasper_paper_to_universal(paper: dict, paper_idx: int) -> dict | None:
     # ── build sections ──────────────────────────────────────────────────────────
     sections = []
 
-    # abstract is always section 0
+    # abstract always becomes section 0
     if abstract.strip():
         sections.append({
             "section_id": "sec_0",
@@ -56,7 +64,7 @@ def qasper_paper_to_universal(paper: dict, paper_idx: int) -> dict | None:
             "content_blocks": [{"type": "paragraph", "text": abstract.strip()}]
         })
 
-    # remaining sections from full_text
+    # remaining sections from the full_text field
     full_text = paper.get("full_text") or {}
     section_names = full_text.get("section_name") or []
     paragraphs_by_section = full_text.get("paragraphs") or []
@@ -67,7 +75,7 @@ def qasper_paper_to_universal(paper: dict, paper_idx: int) -> dict | None:
 
         raw_paras = paragraphs_by_section[i]
 
-        # content_blocks: one block per non-empty paragraph
+        # only keep paragraphs with real content (>= 30 chars)
         blocks = []
         for para in raw_paras:
             if para and len(para.strip()) >= 30:
@@ -100,7 +108,8 @@ def qasper_paper_to_universal(paper: dict, paper_idx: int) -> dict | None:
         answer_text = ""
         evidence    = []
 
-        # dig through nested answer structure
+        # dig through the nested answer structure — QASPER has multiple
+        # annotator answers per question, we take the first usable one
         if answer_data and "answer" in answer_data:
             for ans in answer_data["answer"]:
                 if ans.get("free_form_answer", "").strip():
@@ -112,15 +121,16 @@ def qasper_paper_to_universal(paper: dict, paper_idx: int) -> dict | None:
                     evidence    = ans.get("evidence") or []
                     break
 
-        # skip yes/no, unanswerable, and empty answers
+        # skip yes/no, unanswerable, and empty answers — they're not useful
+        # for evaluating our retrieval pipeline
         if not answer_text or answer_text in {"Yes", "No", "Unanswerable"}:
             continue
 
-        # skip answers that are purely BIBREFs — applies to both free_form and extractive
-        import re
+        # skip answers that are purely BIBREF tokens (citation-only answers)
         if re.fullmatch(r'(BIBREF\d+\s*)+', answer_text.strip()):
             continue
-        # skip answers where >50% of tokens are BIBREFs (mixed BIBREF answers)
+
+        # skip answers where > 50% of tokens are BIBREFs (mixed garbage)
         tokens = answer_text.strip().split()
         bibref_tokens = [t for t in tokens if re.match(r'BIBREF\d+', t)]
         if len(tokens) > 0 and len(bibref_tokens) / len(tokens) > 0.5:
@@ -145,19 +155,20 @@ def qasper_paper_to_universal(paper: dict, paper_idx: int) -> dict | None:
 
 # ── main preparation ────────────────────────────────────────────────────────────
 def prepare_qasper(max_papers: int = 200, max_qa_per_paper: int = 3) -> list[dict]:
-    """
-    Load QASPER validation set, convert to universal format, return list of docs.
+    """Load QASPER validation set, convert to universal format, return docs.
+
+    Uses HuggingFace's auto-converted Parquet files to bypass the deprecated
+    qasper.py loading script that breaks on newer datasets versions.
 
     Args:
-        max_papers        : cap on number of papers to include
-        max_qa_per_paper  : cap on QA pairs per paper (keeps eval cost low)
+        max_papers:       cap on number of papers to include
+        max_qa_per_paper: cap on QA pairs per paper (keeps eval cost low)
 
     Returns:
-        list of universal document dicts
+        List of universal document dicts ready for the tree builder.
     """
     print("Loading QASPER dataset from HuggingFace...")
-    print("Loading QASPER dataset from HuggingFace...")
-    # Bypass the deprecated qasper.py script by loading HF's auto-converted Parquet files directly
+    # load from Parquet to avoid the deprecated qasper.py script
     dataset = load_dataset(
         "parquet", 
         data_files={"validation": "hf://datasets/allenai/qasper@refs/convert/parquet/qasper/validation/*.parquet"}
@@ -177,7 +188,7 @@ def prepare_qasper(max_papers: int = 200, max_qa_per_paper: int = 3) -> list[dic
             skipped += 1
             continue
 
-        # cap QA pairs
+        # cap QA pairs per paper to control experiment cost
         doc["qa_pairs"] = doc["qa_pairs"][:max_qa_per_paper]
         prepared.append(doc)
 
@@ -193,8 +204,8 @@ if __name__ == "__main__":
     print("prepare_dataset.py — running tests")
     print("=" * 55)
 
-    # test 1 — small load (5 papers) to verify structure
-    print("\nTest 1: load 5 papers and check universal format")
+    # test 1 — small load (20 papers) to verify structure
+    print("\nTest 1: load 20 papers and check universal format")
     docs = prepare_qasper(max_papers=20, max_qa_per_paper=3)
 
     assert len(docs) > 0, "No documents returned"
@@ -263,9 +274,9 @@ if __name__ == "__main__":
     print("All tests passed. Run with max_papers=200 for full dataset.")
     print("=" * 55)
 
-    # ── full run (uncomment when ready) ────────────────────────────────────────
-print("\nRunning full preparation (100 papers)...")
-full_docs = prepare_qasper(max_papers=100, max_qa_per_paper=3)
-with open("data/qasper/prepared_data.json", "w") as f:
-    json.dump(full_docs, f, indent=2)
-print(f"Saved {len(full_docs)} papers to data/qasper/prepared_data.json")
+    # ── full run ────────────────────────────────────────────────────────────────
+    print("\nRunning full preparation (100 papers)...")
+    full_docs = prepare_qasper(max_papers=100, max_qa_per_paper=3)
+    with open("data/qasper/prepared_data.json", "w") as f:
+        json.dump(full_docs, f, indent=2)
+    print(f"Saved {len(full_docs)} papers to data/qasper/prepared_data.json")

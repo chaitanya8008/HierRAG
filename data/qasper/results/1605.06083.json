@@ -1,7 +1,7 @@
 [
   {
     "question": "What is the size of the dataset?",
-    "answer": "Over 30,000 images.",
+    "answer": "Over 30,000 images with 5 crowdsourced descriptions each.",
     "ground_truth": "30,000",
     "tier_used": "primary",
     "retrieved_chunks": [
@@ -9,53 +9,62 @@
       "This image comes with the five descriptions below. All but the first one contain information that cannot come from the image alone. Relevant parts are highlighted in bold: We need to understand that the descriptions in the Flickr30K dataset are subjective descriptions of events. This can be a good thing: the descriptions tell us what are the salient parts of each image to the average human annotator. So the two humans in Figure FIGREF1 are relevant, but the two soap dispensers are not. But subjectivity can also result in stereotypical descriptions, in this case suggesting that the male is more likely to be the manager, and the female is more likely to be the subordinate. rashtchian2010collecting do note that some descriptions are speculative in nature, which they say hurts the accuracy and the consistency of the descriptions. But the problem is not with the lack of consistency here.",
       "Quite the contrary: the problem is that stereotypes may be pervasive enough for the data to be consistently biased. And so language models trained on this data may propagate harmful stereotypes, such as the idea that women are less suited for leadership positions. This paper aims to give an overview of linguistic bias and unwarranted inferences resulting from stereotypes and prejudices. I will build on earlier work on linguistic bias in general BIBREF3 , providing examples from the Flickr30K data, and present a taxonomy of unwarranted inferences. Finally, I will discuss several methods to analyze the data in order to detect biases."
     ],
-    "nav_thinking": "The introduction explicitly mentions the size of the dataset, stating it consists of over 30,000 images with five descriptions each. The abstract provides a high-level overview and is the most logical secondary source for such foundational information.",
+    "nav_thinking": "The Introduction explicitly states that the Flickr30K dataset contains over 30,000 images with five descriptions each, which directly answers the question about dataset size. The Abstract also mentions the dataset name and its focus, making it a logical fallback for general dataset information.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 1,
-      "matched_spans": 1,
+      "total_spans": 2,
+      "matched_spans": 2,
       "matched_list": [
-        "Over 30,000 images"
+        "Over 30,000 images",
+        "5 crowdsourced descriptions each"
       ],
       "unmatched_list": [],
       "context_spans": [
         "Flickr30K dataset",
-        "over 30,000 images"
+        "over 30,000 images",
+        "5 crowdsourced descriptions each",
+        "Flickr8K dataset",
+        "subset of Flickr30K",
+        "conceptual descriptions",
+        "subjective descriptions of events",
+        "linguistic bias",
+        "unwarranted inferences",
+        "taxonomy of unwarranted inferences"
       ],
-      "explanation": "The answer accurately reflects the information provided in the first sentence of the context.",
+      "explanation": "The answer accurately reflects the dataset size and description count as explicitly stated in the first sentence of the context.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.4242,
+      "avg_sensitivity": 0.3091,
       "most_influential_idx": 0,
-      "baseline_f1": 0.6667,
+      "baseline_f1": 0.3636,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.8877,
-          "similarity": 0.1123,
+          "sensitivity": 0.9273,
+          "similarity": 0.0727,
           "answer_without": "Not found in context.",
           "chunk_preview": "The Flickr30K dataset BIBREF0 is a collection of over 30,000 images with 5 crowdsourced descriptions..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.1924,
-          "similarity": 0.8076,
-          "answer_without": "The dataset consists of over 30,000 images.",
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "Over 30,000 images with 5 crowdsourced descriptions each.",
           "chunk_preview": "This image comes with the five descriptions below. All but the first one contain information that ca..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.1924,
-          "similarity": 0.8076,
-          "answer_without": "The dataset consists of over 30,000 images.",
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "Over 30,000 images with 5 crowdsourced descriptions each.",
           "chunk_preview": "Quite the contrary: the problem is that stereotypes may be pervasive enough for the data to be consi..."
         }
       ]
     },
-    "f1": 0.6667,
+    "f1": 0.3636,
     "exact_match": 0.0,
     "gemini_calls": 5,
     "trial_history": [
@@ -66,20 +75,29 @@
           "This image comes with the five descriptions below. All but the first one contain information that cannot come from the image alone. Relevant parts are highlighted in bold: We need to understand that the descriptions in the Flickr30K dataset are subjective descriptions of events. This can be a good thing: the descriptions tell us what are the salient parts of each image to the average human annotator. So the two humans in Figure FIGREF1 are relevant, but the two soap dispensers are not. But subjectivity can also result in stereotypical descriptions, in this case suggesting that the male is more likely to be the manager, and the female is more likely to be the subordinate. rashtchian2010collecting do note that some descriptions are speculative in nature, which they say hurts the accuracy and the consistency of the descriptions. But the problem is not with the lack of consistency here.",
           "Quite the contrary: the problem is that stereotypes may be pervasive enough for the data to be consistently biased. And so language models trained on this data may propagate harmful stereotypes, such as the idea that women are less suited for leadership positions. This paper aims to give an overview of linguistic bias and unwarranted inferences resulting from stereotypes and prejudices. I will build on earlier work on linguistic bias in general BIBREF3 , providing examples from the Flickr30K data, and present a taxonomy of unwarranted inferences. Finally, I will discuss several methods to analyze the data in order to detect biases."
         ],
-        "answer": "Over 30,000 images.",
+        "answer": "Over 30,000 images with 5 crowdsourced descriptions each.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 1,
-          "matched_spans": 1,
+          "total_spans": 2,
+          "matched_spans": 2,
           "matched_list": [
-            "Over 30,000 images"
+            "Over 30,000 images",
+            "5 crowdsourced descriptions each"
           ],
           "unmatched_list": [],
           "context_spans": [
             "Flickr30K dataset",
-            "over 30,000 images"
+            "over 30,000 images",
+            "5 crowdsourced descriptions each",
+            "Flickr8K dataset",
+            "subset of Flickr30K",
+            "conceptual descriptions",
+            "subjective descriptions of events",
+            "linguistic bias",
+            "unwarranted inferences",
+            "taxonomy of unwarranted inferences"
           ],
-          "explanation": "The answer accurately reflects the information provided in the first sentence of the context.",
+          "explanation": "The answer accurately reflects the dataset size and description count as explicitly stated in the first sentence of the context.",
           "passes": true,
           "uncertain": false
         },
@@ -89,7 +107,7 @@
   },
   {
     "question": "Which methods are considered to find examples of biases and unwarranted inferences??",
-    "answer": "The methods mentioned are:\n*   Using a browser-based annotation tool to leaf through images and descriptions.\n*   Tagging all descriptions with part-of-speech information.\n*   Leveraging the structure of Flickr30K Entities to create a coreference graph and applying Louvain clustering to that graph.",
+    "answer": "Based on the context provided, the methods used to find patterns and stereotype-driven descriptions include:\n\n*   **Browser-based annotation tool:** Viewing images and their associated descriptions to identify patterns.\n*   **Part-of-speech tagging:** Tagging descriptions to see which adjectives are most commonly used for specific nouns.\n*   **Coreference clustering:** Leveraging Flickr30K Entities coreference annotations to create a coreference graph and applying Louvain clustering to group expressions referring to similar entities.",
     "ground_truth": "spot patterns by just looking at a collection of images tag all descriptions with part-of-speech information I applied Louvain clustering",
     "tier_used": "primary",
     "retrieved_chunks": [
@@ -97,59 +115,64 @@
       "It may be difficult to spot patterns by just looking at a collection of images. Another method is to tag all descriptions with part-of-speech information, so that it becomes possible to see e.g. which adjectives are most commonly used for particular nouns. One method readers may find particularly useful is to leverage the structure of Flickr30K Entities BIBREF8 . This dataset enriches Flickr30K by adding coreference annotations, i.e. which phrase in each description refers to the same entity in the corresponding image. I have used this data to create a coreference graph by linking all phrases that refer to the same entity. Following this, I applied Louvain clustering BIBREF9 to the coreference graph, resulting in clusters of expressions that refer to similar entities. Looking at those clusters helps to get a sense of the enormous variation in referring expressions.",
       "To get an idea of the richness of this data, here is a small sample of the phrases used to describe beards (cluster 268): a scruffy beard; a thick beard; large white beard; a bubble beard; red facial hair; a braided beard; a flaming red beard. In this case, `red facial hair' really stands out as a description; why not choose the simpler `beard' instead?"
     ],
-    "nav_thinking": "The paper explicitly discusses methods for identifying biases in sections 5, 6, and 7, which cover manual annotation tools, quantitative ethnic marker analysis, and computational techniques like coreference graphs and clustering.",
+    "nav_thinking": "Section 5 explicitly describes a browser-based annotation tool for detecting these descriptions, while Section 7 details 'Other methods' like part-of-speech tagging and Louvain clustering. Section 8 serves as a fallback as it summarizes these manual detection methods.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 3,
-      "matched_spans": 3,
+      "total_spans": 4,
+      "matched_spans": 4,
       "matched_list": [
-        "Using a browser-based annotation tool to leaf through images and descriptions",
-        "Tagging all descriptions with part-of-speech information",
-        "Leveraging the structure of Flickr30K Entities to create a coreference graph and applying Louvain clustering to that graph"
+        "Browser-based annotation tool: Viewing images and their associated descriptions to identify patterns",
+        "Part-of-speech tagging: Tagging descriptions to see which adjectives are most commonly used for specific nouns",
+        "Coreference clustering: Leveraging Flickr30K Entities coreference annotations to create a coreference graph",
+        "applying Louvain clustering to group expressions referring to similar entities"
       ],
       "unmatched_list": [],
       "context_spans": [
+        "Flickr30K dataset",
         "browser-based annotation tool",
-        "leaf through the images",
-        "tag all descriptions with part-of-speech information",
+        "stereotype-driven descriptions",
+        "part-of-speech information",
+        "adjectives are most commonly used for particular nouns",
         "Flickr30K Entities",
+        "coreference annotations",
         "coreference graph",
-        "Louvain clustering"
+        "Louvain clustering",
+        "clusters of expressions"
       ],
-      "explanation": "All methods listed in the generated answer are explicitly described in the provided context passages.",
+      "explanation": "The answer accurately identifies all three methods mentioned in the context for finding patterns and stereotype-driven descriptions.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.1609,
-      "most_influential_idx": 1,
-      "baseline_f1": 0.4,
+      "avg_sensitivity": 0.4736,
+      "most_influential_idx": 0,
+      "baseline_f1": 0.25,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.0944,
-          "similarity": 0.9056,
-          "answer_without": "The methods mentioned are:\n*   Tagging descriptions with part-of-speech information.\n*   Leveraging the structure of Flickr30K Entities to create a coreference graph.\n*   Applying Louvain clustering to the coreference graph to create clusters of expressions.",
+          "sensitivity": 0.8433,
+          "similarity": 0.1567,
+          "answer_without": "Not found in context.",
           "chunk_preview": "In order to get an idea of the kinds of stereotype-driven descriptions that are in the Flickr30K dat..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.355,
-          "similarity": 0.645,
-          "answer_without": "Using a browser-based annotation tool to leaf through images and their associated descriptions by clicking \"Next\" or \"Random\" to identify patterns.",
+          "sensitivity": 0.4027,
+          "similarity": 0.5973,
+          "answer_without": "Using a browser-based annotation tool to leaf through images and their associated descriptions (by clicking 'Next' or 'Random') to find patterns.",
           "chunk_preview": "It may be difficult to spot patterns by just looking at a collection of images. Another method is to..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.0332,
-          "similarity": 0.9668,
-          "answer_without": "The methods mentioned are:\n*   Using a browser-based annotation tool to leaf through images and descriptions.\n*   Tagging all descriptions with part-of-speech information.\n*   Leveraging the structure of Flickr30K Entities to create a coreference graph and applying Louvain clustering to identify clusters of expressions.",
+          "sensitivity": 0.1748,
+          "similarity": 0.8252,
+          "answer_without": "Based on the context provided, the methods considered are:\n\n*   Using a **browser-based annotation tool** to view images and their associated descriptions.\n*   **Tagging descriptions with part-of-speech information** to identify common adjective-noun pairings.\n*   **Leveraging Flickr30K Entities coreference annotations** to create a coreference graph and applying **Louvain clustering** to identify clusters of expressions referring to similar entities.",
           "chunk_preview": "To get an idea of the richness of this data, here is a small sample of the phrases used to describe ..."
         }
       ]
     },
-    "f1": 0.4,
+    "f1": 0.25,
     "exact_match": 0.0,
     "gemini_calls": 5,
     "trial_history": [
@@ -160,26 +183,31 @@
           "It may be difficult to spot patterns by just looking at a collection of images. Another method is to tag all descriptions with part-of-speech information, so that it becomes possible to see e.g. which adjectives are most commonly used for particular nouns. One method readers may find particularly useful is to leverage the structure of Flickr30K Entities BIBREF8 . This dataset enriches Flickr30K by adding coreference annotations, i.e. which phrase in each description refers to the same entity in the corresponding image. I have used this data to create a coreference graph by linking all phrases that refer to the same entity. Following this, I applied Louvain clustering BIBREF9 to the coreference graph, resulting in clusters of expressions that refer to similar entities. Looking at those clusters helps to get a sense of the enormous variation in referring expressions.",
           "To get an idea of the richness of this data, here is a small sample of the phrases used to describe beards (cluster 268): a scruffy beard; a thick beard; large white beard; a bubble beard; red facial hair; a braided beard; a flaming red beard. In this case, `red facial hair' really stands out as a description; why not choose the simpler `beard' instead?"
         ],
-        "answer": "The methods mentioned are:\n*   Using a browser-based annotation tool to leaf through images and descriptions.\n*   Tagging all descriptions with part-of-speech information.\n*   Leveraging the structure of Flickr30K Entities to create a coreference graph and applying Louvain clustering to that graph.",
+        "answer": "Based on the context provided, the methods used to find patterns and stereotype-driven descriptions include:\n\n*   **Browser-based annotation tool:** Viewing images and their associated descriptions to identify patterns.\n*   **Part-of-speech tagging:** Tagging descriptions to see which adjectives are most commonly used for specific nouns.\n*   **Coreference clustering:** Leveraging Flickr30K Entities coreference annotations to create a coreference graph and applying Louvain clustering to group expressions referring to similar entities.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 3,
-          "matched_spans": 3,
+          "total_spans": 4,
+          "matched_spans": 4,
           "matched_list": [
-            "Using a browser-based annotation tool to leaf through images and descriptions",
-            "Tagging all descriptions with part-of-speech information",
-            "Leveraging the structure of Flickr30K Entities to create a coreference graph and applying Louvain clustering to that graph"
+            "Browser-based annotation tool: Viewing images and their associated descriptions to identify patterns",
+            "Part-of-speech tagging: Tagging descriptions to see which adjectives are most commonly used for specific nouns",
+            "Coreference clustering: Leveraging Flickr30K Entities coreference annotations to create a coreference graph",
+            "applying Louvain clustering to group expressions referring to similar entities"
           ],
           "unmatched_list": [],
           "context_spans": [
+            "Flickr30K dataset",
             "browser-based annotation tool",
-            "leaf through the images",
-            "tag all descriptions with part-of-speech information",
+            "stereotype-driven descriptions",
+            "part-of-speech information",
+            "adjectives are most commonly used for particular nouns",
             "Flickr30K Entities",
+            "coreference annotations",
             "coreference graph",
-            "Louvain clustering"
+            "Louvain clustering",
+            "clusters of expressions"
           ],
-          "explanation": "All methods listed in the generated answer are explicitly described in the provided context passages.",
+          "explanation": "The answer accurately identifies all three methods mentioned in the context for finding patterns and stereotype-driven descriptions.",
           "passes": true,
           "uncertain": false
         },
@@ -189,112 +217,147 @@
   },
   {
     "question": "What biases are found in the dataset?",
-    "answer": "The biases found in the dataset include linguistic bias (a systematic asymmetry in word choice based on social category) and unwarranted inferences (speculation that goes beyond the image based on the annotator's expectations). Specific examples mentioned include sexist language (mentioning sex when roles are inconsistent with traditional gender roles) and the use of adjectives or negations to mark individuals who deviate from social norms or the annotator's prior beliefs.",
+    "answer": "Based on the context, the following biases and unwarranted inferences are found in the Flickr30K dataset:\n\n*   **Sexist language:** Mentioning a person's sex more frequently when their role or occupation is inconsistent with traditional gender roles.\n*   **Normative beliefs:** Annotators revealing personal beliefs about how the world should work (e.g., how food should be eaten).\n*   **Unwarranted inferences regarding race and ethnicity:** Labeling dark-skinned individuals as \"African-American\" regardless of location, or labeling Asian-looking people as \"Chinese\" or \"Japanese.\"\n*   **Assumptions about activities and motivations:** Inferring the \"why\" of a situation based on location (e.g., assuming people at a gym are watching a game).\n*   **Assumptions about relationships:** Labeling people as parents, siblings, lovers, or friends based on age and proximity.\n*   **Assumptions about status or occupation:** Guessing roles such as \"students,\" \"managers,\" or \"graphics designers\" based on appearance or setting.\n*   **Stereotypic Explanatory Bias (SEB):** The tendency to provide more explanations for behavior that is inconsistent with stereotypes.",
     "ground_truth": "Ethnic bias",
     "tier_used": "primary",
     "retrieved_chunks": [
-      "Stereotypes are ideas about how other (groups of) people commonly behave and what they are likely to do. These ideas guide the way we talk about the world. I distinguish two kinds of verbal behavior that result from stereotypes: (i) linguistic bias, and (ii) unwarranted inferences. The former is discussed in more detail by beukeboom2014mechanisms, who defines linguistic bias as \u201ca systematic asymmetry in word choice as a function of the social category to which the target belongs.\u201d So this bias becomes visible through the distribution of terms used to describe entities in a particular category. Unwarranted inferences are the result of speculation about the image; here, the annotator goes beyond what can be glanced from the image and makes use of their knowledge and expectations about the world to provide an overly specific description.",
-      "Such descriptions are directly identifiable as such, and in fact we have already seen four of them (descriptions 2\u20135) discussed earlier.",
       "Generally speaking, people tend to use more concrete or specific language when they have to describe a person that does not meet their expectations. beukeboom2014mechanisms lists several linguistic `tools' that people use to mark individuals who deviate from the norm. I will mention two of them. One well-studied example BIBREF4 , BIBREF5 is sexist language, where the sex of a person tends to be mentioned more frequently if their role or occupation is inconsistent with `traditional' gender roles (e.g. female surgeon, male nurse). Beukeboom also notes that adjectives are used to create \u201cmore narrow labels [or subtypes] for individuals who do not fit with general social category expectations\u201d (p. tough woman makes an exception to the `rule' that women aren't considered to be tough. can be used when prior beliefs about a particular social category are violated, e.g. The garbage man was not stupid. See also BIBREF6 .",
-      "These examples are similar in that the speaker has to put in additional effort to mark the subject for being unusual. But they differ in what we can conclude about the speaker, especially in the context of the Flickr30K data. Negations are much more overtly displaying the annotator's prior beliefs. When one annotator writes that A little boy is eating pie without utensils (image 2659046789), this immediately reveals the annotator's normative beliefs about the world: pie should be eaten with utensils. But when another annotator talks about a girls basketball game (image 8245366095), this cannot be taken as an indication that the annotator is biased about the gender of basketball players; they might just be helpful by providing a detailed description. In section 3 I will discuss how to establish whether or not there is any bias in the data regarding the use of adjectives."
+      "These examples are similar in that the speaker has to put in additional effort to mark the subject for being unusual. But they differ in what we can conclude about the speaker, especially in the context of the Flickr30K data. Negations are much more overtly displaying the annotator's prior beliefs. When one annotator writes that A little boy is eating pie without utensils (image 2659046789), this immediately reveals the annotator's normative beliefs about the world: pie should be eaten with utensils. But when another annotator talks about a girls basketball game (image 8245366095), this cannot be taken as an indication that the annotator is biased about the gender of basketball players; they might just be helpful by providing a detailed description. In section 3 I will discuss how to establish whether or not there is any bias in the data regarding the use of adjectives.",
+      "Unwarranted inferences are statements about the subject(s) of an image that go beyond what the visual data alone can tell us. They are based on additional assumptions about the world. After inspecting a subset of the Flickr30K data, I have grouped these inferences into six categories (image examples between parentheses): We've seen an example of this in the introduction, where the `manager' was said to be talking about job performance and scolding [a worker] in a stern lecture (8063007). Many dark-skinned individuals are called African-American regardless of whether the picture has been taken in the USA or not (4280272). And people who look Asian are called Chinese (1434151732) or Japanese (4834664666). In image 4183120 (Figure FIGREF16 ), people sitting at a gym are said to be watching a game, even though there could be any sort of event going on.",
+      "But since the location is so strongly associated with sports, crowdworkers readily make the assumption. Quite a few annotations focus on explaining the why of the situation. For example, in image 3963038375 a man is fastening his climbing harness in order to have some fun. And in an extreme case, one annotator writes about a picture of a dancing woman that the school is having a special event in order to show the american culture on how other cultures are dealt with in parties (3636329461). This is reminiscent of the Stereotypic Explanatory Bias BIBREF7 , which refers to \u201cthe tendency to provide relatively more explanations in descriptions of stereotype inconsistent, compared to consistent behavior\u201d BIBREF6 .",
+      "So in theory, odd or surprising situations should receive more explanations, since a description alone may not make enough sense in those cases, but it is beyond the scope of this paper to test whether or not the Flickr30K data suffers from the SEB. Older people with children around them are commonly seen as parents (5287405), small children as siblings (205842), men and women as lovers (4429660), groups of young people as friends (36979). Annotators will often guess the status or occupation of people in an image. Sometimes these guesses are relatively general (e.g. college-aged people being called students in image 36979), but other times these are very specific (e.g. a man in a workshop being called a graphics designer, 5867606)."
     ],
-    "nav_thinking": "The paper explicitly categorizes the biases found in the dataset into two main types: linguistic bias and unwarranted inferences, which are detailed in sections 2, 3, 4, and 6.",
+    "nav_thinking": "The paper categorizes biases into linguistic bias and unwarranted inferences, which are detailed in sections 3 and 4, while section 6 provides a specific case study on racial/ethnic bias.",
     "groundedness": {
-      "score": 1.0,
-      "total_spans": 4,
-      "matched_spans": 4,
+      "score": 0.7143,
+      "total_spans": 7,
+      "matched_spans": 5,
       "matched_list": [
-        "The biases found in the dataset include linguistic bias (a systematic asymmetry in word choice based on social category)",
-        "unwarranted inferences (speculation that goes beyond the image based on the annotator's expectations)",
-        "sexist language (mentioning sex when roles are inconsistent with traditional gender roles)",
-        "use of adjectives or negations to mark individuals who deviate from social norms or the annotator's prior beliefs"
+        "Normative beliefs: Annotators revealing personal beliefs about how the world should work (e.g., how food should be eaten)",
+        "Unwarranted inferences regarding race and ethnicity: Labeling dark-skinned individuals as 'African-American' regardless of location, or labeling Asian-looking people as 'Chinese' or 'Japanese'",
+        "Assumptions about activities and motivations: Inferring the 'why' of a situation based on location (e.g., assuming people at a gym are watching a game)",
+        "Assumptions about relationships: Labeling people as parents, siblings, lovers, or friends based on age and proximity",
+        "Assumptions about status or occupation: Guessing roles such as 'students,' 'managers,' or 'graphics designers' based on appearance or setting"
       ],
-      "unmatched_list": [],
+      "unmatched_list": [
+        "Sexist language: Mentioning a person's sex more frequently when their role or occupation is inconsistent with traditional gender roles",
+        "Stereotypic Explanatory Bias (SEB): The tendency to provide more explanations for behavior that is inconsistent with stereotypes"
+      ],
       "context_spans": [
-        "linguistic bias",
-        "systematic asymmetry in word choice as a function of the social category",
-        "unwarranted inferences",
-        "speculation about the image",
         "sexist language",
-        "sex of a person tends to be mentioned more frequently if their role or occupation is inconsistent with traditional gender roles",
-        "adjectives are used to create more narrow labels",
-        "negations are much more overtly displaying the annotator's prior beliefs"
+        "traditional gender roles",
+        "normative beliefs",
+        "pie should be eaten with utensils",
+        "Unwarranted inferences",
+        "African-American",
+        "Chinese",
+        "Japanese",
+        "watching a game",
+        "explaining the why of the situation",
+        "parents",
+        "siblings",
+        "lovers",
+        "friends",
+        "students",
+        "graphics designer",
+        "beyond the scope of this paper to test whether or not the Flickr30K data suffers from the SEB"
       ],
-      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "explanation": "The claims regarding sexist language and Stereotypic Explanatory Bias (SEB) are unmatched because the context mentions sexist language as a general example and explicitly states that testing for SEB was beyond the scope of the paper.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.2357,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.0345,
+      "avg_sensitivity": 0.1306,
+      "most_influential_idx": 2,
+      "baseline_f1": 0.0185,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.2807,
-          "similarity": 0.7193,
-          "answer_without": "The provided context mentions sexist language (specifically regarding gender roles) and normative beliefs (such as expectations regarding how food should be eaten). It also notes that the text will discuss how to establish whether there is bias regarding the use of adjectives, but does not explicitly list all biases found in the dataset.",
-          "chunk_preview": "Stereotypes are ideas about how other (groups of) people commonly behave and what they are likely to..."
-        },
-        {
-          "chunk_idx": 1,
-          "sensitivity": 0.2193,
-          "similarity": 0.7807,
-          "answer_without": "The provided context identifies two kinds of verbal behavior resulting from stereotypes: linguistic bias (a systematic asymmetry in word choice based on social category) and unwarranted inferences (speculation that goes beyond the image based on expectations). Specific examples mentioned include sexist language (mentioning sex when roles are inconsistent with traditional gender roles) and the use of adjectives to create narrow labels for individuals who deviate from social expectations.",
-          "chunk_preview": "Such descriptions are directly identifiable as such, and in fact we have already seen four of them (..."
-        },
-        {
-          "chunk_idx": 2,
-          "sensitivity": 0.2265,
-          "similarity": 0.7735,
-          "answer_without": "The provided context identifies two kinds of verbal behavior resulting from stereotypes: linguistic bias (a systematic asymmetry in word choice based on a target's social category) and unwarranted inferences (speculation that goes beyond the image based on the annotator's knowledge and expectations). Additionally, the text notes that negations can reveal an annotator's normative beliefs.",
+          "sensitivity": 0.146,
+          "similarity": 0.854,
+          "answer_without": "The dataset contains the following biases and unwarranted inferences:\n\n*   **Normative beliefs:** Annotators reveal personal beliefs about how the world should be (e.g., how food should be eaten).\n*   **Racial and ethnic labeling:** Dark-skinned individuals are often labeled \"African-American\" regardless of location, and Asian-looking people are labeled \"Chinese\" or \"Japanese.\"\n*   **Relationship assumptions:** People are frequently identified as parents, siblings, lovers, or friends based on age and proximity.\n*   **Status and occupation guesses:** Annotators assume roles such as \"manager,\" \"student,\" or \"graphics designer\" without visual proof.\n*   **Situational/Event assumptions:** Annotators assume the nature of an event based on the location (e.g., assuming a \"game\" is being watched at a gym).\n*   **Stereotypic Explanatory Bias:** A tendency to provide explanations for why a situation is occurring or to explain stereotype-inconsistent behavior.",
           "chunk_preview": "Generally speaking, people tend to use more concrete or specific language when they have to describe..."
         },
         {
-          "chunk_idx": 3,
-          "sensitivity": 0.2162,
-          "similarity": 0.7838,
-          "answer_without": "The provided context does not identify specific biases found in a particular dataset; it defines and discusses the concepts of \"linguistic bias\" and \"unwarranted inferences\" in general terms.",
+          "chunk_idx": 1,
+          "sensitivity": 0.0923,
+          "similarity": 0.9077,
+          "answer_without": "Based on the context, the following biases and unwarranted inferences are found in the Flickr30K dataset:\n\n*   **Racial and Ethnic Labeling:** Dark-skinned individuals are called \"African-American\" regardless of location, and Asian-looking people are labeled as \"Chinese\" or \"Japanese.\"\n*   **Unwarranted Inferences:** Annotators make assumptions beyond visual data, such as assuming people in a gym are \"watching a game.\"\n*   **Relationship Assumptions:** People are often labeled as parents, siblings, lovers, or friends based on age and proximity.\n*   **Status and Occupational Guesses:** Annotators guess roles like \"manager,\" \"student,\" or \"graphics designer\" based on appearance or setting.\n*   **Explanatory Bias:** Annotators focus on explaining the \"why\" of a situation (e.g., \"in order to have some fun\").\n*   **Linguistic Marking:** Use of sexist language (e.g., \"female surgeon\") or specific adjectives/negations to describe individuals who deviate from traditional social norms or expectations.",
           "chunk_preview": "These examples are similar in that the speaker has to put in additional effort to mark the subject f..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.2044,
+          "similarity": 0.7956,
+          "answer_without": "The dataset contains the following biases:\n\n*   **Sexist language:** Mentioning a person's sex more frequently when their role or occupation is inconsistent with traditional gender roles (e.g., \"female surgeon\").\n*   **Normative beliefs:** Revealed through negations that indicate an annotator's expectations (e.g., \"eating pie without utensils\").\n*   **Stereotypic Explanatory Bias (SEB):** The tendency to provide more explanations for behavior that is inconsistent with stereotypes.\n*   **Stereotypical assumptions/guesses:** Annotators frequently guess the status, occupation, or relationships of people based on stereotypes (e.g., assuming older people with children are parents, men and women are lovers, or college-aged people are students).\n*   **Location-based assumptions:** Crowdworkers make assumptions about activities based on the setting (e.g., associating specific locations with sports).",
+          "chunk_preview": "Unwarranted inferences are statements about the subject(s) of an image that go beyond what the visua..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.127,
+          "similarity": 0.873,
+          "answer_without": "Based on the context, the biases and unwarranted inferences found in the Flickr30K dataset include:\n\n*   **Normative beliefs:** Annotators project personal expectations onto descriptions (e.g., stating pie should be eaten with utensils).\n*   **Racial and ethnic labeling:** Dark-skinned individuals are labeled \"African-American\" regardless of location, and Asian-looking people are labeled \"Chinese\" or \"Japanese.\"\n*   **Relationship assumptions:** People are labeled as parents, siblings, lovers, or friends based on age and proximity.\n*   **Occupation and status guesses:** Annotators guess roles such as \"manager,\" \"student,\" or \"graphics designer\" without visual proof.\n*   **Linguistic marking of gender norms:** Using specific labels for individuals who deviate from traditional roles (e.g., \"female surgeon\" or \"male nurse\").\n*   **Situational assumptions:** Inferring actions or motivations, such as \"scolding\" a worker or \"watching a game.\"",
+          "chunk_preview": "But since the location is so strongly associated with sports, crowdworkers readily make the assumpti..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.0832,
+          "similarity": 0.9168,
+          "answer_without": "Based on the context provided, the following biases and unwarranted inferences are found in the Flickr30K dataset:\n\n*   **Sexist language:** Mentioning a person's sex more frequently when their role or occupation is inconsistent with traditional gender roles (e.g., \"female surgeon\").\n*   **Normative beliefs/prior beliefs:** Using negations to mark individuals who deviate from expectations (e.g., \"eating pie without utensils\").\n*   **Unwarranted racial and ethnic inferences:** Labeling dark-skinned individuals as \"African-American\" regardless of location, or labeling Asian-looking people as \"Chinese\" or \"Japanese.\"\n*   **Stereotypic Explanatory Bias:** The tendency to provide more explanations for behaviors that are inconsistent with stereotypes.\n*   **Assumptions about roles and situations:** Making inferences about professional roles (e.g., \"manager\"), actions (e.g., \"scolding\"), or the purpose of an event based on the location (e.g., assuming people in a gym are \"watching a game\").\n*   **Linguistic subtyping:** Using adjectives to create narrow labels for individuals who do not fit social category expectations (e.g., \"tough woman\").",
+          "chunk_preview": "So in theory, odd or surprising situations should receive more explanations, since a description alo..."
         }
       ]
     },
-    "f1": 0.0345,
+    "f1": 0.0185,
     "exact_match": 0.0,
-    "gemini_calls": 6,
+    "gemini_calls": 7,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "Stereotypes are ideas about how other (groups of) people commonly behave and what they are likely to do. These ideas guide the way we talk about the world. I distinguish two kinds of verbal behavior that result from stereotypes: (i) linguistic bias, and (ii) unwarranted inferences. The former is discussed in more detail by beukeboom2014mechanisms, who defines linguistic bias as \u201ca systematic asymmetry in word choice as a function of the social category to which the target belongs.\u201d So this bias becomes visible through the distribution of terms used to describe entities in a particular category. Unwarranted inferences are the result of speculation about the image; here, the annotator goes beyond what can be glanced from the image and makes use of their knowledge and expectations about the world to provide an overly specific description.",
-          "Such descriptions are directly identifiable as such, and in fact we have already seen four of them (descriptions 2\u20135) discussed earlier.",
           "Generally speaking, people tend to use more concrete or specific language when they have to describe a person that does not meet their expectations. beukeboom2014mechanisms lists several linguistic `tools' that people use to mark individuals who deviate from the norm. I will mention two of them. One well-studied example BIBREF4 , BIBREF5 is sexist language, where the sex of a person tends to be mentioned more frequently if their role or occupation is inconsistent with `traditional' gender roles (e.g. female surgeon, male nurse). Beukeboom also notes that adjectives are used to create \u201cmore narrow labels [or subtypes] for individuals who do not fit with general social category expectations\u201d (p. tough woman makes an exception to the `rule' that women aren't considered to be tough. can be used when prior beliefs about a particular social category are violated, e.g. The garbage man was not stupid. See also BIBREF6 .",
-          "These examples are similar in that the speaker has to put in additional effort to mark the subject for being unusual. But they differ in what we can conclude about the speaker, especially in the context of the Flickr30K data. Negations are much more overtly displaying the annotator's prior beliefs. When one annotator writes that A little boy is eating pie without utensils (image 2659046789), this immediately reveals the annotator's normative beliefs about the world: pie should be eaten with utensils. But when another annotator talks about a girls basketball game (image 8245366095), this cannot be taken as an indication that the annotator is biased about the gender of basketball players; they might just be helpful by providing a detailed description. In section 3 I will discuss how to establish whether or not there is any bias in the data regarding the use of adjectives."
+          "These examples are similar in that the speaker has to put in additional effort to mark the subject for being unusual. But they differ in what we can conclude about the speaker, especially in the context of the Flickr30K data. Negations are much more overtly displaying the annotator's prior beliefs. When one annotator writes that A little boy is eating pie without utensils (image 2659046789), this immediately reveals the annotator's normative beliefs about the world: pie should be eaten with utensils. But when another annotator talks about a girls basketball game (image 8245366095), this cannot be taken as an indication that the annotator is biased about the gender of basketball players; they might just be helpful by providing a detailed description. In section 3 I will discuss how to establish whether or not there is any bias in the data regarding the use of adjectives.",
+          "Unwarranted inferences are statements about the subject(s) of an image that go beyond what the visual data alone can tell us. They are based on additional assumptions about the world. After inspecting a subset of the Flickr30K data, I have grouped these inferences into six categories (image examples between parentheses): We've seen an example of this in the introduction, where the `manager' was said to be talking about job performance and scolding [a worker] in a stern lecture (8063007). Many dark-skinned individuals are called African-American regardless of whether the picture has been taken in the USA or not (4280272). And people who look Asian are called Chinese (1434151732) or Japanese (4834664666). In image 4183120 (Figure FIGREF16 ), people sitting at a gym are said to be watching a game, even though there could be any sort of event going on.",
+          "But since the location is so strongly associated with sports, crowdworkers readily make the assumption. Quite a few annotations focus on explaining the why of the situation. For example, in image 3963038375 a man is fastening his climbing harness in order to have some fun. And in an extreme case, one annotator writes about a picture of a dancing woman that the school is having a special event in order to show the american culture on how other cultures are dealt with in parties (3636329461). This is reminiscent of the Stereotypic Explanatory Bias BIBREF7 , which refers to \u201cthe tendency to provide relatively more explanations in descriptions of stereotype inconsistent, compared to consistent behavior\u201d BIBREF6 .",
+          "So in theory, odd or surprising situations should receive more explanations, since a description alone may not make enough sense in those cases, but it is beyond the scope of this paper to test whether or not the Flickr30K data suffers from the SEB. Older people with children around them are commonly seen as parents (5287405), small children as siblings (205842), men and women as lovers (4429660), groups of young people as friends (36979). Annotators will often guess the status or occupation of people in an image. Sometimes these guesses are relatively general (e.g. college-aged people being called students in image 36979), but other times these are very specific (e.g. a man in a workshop being called a graphics designer, 5867606)."
         ],
-        "answer": "The biases found in the dataset include linguistic bias (a systematic asymmetry in word choice based on social category) and unwarranted inferences (speculation that goes beyond the image based on the annotator's expectations). Specific examples mentioned include sexist language (mentioning sex when roles are inconsistent with traditional gender roles) and the use of adjectives or negations to mark individuals who deviate from social norms or the annotator's prior beliefs.",
+        "answer": "Based on the context, the following biases and unwarranted inferences are found in the Flickr30K dataset:\n\n*   **Sexist language:** Mentioning a person's sex more frequently when their role or occupation is inconsistent with traditional gender roles.\n*   **Normative beliefs:** Annotators revealing personal beliefs about how the world should work (e.g., how food should be eaten).\n*   **Unwarranted inferences regarding race and ethnicity:** Labeling dark-skinned individuals as \"African-American\" regardless of location, or labeling Asian-looking people as \"Chinese\" or \"Japanese.\"\n*   **Assumptions about activities and motivations:** Inferring the \"why\" of a situation based on location (e.g., assuming people at a gym are watching a game).\n*   **Assumptions about relationships:** Labeling people as parents, siblings, lovers, or friends based on age and proximity.\n*   **Assumptions about status or occupation:** Guessing roles such as \"students,\" \"managers,\" or \"graphics designers\" based on appearance or setting.\n*   **Stereotypic Explanatory Bias (SEB):** The tendency to provide more explanations for behavior that is inconsistent with stereotypes.",
         "groundedness": {
-          "score": 1.0,
-          "total_spans": 4,
-          "matched_spans": 4,
+          "score": 0.7143,
+          "total_spans": 7,
+          "matched_spans": 5,
           "matched_list": [
-            "The biases found in the dataset include linguistic bias (a systematic asymmetry in word choice based on social category)",
-            "unwarranted inferences (speculation that goes beyond the image based on the annotator's expectations)",
-            "sexist language (mentioning sex when roles are inconsistent with traditional gender roles)",
-            "use of adjectives or negations to mark individuals who deviate from social norms or the annotator's prior beliefs"
+            "Normative beliefs: Annotators revealing personal beliefs about how the world should work (e.g., how food should be eaten)",
+            "Unwarranted inferences regarding race and ethnicity: Labeling dark-skinned individuals as 'African-American' regardless of location, or labeling Asian-looking people as 'Chinese' or 'Japanese'",
+            "Assumptions about activities and motivations: Inferring the 'why' of a situation based on location (e.g., assuming people at a gym are watching a game)",
+            "Assumptions about relationships: Labeling people as parents, siblings, lovers, or friends based on age and proximity",
+            "Assumptions about status or occupation: Guessing roles such as 'students,' 'managers,' or 'graphics designers' based on appearance or setting"
           ],
-          "unmatched_list": [],
+          "unmatched_list": [
+            "Sexist language: Mentioning a person's sex more frequently when their role or occupation is inconsistent with traditional gender roles",
+            "Stereotypic Explanatory Bias (SEB): The tendency to provide more explanations for behavior that is inconsistent with stereotypes"
+          ],
           "context_spans": [
-            "linguistic bias",
-            "systematic asymmetry in word choice as a function of the social category",
-            "unwarranted inferences",
-            "speculation about the image",
             "sexist language",
-            "sex of a person tends to be mentioned more frequently if their role or occupation is inconsistent with traditional gender roles",
-            "adjectives are used to create more narrow labels",
-            "negations are much more overtly displaying the annotator's prior beliefs"
+            "traditional gender roles",
+            "normative beliefs",
+            "pie should be eaten with utensils",
+            "Unwarranted inferences",
+            "African-American",
+            "Chinese",
+            "Japanese",
+            "watching a game",
+            "explaining the why of the situation",
+            "parents",
+            "siblings",
+            "lovers",
+            "friends",
+            "students",
+            "graphics designer",
+            "beyond the scope of this paper to test whether or not the Flickr30K data suffers from the SEB"
           ],
-          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "explanation": "The claims regarding sexist language and Stereotypic Explanatory Bias (SEB) are unmatched because the context mentions sexist language as a general example and explicitly states that testing for SEB was beyond the scope of the paper.",
           "passes": true,
           "uncertain": false
         },

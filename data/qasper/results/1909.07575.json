@@ -1,107 +1,126 @@
 [
   {
     "question": "What are the baselines?",
-    "answer": "The baselines are:\n\n*   **Vanilla ST baseline:** A speech encoder and decoder trained from scratch on the ST-TED corpus.\n*   **Pre-training baselines:** Encoder pre-training (initialized from an ASR model), decoder pre-training (initialized from an MT model), and encoder-decoder pre-training.\n*   **Multi-task baselines:** One-to-many, many-to-one, and many-to-many settings.\n*   **Many-to-many+pre-training:** A many-to-many multi-task model with encoders and decoders derived from pre-trained ASR and MT models.\n*   **Triangle+pre-train:** A triangle multi-task strategy where the ST decoder consumes representations from the speech encoder and ASR decoder, with the speech encoder and ASR decoder initialized from a pre-trained ASR model.",
+    "answer": "The baselines include:\n\n*   **Vanilla ST baseline:** A speech encoder and decoder trained from scratch on the ST-TED corpus.\n*   **Pre-training baselines:** Encoder pre-training, decoder pre-training, and encoder-decoder pre-training.\n*   **Multi-task baselines:** One-to-many, many-to-one, and many-to-many settings.\n*   **Many-to-many+pre-training:** A multi-task model with encoders and decoders derived from pre-trained ASR and MT models.\n*   **Triangle+pre-train:** A triangle multi-task strategy concatenating an ST decoder to a pre-trained ASR encoder-decoder model.",
     "ground_truth": "Vanilla ST baseline encoder pre-training, in which the ST encoder is initialized from an ASR model decoder pre-training, in which the ST decoder is initialized from an MT model encoder-decoder pre-training, where both the encoder and decoder are pre-trained many-to-many multi-task model where the encoders and decoders are derived from pre-trained ASR and MT models Triangle+pre-train: BIBREF18 DBLP:conf/naacl/AnastasopoulosC18 proposed a triangle multi-task strategy for speech translation",
     "tier_used": "primary",
     "retrieved_chunks": [
+      "We conduct experiments on the IWSLT18 speech translation task BIBREF1. Since IWSLT participators use different data pre-processing methods, we reproduce several competitive baselines based on the ESPnet BIBREF12 for a fair comparison.",
       "We compare our method with following baselines. Vanilla ST baseline: The vanilla ST BIBREF9 has only a speech encoder and a decoder. It is trained from scratch on the ST-TED corpus. Pre-training baselines: We conduct three pre-training baseline experiments: 1) encoder pre-training, in which the ST encoder is initialized from an ASR model; 2) decoder pre-training, in which the ST decoder is initialized from an MT model; and 3) encoder-decoder pre-training, where both the encoder and decoder are pre-trained. The ASR model has the same architecture with vanilla ST model, trained on the mixture of ST-TED and TED-LIUM2 corpus. The MT model has a text encoder and decoder with the same architecture of which in TCEN. It is first trained on WMT data (out-of-domain) and then fine-tuned on in-domain data. Multi-task baselines: We also conduct three multi-task baseline experiments including one-to-many setting, many-to-one setting, and many-to-many setting.",
       "In the first two settings, we train the model with $\\alpha _{st}=0.75$ while $\\alpha _{asr}=0.25$ or $\\alpha _{mt}=0.25$. For many-to-many setting, we use $\\alpha _{st}=0.6, \\alpha _{asr}=0.2$ and $\\alpha _{mt}=0.2$.. For MT task, we use only in-domain data. Many-to-many+pre-training: We train a many-to-many multi-task model where the encoders and decoders are derived from pre-trained ASR and MT models. Triangle+pre-train: BIBREF18 DBLP:conf/naacl/AnastasopoulosC18 proposed a triangle multi-task strategy for speech translation. Their model solves the subnet waste issue by concatenating an ST decoder to an ASR encoder-decoder model. Notably, their ST decoder can consume representations from the speech encoder as well as the ASR decoder. For a fair comparison, the speech encoder and the ASR decoder are initialized from the pre-trained ASR model. The Triangle model is fine-tuned under their multi-task manner.",
       "All our baselines as well as TCEN are implemented based on ESPnet BIBREF12, the RNN size is set as $d=1024$ for all models. We use a dropout of 0.3 for embeddings and encoders, and train using Adadelta with initial learning rate of 1.0 for a maximum of 10 epochs. For training of TCEN, we set $\\alpha _{asr}=0.2$ and $\\alpha _{mt}=0.8$ in the pre-training stage, since the MT dataset is much larger than ASR dataset. For fine-tune, we use $\\alpha _{st}=0.6, \\alpha _{asr}=0.2$ and $\\alpha _{mt}=0.2$, same as the `many-to-many' baseline. For testing, we select the model with the best accuracy on speech translation task on dev set. At inference time, we use a beam size of 10, and the beam scores include length normalization with a weight of 0.2."
     ],
-    "nav_thinking": "The section titled 'Experiments ::: Baseline Models and Implementation' explicitly outlines the baseline models used in the study. The 'Experiments' section provides the context for these comparisons.",
+    "nav_thinking": "The question asks for the baselines used in the study. Section 14 specifically lists and describes the baseline models and their implementation details, while Section 12 introduces the experimental setup and the framework used for these baselines.",
     "groundedness": {
       "score": 1.0,
       "total_spans": 5,
       "matched_spans": 5,
       "matched_list": [
-        "Vanilla ST baseline: A speech encoder and decoder trained from scratch on the ST-TED corpus.",
-        "Pre-training baselines: Encoder pre-training (initialized from an ASR model), decoder pre-training (initialized from an MT model), and encoder-decoder pre-training.",
-        "Multi-task baselines: One-to-many, many-to-one, and many-to-many settings.",
-        "Many-to-many+pre-training: A many-to-many multi-task model with encoders and decoders derived from pre-trained ASR and MT models.",
-        "Triangle+pre-train: A triangle multi-task strategy where the ST decoder consumes representations from the speech encoder and ASR decoder, with the speech encoder and ASR decoder initialized from a pre-trained ASR model."
+        "Vanilla ST baseline: A speech encoder and decoder trained from scratch on the ST-TED corpus",
+        "Pre-training baselines: Encoder pre-training, decoder pre-training, and encoder-decoder pre-training",
+        "Multi-task baselines: One-to-many, many-to-one, and many-to-many settings",
+        "Many-to-many+pre-training: A multi-task model with encoders and decoders derived from pre-trained ASR and MT models",
+        "Triangle+pre-train: A triangle multi-task strategy concatenating an ST decoder to a pre-trained ASR encoder-decoder model"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "Vanilla ST baseline: The vanilla ST BIBREF9 has only a speech encoder and a decoder. It is trained from scratch on the ST-TED corpus.",
-        "encoder pre-training, in which the ST encoder is initialized from an ASR model",
-        "decoder pre-training, in which the ST decoder is initialized from an MT model",
-        "encoder-decoder pre-training, where both the encoder and decoder are pre-trained",
-        "Multi-task baselines: We also conduct three multi-task baseline experiments including one-to-many setting, many-to-one setting, and many-to-many setting.",
-        "Many-to-many+pre-training: We train a many-to-many multi-task model where the encoders and decoders are derived from pre-trained ASR and MT models.",
-        "Triangle+pre-train: BIBREF18 DBLP:conf/naacl/AnastasopoulosC18 proposed a triangle multi-task strategy",
-        "ST decoder can consume representations from the speech encoder as well as the ASR decoder",
-        "speech encoder and the ASR decoder are initialized from the pre-trained ASR model"
+        "Vanilla ST baseline",
+        "speech encoder and a decoder",
+        "ST-TED corpus",
+        "encoder pre-training",
+        "decoder pre-training",
+        "encoder-decoder pre-training",
+        "one-to-many setting",
+        "many-to-one setting",
+        "many-to-many setting",
+        "Many-to-many+pre-training",
+        "pre-trained ASR and MT models",
+        "Triangle+pre-train",
+        "triangle multi-task strategy",
+        "concatenating an ST decoder to an ASR encoder-decoder model"
       ],
-      "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+      "explanation": "The answer accurately lists and describes all the baselines mentioned in the context passages, including the vanilla ST, pre-training, multi-task, many-to-many+pre-training, and triangle+pre-train models.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.1711,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.747,
+      "avg_sensitivity": 0.0647,
+      "most_influential_idx": 1,
+      "baseline_f1": 0.7,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.396,
-          "similarity": 0.604,
-          "answer_without": "The provided context does not explicitly list the specific models identified as \"the baselines,\" other than mentioning \"many-to-many\" and \"Triangle+pre-train\" in the context of comparisons.",
-          "chunk_preview": "We compare our method with following baselines. Vanilla ST baseline: The vanilla ST BIBREF9 has only..."
+          "sensitivity": 0.0131,
+          "similarity": 0.9869,
+          "answer_without": "The baselines include:\n\n*   **Vanilla ST baseline:** A speech encoder and decoder trained from scratch on the ST-TED corpus.\n*   **Pre-training baselines:** Three experiments including encoder pre-training, decoder pre-training, and encoder-decoder pre-training.\n*   **Multi-task baselines:** Three settings including one-to-many, many-to-one, and many-to-many.\n*   **Many-to-many+pre-training:** A many-to-many multi-task model with encoders and decoders derived from pre-trained ASR and MT models.\n*   **Triangle+pre-train:** A triangle multi-task strategy that concatenates an ST decoder to an ASR encoder-decoder model.",
+          "chunk_preview": "We conduct experiments on the IWSLT18 speech translation task BIBREF1. Since IWSLT participators use..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.0525,
-          "similarity": 0.9475,
-          "answer_without": "The baselines include:\n\n*   **Vanilla ST baseline:** A model with a speech encoder and decoder trained from scratch on the ST-TED corpus.\n*   **Pre-training baselines:** 1) Encoder pre-training (initialized from an ASR model), 2) decoder pre-training (initialized from an MT model), and 3) encoder-decoder pre-training.\n*   **Multi-task baselines:** One-to-many, many-to-one, and many-to-many settings.",
-          "chunk_preview": "In the first two settings, we train the model with $\\alpha _{st}=0.75$ while $\\alpha _{asr}=0.25$ or..."
+          "sensitivity": 0.1246,
+          "similarity": 0.8754,
+          "answer_without": "The baselines, implemented based on ESPnet, include:\n*   **Many-to-many:** A multi-task model.\n*   **Many-to-many+pre-training:** A multi-task model where encoders and decoders are derived from pre-trained ASR and MT models.\n*   **Triangle+pre-train:** A triangle multi-task strategy where an ST decoder is concatenated to an ASR encoder-decoder model, with the speech encoder and ASR decoder initialized from a pre-trained ASR model.",
+          "chunk_preview": "We compare our method with following baselines. Vanilla ST baseline: The vanilla ST BIBREF9 has only..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.0648,
-          "similarity": 0.9352,
-          "answer_without": "The baselines are:\n\n*   **Vanilla ST baseline:** A model with a speech encoder and decoder trained from scratch.\n*   **Pre-training baselines:** Encoder pre-training (initialized from ASR), decoder pre-training (initialized from MT), and encoder-decoder pre-training.\n*   **Multi-task baselines:** One-to-many, many-to-one, and many-to-many settings.\n*   **Many-to-many+pre-training:** A many-to-many multi-task model using pre-trained ASR and MT models.\n*   **Triangle+pre-train:** A triangle multi-task strategy (BIBREF18) using a concatenated ST decoder and pre-trained ASR components.",
+          "sensitivity": 0.0988,
+          "similarity": 0.9012,
+          "answer_without": "The baselines include:\n*   **Vanilla ST baseline:** A model with only a speech encoder and a decoder, trained from scratch.\n*   **Pre-training baselines:** Encoder pre-training, decoder pre-training, and encoder-decoder pre-training.\n*   **Multi-task baselines:** One-to-many, many-to-one, and many-to-many settings.",
+          "chunk_preview": "In the first two settings, we train the model with $\\alpha _{st}=0.75$ while $\\alpha _{asr}=0.25$ or..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0222,
+          "similarity": 0.9778,
+          "answer_without": "The baselines include:\n\n*   **Vanilla ST baseline:** A model with a speech encoder and decoder trained from scratch on the ST-TED corpus.\n*   **Pre-training baselines:** Three experiments including encoder pre-training (initialized from an ASR model), decoder pre-training (initialized from an MT model), and encoder-decoder pre-training.\n*   **Multi-task baselines:** Three settings including one-to-many, many-to-one, and many-to-many.\n*   **Many-to-many+pre-training:** A many-to-many multi-task model with encoders and decoders derived from pre-trained ASR and MT models.\n*   **Triangle+pre-train:** A triangle multi-task strategy where an ST decoder is concatenated to an ASR encoder-decoder model, with the speech encoder and ASR decoder initialized from a pre-trained ASR model.",
           "chunk_preview": "All our baselines as well as TCEN are implemented based on ESPnet BIBREF12, the RNN size is set as $..."
         }
       ]
     },
-    "f1": 0.747,
+    "f1": 0.7,
     "exact_match": 0.0,
-    "gemini_calls": 5,
+    "gemini_calls": 6,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
+          "We conduct experiments on the IWSLT18 speech translation task BIBREF1. Since IWSLT participators use different data pre-processing methods, we reproduce several competitive baselines based on the ESPnet BIBREF12 for a fair comparison.",
           "We compare our method with following baselines. Vanilla ST baseline: The vanilla ST BIBREF9 has only a speech encoder and a decoder. It is trained from scratch on the ST-TED corpus. Pre-training baselines: We conduct three pre-training baseline experiments: 1) encoder pre-training, in which the ST encoder is initialized from an ASR model; 2) decoder pre-training, in which the ST decoder is initialized from an MT model; and 3) encoder-decoder pre-training, where both the encoder and decoder are pre-trained. The ASR model has the same architecture with vanilla ST model, trained on the mixture of ST-TED and TED-LIUM2 corpus. The MT model has a text encoder and decoder with the same architecture of which in TCEN. It is first trained on WMT data (out-of-domain) and then fine-tuned on in-domain data. Multi-task baselines: We also conduct three multi-task baseline experiments including one-to-many setting, many-to-one setting, and many-to-many setting.",
           "In the first two settings, we train the model with $\\alpha _{st}=0.75$ while $\\alpha _{asr}=0.25$ or $\\alpha _{mt}=0.25$. For many-to-many setting, we use $\\alpha _{st}=0.6, \\alpha _{asr}=0.2$ and $\\alpha _{mt}=0.2$.. For MT task, we use only in-domain data. Many-to-many+pre-training: We train a many-to-many multi-task model where the encoders and decoders are derived from pre-trained ASR and MT models. Triangle+pre-train: BIBREF18 DBLP:conf/naacl/AnastasopoulosC18 proposed a triangle multi-task strategy for speech translation. Their model solves the subnet waste issue by concatenating an ST decoder to an ASR encoder-decoder model. Notably, their ST decoder can consume representations from the speech encoder as well as the ASR decoder. For a fair comparison, the speech encoder and the ASR decoder are initialized from the pre-trained ASR model. The Triangle model is fine-tuned under their multi-task manner.",
           "All our baselines as well as TCEN are implemented based on ESPnet BIBREF12, the RNN size is set as $d=1024$ for all models. We use a dropout of 0.3 for embeddings and encoders, and train using Adadelta with initial learning rate of 1.0 for a maximum of 10 epochs. For training of TCEN, we set $\\alpha _{asr}=0.2$ and $\\alpha _{mt}=0.8$ in the pre-training stage, since the MT dataset is much larger than ASR dataset. For fine-tune, we use $\\alpha _{st}=0.6, \\alpha _{asr}=0.2$ and $\\alpha _{mt}=0.2$, same as the `many-to-many' baseline. For testing, we select the model with the best accuracy on speech translation task on dev set. At inference time, we use a beam size of 10, and the beam scores include length normalization with a weight of 0.2."
         ],
-        "answer": "The baselines are:\n\n*   **Vanilla ST baseline:** A speech encoder and decoder trained from scratch on the ST-TED corpus.\n*   **Pre-training baselines:** Encoder pre-training (initialized from an ASR model), decoder pre-training (initialized from an MT model), and encoder-decoder pre-training.\n*   **Multi-task baselines:** One-to-many, many-to-one, and many-to-many settings.\n*   **Many-to-many+pre-training:** A many-to-many multi-task model with encoders and decoders derived from pre-trained ASR and MT models.\n*   **Triangle+pre-train:** A triangle multi-task strategy where the ST decoder consumes representations from the speech encoder and ASR decoder, with the speech encoder and ASR decoder initialized from a pre-trained ASR model.",
+        "answer": "The baselines include:\n\n*   **Vanilla ST baseline:** A speech encoder and decoder trained from scratch on the ST-TED corpus.\n*   **Pre-training baselines:** Encoder pre-training, decoder pre-training, and encoder-decoder pre-training.\n*   **Multi-task baselines:** One-to-many, many-to-one, and many-to-many settings.\n*   **Many-to-many+pre-training:** A multi-task model with encoders and decoders derived from pre-trained ASR and MT models.\n*   **Triangle+pre-train:** A triangle multi-task strategy concatenating an ST decoder to a pre-trained ASR encoder-decoder model.",
         "groundedness": {
           "score": 1.0,
           "total_spans": 5,
           "matched_spans": 5,
           "matched_list": [
-            "Vanilla ST baseline: A speech encoder and decoder trained from scratch on the ST-TED corpus.",
-            "Pre-training baselines: Encoder pre-training (initialized from an ASR model), decoder pre-training (initialized from an MT model), and encoder-decoder pre-training.",
-            "Multi-task baselines: One-to-many, many-to-one, and many-to-many settings.",
-            "Many-to-many+pre-training: A many-to-many multi-task model with encoders and decoders derived from pre-trained ASR and MT models.",
-            "Triangle+pre-train: A triangle multi-task strategy where the ST decoder consumes representations from the speech encoder and ASR decoder, with the speech encoder and ASR decoder initialized from a pre-trained ASR model."
+            "Vanilla ST baseline: A speech encoder and decoder trained from scratch on the ST-TED corpus",
+            "Pre-training baselines: Encoder pre-training, decoder pre-training, and encoder-decoder pre-training",
+            "Multi-task baselines: One-to-many, many-to-one, and many-to-many settings",
+            "Many-to-many+pre-training: A multi-task model with encoders and decoders derived from pre-trained ASR and MT models",
+            "Triangle+pre-train: A triangle multi-task strategy concatenating an ST decoder to a pre-trained ASR encoder-decoder model"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "Vanilla ST baseline: The vanilla ST BIBREF9 has only a speech encoder and a decoder. It is trained from scratch on the ST-TED corpus.",
-            "encoder pre-training, in which the ST encoder is initialized from an ASR model",
-            "decoder pre-training, in which the ST decoder is initialized from an MT model",
-            "encoder-decoder pre-training, where both the encoder and decoder are pre-trained",
-            "Multi-task baselines: We also conduct three multi-task baseline experiments including one-to-many setting, many-to-one setting, and many-to-many setting.",
-            "Many-to-many+pre-training: We train a many-to-many multi-task model where the encoders and decoders are derived from pre-trained ASR and MT models.",
-            "Triangle+pre-train: BIBREF18 DBLP:conf/naacl/AnastasopoulosC18 proposed a triangle multi-task strategy",
-            "ST decoder can consume representations from the speech encoder as well as the ASR decoder",
-            "speech encoder and the ASR decoder are initialized from the pre-trained ASR model"
+            "Vanilla ST baseline",
+            "speech encoder and a decoder",
+            "ST-TED corpus",
+            "encoder pre-training",
+            "decoder pre-training",
+            "encoder-decoder pre-training",
+            "one-to-many setting",
+            "many-to-one setting",
+            "many-to-many setting",
+            "Many-to-many+pre-training",
+            "pre-trained ASR and MT models",
+            "Triangle+pre-train",
+            "triangle multi-task strategy",
+            "concatenating an ST decoder to an ASR encoder-decoder model"
           ],
-          "explanation": "All claims in the generated answer are directly supported by the provided context passages.",
+          "explanation": "The answer accurately lists and describes all the baselines mentioned in the context passages, including the vanilla ST, pre-training, multi-task, many-to-many+pre-training, and triangle+pre-train models.",
           "passes": true,
           "uncertain": false
         },
@@ -111,7 +130,7 @@
   },
   {
     "question": "What is the attention module pretrained on?",
-    "answer": "Not found in context.",
+    "answer": "The attention module is pretrained on the **Machine Translation (MT) dataset**.",
     "ground_truth": "the model is pre-trained on CTC-based ASR task and MT task in the pre-training stage.",
     "tier_used": "flat",
     "retrieved_chunks": [
@@ -158,22 +177,30 @@
       "BIBREF30 DBLP:conf/icassp/JiaJMWCCALW19 use pre-trained MT and text-to-speech (TTS) synthesis models to convert weakly supervised data into ST pairs and demonstrate that an end-to-end MT model can be trained using only synthesised data.",
       "This paper has investigated the end-to-end method for ST. It has discussed why there is a huge gap between pre-training and fine-tuning in previous methods. To alleviate these issues, we have proposed a method, which is capable of reusing every sub-net and keeping the role of sub-net consistent between pre-training and fine-tuning. Empirical studies have demonstrated that our model significantly outperforms baselines."
     ],
-    "nav_thinking": "The attention module is part of the decoder, and the training procedure sections describe how the decoder is pre-trained using MT data.",
+    "nav_thinking": "The question asks what the attention module is pretrained on. The summaries for sections 5, 6, and 7 describe the TCEN architecture and its training procedure, specifically mentioning that the text encoder and decoder (which contains the attention module) are trained on MT data during the pre-training stage.",
     "groundedness": {
-      "score": 0.0,
-      "total_spans": 0,
-      "matched_spans": 0,
-      "matched_list": [],
+      "score": 1.0,
+      "total_spans": 1,
+      "matched_spans": 1,
+      "matched_list": [
+        "The attention module is pretrained on the Machine Translation (MT) dataset"
+      ],
       "unmatched_list": [],
-      "context_spans": [],
-      "explanation": "Answer explicitly states the context contains no answer.",
-      "passes": false,
+      "context_spans": [
+        "Tandem Connectionist Encoding Network (TCEN)",
+        "pre-training the attention module",
+        "reuse the pre-trained MT attention module in ST",
+        "text encoder enc_t and the decoder dec are trained on MT dataset M",
+        "decoder is defined as two unidirectional LSTM layers with an additive attention att"
+      ],
+      "explanation": "The context states that the decoder, which contains the attention module, is trained on the MT dataset during the pre-training stage and that the MT attention module is reused in the ST task.",
+      "passes": true,
       "uncertain": false
     },
     "sensitivity": {
       "avg_sensitivity": -1.0,
       "most_influential_idx": -1,
-      "baseline_f1": 0.1053,
+      "baseline_f1": 0.32,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
@@ -181,7 +208,7 @@
         }
       ]
     },
-    "f1": 0.1053,
+    "f1": 0.32,
     "exact_match": 0.0,
     "gemini_calls": 4,
     "trial_history": [
@@ -273,19 +300,27 @@
           "BIBREF30 DBLP:conf/icassp/JiaJMWCCALW19 use pre-trained MT and text-to-speech (TTS) synthesis models to convert weakly supervised data into ST pairs and demonstrate that an end-to-end MT model can be trained using only synthesised data.",
           "This paper has investigated the end-to-end method for ST. It has discussed why there is a huge gap between pre-training and fine-tuning in previous methods. To alleviate these issues, we have proposed a method, which is capable of reusing every sub-net and keeping the role of sub-net consistent between pre-training and fine-tuning. Empirical studies have demonstrated that our model significantly outperforms baselines."
         ],
-        "answer": "Not found in context.",
+        "answer": "The attention module is pretrained on the **Machine Translation (MT) dataset**.",
         "groundedness": {
-          "score": 0.0,
-          "total_spans": 0,
-          "matched_spans": 0,
-          "matched_list": [],
+          "score": 1.0,
+          "total_spans": 1,
+          "matched_spans": 1,
+          "matched_list": [
+            "The attention module is pretrained on the Machine Translation (MT) dataset"
+          ],
           "unmatched_list": [],
-          "context_spans": [],
-          "explanation": "Answer explicitly states the context contains no answer.",
-          "passes": false,
+          "context_spans": [
+            "Tandem Connectionist Encoding Network (TCEN)",
+            "pre-training the attention module",
+            "reuse the pre-trained MT attention module in ST",
+            "text encoder enc_t and the decoder dec are trained on MT dataset M",
+            "decoder is defined as two unidirectional LSTM layers with an additive attention att"
+          ],
+          "explanation": "The context states that the decoder, which contains the attention module, is trained on the MT dataset during the pre-training stage and that the MT attention module is reused in the ST task.",
+          "passes": true,
           "uncertain": false
         },
-        "passed": false
+        "passed": true
       }
     ]
   }

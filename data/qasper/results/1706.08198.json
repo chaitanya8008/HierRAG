@@ -7,7 +7,7 @@
     "retrieved_chunks": [
       "We used two parallel corpora: Asian Scientific Paper Excerpt Corpus (ASPEC) BIBREF0 and NTCIR PatentMT Parallel Corpus BIBREF1 . Regarding the training data of ASPEC, we used only the first 1 million sentences sorted by sentence-alignment similarity. Japanese sentences were segmented by the morphological analyzer MeCab (version 0.996, IPADIC), and English sentences were tokenized by tokenizer.perl of Moses. Table TABREF14 shows the numbers of the sentences in each corpus. Note that sentences with more than 40 words were excluded from the training data."
     ],
-    "nav_thinking": "The 'Datasets' section is explicitly designed to describe the data sources and corpora used in the research. The 'Experiments' section provides context on the translation tasks, making it a suitable fallback.",
+    "nav_thinking": "Section 8 is titled 'Datasets' and explicitly names the Asian Scientific Paper Excerpt Corpus (ASPEC) and the NTCIR PatentMT Parallel Corpus. Section 10 mentions these corpora again when reporting the results.",
     "groundedness": {
       "score": 1.0,
       "total_spans": 2,
@@ -19,9 +19,16 @@
       "unmatched_list": [],
       "context_spans": [
         "Asian Scientific Paper Excerpt Corpus (ASPEC)",
-        "NTCIR PatentMT Parallel Corpus"
+        "NTCIR PatentMT Parallel Corpus",
+        "1 million sentences",
+        "MeCab",
+        "version 0.996",
+        "IPADIC",
+        "tokenizer.perl",
+        "Moses",
+        "40 words"
       ],
-      "explanation": "The generated answer accurately lists the two parallel corpora explicitly mentioned in the provided context.",
+      "explanation": "The answer correctly identifies the two parallel corpora mentioned in the context as ASPEC and NTCIR PatentMT.",
       "passes": true,
       "uncertain": false
     },
@@ -62,9 +69,16 @@
           "unmatched_list": [],
           "context_spans": [
             "Asian Scientific Paper Excerpt Corpus (ASPEC)",
-            "NTCIR PatentMT Parallel Corpus"
+            "NTCIR PatentMT Parallel Corpus",
+            "1 million sentences",
+            "MeCab",
+            "version 0.996",
+            "IPADIC",
+            "tokenizer.perl",
+            "Moses",
+            "40 words"
           ],
-          "explanation": "The generated answer accurately lists the two parallel corpora explicitly mentioned in the provided context.",
+          "explanation": "The answer correctly identifies the two parallel corpora mentioned in the context as ASPEC and NTCIR PatentMT.",
           "passes": true,
           "uncertain": false
         },

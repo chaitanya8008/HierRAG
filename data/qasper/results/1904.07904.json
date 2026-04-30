@@ -1,78 +1,139 @@
 [
   {
     "question": "What evaluation metrics were used?",
-    "answer": "EM score and F1 score.",
+    "answer": "The evaluation metrics used were Exact Match (EM) and Macro-averaged F1 scores (F1).",
     "ground_truth": "Exact Match (EM) Macro-averaged F1 scores (F1)",
     "tier_used": "primary",
     "retrieved_chunks": [
-      "Spoken question answering (SQA) is challenging due to complex reasoning on top of the spoken documents. The recent studies have also shown the catastrophic impact of automatic speech recognition (ASR) errors on SQA. Therefore, this work proposes to mitigate the ASR errors by aligning the mismatch between ASR hypotheses and their corresponding reference transcriptions. An adversarial model is applied to this domain adaptation task, which forces the model to learn domain-invariant features the QA model can effectively utilize in order to improve the SQA results. The experiments successfully demonstrate the effectiveness of our proposed model, and the results are better than the previous best model by 2% EM score.",
-      "In this work, we incorporate a domain discriminator to align the mismatched domains between ASR hypotheses and reference transcriptions. The adversarial learning allows the end-to-end QA model to learn domain-invariant features and improve the robustness to ASR errors. The experiments demonstrate that the proposed model successfully achieves superior performance and outperforms the previous best model by 2% EM score and over 1.5% F1 score."
+      "In SQA, each sample is a triple, INLINEFORM0 , where INLINEFORM1 is a question in either spoken or text form, INLINEFORM2 is a multi-sentence spoken-form document, and INLINEFORM3 is the answer in text from. The task of this work is extractive SQA; that means INLINEFORM4 is a word span from the reference transcription of INLINEFORM5 . An overview framework of SQA is shown in Figure FIGREF1 . In this paper, we frame the source domain as reference transcriptions and the target domain as ASR hypotheses. Hence, we can collect source domain data more easily, and adapt the model to the target domain. In this task, when the machine is given a spoken document, it needs to find the answer of a question from the spoken document. SQA can be solved by the concatenation of an ASR module and a question answering module.",
+      "Given the ASR hypotheses of a spoken document and a question, the question answering module can output a text answer. The most intuitive way to evaluate the text answer is to directly compute the Exact Match (EM) and Macro-averaged F1 scores (F1) between the predicted text answer and the ground-truth text answer. We used the standard evaluation script from SQuAD BIBREF1 to evaluate the performance.",
+      "First, we highlight the domain mismatch phenomenon in our experiments shown in Table TABREF9 . Row (a) is when QANet is trained on Text-SQuAD, row (b) is when QANet is trained on Spoken-SQuAD, and row (c) is when QANet is trained on Text-SQuAD and then finetuned on Spoken-SQuAD. The columns show the evaluation on the testing sets of Text-SQuAD and Spoken-SQuAD. It is clear that the performance drops a lot when the training and testing data mismatch, indicating that model training on ASR hypotheses can not generalize well on reference transcriptions. The performance gap is nearly 20% F1 score (72% to 55%). The row (c) shows the improved performance when testing on S-SQuAD due to the transfer learning via fine-tuning. To better demonstrate the effectiveness of the proposed model, we compare with baselines and show the results in Table TABREF12 .",
+      "The baselines are: (a) trained on S-SQuAD, (b) trained on T-SQuAD and then fine-tuned on S-SQuAD, and (c) previous best model trained on S-SQuAD BIBREF5 by using Dr.QA BIBREF20 . We also compare to the approach proposed by Lan et al. BIBREF16 in the row (d). This approach is originally proposed for spoken language understanding, and we adopt the same approach on the setting here. The approach models domain-specific features from the source and target domains separately by two different embedding encoders with a shared embedding encoder for modeling domain-general features. The domain-general parameters are adversarially trained by domain discriminator. Row (e) is the model that the weights of all layers are tied between the source domain and the target domain. Row (f) uses the same architecture as row (e) with an additional domain discriminator applied to the embedding encoder.",
+      "It can be found that row (f) outperforms row (e), indicating that the proposed domain adversarial learning is helpful. Therefore, our following experiments contain domain adversarial learning. The proposed approach (row (f)) outperforms previous best model (row (c)) by 2% EM score and over 1.5% F1 score. We also show the results of applying the domain discriminator to the top of context query attention layer in row (g), which obtains poor performance. To sum it up, incorporating adversarial learning by applying the domain discriminator on top of the embedding encoder layer is effective. Layer weight tying or untying within the model indicates different levels of symmetric mapping between the source and target domains. Different combinations are investigated and shown in Table TABREF14 . The row (a) in which all layers are tied is the row (e) of Table TABREF12 .",
+      "The results show that untying context-query attention layer L2 (rows (c, f, g)) or model encoder layer L3 (rows (d, f, h)) lead to degenerated solutions in comparison to row (a) where all layers are tied. Untying both of them simultaneously leads to the worst performance which is even worse than the finetuning (row (g) v.s. (c) from Table TABREF12 ). These results imply that sharing the context-query attention layer and the model encoder layer are important for domain adaptation on SQA. We conjecture that these two layers benefit from training on source domain data where there are no ASR errors, so the QA model learns to conduct attention or further reason well on target domain data with ASR errors. Overall, it is not beneficial to untie any layer, because no information can be shared across different domains.",
+      "Untying the embedding encoder L1 and the output layer L4 leads to the least degradation in comparison to row (a)."
     ],
-    "nav_thinking": "The Abstract and Conclusion sections explicitly mention the evaluation metrics (EM score and F1 score) used to measure the model's performance.",
+    "nav_thinking": "Section 2 explicitly mentions the evaluation metrics (Exact Match and Macro-averaged F1) used for the task, while Section 7 reports the actual results using these metrics.",
     "groundedness": {
       "score": 1.0,
       "total_spans": 2,
       "matched_spans": 2,
       "matched_list": [
-        "EM score",
-        "F1 score"
+        "Exact Match (EM)",
+        "Macro-averaged F1 scores (F1)"
       ],
       "unmatched_list": [],
       "context_spans": [
+        "Exact Match (EM)",
+        "Macro-averaged F1 scores (F1)",
+        "SQuAD",
+        "ASR hypotheses",
+        "reference transcription",
+        "spoken-form document",
+        "extractive SQA",
+        "domain adversarial learning",
         "2% EM score",
         "1.5% F1 score"
       ],
-      "explanation": "The context explicitly mentions both EM score and F1 score as metrics used to evaluate the model's performance.",
+      "explanation": "The answer accurately identifies the evaluation metrics (EM and F1) explicitly mentioned in the second context passage.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.1461,
+      "avg_sensitivity": 0.0362,
       "most_influential_idx": 1,
-      "baseline_f1": 0.3636,
+      "baseline_f1": 0.7,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
           "sensitivity": 0.0,
           "similarity": 1.0,
-          "answer_without": "EM score and F1 score.",
-          "chunk_preview": "Spoken question answering (SQA) is challenging due to complex reasoning on top of the spoken documen..."
+          "answer_without": "The evaluation metrics used were Exact Match (EM) and Macro-averaged F1 scores (F1).",
+          "chunk_preview": "In SQA, each sample is a triple, INLINEFORM0 , where INLINEFORM1 is a question in either spoken or t..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.2921,
-          "similarity": 0.7079,
-          "answer_without": "EM score.",
-          "chunk_preview": "In this work, we incorporate a domain discriminator to align the mismatched domains between ASR hypo..."
+          "sensitivity": 0.1013,
+          "similarity": 0.8987,
+          "answer_without": "The evaluation metrics used were **F1 score** and **EM score**.",
+          "chunk_preview": "Given the ASR hypotheses of a spoken document and a question, the question answering module can outp..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.076,
+          "similarity": 0.924,
+          "answer_without": "The evaluation metrics used were Exact Match (EM) and Macro-averaged F1 scores (F1), calculated using the standard evaluation script from SQuAD.",
+          "chunk_preview": "First, we highlight the domain mismatch phenomenon in our experiments shown in Table TABREF9 . Row (..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.076,
+          "similarity": 0.924,
+          "answer_without": "The evaluation metrics used were Exact Match (EM) and Macro-averaged F1 scores (F1), calculated using the standard evaluation script from SQuAD.",
+          "chunk_preview": "The baselines are: (a) trained on S-SQuAD, (b) trained on T-SQuAD and then fine-tuned on S-SQuAD, an..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The evaluation metrics used were Exact Match (EM) and Macro-averaged F1 scores (F1).",
+          "chunk_preview": "It can be found that row (f) outperforms row (e), indicating that the proposed domain adversarial le..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The evaluation metrics used were Exact Match (EM) and Macro-averaged F1 scores (F1).",
+          "chunk_preview": "The results show that untying context-query attention layer L2 (rows (c, f, g)) or model encoder lay..."
+        },
+        {
+          "chunk_idx": 6,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The evaluation metrics used were Exact Match (EM) and Macro-averaged F1 scores (F1).",
+          "chunk_preview": "Untying the embedding encoder L1 and the output layer L4 leads to the least degradation in compariso..."
         }
       ]
     },
-    "f1": 0.3636,
+    "f1": 0.7,
     "exact_match": 0.0,
-    "gemini_calls": 4,
+    "gemini_calls": 9,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "Spoken question answering (SQA) is challenging due to complex reasoning on top of the spoken documents. The recent studies have also shown the catastrophic impact of automatic speech recognition (ASR) errors on SQA. Therefore, this work proposes to mitigate the ASR errors by aligning the mismatch between ASR hypotheses and their corresponding reference transcriptions. An adversarial model is applied to this domain adaptation task, which forces the model to learn domain-invariant features the QA model can effectively utilize in order to improve the SQA results. The experiments successfully demonstrate the effectiveness of our proposed model, and the results are better than the previous best model by 2% EM score.",
-          "In this work, we incorporate a domain discriminator to align the mismatched domains between ASR hypotheses and reference transcriptions. The adversarial learning allows the end-to-end QA model to learn domain-invariant features and improve the robustness to ASR errors. The experiments demonstrate that the proposed model successfully achieves superior performance and outperforms the previous best model by 2% EM score and over 1.5% F1 score."
+          "In SQA, each sample is a triple, INLINEFORM0 , where INLINEFORM1 is a question in either spoken or text form, INLINEFORM2 is a multi-sentence spoken-form document, and INLINEFORM3 is the answer in text from. The task of this work is extractive SQA; that means INLINEFORM4 is a word span from the reference transcription of INLINEFORM5 . An overview framework of SQA is shown in Figure FIGREF1 . In this paper, we frame the source domain as reference transcriptions and the target domain as ASR hypotheses. Hence, we can collect source domain data more easily, and adapt the model to the target domain. In this task, when the machine is given a spoken document, it needs to find the answer of a question from the spoken document. SQA can be solved by the concatenation of an ASR module and a question answering module.",
+          "Given the ASR hypotheses of a spoken document and a question, the question answering module can output a text answer. The most intuitive way to evaluate the text answer is to directly compute the Exact Match (EM) and Macro-averaged F1 scores (F1) between the predicted text answer and the ground-truth text answer. We used the standard evaluation script from SQuAD BIBREF1 to evaluate the performance.",
+          "First, we highlight the domain mismatch phenomenon in our experiments shown in Table TABREF9 . Row (a) is when QANet is trained on Text-SQuAD, row (b) is when QANet is trained on Spoken-SQuAD, and row (c) is when QANet is trained on Text-SQuAD and then finetuned on Spoken-SQuAD. The columns show the evaluation on the testing sets of Text-SQuAD and Spoken-SQuAD. It is clear that the performance drops a lot when the training and testing data mismatch, indicating that model training on ASR hypotheses can not generalize well on reference transcriptions. The performance gap is nearly 20% F1 score (72% to 55%). The row (c) shows the improved performance when testing on S-SQuAD due to the transfer learning via fine-tuning. To better demonstrate the effectiveness of the proposed model, we compare with baselines and show the results in Table TABREF12 .",
+          "The baselines are: (a) trained on S-SQuAD, (b) trained on T-SQuAD and then fine-tuned on S-SQuAD, and (c) previous best model trained on S-SQuAD BIBREF5 by using Dr.QA BIBREF20 . We also compare to the approach proposed by Lan et al. BIBREF16 in the row (d). This approach is originally proposed for spoken language understanding, and we adopt the same approach on the setting here. The approach models domain-specific features from the source and target domains separately by two different embedding encoders with a shared embedding encoder for modeling domain-general features. The domain-general parameters are adversarially trained by domain discriminator. Row (e) is the model that the weights of all layers are tied between the source domain and the target domain. Row (f) uses the same architecture as row (e) with an additional domain discriminator applied to the embedding encoder.",
+          "It can be found that row (f) outperforms row (e), indicating that the proposed domain adversarial learning is helpful. Therefore, our following experiments contain domain adversarial learning. The proposed approach (row (f)) outperforms previous best model (row (c)) by 2% EM score and over 1.5% F1 score. We also show the results of applying the domain discriminator to the top of context query attention layer in row (g), which obtains poor performance. To sum it up, incorporating adversarial learning by applying the domain discriminator on top of the embedding encoder layer is effective. Layer weight tying or untying within the model indicates different levels of symmetric mapping between the source and target domains. Different combinations are investigated and shown in Table TABREF14 . The row (a) in which all layers are tied is the row (e) of Table TABREF12 .",
+          "The results show that untying context-query attention layer L2 (rows (c, f, g)) or model encoder layer L3 (rows (d, f, h)) lead to degenerated solutions in comparison to row (a) where all layers are tied. Untying both of them simultaneously leads to the worst performance which is even worse than the finetuning (row (g) v.s. (c) from Table TABREF12 ). These results imply that sharing the context-query attention layer and the model encoder layer are important for domain adaptation on SQA. We conjecture that these two layers benefit from training on source domain data where there are no ASR errors, so the QA model learns to conduct attention or further reason well on target domain data with ASR errors. Overall, it is not beneficial to untie any layer, because no information can be shared across different domains.",
+          "Untying the embedding encoder L1 and the output layer L4 leads to the least degradation in comparison to row (a)."
         ],
-        "answer": "EM score and F1 score.",
+        "answer": "The evaluation metrics used were Exact Match (EM) and Macro-averaged F1 scores (F1).",
         "groundedness": {
           "score": 1.0,
           "total_spans": 2,
           "matched_spans": 2,
           "matched_list": [
-            "EM score",
-            "F1 score"
+            "Exact Match (EM)",
+            "Macro-averaged F1 scores (F1)"
           ],
           "unmatched_list": [],
           "context_spans": [
+            "Exact Match (EM)",
+            "Macro-averaged F1 scores (F1)",
+            "SQuAD",
+            "ASR hypotheses",
+            "reference transcription",
+            "spoken-form document",
+            "extractive SQA",
+            "domain adversarial learning",
             "2% EM score",
             "1.5% F1 score"
           ],
-          "explanation": "The context explicitly mentions both EM score and F1 score as metrics used to evaluate the model's performance.",
+          "explanation": "The answer accurately identifies the evaluation metrics (EM and F1) explicitly mentioned in the second context passage.",
           "passes": true,
           "uncertain": false
         },
@@ -82,7 +143,7 @@
   },
   {
     "question": "What was the score of the proposed model?",
-    "answer": "Not found in context.",
+    "answer": "The context does not provide the absolute score of the proposed model. It only states that the proposed model outperformed the previous best model by **2% EM score** and **over 1.5% F1 score**.",
     "ground_truth": "Best results authors obtain is EM 51.10 and F1 63.11",
     "tier_used": "flat",
     "retrieved_chunks": [
@@ -108,22 +169,33 @@
       "Untying the embedding encoder L1 and the output layer L4 leads to the least degradation in comparison to row (a).",
       "In this work, we incorporate a domain discriminator to align the mismatched domains between ASR hypotheses and reference transcriptions. The adversarial learning allows the end-to-end QA model to learn domain-invariant features and improve the robustness to ASR errors. The experiments demonstrate that the proposed model successfully achieves superior performance and outperforms the previous best model by 2% EM score and over 1.5% F1 score."
     ],
-    "nav_thinking": "The Results section is the most direct place to find specific performance metrics, while the Abstract provides a high-level summary of the final score improvements.",
+    "nav_thinking": "The question asks for the score of the proposed model. The 'Results' section explicitly mentions performance comparisons and specific score improvements, while the 'Abstract' and 'Conclusion' provide summary figures of these scores.",
     "groundedness": {
-      "score": 0.0,
-      "total_spans": 0,
-      "matched_spans": 0,
-      "matched_list": [],
+      "score": 1.0,
+      "total_spans": 3,
+      "matched_spans": 3,
+      "matched_list": [
+        "The context does not provide the absolute score of the proposed model",
+        "the proposed model outperformed the previous best model by 2% EM score",
+        "over 1.5% F1 score"
+      ],
       "unmatched_list": [],
-      "context_spans": [],
-      "explanation": "Answer explicitly states the context contains no answer.",
-      "passes": false,
+      "context_spans": [
+        "2% EM score",
+        "over 1.5% F1 score",
+        "previous best model",
+        "Exact Match (EM)",
+        "Macro-averaged F1 scores (F1)",
+        "outperforms previous best model by 2% EM score and over 1.5% F1 score"
+      ],
+      "explanation": "The answer correctly identifies that the absolute score for the proposed model is not explicitly stated in the text and accurately reports the relative improvements provided.",
+      "passes": true,
       "uncertain": false
     },
     "sensitivity": {
       "avg_sensitivity": -1.0,
       "most_influential_idx": -1,
-      "baseline_f1": 0.0,
+      "baseline_f1": 0.2162,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
@@ -131,7 +203,7 @@
         }
       ]
     },
-    "f1": 0.0,
+    "f1": 0.2162,
     "exact_match": 0.0,
     "gemini_calls": 4,
     "trial_history": [
@@ -142,7 +214,8 @@
           "The baselines are: (a) trained on S-SQuAD, (b) trained on T-SQuAD and then fine-tuned on S-SQuAD, and (c) previous best model trained on S-SQuAD BIBREF5 by using Dr.QA BIBREF20 . We also compare to the approach proposed by Lan et al. BIBREF16 in the row (d). This approach is originally proposed for spoken language understanding, and we adopt the same approach on the setting here. The approach models domain-specific features from the source and target domains separately by two different embedding encoders with a shared embedding encoder for modeling domain-general features. The domain-general parameters are adversarially trained by domain discriminator. Row (e) is the model that the weights of all layers are tied between the source domain and the target domain. Row (f) uses the same architecture as row (e) with an additional domain discriminator applied to the embedding encoder.",
           "It can be found that row (f) outperforms row (e), indicating that the proposed domain adversarial learning is helpful. Therefore, our following experiments contain domain adversarial learning. The proposed approach (row (f)) outperforms previous best model (row (c)) by 2% EM score and over 1.5% F1 score. We also show the results of applying the domain discriminator to the top of context query attention layer in row (g), which obtains poor performance. To sum it up, incorporating adversarial learning by applying the domain discriminator on top of the embedding encoder layer is effective. Layer weight tying or untying within the model indicates different levels of symmetric mapping between the source and target domains. Different combinations are investigated and shown in Table TABREF14 . The row (a) in which all layers are tied is the row (e) of Table TABREF12 .",
           "The results show that untying context-query attention layer L2 (rows (c, f, g)) or model encoder layer L3 (rows (d, f, h)) lead to degenerated solutions in comparison to row (a) where all layers are tied. Untying both of them simultaneously leads to the worst performance which is even worse than the finetuning (row (g) v.s. (c) from Table TABREF12 ). These results imply that sharing the context-query attention layer and the model encoder layer are important for domain adaptation on SQA. We conjecture that these two layers benefit from training on source domain data where there are no ASR errors, so the QA model learns to conduct attention or further reason well on target domain data with ASR errors. Overall, it is not beneficial to untie any layer, because no information can be shared across different domains.",
-          "Untying the embedding encoder L1 and the output layer L4 leads to the least degradation in comparison to row (a)."
+          "Untying the embedding encoder L1 and the output layer L4 leads to the least degradation in comparison to row (a).",
+          "In this work, we incorporate a domain discriminator to align the mismatched domains between ASR hypotheses and reference transcriptions. The adversarial learning allows the end-to-end QA model to learn domain-invariant features and improve the robustness to ASR errors. The experiments demonstrate that the proposed model successfully achieves superior performance and outperforms the previous best model by 2% EM score and over 1.5% F1 score."
         ],
         "answer": "Not found in context.",
         "groundedness": {
@@ -161,7 +234,7 @@
       {
         "tier": "fallback",
         "chunks": [
-          "In this work, we incorporate a domain discriminator to align the mismatched domains between ASR hypotheses and reference transcriptions. The adversarial learning allows the end-to-end QA model to learn domain-invariant features and improve the robustness to ASR errors. The experiments demonstrate that the proposed model successfully achieves superior performance and outperforms the previous best model by 2% EM score and over 1.5% F1 score."
+          "Spoken question answering (SQA) is challenging due to complex reasoning on top of the spoken documents. The recent studies have also shown the catastrophic impact of automatic speech recognition (ASR) errors on SQA. Therefore, this work proposes to mitigate the ASR errors by aligning the mismatch between ASR hypotheses and their corresponding reference transcriptions. An adversarial model is applied to this domain adaptation task, which forces the model to learn domain-invariant features the QA model can effectively utilize in order to improve the SQA results. The experiments successfully demonstrate the effectiveness of our proposed model, and the results are better than the previous best model by 2% EM score."
         ],
         "answer": "Not found in context.",
         "groundedness": {
@@ -202,25 +275,36 @@
           "Untying the embedding encoder L1 and the output layer L4 leads to the least degradation in comparison to row (a).",
           "In this work, we incorporate a domain discriminator to align the mismatched domains between ASR hypotheses and reference transcriptions. The adversarial learning allows the end-to-end QA model to learn domain-invariant features and improve the robustness to ASR errors. The experiments demonstrate that the proposed model successfully achieves superior performance and outperforms the previous best model by 2% EM score and over 1.5% F1 score."
         ],
-        "answer": "Not found in context.",
+        "answer": "The context does not provide the absolute score of the proposed model. It only states that the proposed model outperformed the previous best model by **2% EM score** and **over 1.5% F1 score**.",
         "groundedness": {
-          "score": 0.0,
-          "total_spans": 0,
-          "matched_spans": 0,
-          "matched_list": [],
+          "score": 1.0,
+          "total_spans": 3,
+          "matched_spans": 3,
+          "matched_list": [
+            "The context does not provide the absolute score of the proposed model",
+            "the proposed model outperformed the previous best model by 2% EM score",
+            "over 1.5% F1 score"
+          ],
           "unmatched_list": [],
-          "context_spans": [],
-          "explanation": "Answer explicitly states the context contains no answer.",
-          "passes": false,
+          "context_spans": [
+            "2% EM score",
+            "over 1.5% F1 score",
+            "previous best model",
+            "Exact Match (EM)",
+            "Macro-averaged F1 scores (F1)",
+            "outperforms previous best model by 2% EM score and over 1.5% F1 score"
+          ],
+          "explanation": "The answer correctly identifies that the absolute score for the proposed model is not explicitly stated in the text and accurately reports the relative improvements provided.",
+          "passes": true,
           "uncertain": false
         },
-        "passed": false
+        "passed": true
       }
     ]
   },
   {
     "question": "What was the previous best model?",
-    "answer": "The previous best model was the model trained on S-SQuAD using Dr.QA (BIBREF5 and BIBREF20).",
+    "answer": "The previous best model was **Dr.QA** trained on S-SQuAD.",
     "ground_truth": "(c) previous best model trained on S-SQuAD BIBREF5 by using Dr.QA BIBREF20",
     "tier_used": "primary",
     "retrieved_chunks": [
@@ -230,69 +314,79 @@
       "The results show that untying context-query attention layer L2 (rows (c, f, g)) or model encoder layer L3 (rows (d, f, h)) lead to degenerated solutions in comparison to row (a) where all layers are tied. Untying both of them simultaneously leads to the worst performance which is even worse than the finetuning (row (g) v.s. (c) from Table TABREF12 ). These results imply that sharing the context-query attention layer and the model encoder layer are important for domain adaptation on SQA. We conjecture that these two layers benefit from training on source domain data where there are no ASR errors, so the QA model learns to conduct attention or further reason well on target domain data with ASR errors. Overall, it is not beneficial to untie any layer, because no information can be shared across different domains.",
       "Untying the embedding encoder L1 and the output layer L4 leads to the least degradation in comparison to row (a)."
     ],
-    "nav_thinking": "The Results section typically contains the performance comparisons against baselines, while the Conclusion section explicitly mentions the improvement over the previous best model.",
+    "nav_thinking": "Section 7 explicitly names 'Dr.QA' as the previous best model and provides performance comparisons. The Abstract also mentions the improvement over the previous state-of-the-art, making it a useful secondary source.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 1,
-      "matched_spans": 1,
+      "total_spans": 2,
+      "matched_spans": 2,
       "matched_list": [
-        "The previous best model was the model trained on S-SQuAD using Dr.QA (BIBREF5 and BIBREF20)"
+        "The previous best model was Dr.QA",
+        "trained on S-SQuAD"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "previous best model trained on S-SQuAD",
-        "BIBREF5",
+        "QANet",
+        "Text-SQuAD",
+        "Spoken-SQuAD",
+        "S-SQuAD",
+        "T-SQuAD",
         "Dr.QA",
-        "BIBREF20"
+        "BIBREF5",
+        "BIBREF20",
+        "Lan et al.",
+        "domain adversarial learning",
+        "2% EM score",
+        "1.5% F1 score",
+        "previous best model trained on S-SQuAD BIBREF5 by using Dr.QA BIBREF20"
       ],
-      "explanation": "The answer accurately reflects the information provided in the second context passage regarding the previous best model.",
+      "explanation": "The context explicitly identifies the previous best model as Dr.QA trained on S-SQuAD in the description of baseline (c).",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.149,
+      "avg_sensitivity": 0.1272,
       "most_influential_idx": 1,
-      "baseline_f1": 0.8,
+      "baseline_f1": 0.7826,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.0235,
-          "similarity": 0.9765,
-          "answer_without": "The previous best model was the model trained on S-SQuAD BIBREF5 by using Dr.QA BIBREF20.",
+          "sensitivity": 0.0552,
+          "similarity": 0.9448,
+          "answer_without": "The previous best model was trained on S-SQuAD using Dr.QA.",
           "chunk_preview": "First, we highlight the domain mismatch phenomenon in our experiments shown in Table TABREF9 . Row (..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.6181,
-          "similarity": 0.3819,
-          "answer_without": "Answer: Row (c) (QANet trained on Text-SQuAD and finetuned on Spoken-SQuAD).",
+          "sensitivity": 0.3517,
+          "similarity": 0.6483,
+          "answer_without": "The previous best model was row (c), which is QANet trained on Text-SQuAD and then finetuned on Spoken-SQuAD.",
           "chunk_preview": "The baselines are: (a) trained on S-SQuAD, (b) trained on T-SQuAD and then fine-tuned on S-SQuAD, an..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.0877,
-          "similarity": 0.9123,
-          "answer_without": "The previous best model was Dr.QA (BIBREF5) trained on S-SQuAD.",
+          "sensitivity": 0.1781,
+          "similarity": 0.8219,
+          "answer_without": "Dr.QA trained on S-SQuAD.",
           "chunk_preview": "It can be found that row (f) outperforms row (e), indicating that the proposed domain adversarial le..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.0155,
-          "similarity": 0.9845,
-          "answer_without": "The previous best model was the one trained on S-SQuAD using Dr.QA (BIBREF5 and BIBREF20).",
+          "sensitivity": 0.0192,
+          "similarity": 0.9808,
+          "answer_without": "The previous best model was Dr.QA trained on S-SQuAD.",
           "chunk_preview": "The results show that untying context-query attention layer L2 (rows (c, f, g)) or model encoder lay..."
         },
         {
           "chunk_idx": 4,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "The previous best model was the model trained on S-SQuAD using Dr.QA (BIBREF5 and BIBREF20).",
+          "sensitivity": 0.032,
+          "similarity": 0.968,
+          "answer_without": "The previous best model was Dr.QA (trained on S-SQuAD).",
           "chunk_preview": "Untying the embedding encoder L1 and the output layer L4 leads to the least degradation in compariso..."
         }
       ]
     },
-    "f1": 0.8,
+    "f1": 0.7826,
     "exact_match": 0.0,
     "gemini_calls": 7,
     "trial_history": [
@@ -305,22 +399,32 @@
           "The results show that untying context-query attention layer L2 (rows (c, f, g)) or model encoder layer L3 (rows (d, f, h)) lead to degenerated solutions in comparison to row (a) where all layers are tied. Untying both of them simultaneously leads to the worst performance which is even worse than the finetuning (row (g) v.s. (c) from Table TABREF12 ). These results imply that sharing the context-query attention layer and the model encoder layer are important for domain adaptation on SQA. We conjecture that these two layers benefit from training on source domain data where there are no ASR errors, so the QA model learns to conduct attention or further reason well on target domain data with ASR errors. Overall, it is not beneficial to untie any layer, because no information can be shared across different domains.",
           "Untying the embedding encoder L1 and the output layer L4 leads to the least degradation in comparison to row (a)."
         ],
-        "answer": "The previous best model was the model trained on S-SQuAD using Dr.QA (BIBREF5 and BIBREF20).",
+        "answer": "The previous best model was **Dr.QA** trained on S-SQuAD.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 1,
-          "matched_spans": 1,
+          "total_spans": 2,
+          "matched_spans": 2,
           "matched_list": [
-            "The previous best model was the model trained on S-SQuAD using Dr.QA (BIBREF5 and BIBREF20)"
+            "The previous best model was Dr.QA",
+            "trained on S-SQuAD"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "previous best model trained on S-SQuAD",
-            "BIBREF5",
+            "QANet",
+            "Text-SQuAD",
+            "Spoken-SQuAD",
+            "S-SQuAD",
+            "T-SQuAD",
             "Dr.QA",
-            "BIBREF20"
+            "BIBREF5",
+            "BIBREF20",
+            "Lan et al.",
+            "domain adversarial learning",
+            "2% EM score",
+            "1.5% F1 score",
+            "previous best model trained on S-SQuAD BIBREF5 by using Dr.QA BIBREF20"
           ],
-          "explanation": "The answer accurately reflects the information provided in the second context passage regarding the previous best model.",
+          "explanation": "The context explicitly identifies the previous best model as Dr.QA trained on S-SQuAD in the description of baseline (c).",
           "passes": true,
           "uncertain": false
         },

@@ -1,96 +1,157 @@
 [
   {
     "question": "Which types of named entities do they recognize?",
-    "answer": "PER, LOC, ORG, and MISC.",
+    "answer": "The recognized named entity types are PER, LOC, ORG, and MISC.",
     "ground_truth": "PER, LOC, ORG, MISC",
     "tier_used": "primary",
     "retrieved_chunks": [
       "The SnapCaptions dataset is composed of 10K user-generated image (snap) and textual caption pairs where named entities in captions are manually labeled by expert human annotators (entity types: PER, LOC, ORG, MISC). These captions are collected exclusively from snaps submitted to public and crowd-sourced stories (aka Snapchat Live Stories or Our Stories). Examples of such public crowd-sourced stories are \u201cNew York Story\u201d or \u201cThanksgiving Story\u201d, which comprise snaps that are aggregated for various public events, venues, etc. All snaps were posted between year 2016 and 2017, and do not contain raw images or other associated information (only textual captions and obfuscated visual descriptor features extracted from the pre-trained InceptionNet are available). We split the dataset into train (70%), validation (15%), and test sets (15%).",
-      "The captions data have average length of 30.7 characters (5.81 words) with vocabulary size 15,733, where 6,612 are considered unknown tokens from Stanford GloVE embeddings BIBREF22 . Named entities annotated in the SnapCaptions dataset include many of new and emerging entities, and they are found in various surface forms (various nicknames, typos, etc.) To the best of our knowledge, SnapCaptions is the only dataset that contains natural image-caption pairs with expert-annotated named entities."
+      "The captions data have average length of 30.7 characters (5.81 words) with vocabulary size 15,733, where 6,612 are considered unknown tokens from Stanford GloVE embeddings BIBREF22 . Named entities annotated in the SnapCaptions dataset include many of new and emerging entities, and they are found in various surface forms (various nicknames, typos, etc.) To the best of our knowledge, SnapCaptions is the only dataset that contains natural image-caption pairs with expert-annotated named entities.",
+      "Table TABREF6 shows the NER performance on the Snap Captions dataset. We report both entity types recognition (PER, LOC, ORG, MISC) and named entity segmentation (named entity or not) results. Parameters: We tune the parameters of each model with the following search space (bold indicate the choice for our final model): character embeddings dimension: {25, 50, 100, 150, 200, 300}, word embeddings size: {25, 50, 100, 150, 200, 300}, LSTM hidden states: {25, 50, 100, 150, 200, 300}, and INLINEFORM0 dimension: {25, 50, 100, 150, 200, 300}. We optimize the parameters with Adagrad BIBREF28 with batch size 10, learning rate 0.02, epsilon INLINEFORM1 , and decay 0.0. Main Results: When visual context is available (W+C+V), we see that the model performance greatly improves over the textual models (W+C), showing that visual contexts are complimentary to textual information in named entity recognition tasks.",
+      "In addition, it can be seen that the modality attention module further improves the entity type recognition performance for (W+C+V). This result indicates that the modality attention is able to focus on the most effective modality (visual, words, or characters) adaptive to each sample to maximize information gain. Note that our text-only model (W+C) with the modality attention module also significantly outperform the state-of-the-art baselines BIBREF8 , BIBREF1 , BIBREF0 that use the same textual modalities (W+C), showing the effectiveness of the modality attention module for textual models as well. Error Analysis: Table TABREF17 shows example cases where incorporation of visual contexts affects prediction of named entities. For example, the token `curry' in the caption \u201cThe curry's \" is polysemous and may refer to either a type of food or a famous basketball player `Stephen Curry', and the surrounding textual contexts do not provide enough information to disambiguate it.",
+      "On the other hand, visual contexts (visual tags: `parade', `urban area', ...) provide similarities to the token's distributional semantics from other training examples (snaps from \u201cNBA Championship Parade Story\"), and thus the model successfully predicts the token as a named entity. Similarly, while the text-only model erroneously predicts `Apple' in the caption \u201cGrandma w dat lit Apple Crisp\" as an organization (Apple Inc.), the visual contexts (describing objects related to food) help disambiguate the token, making the model predict it correctly as a non-named entity (a fruit). Trending entities (musicians or DJs such as `CID', `Duke Dumont', `Marshmello', etc.) are also recognized correctly with strengthened contexts from visual information (describing concert scenes) despite lack of surrounding textual contexts. A few cases where visual contexts harmed the performance mostly include visual tags that are unrelated to a token or its surrounding textual contexts.",
+      "Visualization of Modality Attention: Figure FIGREF19 visualizes the modality attention module at each decoding step (each column), where amplified modality is represented with darker color, and attenuated modality is represented with lighter color. For the image-aided model (W+C+V; upper row in Figure FIGREF19 ), we confirm that the modality attention successfully attenuates irrelevant signals (selfies, etc.) and amplifies relevant modality-based contexts in prediction of a given token. In the example of \u201cdisney word essential = coffee\" with visual tags selfie, phone, person, the modality attention successfully attenuates distracting visual signals and focuses on textual modalities, consequently making correct predictions. The named entities in the examples of \u201cBeautiful night atop The Space Needle\" and \u201cSplash Mountain\" are challenging to predict because they are composed of common nouns (space, needle, splash, mountain), and thus they often need additional contexts to correctly predict.",
+      "In the training data, visual contexts make stronger indicators for these named entities (space needle, splash mountain), and the modality attention module successfully attends more to stronger signals. For text-only model (W+C), we observe that performance gains mostly come from the modality attention module better handling tokens unseen during training or unknown tokens from the pre-trained word embeddings matrix. For example, while WaRriOoOrs and Kooler Matic are missing tokens in the word embeddings matrix, it successfully amplifies character-based contexts (capitalized first letters, similarity to known entities `Golden State Warriors') and suppresses word-based contexts (word embeddings for unknown tokens `WaRriOoOrs'), leading to correct predictions. This result is significant because it shows performance of the model, with an almost identical architecture, can still improve without having to scale the word embeddings matrix indefinitely. Figure FIGREF19 (b) shows the cases where the modality attention led to incorrect predictions.",
+      "For example, the model predicts missing tokens HUUUGE and Shampooer incorrectly as named entities by amplifying misleading character-based contexts (capitalized first letters) or visual contexts (concert scenes, associated contexts of which often include named entities in the training dataset). Sensitivity to Word Embeddings Vocabulary Size: In order to isolate the effectiveness of the modality attention module on textual models in handling missing tokens, we report the performance with varying word embeddings vocabulary sizes in Table TABREF20 . By increasing the number of missing tokens artificially by randomly removing words from the word embeddings matrix (original vocab size: 400K), we observe that while the overall performance degrades, the modality attention module is able to suppress the peformance degradation. Note also that the performance gap generally gets bigger as we decrease the vocabulary size of the word embeddings matrix.",
+      "This result is significant in that the modality attention is able to improve the model more robust to missing tokens without having to train an indefinitely large word embeddings matrix for arbitrarily noisy social media text datasets."
     ],
-    "nav_thinking": "The SnapCaptions dataset section explicitly lists the entity types used for annotation, which directly answers the question about which named entities are recognized.",
+    "nav_thinking": "Section 7 (SnapCaptions Dataset) explicitly lists the manual labels for the entities recognized (PER, LOC, ORG, and MISC). Section 9 (Results) provides specific examples of these entities being disambiguated, such as 'curry' and 'Apple'.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 4,
-      "matched_spans": 4,
+      "total_spans": 1,
+      "matched_spans": 1,
       "matched_list": [
-        "PER",
-        "LOC",
-        "ORG",
-        "MISC"
+        "The recognized named entity types are PER, LOC, ORG, and MISC"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "PER",
-        "LOC",
-        "ORG",
-        "MISC",
         "SnapCaptions dataset",
-        "10K user-generated image",
-        "textual caption pairs",
-        "manually labeled",
-        "expert human annotators"
+        "10K user-generated image (snap) and textual caption pairs",
+        "entity types: PER, LOC, ORG, MISC",
+        "Snapchat Live Stories",
+        "Our Stories",
+        "New York Story",
+        "Thanksgiving Story",
+        "InceptionNet",
+        "Stanford GloVE embeddings",
+        "Table TABREF6",
+        "named entity segmentation"
       ],
-      "explanation": "The context explicitly lists PER, LOC, ORG, and MISC as the entity types annotated in the SnapCaptions dataset.",
+      "explanation": "The answer correctly identifies the four named entity types (PER, LOC, ORG, MISC) explicitly mentioned in the context passages.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.416,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.8889,
+      "avg_sensitivity": 0.0329,
+      "most_influential_idx": 4,
+      "baseline_f1": 0.5333,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.832,
-          "similarity": 0.168,
-          "answer_without": "Not found in context.",
+          "sensitivity": 0.0698,
+          "similarity": 0.9302,
+          "answer_without": "The recognized entity types are PER, LOC, ORG, and MISC.",
           "chunk_preview": "The SnapCaptions dataset is composed of 10K user-generated image (snap) and textual caption pairs wh..."
         },
         {
           "chunk_idx": 1,
           "sensitivity": 0.0,
           "similarity": 1.0,
-          "answer_without": "PER, LOC, ORG, and MISC.",
+          "answer_without": "The recognized named entity types are PER, LOC, ORG, and MISC.",
           "chunk_preview": "The captions data have average length of 30.7 characters (5.81 words) with vocabulary size 15,733, w..."
+        },
+        {
+          "chunk_idx": 2,
+          "sensitivity": 0.006,
+          "similarity": 0.994,
+          "answer_without": "The named entity types recognized are PER, LOC, ORG, and MISC.",
+          "chunk_preview": "Table TABREF6 shows the NER performance on the Snap Captions dataset. We report both entity types re..."
+        },
+        {
+          "chunk_idx": 3,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The recognized named entity types are PER, LOC, ORG, and MISC.",
+          "chunk_preview": "In addition, it can be seen that the modality attention module further improves the entity type reco..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.0926,
+          "similarity": 0.9074,
+          "answer_without": "The named entities recognized are PER, LOC, ORG, and MISC.",
+          "chunk_preview": "On the other hand, visual contexts (visual tags: `parade', `urban area', ...) provide similarities t..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The recognized named entity types are PER, LOC, ORG, and MISC.",
+          "chunk_preview": "Visualization of Modality Attention: Figure FIGREF19 visualizes the modality attention module at eac..."
+        },
+        {
+          "chunk_idx": 6,
+          "sensitivity": 0.0,
+          "similarity": 1.0,
+          "answer_without": "The recognized named entity types are PER, LOC, ORG, and MISC.",
+          "chunk_preview": "In the training data, visual contexts make stronger indicators for these named entities (space needl..."
+        },
+        {
+          "chunk_idx": 7,
+          "sensitivity": 0.035,
+          "similarity": 0.965,
+          "answer_without": "The types of named entities recognized are PER, LOC, ORG, and MISC.",
+          "chunk_preview": "For example, the model predicts missing tokens HUUUGE and Shampooer incorrectly as named entities by..."
+        },
+        {
+          "chunk_idx": 8,
+          "sensitivity": 0.0926,
+          "similarity": 0.9074,
+          "answer_without": "The named entities recognized are PER, LOC, ORG, and MISC.",
+          "chunk_preview": "This result is significant in that the modality attention is able to improve the model more robust t..."
         }
       ]
     },
-    "f1": 0.8889,
+    "f1": 0.5333,
     "exact_match": 0.0,
-    "gemini_calls": 4,
+    "gemini_calls": 11,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
           "The SnapCaptions dataset is composed of 10K user-generated image (snap) and textual caption pairs where named entities in captions are manually labeled by expert human annotators (entity types: PER, LOC, ORG, MISC). These captions are collected exclusively from snaps submitted to public and crowd-sourced stories (aka Snapchat Live Stories or Our Stories). Examples of such public crowd-sourced stories are \u201cNew York Story\u201d or \u201cThanksgiving Story\u201d, which comprise snaps that are aggregated for various public events, venues, etc. All snaps were posted between year 2016 and 2017, and do not contain raw images or other associated information (only textual captions and obfuscated visual descriptor features extracted from the pre-trained InceptionNet are available). We split the dataset into train (70%), validation (15%), and test sets (15%).",
-          "The captions data have average length of 30.7 characters (5.81 words) with vocabulary size 15,733, where 6,612 are considered unknown tokens from Stanford GloVE embeddings BIBREF22 . Named entities annotated in the SnapCaptions dataset include many of new and emerging entities, and they are found in various surface forms (various nicknames, typos, etc.) To the best of our knowledge, SnapCaptions is the only dataset that contains natural image-caption pairs with expert-annotated named entities."
+          "The captions data have average length of 30.7 characters (5.81 words) with vocabulary size 15,733, where 6,612 are considered unknown tokens from Stanford GloVE embeddings BIBREF22 . Named entities annotated in the SnapCaptions dataset include many of new and emerging entities, and they are found in various surface forms (various nicknames, typos, etc.) To the best of our knowledge, SnapCaptions is the only dataset that contains natural image-caption pairs with expert-annotated named entities.",
+          "Table TABREF6 shows the NER performance on the Snap Captions dataset. We report both entity types recognition (PER, LOC, ORG, MISC) and named entity segmentation (named entity or not) results. Parameters: We tune the parameters of each model with the following search space (bold indicate the choice for our final model): character embeddings dimension: {25, 50, 100, 150, 200, 300}, word embeddings size: {25, 50, 100, 150, 200, 300}, LSTM hidden states: {25, 50, 100, 150, 200, 300}, and INLINEFORM0 dimension: {25, 50, 100, 150, 200, 300}. We optimize the parameters with Adagrad BIBREF28 with batch size 10, learning rate 0.02, epsilon INLINEFORM1 , and decay 0.0. Main Results: When visual context is available (W+C+V), we see that the model performance greatly improves over the textual models (W+C), showing that visual contexts are complimentary to textual information in named entity recognition tasks.",
+          "In addition, it can be seen that the modality attention module further improves the entity type recognition performance for (W+C+V). This result indicates that the modality attention is able to focus on the most effective modality (visual, words, or characters) adaptive to each sample to maximize information gain. Note that our text-only model (W+C) with the modality attention module also significantly outperform the state-of-the-art baselines BIBREF8 , BIBREF1 , BIBREF0 that use the same textual modalities (W+C), showing the effectiveness of the modality attention module for textual models as well. Error Analysis: Table TABREF17 shows example cases where incorporation of visual contexts affects prediction of named entities. For example, the token `curry' in the caption \u201cThe curry's \" is polysemous and may refer to either a type of food or a famous basketball player `Stephen Curry', and the surrounding textual contexts do not provide enough information to disambiguate it.",
+          "On the other hand, visual contexts (visual tags: `parade', `urban area', ...) provide similarities to the token's distributional semantics from other training examples (snaps from \u201cNBA Championship Parade Story\"), and thus the model successfully predicts the token as a named entity. Similarly, while the text-only model erroneously predicts `Apple' in the caption \u201cGrandma w dat lit Apple Crisp\" as an organization (Apple Inc.), the visual contexts (describing objects related to food) help disambiguate the token, making the model predict it correctly as a non-named entity (a fruit). Trending entities (musicians or DJs such as `CID', `Duke Dumont', `Marshmello', etc.) are also recognized correctly with strengthened contexts from visual information (describing concert scenes) despite lack of surrounding textual contexts. A few cases where visual contexts harmed the performance mostly include visual tags that are unrelated to a token or its surrounding textual contexts.",
+          "Visualization of Modality Attention: Figure FIGREF19 visualizes the modality attention module at each decoding step (each column), where amplified modality is represented with darker color, and attenuated modality is represented with lighter color. For the image-aided model (W+C+V; upper row in Figure FIGREF19 ), we confirm that the modality attention successfully attenuates irrelevant signals (selfies, etc.) and amplifies relevant modality-based contexts in prediction of a given token. In the example of \u201cdisney word essential = coffee\" with visual tags selfie, phone, person, the modality attention successfully attenuates distracting visual signals and focuses on textual modalities, consequently making correct predictions. The named entities in the examples of \u201cBeautiful night atop The Space Needle\" and \u201cSplash Mountain\" are challenging to predict because they are composed of common nouns (space, needle, splash, mountain), and thus they often need additional contexts to correctly predict.",
+          "In the training data, visual contexts make stronger indicators for these named entities (space needle, splash mountain), and the modality attention module successfully attends more to stronger signals. For text-only model (W+C), we observe that performance gains mostly come from the modality attention module better handling tokens unseen during training or unknown tokens from the pre-trained word embeddings matrix. For example, while WaRriOoOrs and Kooler Matic are missing tokens in the word embeddings matrix, it successfully amplifies character-based contexts (capitalized first letters, similarity to known entities `Golden State Warriors') and suppresses word-based contexts (word embeddings for unknown tokens `WaRriOoOrs'), leading to correct predictions. This result is significant because it shows performance of the model, with an almost identical architecture, can still improve without having to scale the word embeddings matrix indefinitely. Figure FIGREF19 (b) shows the cases where the modality attention led to incorrect predictions.",
+          "For example, the model predicts missing tokens HUUUGE and Shampooer incorrectly as named entities by amplifying misleading character-based contexts (capitalized first letters) or visual contexts (concert scenes, associated contexts of which often include named entities in the training dataset). Sensitivity to Word Embeddings Vocabulary Size: In order to isolate the effectiveness of the modality attention module on textual models in handling missing tokens, we report the performance with varying word embeddings vocabulary sizes in Table TABREF20 . By increasing the number of missing tokens artificially by randomly removing words from the word embeddings matrix (original vocab size: 400K), we observe that while the overall performance degrades, the modality attention module is able to suppress the peformance degradation. Note also that the performance gap generally gets bigger as we decrease the vocabulary size of the word embeddings matrix.",
+          "This result is significant in that the modality attention is able to improve the model more robust to missing tokens without having to train an indefinitely large word embeddings matrix for arbitrarily noisy social media text datasets."
         ],
-        "answer": "PER, LOC, ORG, and MISC.",
+        "answer": "The recognized named entity types are PER, LOC, ORG, and MISC.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 4,
-          "matched_spans": 4,
+          "total_spans": 1,
+          "matched_spans": 1,
           "matched_list": [
-            "PER",
-            "LOC",
-            "ORG",
-            "MISC"
+            "The recognized named entity types are PER, LOC, ORG, and MISC"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "PER",
-            "LOC",
-            "ORG",
-            "MISC",
             "SnapCaptions dataset",
-            "10K user-generated image",
-            "textual caption pairs",
-            "manually labeled",
-            "expert human annotators"
+            "10K user-generated image (snap) and textual caption pairs",
+            "entity types: PER, LOC, ORG, MISC",
+            "Snapchat Live Stories",
+            "Our Stories",
+            "New York Story",
+            "Thanksgiving Story",
+            "InceptionNet",
+            "Stanford GloVE embeddings",
+            "Table TABREF6",
+            "named entity segmentation"
           ],
-          "explanation": "The context explicitly lists PER, LOC, ORG, and MISC as the entity types annotated in the SnapCaptions dataset.",
+          "explanation": "The answer correctly identifies the four named entity types (PER, LOC, ORG, MISC) explicitly mentioned in the context passages.",
           "passes": true,
           "uncertain": false
         },
@@ -100,54 +161,62 @@
   },
   {
     "question": "How large is their MNER SnapCaptions dataset?",
-    "answer": "The SnapCaptions dataset is composed of 10K image and textual caption pairs.",
+    "answer": "10K image and textual caption pairs.",
     "ground_truth": "10K user-generated image (snap) and textual caption pairs",
     "tier_used": "primary",
     "retrieved_chunks": [
       "The SnapCaptions dataset is composed of 10K user-generated image (snap) and textual caption pairs where named entities in captions are manually labeled by expert human annotators (entity types: PER, LOC, ORG, MISC). These captions are collected exclusively from snaps submitted to public and crowd-sourced stories (aka Snapchat Live Stories or Our Stories). Examples of such public crowd-sourced stories are \u201cNew York Story\u201d or \u201cThanksgiving Story\u201d, which comprise snaps that are aggregated for various public events, venues, etc. All snaps were posted between year 2016 and 2017, and do not contain raw images or other associated information (only textual captions and obfuscated visual descriptor features extracted from the pre-trained InceptionNet are available). We split the dataset into train (70%), validation (15%), and test sets (15%).",
       "The captions data have average length of 30.7 characters (5.81 words) with vocabulary size 15,733, where 6,612 are considered unknown tokens from Stanford GloVE embeddings BIBREF22 . Named entities annotated in the SnapCaptions dataset include many of new and emerging entities, and they are found in various surface forms (various nicknames, typos, etc.) To the best of our knowledge, SnapCaptions is the only dataset that contains natural image-caption pairs with expert-annotated named entities."
     ],
-    "nav_thinking": "The section titled 'SnapCaptions Dataset' explicitly describes the dataset and is the most likely place to contain information regarding its size.",
+    "nav_thinking": "Section 7 is titled 'SnapCaptions Dataset' and its summary explicitly mentions the number of image-caption pairs (10,000) and the data split percentages. The Abstract also introduces the dataset and may contain high-level size information.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 2,
-      "matched_spans": 2,
+      "total_spans": 1,
+      "matched_spans": 1,
       "matched_list": [
-        "SnapCaptions dataset",
         "10K image and textual caption pairs"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "SnapCaptions dataset",
-        "10K user-generated image (snap) and textual caption pairs"
+        "10K",
+        "user-generated image (snap) and textual caption pairs",
+        "PER, LOC, ORG, MISC",
+        "2016 and 2017",
+        "train (70%)",
+        "validation (15%)",
+        "test sets (15%)",
+        "30.7 characters",
+        "5.81 words",
+        "vocabulary size 15,733",
+        "6,612 unknown tokens"
       ],
-      "explanation": "The generated answer accurately reflects the dataset size and composition as stated in the provided context.",
+      "explanation": "The answer correctly identifies the dataset size as 10K image and textual caption pairs, which is explicitly stated in the first sentence of the context.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.4219,
+      "avg_sensitivity": 0.4733,
       "most_influential_idx": 0,
-      "baseline_f1": 0.5714,
+      "baseline_f1": 0.8,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.8438,
-          "similarity": 0.1562,
+          "sensitivity": 0.8658,
+          "similarity": 0.1342,
           "answer_without": "Not found in context.",
           "chunk_preview": "The SnapCaptions dataset is composed of 10K user-generated image (snap) and textual caption pairs wh..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "The SnapCaptions dataset is composed of 10K image and textual caption pairs.",
+          "sensitivity": 0.0808,
+          "similarity": 0.9192,
+          "answer_without": "10K user-generated image and textual caption pairs.",
           "chunk_preview": "The captions data have average length of 30.7 characters (5.81 words) with vocabulary size 15,733, w..."
         }
       ]
     },
-    "f1": 0.5714,
+    "f1": 0.8,
     "exact_match": 0.0,
     "gemini_calls": 4,
     "trial_history": [
@@ -157,21 +226,29 @@
           "The SnapCaptions dataset is composed of 10K user-generated image (snap) and textual caption pairs where named entities in captions are manually labeled by expert human annotators (entity types: PER, LOC, ORG, MISC). These captions are collected exclusively from snaps submitted to public and crowd-sourced stories (aka Snapchat Live Stories or Our Stories). Examples of such public crowd-sourced stories are \u201cNew York Story\u201d or \u201cThanksgiving Story\u201d, which comprise snaps that are aggregated for various public events, venues, etc. All snaps were posted between year 2016 and 2017, and do not contain raw images or other associated information (only textual captions and obfuscated visual descriptor features extracted from the pre-trained InceptionNet are available). We split the dataset into train (70%), validation (15%), and test sets (15%).",
           "The captions data have average length of 30.7 characters (5.81 words) with vocabulary size 15,733, where 6,612 are considered unknown tokens from Stanford GloVE embeddings BIBREF22 . Named entities annotated in the SnapCaptions dataset include many of new and emerging entities, and they are found in various surface forms (various nicknames, typos, etc.) To the best of our knowledge, SnapCaptions is the only dataset that contains natural image-caption pairs with expert-annotated named entities."
         ],
-        "answer": "The SnapCaptions dataset is composed of 10K image and textual caption pairs.",
+        "answer": "10K image and textual caption pairs.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 2,
-          "matched_spans": 2,
+          "total_spans": 1,
+          "matched_spans": 1,
           "matched_list": [
-            "SnapCaptions dataset",
             "10K image and textual caption pairs"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "SnapCaptions dataset",
-            "10K user-generated image (snap) and textual caption pairs"
+            "10K",
+            "user-generated image (snap) and textual caption pairs",
+            "PER, LOC, ORG, MISC",
+            "2016 and 2017",
+            "train (70%)",
+            "validation (15%)",
+            "test sets (15%)",
+            "30.7 characters",
+            "5.81 words",
+            "vocabulary size 15,733",
+            "6,612 unknown tokens"
           ],
-          "explanation": "The generated answer accurately reflects the dataset size and composition as stated in the provided context.",
+          "explanation": "The answer correctly identifies the dataset size as 10K image and textual caption pairs, which is explicitly stated in the first sentence of the context.",
           "passes": true,
           "uncertain": false
         },

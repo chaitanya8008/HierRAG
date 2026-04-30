@@ -1,52 +1,55 @@
 [
   {
     "question": "What are the sources of the datasets?",
-    "answer": "The sources of the datasets are:\n*   **TDT and Reuters:** Mentioned as datasets typically used in literature (though noted as not relevant to the authors' use case).\n*   **Adapted binary classification dataset:** A dataset originally constructed for binary classification of joining cluster pairs, processed by the authors for cluster labeling.\n*   **Deutsche Welle's news website:** Used to compute IDF scores.",
+    "answer": "The sources of the datasets are:\n*   A dataset adapted from one originally constructed for binary classification of joining cluster pairs.\n*   Deutsche Welle's news website (http://www.dw.com/).",
     "ground_truth": "rupnik2016news",
     "tier_used": "primary",
     "retrieved_chunks": [
       "Our system was designed to cluster documents from a (potentially infinite) real-word data stream. The datasets typically used in the literature (TDT, Reuters) have a small number of clusters ( INLINEFORM0 20) with coarse topics (economy, society, etc.), and therefore are not relevant to the use case of media monitoring we treat - as it requires much more fine-grained story clusters about particular events. To evaluate our approach, we adapted a dataset constructed for the different purpose of binary classification of joining cluster pairs. We processed it to become a collection of articles annotated with monolingual and crosslingual cluster labels. Statistics about this dataset are given in Table TABREF30 . As described further, we tune the hyper-parameter INLINEFORM0 on the development set. As for the hyper-parameters related to the timestamp features, we fixed INLINEFORM1 and tuned INLINEFORM2 on the development set, yielding INLINEFORM3 .",
       "To compute IDF scores (which are global numbers computed across a corpus), we used a different and much larger dataset that we collected from Deutsche Welle's news website (http://www.dw.com/). The dataset consists of 77,268, 118,045 and 134,243 documents for Spanish, English and German, respectively. The conclusions from our experiments are: (a) the weighting of the similarity metric features using SVM significantly outperforms unsupervised baselines such as CluStream (Table TABREF35 ); (b) the SVM approach significantly helps to learn when to create a new cluster, compared to simple grid search for the optimal INLINEFORM0 (Table TABREF39 ); (c) separating the feature space into one for monolingual clusters in the form of keywords and the other for crosslingual clusters based on crosslingual embeddings significantly helps performance."
     ],
-    "nav_thinking": "The Experiments section is the most likely place to describe the origin and construction of the datasets used for evaluation. The Acknowledgments section is a fallback as it may mention specific data sources or projects that provided the data.",
+    "nav_thinking": "The 'Experiments' section is the most likely place to find details about the datasets used, as it explicitly mentions TDT and Reuters and discusses the relevance of datasets to the study. The 'Monolingual Results' section is a good fallback as it describes the first set of experiments and may provide additional context on the data used for those specific tests.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 3,
-      "matched_spans": 3,
+      "total_spans": 2,
+      "matched_spans": 2,
       "matched_list": [
-        "TDT and Reuters",
-        "Adapted binary classification dataset",
-        "Deutsche Welle's news website"
+        "A dataset adapted from one originally constructed for binary classification of joining cluster pairs",
+        "Deutsche Welle's news website (http://www.dw.com/)"
       ],
       "unmatched_list": [],
       "context_spans": [
         "TDT",
         "Reuters",
-        "dataset constructed for the different purpose of binary classification of joining cluster pairs",
-        "Deutsche Welle's news website"
+        "adapted a dataset constructed for the different purpose of binary classification of joining cluster pairs",
+        "monolingual and crosslingual cluster labels",
+        "Deutsche Welle's news website",
+        "http://www.dw.com/",
+        "77,268, 118,045 and 134,243 documents",
+        "Spanish, English and German"
       ],
-      "explanation": "All sources mentioned in the generated answer are explicitly identified in the provided context passages.",
+      "explanation": "The answer correctly identifies both dataset sources mentioned in the context: the adapted dataset for evaluation and the Deutsche Welle dataset for IDF scores.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.2527,
+      "avg_sensitivity": 0.3256,
       "most_influential_idx": 0,
       "baseline_f1": 0.0,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.3018,
-          "similarity": 0.6982,
-          "answer_without": "The source of the dataset is Deutsche Welle's news website (http://www.dw.com/).",
+          "sensitivity": 0.4278,
+          "similarity": 0.5722,
+          "answer_without": "The dataset used to compute IDF scores was collected from Deutsche Welle's news website (http://www.dw.com/). The context does not specify the source of the other datasets used in the experiments.",
           "chunk_preview": "Our system was designed to cluster documents from a (potentially infinite) real-word data stream. Th..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.2036,
-          "similarity": 0.7964,
-          "answer_without": "The sources mentioned are TDT, Reuters, and a dataset originally constructed for the binary classification of joining cluster pairs.",
+          "sensitivity": 0.2235,
+          "similarity": 0.7765,
+          "answer_without": "The sources mentioned are TDT, Reuters, and an adapted dataset originally constructed for the binary classification of joining cluster pairs.",
           "chunk_preview": "To compute IDF scores (which are global numbers computed across a corpus), we used a different and m..."
         }
       ]
@@ -61,24 +64,27 @@
           "Our system was designed to cluster documents from a (potentially infinite) real-word data stream. The datasets typically used in the literature (TDT, Reuters) have a small number of clusters ( INLINEFORM0 20) with coarse topics (economy, society, etc.), and therefore are not relevant to the use case of media monitoring we treat - as it requires much more fine-grained story clusters about particular events. To evaluate our approach, we adapted a dataset constructed for the different purpose of binary classification of joining cluster pairs. We processed it to become a collection of articles annotated with monolingual and crosslingual cluster labels. Statistics about this dataset are given in Table TABREF30 . As described further, we tune the hyper-parameter INLINEFORM0 on the development set. As for the hyper-parameters related to the timestamp features, we fixed INLINEFORM1 and tuned INLINEFORM2 on the development set, yielding INLINEFORM3 .",
           "To compute IDF scores (which are global numbers computed across a corpus), we used a different and much larger dataset that we collected from Deutsche Welle's news website (http://www.dw.com/). The dataset consists of 77,268, 118,045 and 134,243 documents for Spanish, English and German, respectively. The conclusions from our experiments are: (a) the weighting of the similarity metric features using SVM significantly outperforms unsupervised baselines such as CluStream (Table TABREF35 ); (b) the SVM approach significantly helps to learn when to create a new cluster, compared to simple grid search for the optimal INLINEFORM0 (Table TABREF39 ); (c) separating the feature space into one for monolingual clusters in the form of keywords and the other for crosslingual clusters based on crosslingual embeddings significantly helps performance."
         ],
-        "answer": "The sources of the datasets are:\n*   **TDT and Reuters:** Mentioned as datasets typically used in literature (though noted as not relevant to the authors' use case).\n*   **Adapted binary classification dataset:** A dataset originally constructed for binary classification of joining cluster pairs, processed by the authors for cluster labeling.\n*   **Deutsche Welle's news website:** Used to compute IDF scores.",
+        "answer": "The sources of the datasets are:\n*   A dataset adapted from one originally constructed for binary classification of joining cluster pairs.\n*   Deutsche Welle's news website (http://www.dw.com/).",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 3,
-          "matched_spans": 3,
+          "total_spans": 2,
+          "matched_spans": 2,
           "matched_list": [
-            "TDT and Reuters",
-            "Adapted binary classification dataset",
-            "Deutsche Welle's news website"
+            "A dataset adapted from one originally constructed for binary classification of joining cluster pairs",
+            "Deutsche Welle's news website (http://www.dw.com/)"
           ],
           "unmatched_list": [],
           "context_spans": [
             "TDT",
             "Reuters",
-            "dataset constructed for the different purpose of binary classification of joining cluster pairs",
-            "Deutsche Welle's news website"
+            "adapted a dataset constructed for the different purpose of binary classification of joining cluster pairs",
+            "monolingual and crosslingual cluster labels",
+            "Deutsche Welle's news website",
+            "http://www.dw.com/",
+            "77,268, 118,045 and 134,243 documents",
+            "Spanish, English and German"
           ],
-          "explanation": "All sources mentioned in the generated answer are explicitly identified in the provided context passages.",
+          "explanation": "The answer correctly identifies both dataset sources mentioned in the context: the adapted dataset for evaluation and the Deutsche Welle dataset for IDF scores.",
           "passes": true,
           "uncertain": false
         },
@@ -88,118 +94,153 @@
   },
   {
     "question": "What metric is used for evaluation?",
-    "answer": "The metric used for evaluation is weighted cosine similarity on different subvectors.",
+    "answer": "The metrics used for evaluation include recall, accuracy, and the F1 score (referred to as F INLINEFORM1).",
     "ground_truth": "F1, precision, recall, accuracy",
-    "tier_used": "fallback",
+    "tier_used": "primary",
     "retrieved_chunks": [
-      "Our similarity metric computes weighted cosine similarity on the different subvectors, both in the case of monolingual clustering and crosslingual clustering. Formally, for the monolingual case, the similarity is given by a function defined as: DISPLAYFORM0 and is computed on the TF-IDF subvectors where INLINEFORM0 is the number of subvectors for the relevant document representation. For the crosslingual case, we discuss below the function INLINEFORM1 , which has a similar structure. Here, INLINEFORM0 is the INLINEFORM1 th document in the stream and INLINEFORM2 is a monolingual cluster. The function INLINEFORM3 returns the cosine similarity between the document representation of the INLINEFORM4 th document and the centroid for cluster INLINEFORM5 . The vector INLINEFORM6 denotes the weights through which each of the cosine similarity values for each subvectors are weighted, whereas INLINEFORM7 denotes the weights for the timestamp features, as detailed further.",
-      "Details on learning the weights INLINEFORM8 and INLINEFORM9 are discussed in \u00a7 SECREF26 . The function INLINEFORM0 that maps a pair of document and cluster to INLINEFORM1 is defined as follows. Let DISPLAYFORM0 for a given INLINEFORM0 and INLINEFORM1 . For each document INLINEFORM2 and cluster INLINEFORM3 , we generate the following three-dimensional vector INLINEFORM4 : INLINEFORM0 where INLINEFORM1 is the timestamp for document INLINEFORM2 and INLINEFORM3 is the timestamp for the newest document in cluster INLINEFORM4 . INLINEFORM0 where INLINEFORM1 is the average timestamp for all documents in cluster INLINEFORM2 . INLINEFORM0 where INLINEFORM1 is the timestamp for the oldest document in cluster INLINEFORM2 .",
-      "These three timestamp features model the time aspect of the online stream of news data and help disambiguate clustering decisions, since time is a valuable indicator that a news story has changed, even if a cluster representation has a reasonable match in the textual features with the incoming document. The same way a news story becomes popular and fades over time BIBREF2 , we model the probability of a document belonging to a cluster (in terms of timestamp difference) with a probability distribution. For the case of crosslingual clustering, we introduce INLINEFORM0 , which has a similar definition to INLINEFORM1 , only instead of passing document/cluster similarity feature vectors, we pass cluster/cluster similarities, across all language pairs. Furthermore, the features are the crosslingual embedding vectors of the sections title, body and both combined (similarly to the monolingual case) and the timestamp features.",
-      "For denoting the cluster timestamp, we use the average timestamps of all articles in it."
+      "Our system was designed to cluster documents from a (potentially infinite) real-word data stream. The datasets typically used in the literature (TDT, Reuters) have a small number of clusters ( INLINEFORM0 20) with coarse topics (economy, society, etc.), and therefore are not relevant to the use case of media monitoring we treat - as it requires much more fine-grained story clusters about particular events. To evaluate our approach, we adapted a dataset constructed for the different purpose of binary classification of joining cluster pairs. We processed it to become a collection of articles annotated with monolingual and crosslingual cluster labels. Statistics about this dataset are given in Table TABREF30 . As described further, we tune the hyper-parameter INLINEFORM0 on the development set. As for the hyper-parameters related to the timestamp features, we fixed INLINEFORM1 and tuned INLINEFORM2 on the development set, yielding INLINEFORM3 .",
+      "To compute IDF scores (which are global numbers computed across a corpus), we used a different and much larger dataset that we collected from Deutsche Welle's news website (http://www.dw.com/). The dataset consists of 77,268, 118,045 and 134,243 documents for Spanish, English and German, respectively. The conclusions from our experiments are: (a) the weighting of the similarity metric features using SVM significantly outperforms unsupervised baselines such as CluStream (Table TABREF35 ); (b) the SVM approach significantly helps to learn when to create a new cluster, compared to simple grid search for the optimal INLINEFORM0 (Table TABREF39 ); (c) separating the feature space into one for monolingual clusters in the form of keywords and the other for crosslingual clusters based on crosslingual embeddings significantly helps performance.",
+      "In our first set of experiments, we report results on monolingual clustering for each language separately. Monolingual clustering of a stream of documents is an important problem that has been inspected by others, such as by ahmed2011unified and by aggarwal2006framework. We compare our results to our own implementation of the online micro-clustering routine presented by aggarwal2006framework, which shall be referred to as CluStream. We note that CluStream of aggarwal2006framework has been a widely used state-of-the-art system in media monitoring companies as well as academia, and serves as a strong baseline to this day.",
+      "In our preliminary experiments, we also evaluated an online latent semantic analysis method, in which the centroids we keep for the function INLINEFORM0 (see \u00a7 SECREF3 ) are the average of reduced dimensional vectors of the incoming documents as generated by an incremental singular value decomposition (SVD) of a document-term matrix that is updated after each incoming document. However, we discovered that online LSA performs significantly worse than representing the documents the way is described in \u00a7 SECREF4 . Furthermore, it was also significantly slower than our algorithm due to the time it took to perform singular value decomposition. Table TABREF35 gives the final monolingual results on the three datasets. For English, we see that the significant improvement we get using our algorithm over the algorithm of aggarwal2006framework is due to an increased recall score.",
+      "We also note that the trained models surpass the baseline for all languages, and that the timestamp feature (denoted by TS), while not required to beat the baseline, has a very relevant contribution in all cases. Although the results for both the baseline and our models seem to differ across languages, one can verify a consistent improvement from the latter to the former, suggesting that the score differences should be mostly tied to the different difficulty found across the datasets for each language. The presented scores show that our learning framework generalizes well to different languages and enables high quality clustering results. To investigate the impact of the timestamp features, we ran an additional experiment using only the same three timestamp features as used in the best model on the English dataset.",
+      "This experiment yielded scores of INLINEFORM0 , INLINEFORM1 and INLINEFORM2 , which lead us to conclude that while these features are not competitive when used alone (hence temporal information by itself is not sufficient to predict the clusters), they contribute significantly to recall with the final feature ensemble. We note that as described in \u00a7 SECREF3 , the optimization of the INLINEFORM0 parameter is part of the development process. The parameter INLINEFORM1 is a similarity threshold used to decide when an incoming document should merge to the best cluster or create a new one. We tune INLINEFORM2 on the development set for each language, and the sensitivity to it is demonstrated in Figure FIGREF36 (this process is further referred to as INLINEFORM3 ).",
+      "Although applying grid-search on this parameter is the most immediate approach to this problem, we experimented with a different method which yielded superior results: as described further, we discuss how to do this process with an additional classifier (denoted SVM-merge), which captures more information about the incoming documents and the existing clusters. Additionally, we also experimented with computing the monolingual clusters with the same embeddings as used in the crosslingual clustering phase, which yielded poor results. In particular, this system achieved INLINEFORM0 score of INLINEFORM1 for English, which is below the bag-of-words baseline presented in Table TABREF35 . This result supports the approach we then followed of having two separate feature spaces for the monolingual and crosslingual clustering systems, where the monolingual space is discrete and the crosslingual space is based on embeddings.",
+      "To investigate the importance of each feature, we now consider in Table TABREF37 the accuracy of the SVM ranker for English as described in \u00a7 SECREF19 . We note that adding features increases the accuracy of the SVM ranker, especially the timestamp features. However, the timestamp feature actually interferes with our optimization of INLINEFORM0 to identify when new clusters are needed, although they improve the SVM reranking accuracy. We speculate this is true because high accuracy in the reranking problem does not necessarily help with identifying when new clusters need to be opened. To investigate this issue, we experimented with a different technique to learn when to create a new cluster.",
+      "To this end, we trained another SVM classifier just to learn this decision, this time a binary classifier using LIBLINEAR BIBREF4 , by passing the max of the similarity of each feature between the incoming document and the current clustering pool as the input feature vector. This way, the classifier learns when the current clusters, as a whole, are of a different news story than the incoming document. As presented in Table TABREF39 , this method, which we refer to as SVM-merge, solved the issue of searching for the optimal INLINEFORM0 parameter for the SVM-rank model with timestamps, by greatly improving the F INLINEFORM1 score in respect to the original grid-search approach ( INLINEFORM2 )."
     ],
-    "nav_thinking": "The Experiments section typically defines the evaluation metrics used to measure performance, while the Similarity Metrics section describes the technical functions used for clustering, which are often related to the evaluation criteria.",
+    "nav_thinking": "The question asks for the evaluation metric. Section 7 (Experiments) and Section 8 (Monolingual Results) are the most likely places where the evaluation setup and specific metrics would be defined and reported.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 1,
-      "matched_spans": 1,
+      "total_spans": 3,
+      "matched_spans": 3,
       "matched_list": [
-        "weighted cosine similarity on different subvectors"
+        "recall",
+        "accuracy",
+        "F1 score (referred to as F INLINEFORM1)"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "similarity metric computes weighted cosine similarity",
-        "on the different subvectors",
-        "monolingual clustering",
-        "crosslingual clustering"
+        "increased recall score",
+        "accuracy of the SVM ranker",
+        "F INLINEFORM1 score",
+        "accuracy of the SVM ranker for English",
+        "contribute significantly to recall",
+        "Table TABREF37",
+        "Table TABREF39"
       ],
-      "explanation": "The answer accurately reflects the similarity metric described in the context passages.",
+      "explanation": "The answer is fully supported as the context explicitly mentions recall, accuracy, and the F INLINEFORM1 score as metrics used in the experiments.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.415,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.0,
+      "avg_sensitivity": 0.086,
+      "most_influential_idx": 8,
+      "baseline_f1": 0.3,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.9504,
-          "similarity": 0.0496,
-          "answer_without": "Not found in context.",
-          "chunk_preview": "Our similarity metric computes weighted cosine similarity on the different subvectors, both in the c..."
+          "sensitivity": 0.0624,
+          "similarity": 0.9376,
+          "answer_without": "The metrics used for evaluation include **recall score**, **accuracy**, and the **F score** (specifically referred to as the **F INLINEFORM1 score**).",
+          "chunk_preview": "Our system was designed to cluster documents from a (potentially infinite) real-word data stream. Th..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.2366,
-          "similarity": 0.7634,
-          "answer_without": "Weighted cosine similarity.",
-          "chunk_preview": "Details on learning the weights INLINEFORM8 and INLINEFORM9 are discussed in \u00a7 SECREF26 . The functi..."
+          "sensitivity": 0.1036,
+          "similarity": 0.8964,
+          "answer_without": "The metrics used for evaluation include the **recall score**, the **F1 score** (referred to as F INLINEFORM1), and **accuracy** (specifically for the SVM ranker).",
+          "chunk_preview": "To compute IDF scores (which are global numbers computed across a corpus), we used a different and m..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.2366,
-          "similarity": 0.7634,
-          "answer_without": "Weighted cosine similarity.",
-          "chunk_preview": "These three timestamp features model the time aspect of the online stream of news data and help disa..."
+          "sensitivity": 0.05,
+          "similarity": 0.95,
+          "answer_without": "The metrics used for evaluation include **recall**, **accuracy**, and the **F score** (specifically referred to as the F INLINEFORM1 score).",
+          "chunk_preview": "In our first set of experiments, we report results on monolingual clustering for each language separ..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.2366,
-          "similarity": 0.7634,
-          "answer_without": "Weighted cosine similarity.",
-          "chunk_preview": "For denoting the cluster timestamp, we use the average timestamps of all articles in it...."
+          "sensitivity": 0.0275,
+          "similarity": 0.9725,
+          "answer_without": "The metrics used for evaluation include **accuracy**, **recall**, and the **F1 score** (referred to in the text as the F INLINEFORM1 score).",
+          "chunk_preview": "In our preliminary experiments, we also evaluated an online latent semantic analysis method, in whic..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.1275,
+          "similarity": 0.8725,
+          "answer_without": "The metrics used for evaluation include **recall**, **accuracy** (specifically for the SVM ranker), and the **F INLINEFORM1 score** (F1 score).",
+          "chunk_preview": "We also note that the trained models surpass the baseline for all languages, and that the timestamp ..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.0363,
+          "similarity": 0.9637,
+          "answer_without": "The metrics used for evaluation include **recall score**, **accuracy**, and the **F INLINEFORM1 score** (F1 score).",
+          "chunk_preview": "This experiment yielded scores of INLINEFORM0 , INLINEFORM1 and INLINEFORM2 , which lead us to concl..."
+        },
+        {
+          "chunk_idx": 6,
+          "sensitivity": 0.0193,
+          "similarity": 0.9807,
+          "answer_without": "The metrics used for evaluation include **recall**, **accuracy**, and the **F1 score** (referred to as F INLINEFORM1).",
+          "chunk_preview": "Although applying grid-search on this parameter is the most immediate approach to this problem, we e..."
+        },
+        {
+          "chunk_idx": 7,
+          "sensitivity": 0.0529,
+          "similarity": 0.9471,
+          "answer_without": "The metrics used for evaluation are recall and the F score (specifically referred to as the F INLINEFORM1 score).",
+          "chunk_preview": "To investigate the importance of each feature, we now consider in Table TABREF37 the accuracy of the..."
+        },
+        {
+          "chunk_idx": 8,
+          "sensitivity": 0.2943,
+          "similarity": 0.7057,
+          "answer_without": "Based on the context provided, the metrics used for evaluation include the **recall score** and **accuracy** (specifically for the SVM ranker).",
+          "chunk_preview": "To this end, we trained another SVM classifier just to learn this decision, this time a binary class..."
         }
       ]
     },
-    "f1": 0.0,
+    "f1": 0.3,
     "exact_match": 0.0,
-    "gemini_calls": 7,
+    "gemini_calls": 11,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
           "Our system was designed to cluster documents from a (potentially infinite) real-word data stream. The datasets typically used in the literature (TDT, Reuters) have a small number of clusters ( INLINEFORM0 20) with coarse topics (economy, society, etc.), and therefore are not relevant to the use case of media monitoring we treat - as it requires much more fine-grained story clusters about particular events. To evaluate our approach, we adapted a dataset constructed for the different purpose of binary classification of joining cluster pairs. We processed it to become a collection of articles annotated with monolingual and crosslingual cluster labels. Statistics about this dataset are given in Table TABREF30 . As described further, we tune the hyper-parameter INLINEFORM0 on the development set. As for the hyper-parameters related to the timestamp features, we fixed INLINEFORM1 and tuned INLINEFORM2 on the development set, yielding INLINEFORM3 .",
-          "To compute IDF scores (which are global numbers computed across a corpus), we used a different and much larger dataset that we collected from Deutsche Welle's news website (http://www.dw.com/). The dataset consists of 77,268, 118,045 and 134,243 documents for Spanish, English and German, respectively. The conclusions from our experiments are: (a) the weighting of the similarity metric features using SVM significantly outperforms unsupervised baselines such as CluStream (Table TABREF35 ); (b) the SVM approach significantly helps to learn when to create a new cluster, compared to simple grid search for the optimal INLINEFORM0 (Table TABREF39 ); (c) separating the feature space into one for monolingual clusters in the form of keywords and the other for crosslingual clusters based on crosslingual embeddings significantly helps performance."
+          "To compute IDF scores (which are global numbers computed across a corpus), we used a different and much larger dataset that we collected from Deutsche Welle's news website (http://www.dw.com/). The dataset consists of 77,268, 118,045 and 134,243 documents for Spanish, English and German, respectively. The conclusions from our experiments are: (a) the weighting of the similarity metric features using SVM significantly outperforms unsupervised baselines such as CluStream (Table TABREF35 ); (b) the SVM approach significantly helps to learn when to create a new cluster, compared to simple grid search for the optimal INLINEFORM0 (Table TABREF39 ); (c) separating the feature space into one for monolingual clusters in the form of keywords and the other for crosslingual clusters based on crosslingual embeddings significantly helps performance.",
+          "In our first set of experiments, we report results on monolingual clustering for each language separately. Monolingual clustering of a stream of documents is an important problem that has been inspected by others, such as by ahmed2011unified and by aggarwal2006framework. We compare our results to our own implementation of the online micro-clustering routine presented by aggarwal2006framework, which shall be referred to as CluStream. We note that CluStream of aggarwal2006framework has been a widely used state-of-the-art system in media monitoring companies as well as academia, and serves as a strong baseline to this day.",
+          "In our preliminary experiments, we also evaluated an online latent semantic analysis method, in which the centroids we keep for the function INLINEFORM0 (see \u00a7 SECREF3 ) are the average of reduced dimensional vectors of the incoming documents as generated by an incremental singular value decomposition (SVD) of a document-term matrix that is updated after each incoming document. However, we discovered that online LSA performs significantly worse than representing the documents the way is described in \u00a7 SECREF4 . Furthermore, it was also significantly slower than our algorithm due to the time it took to perform singular value decomposition. Table TABREF35 gives the final monolingual results on the three datasets. For English, we see that the significant improvement we get using our algorithm over the algorithm of aggarwal2006framework is due to an increased recall score.",
+          "We also note that the trained models surpass the baseline for all languages, and that the timestamp feature (denoted by TS), while not required to beat the baseline, has a very relevant contribution in all cases. Although the results for both the baseline and our models seem to differ across languages, one can verify a consistent improvement from the latter to the former, suggesting that the score differences should be mostly tied to the different difficulty found across the datasets for each language. The presented scores show that our learning framework generalizes well to different languages and enables high quality clustering results. To investigate the impact of the timestamp features, we ran an additional experiment using only the same three timestamp features as used in the best model on the English dataset.",
+          "This experiment yielded scores of INLINEFORM0 , INLINEFORM1 and INLINEFORM2 , which lead us to conclude that while these features are not competitive when used alone (hence temporal information by itself is not sufficient to predict the clusters), they contribute significantly to recall with the final feature ensemble. We note that as described in \u00a7 SECREF3 , the optimization of the INLINEFORM0 parameter is part of the development process. The parameter INLINEFORM1 is a similarity threshold used to decide when an incoming document should merge to the best cluster or create a new one. We tune INLINEFORM2 on the development set for each language, and the sensitivity to it is demonstrated in Figure FIGREF36 (this process is further referred to as INLINEFORM3 ).",
+          "Although applying grid-search on this parameter is the most immediate approach to this problem, we experimented with a different method which yielded superior results: as described further, we discuss how to do this process with an additional classifier (denoted SVM-merge), which captures more information about the incoming documents and the existing clusters. Additionally, we also experimented with computing the monolingual clusters with the same embeddings as used in the crosslingual clustering phase, which yielded poor results. In particular, this system achieved INLINEFORM0 score of INLINEFORM1 for English, which is below the bag-of-words baseline presented in Table TABREF35 . This result supports the approach we then followed of having two separate feature spaces for the monolingual and crosslingual clustering systems, where the monolingual space is discrete and the crosslingual space is based on embeddings.",
+          "To investigate the importance of each feature, we now consider in Table TABREF37 the accuracy of the SVM ranker for English as described in \u00a7 SECREF19 . We note that adding features increases the accuracy of the SVM ranker, especially the timestamp features. However, the timestamp feature actually interferes with our optimization of INLINEFORM0 to identify when new clusters are needed, although they improve the SVM reranking accuracy. We speculate this is true because high accuracy in the reranking problem does not necessarily help with identifying when new clusters need to be opened. To investigate this issue, we experimented with a different technique to learn when to create a new cluster.",
+          "To this end, we trained another SVM classifier just to learn this decision, this time a binary classifier using LIBLINEAR BIBREF4 , by passing the max of the similarity of each feature between the incoming document and the current clustering pool as the input feature vector. This way, the classifier learns when the current clusters, as a whole, are of a different news story than the incoming document. As presented in Table TABREF39 , this method, which we refer to as SVM-merge, solved the issue of searching for the optimal INLINEFORM0 parameter for the SVM-rank model with timestamps, by greatly improving the F INLINEFORM1 score in respect to the original grid-search approach ( INLINEFORM2 )."
         ],
-        "answer": "Not found in context.",
-        "groundedness": {
-          "score": 0.0,
-          "total_spans": 0,
-          "matched_spans": 0,
-          "matched_list": [],
-          "unmatched_list": [],
-          "context_spans": [],
-          "explanation": "Answer explicitly states the context contains no answer.",
-          "passes": false,
-          "uncertain": false
-        },
-        "passed": false
-      },
-      {
-        "tier": "fallback",
-        "chunks": [
-          "Our similarity metric computes weighted cosine similarity on the different subvectors, both in the case of monolingual clustering and crosslingual clustering. Formally, for the monolingual case, the similarity is given by a function defined as: DISPLAYFORM0 and is computed on the TF-IDF subvectors where INLINEFORM0 is the number of subvectors for the relevant document representation. For the crosslingual case, we discuss below the function INLINEFORM1 , which has a similar structure. Here, INLINEFORM0 is the INLINEFORM1 th document in the stream and INLINEFORM2 is a monolingual cluster. The function INLINEFORM3 returns the cosine similarity between the document representation of the INLINEFORM4 th document and the centroid for cluster INLINEFORM5 . The vector INLINEFORM6 denotes the weights through which each of the cosine similarity values for each subvectors are weighted, whereas INLINEFORM7 denotes the weights for the timestamp features, as detailed further.",
-          "Details on learning the weights INLINEFORM8 and INLINEFORM9 are discussed in \u00a7 SECREF26 . The function INLINEFORM0 that maps a pair of document and cluster to INLINEFORM1 is defined as follows. Let DISPLAYFORM0 for a given INLINEFORM0 and INLINEFORM1 . For each document INLINEFORM2 and cluster INLINEFORM3 , we generate the following three-dimensional vector INLINEFORM4 : INLINEFORM0 where INLINEFORM1 is the timestamp for document INLINEFORM2 and INLINEFORM3 is the timestamp for the newest document in cluster INLINEFORM4 . INLINEFORM0 where INLINEFORM1 is the average timestamp for all documents in cluster INLINEFORM2 . INLINEFORM0 where INLINEFORM1 is the timestamp for the oldest document in cluster INLINEFORM2 .",
-          "These three timestamp features model the time aspect of the online stream of news data and help disambiguate clustering decisions, since time is a valuable indicator that a news story has changed, even if a cluster representation has a reasonable match in the textual features with the incoming document. The same way a news story becomes popular and fades over time BIBREF2 , we model the probability of a document belonging to a cluster (in terms of timestamp difference) with a probability distribution. For the case of crosslingual clustering, we introduce INLINEFORM0 , which has a similar definition to INLINEFORM1 , only instead of passing document/cluster similarity feature vectors, we pass cluster/cluster similarities, across all language pairs. Furthermore, the features are the crosslingual embedding vectors of the sections title, body and both combined (similarly to the monolingual case) and the timestamp features.",
-          "For denoting the cluster timestamp, we use the average timestamps of all articles in it."
-        ],
-        "answer": "The metric used for evaluation is weighted cosine similarity on different subvectors.",
+        "answer": "The metrics used for evaluation include recall, accuracy, and the F1 score (referred to as F INLINEFORM1).",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 1,
-          "matched_spans": 1,
+          "total_spans": 3,
+          "matched_spans": 3,
           "matched_list": [
-            "weighted cosine similarity on different subvectors"
+            "recall",
+            "accuracy",
+            "F1 score (referred to as F INLINEFORM1)"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "similarity metric computes weighted cosine similarity",
-            "on the different subvectors",
-            "monolingual clustering",
-            "crosslingual clustering"
+            "increased recall score",
+            "accuracy of the SVM ranker",
+            "F INLINEFORM1 score",
+            "accuracy of the SVM ranker for English",
+            "contribute significantly to recall",
+            "Table TABREF37",
+            "Table TABREF39"
           ],
-          "explanation": "The answer accurately reflects the similarity metric described in the context passages.",
+          "explanation": "The answer is fully supported as the context explicitly mentions recall, accuracy, and the F INLINEFORM1 score as metrics used in the experiments.",
           "passes": true,
           "uncertain": false
         },

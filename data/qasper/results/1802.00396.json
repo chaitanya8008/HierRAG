@@ -1,10 +1,14 @@
 [
   {
     "question": "Which dataset do they use?",
-    "answer": "They use the UN General Debate Corpus (BIBREF11).",
+    "answer": "The researchers use the **UN General Debate Corpus**, which contains every country statement delivered during the annual UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (voting records) to complement and compare with the textual data.",
     "ground_truth": "corpus of state speeches delivered during the annual UN General Debate",
     "tier_used": "primary",
     "retrieved_chunks": [
+      "The most widely used source for deriving preferences in IR is UN roll call data BIBREF10 . Voting behavior represent a valuable source of revealed preference information, comparable across states and over time. However, UN roll call votes tend to be a weak signal of underlying preferences in cases where states vote for ceremonial purposes, are constrained by agenda-setting power dynamics, or vote as cohorts to maximize their impact within the UN, such as with regional blocs BIBREF11 . Similar limitations exist in the study of polarization in national legislatures where actors' votes seldom diverge from party lines. In response, an emerging literature turns to actors' speeches to better capture expressed positions and to measure polarization of these positions BIBREF5 , BIBREF6 .",
+      "The employment of text data for the measurement of state preferences in world politics is intuitive, because outcomes are a function of multiple issue dimensions, such as topics ranging from human rights to nuclear proliferation policy. In particular, states' annual addresses in the UN General Debate (GD) provide a valuable source of data on state preferences. Governments use their annual GD speeches to discuss their positions on the issues in international politics they consider most important. As states face few institutional constraints during these speeches, they can express their positions on a wider range of issues compared to votes on agenda-set items. An example of this difference between votes and speeches can be seen in the case of Greece and Turkey in 1974. Both countries were NATO members, however, Turkey's invasion of Cyprus in July of 1974 led to heightened tension and hostilities between the two nations.",
+      "This included Turkish and Greek fighter jets engaging in a dogfight which resulted in the death of a Turkish pilot. Yet, the ideal points of Greece and Turkey based on UN votes that year were the most similar among NATO member states (0.68 and 0.42, respectively). While their votes indicate that they have broadly similar foreign policy preferences and provide useful signals of membership on an alliance dimension (e.g. they are spatially distant from Warsaw Pact members in 1974), they fail to reflect the significant tension between the countries. In contrast, their speeches in the 1974 General Debate clearly reveal the hostility between the two nations. Both Greece and Turkey discussed the Cyprus invasion at length in their speeches, with each blaming the crisis on the other.",
+      "We draw on a recently released corpus of state speeches delivered during the annual UN General Debate that provides the first dataset of textual output from states that is recorded at regular time-series intervals and includes a sample of all countries that deliver speeches BIBREF11 . There are limitations to both votes and speeches in the UN in deriving estimates of states' underlying preferences. However, it is not controversial to suggest that state speeches can valuably complement roll call data, and the use of speeches and votes together can reveal useful preference information beyond that contained in states' voting behavior or GD speeches alone. The question, rather, is how best to represent these texts and how best to theoretically model these data in tandem.",
       "We draw on the newly released UN General Debate Corpus BIBREF11 which contains every country statement in the UN General Debate between 1970 and 2014. The General Debate (GD) takes place every September at the start of each new session of the UN General Assembly (UNGA). It provides all member states with the opportunity to address the UNGA and to present their perspective on key issues in world politics. Governments use their GD statements to put on the record their position on events that have occurred during the past year and on longer-term underlying issues in world politics related to issues such as conflict, terrorism, development, human rights, and climate change. A principal difference between GD statements and UNGA voting is that the GD statements are not institutionally connected to decision-making in the UN.",
       "As a result, governments are free to discuss the issues they consider to be of greatest importance in world politics, regardless of whether an issue is on the formal agenda of the UNGA. Therefore, as BIBREF32 notes, the General Debate acts \u201cas a barometer of international opinion on important issues, even those not on the agenda for that particular session.\u201d In providing information about states' preferences on world politics, the GD provides a valuable data source for measuring polarization in International Relations. In addition to being the one major forum where states present their views on international politics free from external constraints, the fact that it takes place annually and includes all UN member states enables comparison over time and across countries. Readers are encouraged to consult BIBREF11 for a comprehensive introduction to the corpus.",
       "As mentioned in the main text, we discuss an example where disagreement is obvious in states' GD speeches but less obvious in their voting behavior. Consider the following brief excerpts from the GD speeches of Greece and Turkey in 1974. Greece: On 15 July a coup, condemned by all of us, was staged to overthrow Archbishop Makarios, the legitimate, elected President of the Republic. This coup was not directed against the Turkish Cypriot community of the island... During the fighting while the coup was in progress, not a single Turkish Cypriot was killed or injured. Yet five days later, large Turkish invasion forces were landing in Cyprus and the Turkish Air Force was launching indiscriminate attacks against unarmed civilians, under the flimsy pretext of protecting the Turkish Cypriot minority on the island, which, I repeat, had not been harmed in any way...",
@@ -32,225 +36,260 @@
       "If we let INLINEFORM0 and INLINEFORM1 be the BOW representations of two documents in the INLINEFORM2 dimensional simplex of word distributions which we obtained above, we can express RWMD as: DISPLAYFORM0 where INLINEFORM0 is a sparse flow matrix where INLINEFORM1 denotes how much of word INLINEFORM2 in INLINEFORM3 travels to word INLINEFORM4 in INLINEFORM5 and INLINEFORM6 is defined to be the distance between the two documents as the minimum weighted cumulative cost required to move all words from INLINEFORM7 to INLINEFORM8 . Then, the optimal solution is found when each word in INLINEFORM9 moves all of its probability mass to the most similar word in INLINEFORM10 . This optimal matrix INLINEFORM11 is decided by: DISPLAYFORM0 where INLINEFORM0 is the distance of interest which we normalize and convert to a similarity score using equation 4 above and INLINEFORM1 , respectively.",
       "The result is a list of INLINEFORM2 matrices INLINEFORM3 for each year in the corpus where INLINEFORM4 is the speech similarity score between states INLINEFORM5 and INLINEFORM6 for the given year in the corpus with the diagonals of the matrices set to 0."
     ],
-    "nav_thinking": "Section 9 is explicitly titled 'Data and Measurements' and describes the UN General Debate Corpus, while Section 3 discusses the UN roll call data used in the study.",
+    "nav_thinking": "Section 9 explicitly describes the 'UN General Debate Corpus' and its contents, while Section 3 discusses the types of data (UN votes and speeches) used. Section 6 mentions the Correlates of War (COW) data used for the empirical application.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 2,
-      "matched_spans": 2,
+      "total_spans": 4,
+      "matched_spans": 4,
       "matched_list": [
-        "UN General Debate Corpus",
-        "BIBREF11"
+        "The researchers use the UN General Debate Corpus",
+        "contains every country statement delivered during the annual UN General Debate between 1970 and 2014",
+        "utilize UN roll call data (voting records)",
+        "complement and compare with the textual data"
       ],
       "unmatched_list": [],
       "context_spans": [
+        "UN roll call data",
         "UN General Debate Corpus",
-        "BIBREF11",
-        "1970 and 2014",
-        "UN General Debate",
-        "UN General Assembly",
-        "UNGA"
+        "every country statement in the UN General Debate between 1970 and 2014",
+        "state speeches can valuably complement roll call data",
+        "compare this to a simple weighted graph based on the cosine similarity of the speeches",
+        "ideal point data based on votes",
+        "voting behavior"
       ],
-      "explanation": "The answer accurately identifies the dataset and its reference code as explicitly stated in the first sentence of the provided context.",
+      "explanation": "The answer is fully supported by the context, which identifies both the UN General Debate Corpus (1970-2014) and UN roll call data as sources used in the study.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.1573,
-      "most_influential_idx": 1,
-      "baseline_f1": 0.5556,
+      "avg_sensitivity": 0.043,
+      "most_influential_idx": 4,
+      "baseline_f1": 0.3721,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.183,
-          "similarity": 0.817,
-          "answer_without": "The authors use the UN General Debate (GD) speeches corpus. Additionally, they utilize roll call data (referenced in BIBREF21 and BIBREF10) for comparison.",
-          "chunk_preview": "We draw on the newly released UN General Debate Corpus BIBREF11 which contains every country stateme..."
+          "sensitivity": 0.0332,
+          "similarity": 0.9668,
+          "answer_without": "The researchers use the **UN General Debate Corpus**, which contains every country statement in the UN General Debate between 1970 and 2014. They also utilize **UN General Assembly (UNGA) roll call (voting) data** for comparison.",
+          "chunk_preview": "The most widely used source for deriving preferences in IR is UN roll call data BIBREF10 . Voting be..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.2075,
-          "similarity": 0.7925,
-          "answer_without": "The dataset used is the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014.",
-          "chunk_preview": "As a result, governments are free to discuss the issues they consider to be of greatest importance i..."
+          "sensitivity": 0.0598,
+          "similarity": 0.9402,
+          "answer_without": "The researchers use the **UN General Debate Corpus** (containing every country statement in the UN General Debate between 1970 and 2014) and **UN roll call data** (voting/ideal point data).",
+          "chunk_preview": "The employment of text data for the measurement of state preferences in world politics is intuitive,..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.2075,
-          "similarity": 0.7925,
-          "answer_without": "The dataset used is the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014.",
-          "chunk_preview": "As mentioned in the main text, we discuss an example where disagreement is obvious in states' GD spe..."
+          "sensitivity": 0.0457,
+          "similarity": 0.9543,
+          "answer_without": "The researchers use the **UN General Debate Corpus** (containing every country statement in the UN General Debate between 1970 and 2014) and **UN roll call data**.",
+          "chunk_preview": "This included Turkish and Greek fighter jets engaging in a dogfight which resulted in the death of a..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.1172,
-          "similarity": 0.8828,
-          "answer_without": "They use the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014.",
-          "chunk_preview": "Two hours later, the Turkish troops were on the move again, sowing death and destruction, killing Un..."
+          "sensitivity": 0.024,
+          "similarity": 0.976,
+          "answer_without": "The researchers use the **UN General Debate Corpus**, which contains every country statement in the UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (voting records) for comparison.",
+          "chunk_preview": "We draw on a recently released corpus of state speeches delivered during the annual UN General Debat..."
         },
         {
           "chunk_idx": 4,
-          "sensitivity": 0.2075,
-          "similarity": 0.7925,
-          "answer_without": "The dataset used is the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014.",
-          "chunk_preview": "I reserve the right to do so when we speak on this matter before the General Assembly. My Greek coll..."
+          "sensitivity": 0.2018,
+          "similarity": 0.7982,
+          "answer_without": "The researchers use two primary datasets:\n1.  A corpus of state speeches delivered during the annual **UN General Debate (GD)**.\n2.  **UN roll call (voting) data**.",
+          "chunk_preview": "We draw on the newly released UN General Debate Corpus BIBREF11 which contains every country stateme..."
         },
         {
           "chunk_idx": 5,
-          "sensitivity": 0.1172,
-          "similarity": 0.8828,
-          "answer_without": "They use the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014.",
-          "chunk_preview": "Consider the following excerpts from their General Debate statements that year: Pakistan: The Kargil..."
+          "sensitivity": 0.0393,
+          "similarity": 0.9607,
+          "answer_without": "The researchers use the **UN General Debate Corpus**, which contains every country statement delivered during the annual UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (voting records) for comparison and to calculate ideal points.",
+          "chunk_preview": "As a result, governments are free to discuss the issues they consider to be of greatest importance i..."
         },
         {
           "chunk_idx": 6,
-          "sensitivity": 0.1172,
-          "similarity": 0.8828,
-          "answer_without": "They use the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014.",
-          "chunk_preview": "In self-defence, yet with the utmost restraint, India took all necessary and appropriate steps to ev..."
+          "sensitivity": 0.0343,
+          "similarity": 0.9657,
+          "answer_without": "The researchers use the **UN General Debate Corpus**, which contains every country statement in the UN General Debate between 1970 and 2014, and **UN roll call data** (voting records).",
+          "chunk_preview": "As mentioned in the main text, we discuss an example where disagreement is obvious in states' GD spe..."
         },
         {
           "chunk_idx": 7,
-          "sensitivity": 0.1172,
-          "similarity": 0.8828,
-          "answer_without": "They use the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014.",
-          "chunk_preview": "Before proceeding to the description of our word embeddings approach, it is useful to first explore ..."
+          "sensitivity": 0.0262,
+          "similarity": 0.9738,
+          "answer_without": "The researchers use the **UN General Debate Corpus**, which contains every country statement in the UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (voting records/ideal point data) for comparison.",
+          "chunk_preview": "Two hours later, the Turkish troops were on the move again, sowing death and destruction, killing Un..."
         },
         {
           "chunk_idx": 8,
-          "sensitivity": 0.1172,
-          "similarity": 0.8828,
-          "answer_without": "They use the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014.",
-          "chunk_preview": "With Wordscore, the learning is supervised using training documents that are known to belong to each..."
+          "sensitivity": 0.0323,
+          "similarity": 0.9677,
+          "answer_without": "The researchers use the **UN General Debate Corpus**, which contains every country statement delivered during the annual UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (voting records) to compare against the speech data.",
+          "chunk_preview": "I reserve the right to do so when we speak on this matter before the General Assembly. My Greek coll..."
         },
         {
           "chunk_idx": 9,
-          "sensitivity": 0.2011,
-          "similarity": 0.7989,
-          "answer_without": "The authors use the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014. They also utilize roll call data (referenced in BIBREF21 and BIBREF10) for comparison.",
-          "chunk_preview": "The distances closely align with the Wordscore results for US-Russia and US-China dyads. Polarizatio..."
+          "sensitivity": 0.024,
+          "similarity": 0.976,
+          "answer_without": "The researchers use the **UN General Debate Corpus**, which contains every country statement in the UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (voting records) for comparison.",
+          "chunk_preview": "Consider the following excerpts from their General Debate statements that year: Pakistan: The Kargil..."
         },
         {
           "chunk_idx": 10,
-          "sensitivity": 0.2075,
-          "similarity": 0.7925,
-          "answer_without": "The dataset used is the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014.",
-          "chunk_preview": "Modularity is a recently developed community detection heuristic in the network sciences which attem..."
+          "sensitivity": 0.0457,
+          "similarity": 0.9543,
+          "answer_without": "The researchers use the **UN General Debate Corpus** (containing every country statement in the UN General Debate between 1970 and 2014) and **UN roll call data**.",
+          "chunk_preview": "In self-defence, yet with the utmost restraint, India took all necessary and appropriate steps to ev..."
         },
         {
           "chunk_idx": 11,
-          "sensitivity": 0.2075,
-          "similarity": 0.7925,
-          "answer_without": "The dataset used is the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014.",
-          "chunk_preview": "The algorithm can be expressed as: DISPLAYFORM0 where INLINEFORM0 is the total weight of the edges i..."
+          "sensitivity": 0.0278,
+          "similarity": 0.9722,
+          "answer_without": "The researchers use the **UN General Debate Corpus**, which contains every country statement in the UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (UNGA voting data) for comparison.",
+          "chunk_preview": "Before proceeding to the description of our word embeddings approach, it is useful to first explore ..."
         },
         {
           "chunk_idx": 12,
-          "sensitivity": 0.1172,
-          "similarity": 0.8828,
-          "answer_without": "They use the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014.",
-          "chunk_preview": "To bridge from roll call data to our speeches, it is instructive to replicate the findings of BIBREF..."
+          "sensitivity": 0.024,
+          "similarity": 0.976,
+          "answer_without": "The researchers use the **UN General Debate Corpus**, which contains every country statement in the UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (voting records) for comparison.",
+          "chunk_preview": "With Wordscore, the learning is supervised using training documents that are known to belong to each..."
         },
         {
           "chunk_idx": 13,
-          "sensitivity": 0.2075,
-          "similarity": 0.7925,
-          "answer_without": "The dataset used is the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014.",
-          "chunk_preview": "Finally, we normalize using: DISPLAYFORM0 The result is an INLINEFORM0 adjacency matrix INLINEFORM1 ..."
+          "sensitivity": 0.0556,
+          "similarity": 0.9444,
+          "answer_without": "The researchers use the **UN General Debate Corpus** (containing every country statement from 1970 to 2014) and **UN roll call data** (voting records).",
+          "chunk_preview": "The distances closely align with the Wordscore results for US-Russia and US-China dyads. Polarizatio..."
         },
         {
           "chunk_idx": 14,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "They use the UN General Debate Corpus (BIBREF11).",
-          "chunk_preview": "Interestingly, the speech network displays slightly higher levels of polarization than the ideal poi..."
+          "sensitivity": 0.024,
+          "similarity": 0.976,
+          "answer_without": "The researchers use the **UN General Debate Corpus**, which contains every country statement in the UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (voting records) for comparison.",
+          "chunk_preview": "Modularity is a recently developed community detection heuristic in the network sciences which attem..."
         },
         {
           "chunk_idx": 15,
-          "sensitivity": 0.1172,
-          "similarity": 0.8828,
-          "answer_without": "They use the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014.",
-          "chunk_preview": "Polarization exhibits a downward trend in the post-Cold War era \u2013 the period in which scholars note ..."
+          "sensitivity": 0.026,
+          "similarity": 0.974,
+          "answer_without": "The researchers use the **UN General Debate Corpus**, which contains every country statement delivered during the annual UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (voting behavior) for comparison.",
+          "chunk_preview": "The algorithm can be expressed as: DISPLAYFORM0 where INLINEFORM0 is the total weight of the edges i..."
         },
         {
           "chunk_idx": 16,
-          "sensitivity": 0.1172,
-          "similarity": 0.8828,
-          "answer_without": "They use the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014.",
-          "chunk_preview": "Studies find that these approaches are not only intuitively desirable, but also increase classificat..."
+          "sensitivity": 0.062,
+          "similarity": 0.938,
+          "answer_without": "The researchers use the **UN General Debate Corpus** (containing every country statement in the UN General Debate between 1970 and 2014) and **UN roll call data** (UNGA voting/ideal point data).",
+          "chunk_preview": "To bridge from roll call data to our speeches, it is instructive to replicate the findings of BIBREF..."
         },
         {
           "chunk_idx": 17,
-          "sensitivity": 0.2011,
-          "similarity": 0.7989,
-          "answer_without": "The authors use the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014. They also utilize roll call data (referenced in BIBREF21 and BIBREF10) for comparison.",
-          "chunk_preview": "Word2vec does better on the analogy test but does not utilize statistics of the corpus because it tr..."
+          "sensitivity": 0.0494,
+          "similarity": 0.9506,
+          "answer_without": "The researchers use the **UN General Debate Corpus** (containing every country statement in the UN General Debate between 1970 and 2014) and **UN roll call data** (UNGA voting data).",
+          "chunk_preview": "Finally, we normalize using: DISPLAYFORM0 The result is an INLINEFORM0 adjacency matrix INLINEFORM1 ..."
         },
         {
           "chunk_idx": 18,
-          "sensitivity": 0.2011,
-          "similarity": 0.7989,
-          "answer_without": "The authors use the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014. They also utilize roll call data (referenced in BIBREF21 and BIBREF10) for comparison.",
-          "chunk_preview": "The model is expressed as: DISPLAYFORM0 where INLINEFORM0 represents parameters, INLINEFORM1 is the ..."
+          "sensitivity": 0.024,
+          "similarity": 0.976,
+          "answer_without": "The researchers use the **UN General Debate Corpus**, which contains every country statement in the UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (voting records) for comparison.",
+          "chunk_preview": "Interestingly, the speech network displays slightly higher levels of polarization than the ideal poi..."
         },
         {
           "chunk_idx": 19,
-          "sensitivity": 0.1172,
-          "similarity": 0.8828,
-          "answer_without": "They use the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014.",
-          "chunk_preview": "Unlike a BOW approach, however, the punctuation is retained. The model is trained on each individual..."
+          "sensitivity": 0.0274,
+          "similarity": 0.9726,
+          "answer_without": "The researchers use the **UN General Debate Corpus**, which contains every country statement in the UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (voting/ideal point data) for comparison.",
+          "chunk_preview": "Polarization exhibits a downward trend in the post-Cold War era \u2013 the period in which scholars note ..."
         },
         {
           "chunk_idx": 20,
-          "sensitivity": 0.1172,
-          "similarity": 0.8828,
-          "answer_without": "They use the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014.",
-          "chunk_preview": "Mikolov and collaborors introduce a new evaluation scheme based on word analogies that examines dime..."
+          "sensitivity": 0.0695,
+          "similarity": 0.9305,
+          "answer_without": "The researchers use the **UN General Debate Corpus**, which contains every country statement in the UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (voting records) to derive state preferences and ideal points.",
+          "chunk_preview": "Studies find that these approaches are not only intuitively desirable, but also increase classificat..."
         },
         {
           "chunk_idx": 21,
-          "sensitivity": 0.2075,
-          "similarity": 0.7925,
-          "answer_without": "The dataset used is the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014.",
-          "chunk_preview": "This, as well as the examples presented in the main body, provide some indication that intuitive and..."
+          "sensitivity": 0.041,
+          "similarity": 0.959,
+          "answer_without": "The authors use the **UN General Debate Corpus**, which contains every country statement delivered during the annual UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (voting records) to complement and compare with the speech data.",
+          "chunk_preview": "Word2vec does better on the analogy test but does not utilize statistics of the corpus because it tr..."
         },
         {
           "chunk_idx": 22,
-          "sensitivity": 0.147,
-          "similarity": 0.853,
-          "answer_without": "They use the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014. They also utilize roll call data (referenced in BIBREF21 and BIBREF10) for comparison.",
-          "chunk_preview": "Further, if one state says \u201cnuclear weapon\" and another says \u201catomic bomb,\" the two phrases have no ..."
+          "sensitivity": 0.024,
+          "similarity": 0.976,
+          "answer_without": "The researchers use the **UN General Debate Corpus**, which contains every country statement in the UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (voting records) for comparison.",
+          "chunk_preview": "The model is expressed as: DISPLAYFORM0 where INLINEFORM0 represents parameters, INLINEFORM1 is the ..."
         },
         {
           "chunk_idx": 23,
-          "sensitivity": 0.1172,
-          "similarity": 0.8828,
-          "answer_without": "They use the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014.",
-          "chunk_preview": "WMD innovates by leveraging the finding that embedding distances between word vectors are semantical..."
+          "sensitivity": 0.0272,
+          "similarity": 0.9728,
+          "answer_without": "The authors use the **UN General Debate Corpus**, which contains every country statement delivered during the annual UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (voting records) for comparison.",
+          "chunk_preview": "Unlike a BOW approach, however, the punctuation is retained. The model is trained on each individual..."
         },
         {
           "chunk_idx": 24,
-          "sensitivity": 0.2075,
-          "similarity": 0.7925,
-          "answer_without": "The dataset used is the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014.",
-          "chunk_preview": "If we let INLINEFORM0 and INLINEFORM1 be the BOW representations of two documents in the INLINEFORM2..."
+          "sensitivity": 0.0592,
+          "similarity": 0.9408,
+          "answer_without": "The authors use the **UN General Debate Corpus** (specifically the version from BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (voting/ideal point data) for comparison.",
+          "chunk_preview": "Mikolov and collaborors introduce a new evaluation scheme based on word analogies that examines dime..."
         },
         {
           "chunk_idx": 25,
-          "sensitivity": 0.2075,
-          "similarity": 0.7925,
-          "answer_without": "The dataset used is the UN General Debate Corpus (BIBREF11), which contains every country statement in the UN General Debate between 1970 and 2014.",
+          "sensitivity": 0.0323,
+          "similarity": 0.9677,
+          "answer_without": "The researchers use the **UN General Debate Corpus**, which contains every country statement delivered during the annual UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (voting records) to compare against the speech data.",
+          "chunk_preview": "This, as well as the examples presented in the main body, provide some indication that intuitive and..."
+        },
+        {
+          "chunk_idx": 26,
+          "sensitivity": 0.0299,
+          "similarity": 0.9701,
+          "answer_without": "The researchers use the **UN General Debate Corpus**, which contains every country statement from the annual UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (voting records) to derive ideal points for comparison.",
+          "chunk_preview": "Further, if one state says \u201cnuclear weapon\" and another says \u201catomic bomb,\" the two phrases have no ..."
+        },
+        {
+          "chunk_idx": 27,
+          "sensitivity": 0.0278,
+          "similarity": 0.9722,
+          "answer_without": "The researchers use the **UN General Debate Corpus**, which contains every country statement in the UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (UNGA voting data) for comparison.",
+          "chunk_preview": "WMD innovates by leveraging the finding that embedding distances between word vectors are semantical..."
+        },
+        {
+          "chunk_idx": 28,
+          "sensitivity": 0.024,
+          "similarity": 0.976,
+          "answer_without": "The researchers use the **UN General Debate Corpus**, which contains every country statement in the UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (voting records) for comparison.",
+          "chunk_preview": "If we let INLINEFORM0 and INLINEFORM1 be the BOW representations of two documents in the INLINEFORM2..."
+        },
+        {
+          "chunk_idx": 29,
+          "sensitivity": 0.0697,
+          "similarity": 0.9303,
+          "answer_without": "The researchers use the **UN General Debate Corpus**, which contains every country statement delivered during the annual UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (voting records) to derive ideal point estimates for comparison.",
           "chunk_preview": "The result is a list of INLINEFORM2 matrices INLINEFORM3 for each year in the corpus where INLINEFOR..."
         }
       ]
     },
-    "f1": 0.5556,
+    "f1": 0.3721,
     "exact_match": 0.0,
-    "gemini_calls": 28,
+    "gemini_calls": 32,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
+          "The most widely used source for deriving preferences in IR is UN roll call data BIBREF10 . Voting behavior represent a valuable source of revealed preference information, comparable across states and over time. However, UN roll call votes tend to be a weak signal of underlying preferences in cases where states vote for ceremonial purposes, are constrained by agenda-setting power dynamics, or vote as cohorts to maximize their impact within the UN, such as with regional blocs BIBREF11 . Similar limitations exist in the study of polarization in national legislatures where actors' votes seldom diverge from party lines. In response, an emerging literature turns to actors' speeches to better capture expressed positions and to measure polarization of these positions BIBREF5 , BIBREF6 .",
+          "The employment of text data for the measurement of state preferences in world politics is intuitive, because outcomes are a function of multiple issue dimensions, such as topics ranging from human rights to nuclear proliferation policy. In particular, states' annual addresses in the UN General Debate (GD) provide a valuable source of data on state preferences. Governments use their annual GD speeches to discuss their positions on the issues in international politics they consider most important. As states face few institutional constraints during these speeches, they can express their positions on a wider range of issues compared to votes on agenda-set items. An example of this difference between votes and speeches can be seen in the case of Greece and Turkey in 1974. Both countries were NATO members, however, Turkey's invasion of Cyprus in July of 1974 led to heightened tension and hostilities between the two nations.",
+          "This included Turkish and Greek fighter jets engaging in a dogfight which resulted in the death of a Turkish pilot. Yet, the ideal points of Greece and Turkey based on UN votes that year were the most similar among NATO member states (0.68 and 0.42, respectively). While their votes indicate that they have broadly similar foreign policy preferences and provide useful signals of membership on an alliance dimension (e.g. they are spatially distant from Warsaw Pact members in 1974), they fail to reflect the significant tension between the countries. In contrast, their speeches in the 1974 General Debate clearly reveal the hostility between the two nations. Both Greece and Turkey discussed the Cyprus invasion at length in their speeches, with each blaming the crisis on the other.",
+          "We draw on a recently released corpus of state speeches delivered during the annual UN General Debate that provides the first dataset of textual output from states that is recorded at regular time-series intervals and includes a sample of all countries that deliver speeches BIBREF11 . There are limitations to both votes and speeches in the UN in deriving estimates of states' underlying preferences. However, it is not controversial to suggest that state speeches can valuably complement roll call data, and the use of speeches and votes together can reveal useful preference information beyond that contained in states' voting behavior or GD speeches alone. The question, rather, is how best to represent these texts and how best to theoretically model these data in tandem.",
           "We draw on the newly released UN General Debate Corpus BIBREF11 which contains every country statement in the UN General Debate between 1970 and 2014. The General Debate (GD) takes place every September at the start of each new session of the UN General Assembly (UNGA). It provides all member states with the opportunity to address the UNGA and to present their perspective on key issues in world politics. Governments use their GD statements to put on the record their position on events that have occurred during the past year and on longer-term underlying issues in world politics related to issues such as conflict, terrorism, development, human rights, and climate change. A principal difference between GD statements and UNGA voting is that the GD statements are not institutionally connected to decision-making in the UN.",
           "As a result, governments are free to discuss the issues they consider to be of greatest importance in world politics, regardless of whether an issue is on the formal agenda of the UNGA. Therefore, as BIBREF32 notes, the General Debate acts \u201cas a barometer of international opinion on important issues, even those not on the agenda for that particular session.\u201d In providing information about states' preferences on world politics, the GD provides a valuable data source for measuring polarization in International Relations. In addition to being the one major forum where states present their views on international politics free from external constraints, the fact that it takes place annually and includes all UN member states enables comparison over time and across countries. Readers are encouraged to consult BIBREF11 for a comprehensive introduction to the corpus.",
           "As mentioned in the main text, we discuss an example where disagreement is obvious in states' GD speeches but less obvious in their voting behavior. Consider the following brief excerpts from the GD speeches of Greece and Turkey in 1974. Greece: On 15 July a coup, condemned by all of us, was staged to overthrow Archbishop Makarios, the legitimate, elected President of the Republic. This coup was not directed against the Turkish Cypriot community of the island... During the fighting while the coup was in progress, not a single Turkish Cypriot was killed or injured. Yet five days later, large Turkish invasion forces were landing in Cyprus and the Turkish Air Force was launching indiscriminate attacks against unarmed civilians, under the flimsy pretext of protecting the Turkish Cypriot minority on the island, which, I repeat, had not been harmed in any way...",
@@ -278,25 +317,28 @@
           "If we let INLINEFORM0 and INLINEFORM1 be the BOW representations of two documents in the INLINEFORM2 dimensional simplex of word distributions which we obtained above, we can express RWMD as: DISPLAYFORM0 where INLINEFORM0 is a sparse flow matrix where INLINEFORM1 denotes how much of word INLINEFORM2 in INLINEFORM3 travels to word INLINEFORM4 in INLINEFORM5 and INLINEFORM6 is defined to be the distance between the two documents as the minimum weighted cumulative cost required to move all words from INLINEFORM7 to INLINEFORM8 . Then, the optimal solution is found when each word in INLINEFORM9 moves all of its probability mass to the most similar word in INLINEFORM10 . This optimal matrix INLINEFORM11 is decided by: DISPLAYFORM0 where INLINEFORM0 is the distance of interest which we normalize and convert to a similarity score using equation 4 above and INLINEFORM1 , respectively.",
           "The result is a list of INLINEFORM2 matrices INLINEFORM3 for each year in the corpus where INLINEFORM4 is the speech similarity score between states INLINEFORM5 and INLINEFORM6 for the given year in the corpus with the diagonals of the matrices set to 0."
         ],
-        "answer": "They use the UN General Debate Corpus (BIBREF11).",
+        "answer": "The researchers use the **UN General Debate Corpus**, which contains every country statement delivered during the annual UN General Debate between 1970 and 2014. They also utilize **UN roll call data** (voting records) to complement and compare with the textual data.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 2,
-          "matched_spans": 2,
+          "total_spans": 4,
+          "matched_spans": 4,
           "matched_list": [
-            "UN General Debate Corpus",
-            "BIBREF11"
+            "The researchers use the UN General Debate Corpus",
+            "contains every country statement delivered during the annual UN General Debate between 1970 and 2014",
+            "utilize UN roll call data (voting records)",
+            "complement and compare with the textual data"
           ],
           "unmatched_list": [],
           "context_spans": [
+            "UN roll call data",
             "UN General Debate Corpus",
-            "BIBREF11",
-            "1970 and 2014",
-            "UN General Debate",
-            "UN General Assembly",
-            "UNGA"
+            "every country statement in the UN General Debate between 1970 and 2014",
+            "state speeches can valuably complement roll call data",
+            "compare this to a simple weighted graph based on the cosine similarity of the speeches",
+            "ideal point data based on votes",
+            "voting behavior"
           ],
-          "explanation": "The answer accurately identifies the dataset and its reference code as explicitly stated in the first sentence of the provided context.",
+          "explanation": "The answer is fully supported by the context, which identifies both the UN General Debate Corpus (1970-2014) and UN roll call data as sources used in the study.",
           "passes": true,
           "uncertain": false
         },

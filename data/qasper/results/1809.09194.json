@@ -1,7 +1,7 @@
 [
   {
     "question": "What other models do they compare to?",
-    "answer": "The models compared to are the SAN baseline, R.M.-Reader + Verifier, and DocQA.",
+    "answer": "The model is compared to the following:\n*   **SAN baseline**\n*   **R.M.-Reader + Verifier**\n*   **DocQA**\n*   Models using **ELMo** (pre-trained large language models)\n*   Other results in **published literature** (referenced in Table TABREF21)",
     "ground_truth": "SAN Baseline, BNA, DocQA, R.M-Reader, R.M-Reader+Verifier and DocQA+ELMo",
     "tier_used": "primary",
     "retrieved_chunks": [
@@ -9,58 +9,65 @@
       "Our model achieves state-of-the-art on development dataset in setting without pre-trained large language model (ELMo). Comparing with the much complicated model R.M.-Reader + Verifier, which includes several components, our model still outperforms by 0.7 in terms of F1 score. Furthermore, we observe that ELMo gives a great boosting on the performance, e.g., 2.8 points in terms of F1 for DocQA. This encourages us to incorporate ELMo into our model in future. To better understand our model, we analyze the accuracy of the classifier in our joint model. We obtain 75.3 classification accuracy on the development with the threshold 0.5. By increasing value of INLINEFORM0 in Eq EQREF9 , the classification accuracy reached to 76.8 ( INLINEFORM1 ), however the final results of our model only have a small improvement (+0.2 in terms of F1 score).",
       "It shows that it is important to make balance between these two components: the span detector and unanswerable classifier."
     ],
-    "nav_thinking": "The 'Results' section typically contains tables or text comparing the proposed model against existing baselines and state-of-the-art systems. The 'Setup' section is a secondary candidate as it often defines the evaluation environment and the benchmarks used for comparison.",
+    "nav_thinking": "The Results section explicitly mentions performance comparisons with the SAN baseline and the R.M.-Reader + Verifier, making it the most likely location for a full comparison. The Background section provides context on other model types like ELMo that the authors chose not to use.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 3,
-      "matched_spans": 3,
+      "total_spans": 6,
+      "matched_spans": 6,
       "matched_list": [
         "SAN baseline",
         "R.M.-Reader + Verifier",
-        "DocQA"
+        "DocQA",
+        "Models using ELMo",
+        "Other results in published literature",
+        "Table TABREF21"
       ],
       "unmatched_list": [],
       "context_spans": [
         "SAN baseline",
+        "Joint SAN",
         "R.M.-Reader + Verifier",
         "DocQA",
-        "Joint SAN",
-        "ELMo"
+        "ELMo",
+        "literature published",
+        "Table TABREF21",
+        "EM and F1",
+        "pre-trained large language model"
       ],
-      "explanation": "The context explicitly mentions comparisons to the SAN baseline, R.M.-Reader + Verifier, and DocQA, making all claims in the answer supported.",
+      "explanation": "The answer accurately identifies all models and comparison points mentioned in the context, including the SAN baseline, R.M.-Reader + Verifier, DocQA, ELMo-based models, and published literature.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.453,
+      "avg_sensitivity": 0.3735,
       "most_influential_idx": 1,
-      "baseline_f1": 0.6957,
+      "baseline_f1": 0.4211,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.3596,
-          "similarity": 0.6404,
-          "answer_without": "R.M.-Reader + Verifier and DocQA.",
+          "sensitivity": 0.3319,
+          "similarity": 0.6681,
+          "answer_without": "The model is compared to **R.M.-Reader + Verifier** and **DocQA**.",
           "chunk_preview": "We would like to investigate effectiveness the proposed joint model. To do so, the same shared layer..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.9995,
-          "similarity": 0.0005,
-          "answer_without": "Not found in context.",
+          "sensitivity": 0.5626,
+          "similarity": 0.4374,
+          "answer_without": "The context mentions the **SAN baseline** and **literature published** (though specific names from the literature are not listed).",
           "chunk_preview": "Our model achieves state-of-the-art on development dataset in setting without pre-trained large lang..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "The models compared to are the SAN baseline, R.M.-Reader + Verifier, and DocQA.",
+          "sensitivity": 0.2259,
+          "similarity": 0.7741,
+          "answer_without": "The models compared to are the **SAN baseline**, **R.M.-Reader + Verifier**, and **DocQA**.",
           "chunk_preview": "It shows that it is important to make balance between these two components: the span detector and un..."
         }
       ]
     },
-    "f1": 0.6957,
+    "f1": 0.4211,
     "exact_match": 0.0,
     "gemini_calls": 5,
     "trial_history": [
@@ -71,25 +78,32 @@
           "Our model achieves state-of-the-art on development dataset in setting without pre-trained large language model (ELMo). Comparing with the much complicated model R.M.-Reader + Verifier, which includes several components, our model still outperforms by 0.7 in terms of F1 score. Furthermore, we observe that ELMo gives a great boosting on the performance, e.g., 2.8 points in terms of F1 for DocQA. This encourages us to incorporate ELMo into our model in future. To better understand our model, we analyze the accuracy of the classifier in our joint model. We obtain 75.3 classification accuracy on the development with the threshold 0.5. By increasing value of INLINEFORM0 in Eq EQREF9 , the classification accuracy reached to 76.8 ( INLINEFORM1 ), however the final results of our model only have a small improvement (+0.2 in terms of F1 score).",
           "It shows that it is important to make balance between these two components: the span detector and unanswerable classifier."
         ],
-        "answer": "The models compared to are the SAN baseline, R.M.-Reader + Verifier, and DocQA.",
+        "answer": "The model is compared to the following:\n*   **SAN baseline**\n*   **R.M.-Reader + Verifier**\n*   **DocQA**\n*   Models using **ELMo** (pre-trained large language models)\n*   Other results in **published literature** (referenced in Table TABREF21)",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 3,
-          "matched_spans": 3,
+          "total_spans": 6,
+          "matched_spans": 6,
           "matched_list": [
             "SAN baseline",
             "R.M.-Reader + Verifier",
-            "DocQA"
+            "DocQA",
+            "Models using ELMo",
+            "Other results in published literature",
+            "Table TABREF21"
           ],
           "unmatched_list": [],
           "context_spans": [
             "SAN baseline",
+            "Joint SAN",
             "R.M.-Reader + Verifier",
             "DocQA",
-            "Joint SAN",
-            "ELMo"
+            "ELMo",
+            "literature published",
+            "Table TABREF21",
+            "EM and F1",
+            "pre-trained large language model"
           ],
-          "explanation": "The context explicitly mentions comparisons to the SAN baseline, R.M.-Reader + Verifier, and DocQA, making all claims in the answer supported.",
+          "explanation": "The answer accurately identifies all models and comparison points mentioned in the context, including the SAN baseline, R.M.-Reader + Verifier, DocQA, ELMo-based models, and published literature.",
           "passes": true,
           "uncertain": false
         },
@@ -99,7 +113,7 @@
   },
   {
     "question": "What is the architecture of the span detector?",
-    "answer": "The span detector employs the SAN answer module.",
+    "answer": "The span detector's architecture consists of a **shared layer** and a **task-specific layer**:\n\n*   **Shared Layer:** Includes a **lexicon encoding layer** (word, POS, NER, and hard-rule embeddings), a **contextual encoding layer** (two-layer BiLSTM with CoVe vectors), and a **memory generation layer** (fusing passage and question information via attention and a BiLSTM).\n*   **Task-Specific Layer:** Employs a **multi-turn SAN answer module**. It uses a bilinear function to identify the begin and end points of answer spans at each reasoning step, with the final prediction being the average of the results from each time step.",
     "ground_truth": "adopt a multi-turn answer module for the span detector BIBREF1",
     "tier_used": "primary",
     "retrieved_chunks": [
@@ -110,81 +124,93 @@
       "We adopt a multi-turn answer module for the span detector BIBREF1 . Formally, at time step INLINEFORM0 in the range of INLINEFORM1 , the state is defined by INLINEFORM2 . The initial state INLINEFORM3 is the summary of the INLINEFORM4 : INLINEFORM5 , where INLINEFORM6 . Here, INLINEFORM7 is computed from the previous state INLINEFORM8 and memory INLINEFORM9 : INLINEFORM10 and INLINEFORM11 . Finally, a bilinear function is used to find the begin and end point of answer spans at each reasoning step INLINEFORM12 : DISPLAYFORM0 DISPLAYFORM1 The final prediction is the average of each time step: INLINEFORM0 . We randomly apply dropout on the step level in each time step during training, as done in BIBREF1 . We adopt a one-layer neural network as our unanswerable binary classifier: DISPLAYFORM0 , where INLINEFORM0 is the summary of the memory: INLINEFORM1 , where INLINEFORM2 .",
       "INLINEFORM3 denotes the probability of the question which is unanswerable. Objective The objective function of the joint model has two parts: DISPLAYFORM0 Following BIBREF0 , the span loss function is defined: DISPLAYFORM0 The objective function of the binary classifier is defined: DISPLAYFORM0 where INLINEFORM0 is a binary variable: INLINEFORM1 indicates the question is unanswerable and INLINEFORM2 denotes the question is answerable."
     ],
-    "nav_thinking": "The 'Model' section is the most likely place to describe the specific architecture of the span detector within the SAN framework, while 'Implementation details' likely contains the specific components and layers used in that architecture.",
+    "nav_thinking": "The 'Model' section explicitly mentions the architecture of the span detector, identifying it as a 'SAN answer module' and describing the shared layers it uses. The 'Implementation details' section provides additional technical specifics like layer counts and dropout rates that complement the architectural description.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 1,
-      "matched_spans": 1,
+      "total_spans": 7,
+      "matched_spans": 7,
       "matched_list": [
-        "The span detector employs the SAN answer module."
+        "architecture consists of a shared layer and a task-specific layer",
+        "lexicon encoding layer (word, POS, NER, and hard-rule embeddings)",
+        "contextual encoding layer (two-layer BiLSTM with CoVe vectors)",
+        "memory generation layer (fusing passage and question information via attention and a BiLSTM)",
+        "Task-Specific Layer: Employs a multi-turn SAN answer module",
+        "uses a bilinear function to identify the begin and end points of answer spans at each reasoning step",
+        "final prediction being the average of the results from each time step"
       ],
       "unmatched_list": [],
       "context_spans": [
-        "SAN",
-        "SAN answer module",
-        "span detector",
-        "binary classifier",
         "shared layer",
         "task specific layer",
         "lexicon encoding layer",
         "contextual layer",
-        "memory generation layer"
+        "memory generation layer",
+        "word embeddings",
+        "POS tagging embeddings",
+        "named-entity embeddings",
+        "hard-rule features",
+        "two-layers BiLSTM",
+        "CoVe vectors",
+        "SAN answer module",
+        "multi-turn answer module",
+        "bilinear function",
+        "average of each time step"
       ],
-      "explanation": "The context explicitly states that the model employs the SAN answer module for the span detector.",
+      "explanation": "The answer accurately summarizes the architecture of the span detector, including the shared and task-specific layers and their respective components as described in the context.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.1828,
+      "avg_sensitivity": 0.0937,
       "most_influential_idx": 1,
-      "baseline_f1": 0.5882,
+      "baseline_f1": 0.2192,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.1569,
-          "similarity": 0.8431,
-          "answer_without": "The span detector uses the SAN answer module, which is a multi-turn answer module. It utilizes a bilinear function to identify the begin and end points of answer spans at each reasoning step, with the final prediction being the average of each time step.",
+          "sensitivity": 0.0506,
+          "similarity": 0.9494,
+          "answer_without": "The span detector architecture consists of a shared layer and a multi-turn SAN answer module:\n\n*   **Shared Layer:** Comprises a **lexicon encoding layer** (word, POS, NER embeddings, and FFNs), a **contextual encoding layer** (two-layer BiLSTM with CoVe vectors), and a **memory generation layer** (fusing passage and question information via attention and self-attention, followed by a BiLSTM).\n*   **Answer Module:** A multi-turn module that uses a bilinear function at each reasoning step to identify the begin and end points of answer spans. The final prediction is the average of the results from each time step.",
           "chunk_preview": "The Machine Reading Comprehension is a task which takes a question INLINEFORM0 and a passage/paragra..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.3067,
-          "similarity": 0.6933,
-          "answer_without": "The span detector adopts a multi-turn answer module. It uses an initial state defined as the summary of the memory, and at each reasoning step, it computes a state using the previous state and memory. Finally, a bilinear function is used to find the begin and end points of the answer spans, with the final prediction being the average of each time step.",
+          "sensitivity": 0.1602,
+          "similarity": 0.8398,
+          "answer_without": "The span detector is a multi-turn answer module (a variation of SAN) that uses a bilinear function to find the begin and end points of answer spans at each reasoning step. The final prediction is the average of each time step.",
           "chunk_preview": "The shared layer is almost identical to the lower layers of SAN, which has a lexicon encoding layer,..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.1739,
-          "similarity": 0.8261,
-          "answer_without": "The span detector employs the SAN answer module, which is a multi-turn answer module. It uses a bilinear function to find the begin and end points of answer spans at each reasoning step, with the final prediction being the average of each time step.",
+          "sensitivity": 0.07,
+          "similarity": 0.93,
+          "answer_without": "The span detector uses a **multi-turn SAN answer module** built on a shared architecture consisting of a **lexicon encoding layer**, a **contextual layer**, and a **memory generation layer**. It employs a **bilinear function** to identify the begin and end points of answer spans at each reasoning step, and the final prediction is the average of each time step.",
           "chunk_preview": "Additionally, we use question enhanced passages word embeddings which can viewwed as soft matching b..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.1776,
-          "similarity": 0.8224,
-          "answer_without": "The span detector employs a multi-turn answer module based on the SAN architecture. It uses a bilinear function to identify the begin and end points of answer spans at each reasoning step, with the final prediction calculated as the average of each time step.",
+          "sensitivity": 0.0697,
+          "similarity": 0.9303,
+          "answer_without": "The span detector uses a multi-turn SAN answer module built on a shared layer consisting of a lexicon encoding layer, a contextual layer, and a memory generation layer. It employs a bilinear function to find the begin and end points of answer spans at each reasoning step, with the final prediction being the average of each time step.",
           "chunk_preview": "Thus, we obtain the final representation of the contextual encoding layer by a concatenation of the ..."
         },
         {
           "chunk_idx": 4,
-          "sensitivity": 0.0,
-          "similarity": 1.0,
-          "answer_without": "The span detector employs the SAN answer module.",
+          "sensitivity": 0.1422,
+          "similarity": 0.8578,
+          "answer_without": "The span detector uses the **SAN answer module** on top of a **shared layer**. The shared layer consists of:\n*   **Lexicon encoding layer:** Includes word embeddings, POS tagging, named-entity embeddings, hard-rule features, question-enhanced passage word embeddings, and two-layer position-wise Feed-Forward Networks (FFN).\n*   **Contextual encoding layer:** A shared two-layer BiLSTM concatenated with pre-trained 600-dimensional CoVe vectors.\n*   **Memory generation layer:** Fuses passage and question information using an attention function, self-attention, and a BiLSTM to form the final memory.",
           "chunk_preview": "We adopt a multi-turn answer module for the span detector BIBREF1 . Formally, at time step INLINEFOR..."
         },
         {
           "chunk_idx": 5,
-          "sensitivity": 0.2816,
-          "similarity": 0.7184,
-          "answer_without": "The span detector employs the SAN answer module, which is a multi-turn answer module. It uses a state defined by $s_t$ at time step $t$, initialized by a summary of the memory $M$. A bilinear function is used at each reasoning step to find the begin and end points of answer spans, and the final prediction is the average of each time step.",
+          "sensitivity": 0.0694,
+          "similarity": 0.9306,
+          "answer_without": "The span detector uses a **multi-turn answer module** (specifically the SAN answer module) built on top of a shared architecture consisting of:\n\n*   **Lexicon Encoding Layer:** Maps features (word embeddings, POS tagging, NER, hard-rule features) into neural space and uses position-wise Feed-Forward Networks.\n*   **Contextual Encoding Layer:** Uses a shared two-layer BiLSTM concatenated with pre-trained CoVe vectors.\n*   **Memory Generation Layer:** Fuses passage and question information using attention and self-attention, passed through a BiLSTM to form a working memory.\n*   **Multi-turn Answer Module:** Calculates states over multiple reasoning steps, using a **bilinear function** to identify the begin and end points of answer spans at each step. The final prediction is the **average of the results from each time step**.",
           "chunk_preview": "INLINEFORM3 denotes the probability of the question which is unanswerable. Objective The objective f..."
         }
       ]
     },
-    "f1": 0.5882,
+    "f1": 0.2192,
     "exact_match": 0.0,
     "gemini_calls": 8,
     "trial_history": [
@@ -198,27 +224,39 @@
           "We adopt a multi-turn answer module for the span detector BIBREF1 . Formally, at time step INLINEFORM0 in the range of INLINEFORM1 , the state is defined by INLINEFORM2 . The initial state INLINEFORM3 is the summary of the INLINEFORM4 : INLINEFORM5 , where INLINEFORM6 . Here, INLINEFORM7 is computed from the previous state INLINEFORM8 and memory INLINEFORM9 : INLINEFORM10 and INLINEFORM11 . Finally, a bilinear function is used to find the begin and end point of answer spans at each reasoning step INLINEFORM12 : DISPLAYFORM0 DISPLAYFORM1 The final prediction is the average of each time step: INLINEFORM0 . We randomly apply dropout on the step level in each time step during training, as done in BIBREF1 . We adopt a one-layer neural network as our unanswerable binary classifier: DISPLAYFORM0 , where INLINEFORM0 is the summary of the memory: INLINEFORM1 , where INLINEFORM2 .",
           "INLINEFORM3 denotes the probability of the question which is unanswerable. Objective The objective function of the joint model has two parts: DISPLAYFORM0 Following BIBREF0 , the span loss function is defined: DISPLAYFORM0 The objective function of the binary classifier is defined: DISPLAYFORM0 where INLINEFORM0 is a binary variable: INLINEFORM1 indicates the question is unanswerable and INLINEFORM2 denotes the question is answerable."
         ],
-        "answer": "The span detector employs the SAN answer module.",
+        "answer": "The span detector's architecture consists of a **shared layer** and a **task-specific layer**:\n\n*   **Shared Layer:** Includes a **lexicon encoding layer** (word, POS, NER, and hard-rule embeddings), a **contextual encoding layer** (two-layer BiLSTM with CoVe vectors), and a **memory generation layer** (fusing passage and question information via attention and a BiLSTM).\n*   **Task-Specific Layer:** Employs a **multi-turn SAN answer module**. It uses a bilinear function to identify the begin and end points of answer spans at each reasoning step, with the final prediction being the average of the results from each time step.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 1,
-          "matched_spans": 1,
+          "total_spans": 7,
+          "matched_spans": 7,
           "matched_list": [
-            "The span detector employs the SAN answer module."
+            "architecture consists of a shared layer and a task-specific layer",
+            "lexicon encoding layer (word, POS, NER, and hard-rule embeddings)",
+            "contextual encoding layer (two-layer BiLSTM with CoVe vectors)",
+            "memory generation layer (fusing passage and question information via attention and a BiLSTM)",
+            "Task-Specific Layer: Employs a multi-turn SAN answer module",
+            "uses a bilinear function to identify the begin and end points of answer spans at each reasoning step",
+            "final prediction being the average of the results from each time step"
           ],
           "unmatched_list": [],
           "context_spans": [
-            "SAN",
-            "SAN answer module",
-            "span detector",
-            "binary classifier",
             "shared layer",
             "task specific layer",
             "lexicon encoding layer",
             "contextual layer",
-            "memory generation layer"
+            "memory generation layer",
+            "word embeddings",
+            "POS tagging embeddings",
+            "named-entity embeddings",
+            "hard-rule features",
+            "two-layers BiLSTM",
+            "CoVe vectors",
+            "SAN answer module",
+            "multi-turn answer module",
+            "bilinear function",
+            "average of each time step"
           ],
-          "explanation": "The context explicitly states that the model employs the SAN answer module for the span detector.",
+          "explanation": "The answer accurately summarizes the architecture of the span detector, including the shared and task-specific layers and their respective components as described in the context.",
           "passes": true,
           "uncertain": false
         },

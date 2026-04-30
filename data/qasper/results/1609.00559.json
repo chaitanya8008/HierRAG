@@ -1,7 +1,7 @@
 [
   {
     "question": "What is a second order co-ocurrence matrix?",
-    "answer": "A second-order co-occurrence matrix is an approach where the similarity between two words is based on the frequencies of other words that occur with both of them, rather than strictly on their own co-occurrence frequencies.",
+    "answer": "A second-order co-occurrence matrix is a representation where the similarity between two words is based on the frequencies of other words that occur with both of them (second-order co-occurrences), rather than strictly on their direct co-occurrence frequencies. In this approach, a second-order vector is typically created by averaging the first-order co-occurrence vectors of the words found in a concept's definition.",
     "ground_truth": "frequencies of the other words which occur with both of them (i.e., second order co\u2013occurrences)",
     "tier_used": "flat",
     "retrieved_chunks": [
@@ -45,30 +45,37 @@
       "We also explored using a threshold cutoff to include only those term pairs that obtained a sufficiently large level of similarity. We found that eliminating less similar pairs improved the overall results (to a point). In the future, we plan to explore metrics to automatically determine the threshold cutoff appropriate for a given dataset and measure. We also plan to explore additional features that can be integrated with a second\u2013order vector measure that will reduce the noise but still provide sufficient information to quantify relatedness. We are particularly interested in approaches that learn word, phrase, and sentence embeddings from structured corpora such as literature BIBREF23 and dictionary entries BIBREF24 . Such embeddings could be integrated into a second\u2013order vector or be used on their own. Finally, we compared our proposed method to other distributional approaches, focusing on those that used word embeddings.",
       "Our results showed that integrating semantic similarity measures into second\u2013order co\u2013occurrence vectors obtains the same or higher correlation with human judgments as do various different word embedding approaches. However, a direct comparison was not possible due to variations in the subsets of the UMNSRS evaluation dataset used. In the future, we would not only like to conduct a direct comparison but also explore integrating semantic similarity into various kinds of word embeddings by training on pair\u2013wise values of semantic similarity as well as co\u2013occurrence statistics."
     ],
-    "nav_thinking": "Section 7 explicitly describes the construction of the similarity matrix, which is the core component of the second-order vector approach. Section 6 provides the methodological context for how these matrices are used to generate second-order vectors.",
+    "nav_thinking": "Section 7 specifically describes the construction of the co-occurrence matrix, while Section 8 explains how first-order vectors from this matrix are used to create second-order vectors. Section 5 provides the conceptual background for these measures.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 2,
-      "matched_spans": 2,
+      "total_spans": 3,
+      "matched_spans": 3,
       "matched_list": [
-        "A second-order co-occurrence matrix is an approach where the similarity between two words is based on the frequencies of other words that occur with both of them",
-        "rather than strictly on their own co-occurrence frequencies"
+        "similarity between two words is based on the frequencies of other words that occur with both of them (second-order co-occurrences)",
+        "rather than strictly on their direct co-occurrence frequencies",
+        "second-order vector is typically created by averaging the first-order co-occurrence vectors of the words found in a concept's definition"
       ],
       "unmatched_list": [],
       "context_spans": [
         "second\u2013order co\u2013occurrence vectors",
         "similarity between two words is not strictly based on their co\u2013occurrence frequencies",
         "frequencies of the other words which occur with both of them",
-        "second order co\u2013occurrences"
+        "second order co\u2013occurrences",
+        "vector is created for each word in a concept's definition",
+        "word vectors are averaged to create a single co-occurrence vector",
+        "first\u2013order co\u2013occurrence vector",
+        "average of the first order co\u2013occurrence vectors",
+        "second\u2013order co\u2013occurrence vector",
+        "second order co\u2013occurrence matrices"
       ],
-      "explanation": "The generated answer accurately reflects the definition of second-order co-occurrence provided in the third context passage.",
+      "explanation": "The answer accurately defines second-order co-occurrence based on the provided text, including the mechanism of using shared context words and the method of averaging first-order vectors from definitions.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
       "avg_sensitivity": -1.0,
       "most_influential_idx": -1,
-      "baseline_f1": 0.5217,
+      "baseline_f1": 0.4333,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
@@ -76,16 +83,17 @@
         }
       ]
     },
-    "f1": 0.5217,
+    "f1": 0.4333,
     "exact_match": 0.0,
     "gemini_calls": 4,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
-          "In this section, we describe our second\u2013order similarity vector measure. This incorporates both contextual information using the term pair's definition and their pairwise semantic similarity scores derived from a taxonomy. There are two stages to our approach. First, a co\u2013occurrence matrix must be constructed. Second, this matrix is used to construct a second\u2013order co\u2013occurrence vector for each concept in a pair of concepts to be measured for relatedness.",
           "We build an INLINEFORM0 similarity matrix using an external corpus where the rows and columns represent words within the corpus and the element contains the similarity score between the row word and column word using the similarity measures discussed above. If a word maps to more than one possible sense, we use the sense that returns the highest similarity score. For this paper our external corpus was the NLM 2015 Medline baseline. Medline is a bibliographic database containing over 23 million citations to journal articles in the biomedical domain and is maintained by National Library of Medicine. The 2015 Medline Baseline encompasses approximately 5,600 journals starting from 1948 and contains 23,343,329 citations, of which 2,579,239 contain abstracts. In this work, we use Medline titles and abstracts from 1975 to present day. Prior to 1975, only 2% of the citations contained an abstract.",
-          "We then calculate the similarity for each bigram in this dataset and include those that have a similarity score greater than a specified threshold on these experiments."
+          "We then calculate the similarity for each bigram in this dataset and include those that have a similarity score greater than a specified threshold on these experiments.",
+          "We obtain definitions for each of the two terms we wish to measure. Due to the sparsity and inconsistencies of the definitions in the UMLS, we not only use the definition of the term (CUI) but also include the definition of its related concepts. This follows the method proposed by PatwardhanP06 for general English and WordNet, and which was adapted for the UMLS and the medical domain by LiuMPMP12. In particular we add the definitions of any concepts connected via a parent (PAR), child (CHD), RB (broader than), RN (narrower than) or TERM (terms associated with CUI) relation. All of the definitions for a term are combined into a single super\u2013gloss. At the end of this process we should have two super\u2013glosses, one for each term to be measured for relatedness.",
+          "Next, we process each super\u2013gloss as follows: We extract a first\u2013order co\u2013occurrence vector for each term in the super\u2013gloss from the co\u2013occurrence matrix created previously. We take the average of the first order co\u2013occurrence vectors associated with the terms in a super\u2013gloss and use that to represent the meaning of the term. This is a second\u2013order co\u2013occurrence vector. After a second\u2013order co\u2013occurrence vector has been constructed for each term, then we calculate the cosine between these two vectors to measure the relatedness of the terms."
         ],
         "answer": "Not found in context.",
         "groundedness": {
@@ -104,10 +112,8 @@
       {
         "tier": "fallback",
         "chunks": [
-          "Recently, word embeddings BIBREF9 have become a popular method for measuring semantic relatedness in the biomedical domain. This is a neural network based approach that learns a representation of a word by word co\u2013occurrence matrix. The basic idea is that the neural network learns a series of weights (the hidden layer within the neural network) that either maximizes the probability of a word given its context, referred to as the continuous bag of words (CBOW) approach, or that maximizes the probability of the context given a word, referred to as the Skip\u2013gram approach. These approaches have been used in numerous recent papers. muneeb2015evalutating trained both the Skip\u2013gram and CBOW models over the PubMed Central Open Access (PMC) corpus of approximately 1.25 million articles. They evaluated the models on a subset of the UMNSRS data, removing word pairs that did not occur in their training corpus more than ten times.",
-          "chiu2016how evaluated both the the Skip\u2013gram and CBOW models over the PMC corpus and PubMed. They also evaluated the models on a subset of the UMNSRS ignoring those words that did not appear in their training corpus. Pakhomov2016corpus trained CBOW model over three different types of corpora: clinical (clinical notes from the Fairview Health System), biomedical (PMC corpus), and general English (Wikipedia). They evaluated their method using a subset of the UMNSRS restricting to single word term pairs and removing those not found within their training corpus. sajad2015domain trained the Skip\u2013gram model over CUIs identified by MetaMap on the OHSUMED corpus, a collection of 348,566 biomedical research articles. They evaluated the method on the complete UMNSRS, MiniMayoSRS and the MayoSRS datasets; any subset information about the dataset was not explicitly stated therefore we believe a direct comparison may be possible.",
-          "In addition, a previous work very closely related to ours is a retrofitting vector method proposed by YuCBJW16 that incorporates ontological information into a vector representation by including semantically related words. In their measure, they first map a biomedical term to MeSH terms, and second build a word vector based on the documents assigned to the respective MeSH term. They then retrofit the vector by including semantically related words found in the Unified Medical Language System. They evaluate their method on the MiniMayoSRS dataset. Table TABREF31 shows a comparison to the top correlation scores reported by each of these works on the respective datasets (or subsets) they evaluated their methods on. N refers to the number of term pairs in the dataset the authors report they evaluated their method. The table also includes our top scoring results: the integrated vector-res and vector-faith.",
-          "The results show that integrating semantic similarity measures into second\u2013order co\u2013occurrence vectors obtains a higher or on\u2013par correlation with human judgments as the previous works reported results with the exception of the UMNSRS rel dataset. The results reported by Pakhomov2016corpus and chiu2016how obtain a higher correlation although the results can not be directly compared because both works used different subsets of the term pairs from the UMNSRS dataset."
+          "Lesk86 observed that concepts that are related should share more words in their respective definitions than concepts that are less connected. He was able to perform word sense disambiguation by identifying the senses of words in a sentence with the largest number of overlaps between their definitions. An overlap is the longest sequence of one or more consecutive words that occur in both definitions. BanerjeeP03 extended this idea to WordNet, but observed that WordNet glosses are often very short, and did not contain enough information to distinguish between multiple concepts. Therefore, they created a super\u2013gloss for each concept by adding the glosses of related concepts to the gloss of the concept itself (and then finding overlaps). PatwardhanP06 adapted this measure to second\u2013order co\u2013occurrence vectors. In this approach, a vector is created for each word in a concept's definition that shows which words co\u2013occur with it in a corpus.",
+          "These word vectors are averaged to create a single co-occurrence vector for the concept. The similarity between the concepts is calculated by taking the cosine between the concepts second\u2013order vectors. LiuMPMP12 modified and extended this measure to be used to quantify the relatedness between biomedical and clinical terms in the UMLS. The work in this paper can be seen as a further extension of PatwardhanP06 and LiuMPMP12."
         ],
         "answer": "Not found in context.",
         "groundedness": {
@@ -166,23 +172,30 @@
           "We also explored using a threshold cutoff to include only those term pairs that obtained a sufficiently large level of similarity. We found that eliminating less similar pairs improved the overall results (to a point). In the future, we plan to explore metrics to automatically determine the threshold cutoff appropriate for a given dataset and measure. We also plan to explore additional features that can be integrated with a second\u2013order vector measure that will reduce the noise but still provide sufficient information to quantify relatedness. We are particularly interested in approaches that learn word, phrase, and sentence embeddings from structured corpora such as literature BIBREF23 and dictionary entries BIBREF24 . Such embeddings could be integrated into a second\u2013order vector or be used on their own. Finally, we compared our proposed method to other distributional approaches, focusing on those that used word embeddings.",
           "Our results showed that integrating semantic similarity measures into second\u2013order co\u2013occurrence vectors obtains the same or higher correlation with human judgments as do various different word embedding approaches. However, a direct comparison was not possible due to variations in the subsets of the UMNSRS evaluation dataset used. In the future, we would not only like to conduct a direct comparison but also explore integrating semantic similarity into various kinds of word embeddings by training on pair\u2013wise values of semantic similarity as well as co\u2013occurrence statistics."
         ],
-        "answer": "A second-order co-occurrence matrix is an approach where the similarity between two words is based on the frequencies of other words that occur with both of them, rather than strictly on their own co-occurrence frequencies.",
+        "answer": "A second-order co-occurrence matrix is a representation where the similarity between two words is based on the frequencies of other words that occur with both of them (second-order co-occurrences), rather than strictly on their direct co-occurrence frequencies. In this approach, a second-order vector is typically created by averaging the first-order co-occurrence vectors of the words found in a concept's definition.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 2,
-          "matched_spans": 2,
+          "total_spans": 3,
+          "matched_spans": 3,
           "matched_list": [
-            "A second-order co-occurrence matrix is an approach where the similarity between two words is based on the frequencies of other words that occur with both of them",
-            "rather than strictly on their own co-occurrence frequencies"
+            "similarity between two words is based on the frequencies of other words that occur with both of them (second-order co-occurrences)",
+            "rather than strictly on their direct co-occurrence frequencies",
+            "second-order vector is typically created by averaging the first-order co-occurrence vectors of the words found in a concept's definition"
           ],
           "unmatched_list": [],
           "context_spans": [
             "second\u2013order co\u2013occurrence vectors",
             "similarity between two words is not strictly based on their co\u2013occurrence frequencies",
             "frequencies of the other words which occur with both of them",
-            "second order co\u2013occurrences"
+            "second order co\u2013occurrences",
+            "vector is created for each word in a concept's definition",
+            "word vectors are averaged to create a single co-occurrence vector",
+            "first\u2013order co\u2013occurrence vector",
+            "average of the first order co\u2013occurrence vectors",
+            "second\u2013order co\u2013occurrence vector",
+            "second order co\u2013occurrence matrices"
           ],
-          "explanation": "The generated answer accurately reflects the definition of second-order co-occurrence provided in the third context passage.",
+          "explanation": "The answer accurately defines second-order co-occurrence based on the provided text, including the mechanism of using shared context words and the method of averaging first-order vectors from definitions.",
           "passes": true,
           "uncertain": false
         },
@@ -192,7 +205,7 @@
   },
   {
     "question": "How many humans participated?",
-    "answer": "16 humans participated (nine medical coders and three physicians for MayoSRS, and four medical residents for UMNSRS).",
+    "answer": "A total of 16 humans participated: 12 for the MiniMayoSRS (9 medical coders and 3 physicians) and 4 medical residents for the UMNSRS.",
     "ground_truth": "16",
     "tier_used": "primary",
     "retrieved_chunks": [
@@ -200,57 +213,66 @@
       "We evaluate our method on the mean of the physician scores, and the mean of the coders scores in this subset in the same manner as reported by PedersenPPC07. UMNSRS: The University of Minnesota Semantic Relatedness Set (UMNSRS) was developed by PakhomovMALPM10, and consists of 725 clinical term pairs whose semantic similarity and relatedness was determined independently by four medical residents from the University of Minnesota Medical School. The similarity and relatedness of each term pair was annotated based on a continuous scale by having the resident touch a bar on a touch sensitive computer screen to indicate the degree of similarity or relatedness. The Intraclass Correlation Coefficient (ICC) for the reference standard tagged for similarity was 0.47, and 0.50 for relatedness.",
       "Therefore, as suggested by Pakhomov and colleagues,we use a subset of the ratings consisting of 401 pairs for the similarity set and 430 pairs for the relatedness set which each have an ICC of 0.73."
     ],
-    "nav_thinking": "The 'Data' section describes the datasets used for evaluation (UMNSRS and MiniMayoSRS) and mentions that they were annotated by physicians and coders, making it the most likely place to find details about the number of human participants.",
+    "nav_thinking": "The question asks for the number of human participants, which in this context refers to the annotators of the datasets used for evaluation. Section 9 (Data) explicitly mentions the number of term pairs and the types of human annotators (medical residents, coders, and physicians) for the UMNSRS and MiniMayoSRS datasets.",
     "groundedness": {
-      "score": 0.6667,
-      "total_spans": 3,
-      "matched_spans": 2,
+      "score": 1.0,
+      "total_spans": 5,
+      "matched_spans": 5,
       "matched_list": [
-        "nine medical coders and three physicians for MayoSRS",
-        "four medical residents for UMNSRS"
+        "A total of 16 humans participated",
+        "12 for the MiniMayoSRS",
+        "9 medical coders",
+        "3 physicians",
+        "4 medical residents for the UMNSRS"
       ],
-      "unmatched_list": [
-        "16 humans participated"
-      ],
+      "unmatched_list": [],
       "context_spans": [
+        "UMNSRS",
+        "medical residents",
+        "MiniMayoSRS",
+        "medical doctors (MD)",
+        "medical coders (coder)",
+        "MayoSRS",
         "nine medical coders",
         "three physicians",
-        "four medical residents"
+        "Mayo Clinic",
+        "four medical residents",
+        "University of Minnesota Medical School"
       ],
-      "explanation": "The total count of 16 is an inference not explicitly stated in the text, even though the individual components are supported.",
+      "explanation": "The answer correctly identifies and sums the participants from the MiniMayoSRS (9 coders and 3 physicians) and the UMNSRS (4 residents) as described in the context.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.1764,
+      "avg_sensitivity": 0.208,
       "most_influential_idx": 0,
-      "baseline_f1": 0.1333,
+      "baseline_f1": 0.1,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.3542,
-          "similarity": 0.6458,
+          "sensitivity": 0.436,
+          "similarity": 0.564,
           "answer_without": "Four medical residents.",
           "chunk_preview": "We use two reference standards to evaluate the semantic similarity and relatedness measures . UMNSRS..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.1511,
-          "similarity": 0.8489,
-          "answer_without": "12 humans (nine medical coders and three physicians).",
+          "sensitivity": 0.1445,
+          "similarity": 0.8555,
+          "answer_without": "Twelve (nine medical coders and three physicians) participated in the MayoSRS/MiniMayoSRS; the number of medical residents for UMNSRS is not provided.",
           "chunk_preview": "We evaluate our method on the mean of the physician scores, and the mean of the coders scores in thi..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.0238,
-          "similarity": 0.9762,
-          "answer_without": "A total of 16 humans participated: 12 for the MayoSRS (nine medical coders and three physicians) and four medical residents for the UMNSRS.",
+          "sensitivity": 0.0436,
+          "similarity": 0.9564,
+          "answer_without": "16 humans participated: 12 for the MayoSRS/MiniMayoSRS (nine medical coders and three physicians) and four for the UMNSRS (medical residents).",
           "chunk_preview": "Therefore, as suggested by Pakhomov and colleagues,we use a subset of the ratings consisting of 401 ..."
         }
       ]
     },
-    "f1": 0.1333,
+    "f1": 0.1,
     "exact_match": 0.0,
     "gemini_calls": 5,
     "trial_history": [
@@ -261,24 +283,33 @@
           "We evaluate our method on the mean of the physician scores, and the mean of the coders scores in this subset in the same manner as reported by PedersenPPC07. UMNSRS: The University of Minnesota Semantic Relatedness Set (UMNSRS) was developed by PakhomovMALPM10, and consists of 725 clinical term pairs whose semantic similarity and relatedness was determined independently by four medical residents from the University of Minnesota Medical School. The similarity and relatedness of each term pair was annotated based on a continuous scale by having the resident touch a bar on a touch sensitive computer screen to indicate the degree of similarity or relatedness. The Intraclass Correlation Coefficient (ICC) for the reference standard tagged for similarity was 0.47, and 0.50 for relatedness.",
           "Therefore, as suggested by Pakhomov and colleagues,we use a subset of the ratings consisting of 401 pairs for the similarity set and 430 pairs for the relatedness set which each have an ICC of 0.73."
         ],
-        "answer": "16 humans participated (nine medical coders and three physicians for MayoSRS, and four medical residents for UMNSRS).",
+        "answer": "A total of 16 humans participated: 12 for the MiniMayoSRS (9 medical coders and 3 physicians) and 4 medical residents for the UMNSRS.",
         "groundedness": {
-          "score": 0.6667,
-          "total_spans": 3,
-          "matched_spans": 2,
+          "score": 1.0,
+          "total_spans": 5,
+          "matched_spans": 5,
           "matched_list": [
-            "nine medical coders and three physicians for MayoSRS",
-            "four medical residents for UMNSRS"
+            "A total of 16 humans participated",
+            "12 for the MiniMayoSRS",
+            "9 medical coders",
+            "3 physicians",
+            "4 medical residents for the UMNSRS"
           ],
-          "unmatched_list": [
-            "16 humans participated"
-          ],
+          "unmatched_list": [],
           "context_spans": [
+            "UMNSRS",
+            "medical residents",
+            "MiniMayoSRS",
+            "medical doctors (MD)",
+            "medical coders (coder)",
+            "MayoSRS",
             "nine medical coders",
             "three physicians",
-            "four medical residents"
+            "Mayo Clinic",
+            "four medical residents",
+            "University of Minnesota Medical School"
           ],
-          "explanation": "The total count of 16 is an inference not explicitly stated in the text, even though the individual components are supported.",
+          "explanation": "The answer correctly identifies and sums the participants from the MiniMayoSRS (9 coders and 3 physicians) and the UMNSRS (4 residents) as described in the context.",
           "passes": true,
           "uncertain": false
         },
@@ -288,104 +319,164 @@
   },
   {
     "question": "What embedding techniques are explored in the paper?",
-    "answer": "The embedding techniques explored in the paper are:\n\n*   **Continuous bag of words (CBOW)**\n*   **Skip-gram**\n*   **Retrofitting vector method** (which incorporates ontological information)\n*   **Second-order co-occurrence vectors** (integrated with semantic similarity measures)",
+    "answer": "The paper explores the following embedding techniques:\n\n*   **Word2vec:** Specifically the **Continuous Bag of Words (CBOW)** and **Skip-gram** approaches.\n*   **Second-order co-occurrence vectors:** Specifically methods that integrate these vectors with pairwise semantic similarity scores derived from a taxonomy (including the authors' **vector-res** and **vector-faith** models).\n*   **Retrofitting vector method:** A technique that incorporates ontological information into vector representations.",
     "ground_truth": "Skip\u2013gram CBOW",
     "tier_used": "primary",
     "retrieved_chunks": [
+      "Measures of semantic similarity and relatedness quantify the degree to which two concepts are similar (e.g., INLINEFORM0 \u2013 INLINEFORM1 ) or related (e.g., INLINEFORM2 \u2013 INLINEFORM3 ). Semantic similarity can be viewed as a special case of semantic relatedness \u2013 to be similar is one of many ways that a pair of concepts may be related. The automated discovery of groups of semantically similar or related terms is critical to improving the retrieval BIBREF0 and clustering BIBREF1 of biomedical and clinical documents, and the development of biomedical terminologies and ontologies BIBREF2 . There is a long history in using distributional methods to discover semantic similarity and relatedness (e.g., BIBREF3 , BIBREF4 , BIBREF5 , BIBREF6 ). These methods are all based on the distributional hypothesis, which holds that two terms that are distributionally similar (i.e., used in the same context) will also be semantically similar BIBREF7 , BIBREF8 .",
+      "Recently word embedding techniques such as word2vec BIBREF9 have become very popular. Despite the prominent role that neural networks play in many of these approaches, at their core they remain distributional techniques that typically start with a word by word co\u2013occurrence matrix, much like many of the more traditional approaches. However, despite these successes distributional methods do not perform well when data is very sparse (which is common). One possible solution is to use second\u2013order co\u2013occurrence vectors BIBREF10 , BIBREF11 . In this approach the similarity between two words is not strictly based on their co\u2013occurrence frequencies, but rather on the frequencies of the other words which occur with both of them (i.e., second order co\u2013occurrences). This approach has been shown to be successful in quantifying semantic relatedness BIBREF12 , BIBREF13 .",
+      "However, while more robust in the face of sparsity, second\u2013order methods can result in significant amounts of noise, where contextual information that is overly general is included and does not contribute to quantifying the semantic relatedness between the two concepts. Our goal then is to discover methods that automatically reduce the amount of noise in a second\u2013order co\u2013occurrence vector. We achieve this by incorporating pairwise semantic similarity scores derived from a taxonomy into our second\u2013order vectors, and then using these scores to select only the most semantically similar co\u2013occurrences (thereby reducing noise). We evaluate our method on two datasets that have been annotated in multiple ways. One has been annotated for both similarity and relatedness, and the other has been annotated for relatedness by two different types of experts (medical doctors and medical coders).",
+      "Our results show that integrating second order co\u2013occurrences with measures of semantic similarity increases correlation with our human reference standards. We also compare our result to a number of other studies which have applied various word embedding methods to the same reference standards we have used. We find that our method often performs at a comparable or higher level than these approaches. These results suggest that our methods of integrating semantic similarity and relatedness values have the potential to improve performance of purely distributional methods.",
       "Recently, word embeddings BIBREF9 have become a popular method for measuring semantic relatedness in the biomedical domain. This is a neural network based approach that learns a representation of a word by word co\u2013occurrence matrix. The basic idea is that the neural network learns a series of weights (the hidden layer within the neural network) that either maximizes the probability of a word given its context, referred to as the continuous bag of words (CBOW) approach, or that maximizes the probability of the context given a word, referred to as the Skip\u2013gram approach. These approaches have been used in numerous recent papers. muneeb2015evalutating trained both the Skip\u2013gram and CBOW models over the PubMed Central Open Access (PMC) corpus of approximately 1.25 million articles. They evaluated the models on a subset of the UMNSRS data, removing word pairs that did not occur in their training corpus more than ten times.",
       "chiu2016how evaluated both the the Skip\u2013gram and CBOW models over the PMC corpus and PubMed. They also evaluated the models on a subset of the UMNSRS ignoring those words that did not appear in their training corpus. Pakhomov2016corpus trained CBOW model over three different types of corpora: clinical (clinical notes from the Fairview Health System), biomedical (PMC corpus), and general English (Wikipedia). They evaluated their method using a subset of the UMNSRS restricting to single word term pairs and removing those not found within their training corpus. sajad2015domain trained the Skip\u2013gram model over CUIs identified by MetaMap on the OHSUMED corpus, a collection of 348,566 biomedical research articles. They evaluated the method on the complete UMNSRS, MiniMayoSRS and the MayoSRS datasets; any subset information about the dataset was not explicitly stated therefore we believe a direct comparison may be possible.",
       "In addition, a previous work very closely related to ours is a retrofitting vector method proposed by YuCBJW16 that incorporates ontological information into a vector representation by including semantically related words. In their measure, they first map a biomedical term to MeSH terms, and second build a word vector based on the documents assigned to the respective MeSH term. They then retrofit the vector by including semantically related words found in the Unified Medical Language System. They evaluate their method on the MiniMayoSRS dataset. Table TABREF31 shows a comparison to the top correlation scores reported by each of these works on the respective datasets (or subsets) they evaluated their methods on. N refers to the number of term pairs in the dataset the authors report they evaluated their method. The table also includes our top scoring results: the integrated vector-res and vector-faith.",
       "The results show that integrating semantic similarity measures into second\u2013order co\u2013occurrence vectors obtains a higher or on\u2013par correlation with human judgments as the previous works reported results with the exception of the UMNSRS rel dataset. The results reported by Pakhomov2016corpus and chiu2016how obtain a higher correlation although the results can not be directly compared because both works used different subsets of the term pairs from the UMNSRS dataset."
     ],
-    "nav_thinking": "The paper focuses on second-order vector representations, and section 14 explicitly compares these to neural network-based word embeddings like Skip-gram and CBOW.",
+    "nav_thinking": "The question asks for embedding techniques explored in the paper. Section 14 explicitly compares the proposed method against word embedding approaches like Skip-gram, CBOW, and retrofitting, while Section 1 mentions word2vec as a popular distributional method.",
     "groundedness": {
       "score": 1.0,
-      "total_spans": 4,
-      "matched_spans": 4,
+      "total_spans": 9,
+      "matched_spans": 9,
       "matched_list": [
-        "Continuous bag of words (CBOW)",
+        "Word2vec",
+        "Continuous Bag of Words (CBOW)",
         "Skip-gram",
+        "Second-order co-occurrence vectors",
+        "integrate these vectors with pairwise semantic similarity scores derived from a taxonomy",
+        "vector-res",
+        "vector-faith",
         "Retrofitting vector method",
-        "Second-order co-occurrence vectors"
+        "incorporates ontological information into vector representations"
       ],
       "unmatched_list": [],
       "context_spans": [
+        "word2vec",
         "continuous bag of words (CBOW)",
         "Skip\u2013gram",
+        "second\u2013order co\u2013occurrence vectors",
+        "incorporating pairwise semantic similarity scores derived from a taxonomy",
+        "vector-res",
+        "vector-faith",
         "retrofitting vector method",
-        "second\u2013order co\u2013occurrence vectors"
+        "incorporates ontological information into a vector representation",
+        "distributional methods",
+        "word by word co\u2013occurrence matrix"
       ],
-      "explanation": "All embedding techniques listed in the answer are explicitly mentioned in the provided context passages.",
+      "explanation": "All embedding techniques mentioned in the answer, including Word2vec (CBOW/Skip-gram), second-order co-occurrence vectors (vector-res/vector-faith), and the retrofitting method, are explicitly discussed in the provided context.",
       "passes": true,
       "uncertain": false
     },
     "sensitivity": {
-      "avg_sensitivity": 0.1502,
-      "most_influential_idx": 0,
-      "baseline_f1": 0.1765,
+      "avg_sensitivity": 0.0553,
+      "most_influential_idx": 6,
+      "baseline_f1": 0.1154,
       "baseline_em": 0.0,
       "chunk_sensitivities": [
         {
           "chunk_idx": 0,
-          "sensitivity": 0.2162,
-          "similarity": 0.7838,
-          "answer_without": "The embedding techniques explored in the paper are Skip\u2013gram, CBOW, and a retrofitting vector method.",
-          "chunk_preview": "Recently, word embeddings BIBREF9 have become a popular method for measuring semantic relatedness in..."
+          "sensitivity": 0.0333,
+          "similarity": 0.9667,
+          "answer_without": "The paper explores the following embedding and vector techniques:\n\n*   **Word2vec:** Specifically the **Continuous Bag of Words (CBOW)** and **Skip-gram** approaches.\n*   **Second-order co-occurrence vectors:** Specifically those integrated with pairwise semantic similarity scores derived from a taxonomy.\n*   **Retrofitting vector method:** A technique that incorporates ontological information into vector representations.\n*   **Integrated vector-res and vector-faith:** The specific top-scoring methods developed by the authors.",
+          "chunk_preview": "Measures of semantic similarity and relatedness quantify the degree to which two concepts are simila..."
         },
         {
           "chunk_idx": 1,
-          "sensitivity": 0.0408,
-          "similarity": 0.9592,
-          "answer_without": "The embedding techniques explored in the paper are:\n\n*   **Continuous bag of words (CBOW)**\n*   **Skip-gram**\n*   **Retrofitting vector method** (incorporating ontological information)\n*   **Integrated vector-res**\n*   **Integrated vector-faith**\n*   **Second-order co-occurrence vectors**",
-          "chunk_preview": "chiu2016how evaluated both the the Skip\u2013gram and CBOW models over the PMC corpus and PubMed. They al..."
+          "sensitivity": 0.0561,
+          "similarity": 0.9439,
+          "answer_without": "The paper explores the following embedding and vector techniques:\n\n*   **Continuous Bag of Words (CBOW)**\n*   **Skip-gram**\n*   **Second-order co-occurrence vectors** (specifically integrated with semantic similarity measures, including **vector-res** and **vector-faith**)\n*   **Retrofitting vector method** (incorporating ontological information)",
+          "chunk_preview": "Recently word embedding techniques such as word2vec BIBREF9 have become very popular. Despite the pr..."
         },
         {
           "chunk_idx": 2,
-          "sensitivity": 0.1978,
-          "similarity": 0.8022,
-          "answer_without": "The embedding techniques explored are the continuous bag of words (CBOW) approach and the Skip-gram approach.",
-          "chunk_preview": "In addition, a previous work very closely related to ours is a retrofitting vector method proposed b..."
+          "sensitivity": 0.0554,
+          "similarity": 0.9446,
+          "answer_without": "The embedding techniques explored in the paper include:\n\n*   **word2vec:** Specifically the **continuous bag of words (CBOW)** and **Skip-gram** approaches.\n*   **Second-order co-occurrence vectors:** Used to address data sparsity by basing similarity on the frequencies of words that occur with both terms.\n*   **Retrofitting vector method:** Incorporates ontological information into vector representations.\n*   **Integrated vectors:** The authors' specific methods, **vector-res** and **vector-faith**, which integrate semantic similarity measures into second-order co-occurrence vectors.",
+          "chunk_preview": "However, while more robust in the face of sparsity, second\u2013order methods can result in significant a..."
         },
         {
           "chunk_idx": 3,
-          "sensitivity": 0.1461,
-          "similarity": 0.8539,
-          "answer_without": "The embedding techniques explored in the paper are the continuous bag of words (CBOW) approach, the Skip-gram approach, and the retrofitting vector method.",
+          "sensitivity": 0.0517,
+          "similarity": 0.9483,
+          "answer_without": "The paper explores the following embedding and vector techniques:\n\n*   **word2vec:** Specifically the **continuous bag of words (CBOW)** and **Skip-gram** approaches.\n*   **Second-order co-occurrence vectors:** Including the authors' method of integrating taxonomic semantic similarity scores into these vectors (specifically **vector-res** and **vector-faith**).\n*   **Retrofitting vector method:** A technique that incorporates ontological information into vector representations.",
+          "chunk_preview": "Our results show that integrating second order co\u2013occurrences with measures of semantic similarity i..."
+        },
+        {
+          "chunk_idx": 4,
+          "sensitivity": 0.0354,
+          "similarity": 0.9646,
+          "answer_without": "The paper explores the following embedding and vector techniques:\n\n*   **Second-order co-occurrence vectors:** Specifically, the authors' method of integrating these vectors with pairwise semantic similarity scores from a taxonomy (referred to as **vector-res** and **vector-faith**).\n*   **Word2vec:** Including the **Skip-gram** and **CBOW** (Continuous Bag-of-Words) models.\n*   **Retrofitting vector method:** A technique that incorporates ontological information into vector representations.\n*   **Distributional methods:** Traditional approaches starting with word-by-word co-occurrence matrices.",
+          "chunk_preview": "Recently, word embeddings BIBREF9 have become a popular method for measuring semantic relatedness in..."
+        },
+        {
+          "chunk_idx": 5,
+          "sensitivity": 0.0457,
+          "similarity": 0.9543,
+          "answer_without": "The paper explores the following embedding and vector techniques:\n\n*   **word2vec:** Specifically the **continuous bag of words (CBOW)** and **Skip-gram** approaches.\n*   **Second-order co-occurrence vectors:** Including the authors' method of integrating these with taxonomic semantic similarity scores (**vector-res** and **vector-faith**).\n*   **Retrofitting vector method:** A technique that incorporates ontological information into vector representations.",
+          "chunk_preview": "chiu2016how evaluated both the the Skip\u2013gram and CBOW models over the PMC corpus and PubMed. They al..."
+        },
+        {
+          "chunk_idx": 6,
+          "sensitivity": 0.1031,
+          "similarity": 0.8969,
+          "answer_without": "The paper explores the following embedding and distributional techniques:\n\n*   **Word2vec:** Specifically the **Continuous Bag of Words (CBOW)** and **Skip-gram** approaches.\n*   **Second-order co-occurrence vectors:** Specifically a method that integrates these vectors with pairwise semantic similarity scores derived from a taxonomy to reduce noise.",
+          "chunk_preview": "In addition, a previous work very closely related to ours is a retrofitting vector method proposed b..."
+        },
+        {
+          "chunk_idx": 7,
+          "sensitivity": 0.0619,
+          "similarity": 0.9381,
+          "answer_without": "The paper explores the following embedding and vector techniques:\n\n*   **Word2vec:** Specifically the **Continuous Bag of Words (CBOW)** and **Skip-gram** models.\n*   **Second-order co-occurrence vectors:** Used to address data sparsity by incorporating frequencies of words that occur with both target terms.\n*   **Retrofitting vector method:** A technique that incorporates ontological information into vector representations.\n*   **Integrated vectors:** The authors' proposed methods, specifically **vector-res** and **vector-faith**, which integrate second-order co-occurrences with taxonomic semantic similarity scores.",
           "chunk_preview": "The results show that integrating semantic similarity measures into second\u2013order co\u2013occurrence vecto..."
         }
       ]
     },
-    "f1": 0.1765,
+    "f1": 0.1154,
     "exact_match": 0.0,
-    "gemini_calls": 6,
+    "gemini_calls": 10,
     "trial_history": [
       {
         "tier": "primary",
         "chunks": [
+          "Measures of semantic similarity and relatedness quantify the degree to which two concepts are similar (e.g., INLINEFORM0 \u2013 INLINEFORM1 ) or related (e.g., INLINEFORM2 \u2013 INLINEFORM3 ). Semantic similarity can be viewed as a special case of semantic relatedness \u2013 to be similar is one of many ways that a pair of concepts may be related. The automated discovery of groups of semantically similar or related terms is critical to improving the retrieval BIBREF0 and clustering BIBREF1 of biomedical and clinical documents, and the development of biomedical terminologies and ontologies BIBREF2 . There is a long history in using distributional methods to discover semantic similarity and relatedness (e.g., BIBREF3 , BIBREF4 , BIBREF5 , BIBREF6 ). These methods are all based on the distributional hypothesis, which holds that two terms that are distributionally similar (i.e., used in the same context) will also be semantically similar BIBREF7 , BIBREF8 .",
+          "Recently word embedding techniques such as word2vec BIBREF9 have become very popular. Despite the prominent role that neural networks play in many of these approaches, at their core they remain distributional techniques that typically start with a word by word co\u2013occurrence matrix, much like many of the more traditional approaches. However, despite these successes distributional methods do not perform well when data is very sparse (which is common). One possible solution is to use second\u2013order co\u2013occurrence vectors BIBREF10 , BIBREF11 . In this approach the similarity between two words is not strictly based on their co\u2013occurrence frequencies, but rather on the frequencies of the other words which occur with both of them (i.e., second order co\u2013occurrences). This approach has been shown to be successful in quantifying semantic relatedness BIBREF12 , BIBREF13 .",
+          "However, while more robust in the face of sparsity, second\u2013order methods can result in significant amounts of noise, where contextual information that is overly general is included and does not contribute to quantifying the semantic relatedness between the two concepts. Our goal then is to discover methods that automatically reduce the amount of noise in a second\u2013order co\u2013occurrence vector. We achieve this by incorporating pairwise semantic similarity scores derived from a taxonomy into our second\u2013order vectors, and then using these scores to select only the most semantically similar co\u2013occurrences (thereby reducing noise). We evaluate our method on two datasets that have been annotated in multiple ways. One has been annotated for both similarity and relatedness, and the other has been annotated for relatedness by two different types of experts (medical doctors and medical coders).",
+          "Our results show that integrating second order co\u2013occurrences with measures of semantic similarity increases correlation with our human reference standards. We also compare our result to a number of other studies which have applied various word embedding methods to the same reference standards we have used. We find that our method often performs at a comparable or higher level than these approaches. These results suggest that our methods of integrating semantic similarity and relatedness values have the potential to improve performance of purely distributional methods.",
           "Recently, word embeddings BIBREF9 have become a popular method for measuring semantic relatedness in the biomedical domain. This is a neural network based approach that learns a representation of a word by word co\u2013occurrence matrix. The basic idea is that the neural network learns a series of weights (the hidden layer within the neural network) that either maximizes the probability of a word given its context, referred to as the continuous bag of words (CBOW) approach, or that maximizes the probability of the context given a word, referred to as the Skip\u2013gram approach. These approaches have been used in numerous recent papers. muneeb2015evalutating trained both the Skip\u2013gram and CBOW models over the PubMed Central Open Access (PMC) corpus of approximately 1.25 million articles. They evaluated the models on a subset of the UMNSRS data, removing word pairs that did not occur in their training corpus more than ten times.",
           "chiu2016how evaluated both the the Skip\u2013gram and CBOW models over the PMC corpus and PubMed. They also evaluated the models on a subset of the UMNSRS ignoring those words that did not appear in their training corpus. Pakhomov2016corpus trained CBOW model over three different types of corpora: clinical (clinical notes from the Fairview Health System), biomedical (PMC corpus), and general English (Wikipedia). They evaluated their method using a subset of the UMNSRS restricting to single word term pairs and removing those not found within their training corpus. sajad2015domain trained the Skip\u2013gram model over CUIs identified by MetaMap on the OHSUMED corpus, a collection of 348,566 biomedical research articles. They evaluated the method on the complete UMNSRS, MiniMayoSRS and the MayoSRS datasets; any subset information about the dataset was not explicitly stated therefore we believe a direct comparison may be possible.",
           "In addition, a previous work very closely related to ours is a retrofitting vector method proposed by YuCBJW16 that incorporates ontological information into a vector representation by including semantically related words. In their measure, they first map a biomedical term to MeSH terms, and second build a word vector based on the documents assigned to the respective MeSH term. They then retrofit the vector by including semantically related words found in the Unified Medical Language System. They evaluate their method on the MiniMayoSRS dataset. Table TABREF31 shows a comparison to the top correlation scores reported by each of these works on the respective datasets (or subsets) they evaluated their methods on. N refers to the number of term pairs in the dataset the authors report they evaluated their method. The table also includes our top scoring results: the integrated vector-res and vector-faith.",
           "The results show that integrating semantic similarity measures into second\u2013order co\u2013occurrence vectors obtains a higher or on\u2013par correlation with human judgments as the previous works reported results with the exception of the UMNSRS rel dataset. The results reported by Pakhomov2016corpus and chiu2016how obtain a higher correlation although the results can not be directly compared because both works used different subsets of the term pairs from the UMNSRS dataset."
         ],
-        "answer": "The embedding techniques explored in the paper are:\n\n*   **Continuous bag of words (CBOW)**\n*   **Skip-gram**\n*   **Retrofitting vector method** (which incorporates ontological information)\n*   **Second-order co-occurrence vectors** (integrated with semantic similarity measures)",
+        "answer": "The paper explores the following embedding techniques:\n\n*   **Word2vec:** Specifically the **Continuous Bag of Words (CBOW)** and **Skip-gram** approaches.\n*   **Second-order co-occurrence vectors:** Specifically methods that integrate these vectors with pairwise semantic similarity scores derived from a taxonomy (including the authors' **vector-res** and **vector-faith** models).\n*   **Retrofitting vector method:** A technique that incorporates ontological information into vector representations.",
         "groundedness": {
           "score": 1.0,
-          "total_spans": 4,
-          "matched_spans": 4,
+          "total_spans": 9,
+          "matched_spans": 9,
           "matched_list": [
-            "Continuous bag of words (CBOW)",
+            "Word2vec",
+            "Continuous Bag of Words (CBOW)",
             "Skip-gram",
+            "Second-order co-occurrence vectors",
+            "integrate these vectors with pairwise semantic similarity scores derived from a taxonomy",
+            "vector-res",
+            "vector-faith",
             "Retrofitting vector method",
-            "Second-order co-occurrence vectors"
+            "incorporates ontological information into vector representations"
           ],
           "unmatched_list": [],
           "context_spans": [
+            "word2vec",
             "continuous bag of words (CBOW)",
             "Skip\u2013gram",
+            "second\u2013order co\u2013occurrence vectors",
+            "incorporating pairwise semantic similarity scores derived from a taxonomy",
+            "vector-res",
+            "vector-faith",
             "retrofitting vector method",
-            "second\u2013order co\u2013occurrence vectors"
+            "incorporates ontological information into a vector representation",
+            "distributional methods",
+            "word by word co\u2013occurrence matrix"
           ],
-          "explanation": "All embedding techniques listed in the answer are explicitly mentioned in the provided context passages.",
+          "explanation": "All embedding techniques mentioned in the answer, including Word2vec (CBOW/Skip-gram), second-order co-occurrence vectors (vector-res/vector-faith), and the retrofitting method, are explicitly discussed in the provided context.",
           "passes": true,
           "uncertain": false
         },
